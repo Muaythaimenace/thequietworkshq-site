@@ -63,6 +63,7 @@
   <ul>
     <li><strong>No accounts, no ads, no tracking cookies.</strong> This site doesn't set cookies or run analytics scripts.</li>
     <li><strong>Embedded videos.</strong> Videos are played from YouTube. When a video loads, YouTube (Google) may set cookies and collect data under <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google's privacy policy</a>. On the home page and for Shorts, nothing loads from YouTube until you press play.</li>
+    <li><strong>The weekly email.</strong> If you sign up, your email address is stored by our newsletter service, Kit (kit.com), and used only to send you the weekly email. Every email has an unsubscribe link.</li>
     <li><strong>Questions you send.</strong> The "Ask a question" box sends your question, and your first name if you add one, to our inbox through FormSubmit (formsubmit.co), a form-delivery service. We use it only to pick and credit video topics, and we never sell or share it.</li>
     <li><strong>Hosting.</strong> The site is a set of static pages. The hosting provider may keep standard server logs (such as IP addresses) for security.</li>
   </ul>
@@ -101,12 +102,13 @@
     </div>
     <div class="foot-col news">
       <h2>The weekly email</h2>
-      <p>One email a week with the newest explainers. Coming soon.</p>
-      <form class="news-form" onsubmit="return false">
-        <input type="email" placeholder="you@example.com" aria-label="Email address" disabled>
-        <button class="btn btn-amber" type="submit" disabled>Coming soon</button>
+      <p>One short email a week with our newest videos and the surprising facts behind them. Free, no spam, unsubscribe anytime.</p>
+      <form class="news-form" data-news-form action="https://app.kit.com/forms/10325728/subscriptions" method="post">
+        <input type="email" name="email_address" placeholder="you@example.com" aria-label="Email address" required autocomplete="email">
+        <button class="btn btn-amber" type="submit">Subscribe</button>
       </form>
-      <p class="small">Until then, <a href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank">subscribe on YouTube</a> for a new video every day.</p>
+      <p class="news-status small" role="status" aria-live="polite" hidden></p>
+      <p class="small">Prefer video? <a href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank">Subscribe on YouTube</a> for a new video every day.</p>
     </div>
   </div>
   <div class="wrap copy">© 2026 The Quiet Works. Animated explainers made with care and fact-checked against public sources.</div>

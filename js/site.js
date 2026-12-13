@@ -208,6 +208,24 @@
     });
   });
 
+  /* weekly email -> Kit */
+  $$("[data-news-form]").forEach(function (f) {
+    var st = f.parentNode.querySelector(".news-status"), btn = $("button", f);
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      btn.disabled = true; btn.textContent = "...";
+      fetch(f.action, { method: "POST", body: new FormData(f), headers: { "Accept": "application/json" } })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          st.hidden = false;
+          if (j.status === "success") { f.hidden = true; st.textContent = "Almost done! Check your inbox and click the confirm link."; }
+          else { st.textContent = (j.errors && j.errors.messages && j.errors.messages[0]) || "That didn't work. Please try again."; }
+        })
+        .catch(function () { st.hidden = false; st.textContent = "That didn't work. Please try again."; })
+        .then(function () { btn.disabled = false; btn.textContent = "Subscribe"; });
+    });
+  });
+
   /* share */
   $$("[data-share]").forEach(function (s) {
     var url = s.getAttribute("data-url"), title = s.getAttribute("data-title");

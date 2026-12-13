@@ -237,12 +237,13 @@
     </div>
     <div class="foot-col news">
       <h2>The weekly email</h2>
-      <p>One email a week with the newest explainers. Coming soon.</p>
-      <form class="news-form" onsubmit="return false">
-        <input type="email" placeholder="you@example.com" aria-label="Email address" disabled>
-        <button class="btn btn-amber" type="submit" disabled>Coming soon</button>
+      <p>One short email a week with our newest videos and the surprising facts behind them. Free, no spam, unsubscribe anytime.</p>
+      <form class="news-form" data-news-form action="https://app.kit.com/forms/10325728/subscriptions" method="post">
+        <input type="email" name="email_address" placeholder="you@example.com" aria-label="Email address" required autocomplete="email">
+        <button class="btn btn-amber" type="submit">Subscribe</button>
       </form>
-      <p class="small">Until then, <a href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank">subscribe on YouTube</a> for a new video every day.</p>
+      <p class="news-status small" role="status" aria-live="polite" hidden></p>
+      <p class="small">Prefer video? <a href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank">Subscribe on YouTube</a> for a new video every day.</p>
     </div>
   </div>
   <div class="wrap copy">© 2026 The Quiet Works. Animated explainers made with care and fact-checked against public sources.</div>
