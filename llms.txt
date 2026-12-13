@@ -1,0 +1,12 @@
+# The Quiet Works
+
+> Discover the extraordinary behind the ordinary. Animated explanations of how everyday things work. Every article explains one everyday system and embeds the matching YouTube video.
+
+- [About](https://thequietworkshq.com/about/): who makes The Quiet Works and how videos are researched
+- [Ask a question](https://thequietworkshq.com/ask/): send a question; the best ones become videos
+- [RSS feed](https://thequietworkshq.com/feed.xml)
+
+## Travel
+
+- [Where Does Airplane Toilet Waste Go? How Plane Toilets Really Work](https://thequietworkshq.com/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/): There's no sewer at 35,000 feet. Follow one flush from an airplane toilet to the sealed tank, the lavatory truck and the triturator, plus the truth about blue ice.
+- [Why Your Bag Missed the Flight (But You Didn't): How Airport Baggage Handling Works](https://thequietworkshq.com/blog/why-your-bag-missed-the-flight-airport-baggage-handling-explained/): You made your connection but your suitcase didn't. Follow a checked bag from the counter to the carousel and see the one handoff where bags get left behind.
