@@ -181,14 +181,30 @@
     apply();
   }
 
-  /* ask form -> email */
+  /* ask form -> FormSubmit (falls back to mailto) */
   $$("[data-ask-form]").forEach(function (f) {
+    var st = $(".ask-status", f), btn = $("button[type=submit]", f);
+    function say(msg, ok) { st.hidden = false; st.textContent = msg; st.className = "ask-status " + (ok ? "ok" : "err"); }
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       var q = f.q.value.trim(); if (!q) return;
-      var n = f.n.value.trim();
-      var body = q + "\n\n" + (n ? "From: " + n + "\n" : "") + "Sent from " + location.href;
-      location.href = "mailto:" + f.getAttribute("data-email") + "?subject=" + encodeURIComponent("Question: " + q.slice(0, 70)) + "&body=" + encodeURIComponent(body);
+      var n = f.n.value.trim(), to = f.getAttribute("data-email");
+      if (f._honey && f._honey.value) return;
+      btn.disabled = true; btn.textContent = "Sending...";
+      fetch("https://formsubmit.co/ajax/" + to, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ _subject: "Website question: " + q.slice(0, 60), _template: "table", question: q, name: n || "(not given)", page: location.href })
+      }).then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== "true") throw new Error(j.message || "failed"); }); })
+        .then(function () { f.q.value = ""; f.n.value = ""; say("Thanks! Your question is in. The best ones become videos.", true); })
+        .catch(function () {
+          say("Sorry, that didn't go through. You can email it to " + to + " instead.", false);
+          var a = document.createElement("a");
+          a.href = "mailto:" + to + "?subject=" + encodeURIComponent("Question: " + q.slice(0, 70)) + "&body=" + encodeURIComponent(q + (n ? "\n\nFrom: " + n : ""));
+          a.textContent = " Open email";
+          st.appendChild(a);
+        })
+        .then(function () { btn.disabled = false; btn.textContent = "Send my question"; });
     });
   });
 

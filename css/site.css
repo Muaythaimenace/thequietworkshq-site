@@ -262,6 +262,10 @@ html,body{overflow-x:clip}
 .ask-row{display:flex;gap:10px;margin:10px 0}
 .ask-row input{flex:1;min-width:0}
 @media (max-width:560px){.ask-row{flex-direction:column}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.ask-status{margin:4px 0 8px;font-weight:600;padding:10px 14px;border-radius:10px}
+.ask-status.ok{background:#e6f4ea;color:#14532d}
+.ask-status.err{background:#fdecea;color:#7f1d1d}
 .ask-tips{max-width:760px;margin:40px auto 0}
 
 /* band + footer */
