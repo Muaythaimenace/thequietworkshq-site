@@ -42,7 +42,7 @@ jobs:
           bad, rows = [], []
           for t in json.load(open("thumbs.json")):
               site = trim(Image.open(t["img"]).convert("RGB"))
-              names = ["maxresdefault", "hq720", "sddefault", "hqdefault"] if t["kind"] == "long" else ["oardefault", "oar2", "hq720", "hqdefault"]
+              names = ["maxresdefault", "hq720", "sddefault", "hqdefault"] if t["kind"] == "long" else ["sardefault", "oardefault", "oar2"]
               best = None
               for n in names:
                   yt = get(f"https://i.ytimg.com/vi/{t['id']}/{n}.jpg")
