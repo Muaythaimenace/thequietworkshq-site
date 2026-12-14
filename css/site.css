@@ -316,3 +316,7 @@ html,body{overflow-x:clip}
 @media (max-width:900px){.lang-menu summary{padding:8px 9px}.lang-menu summary span{display:none}.hdr{gap:10px}}
 @media (max-width:400px){.brand span{font-size:.95rem}}
 :lang(ja) h1,:lang(ja) h2,:lang(ja) h3{word-break:auto-phrase}
+
+.topic-ph{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#0b3a4a,#001929);color:var(--amber,#FFB122);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+.topic-row-img .topic-ph{border-radius:10px}
+.empty-topic{color:var(--muted);padding:24px 0}
