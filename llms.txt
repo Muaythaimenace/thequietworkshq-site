@@ -6,6 +6,10 @@
 - [Ask a question](https://thequietworkshq.com/ask/): send a question; the best ones become videos
 - [RSS feed](https://thequietworkshq.com/feed.xml)
 
+## Technology
+
+- [Where Do Deleted Photos Go? What Really Happens When You Delete a Photo](https://thequietworkshq.com/blog/where-your-deleted-photos-actually-go/): Tapping delete doesn't erase a photo. Follow one picture through the 30-day trash, your phone's flash memory, encryption and the cloud to see when it's really gone.
+
 ## Money & Business
 
 - [How Casinos Track Every Single Chip: Fill Slips, Cameras and RFID](https://thequietworkshq.com/blog/how-do-casinos-track-chips-rfid-casino-chips-explained/): Casino chips aren't money, yet millions in chips move every night. See how casinos track each one, from the cage to the table to the cashier, and where RFID fits in.
