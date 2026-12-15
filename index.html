@@ -413,10 +413,6 @@ p .more{white-space:normal}
 /* Decorative layers. No navigation, text, or layout depends on motion. */
 .quiet{position:relative;isolation:isolate}
 .flight,.progress{display:none}
-.quiet .hero-chips{gap:10px clamp(15px,2vw,30px)}
-.quiet .hero-chips .chip:first-child{line-height:1.55}
-.quiet .hero-chips .chip:focus-visible,.quiet .hero-chips .chip:hover{color:var(--amber)}
-.quiet .hero-chips li:first-child .chip::before{content:"";width:6px;height:6px;margin-right:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px #ffb122aa}
 .spotlight{border:0}
 .subjects{background:#f5f1e7;padding-block:46px 52px}
 .subjects .topic-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -446,7 +442,6 @@ p .more{white-space:normal}
 }
 @media(max-width:560px){
   .quiet{padding-bottom:32px}
-  .quiet .hero-chips{display:grid;grid-template-columns:auto auto;justify-content:center;column-gap:24px;row-gap:0}
   .subjects .topic-card{display:flex;align-items:stretch}
   .subjects .diagram{height:auto;max-height:138px}
   .subjects .topic-body{padding:0 22px 22px}
@@ -492,9 +487,36 @@ p .more{white-space:normal}
 @keyframes glimmer{0%,100%{opacity:0}35%{opacity:.45}70%{opacity:.25}}
 @keyframes flow{from{stroke-dashoffset:20}to{stroke-dashoffset:-97}}
 @keyframes shine{0%,100%{fill:#ffb122}50%{fill:#fff1d4}}
-
-
-
+.quiet .hero-chips{gap:10px;align-items:center}
+.quiet .hero-chips .chip{
+  justify-content:center;
+  min-height:40px;
+  padding:7px 17px;
+  font-size:15px;
+  font-weight:650;
+  line-height:1.35;
+  color:#fff6e2;
+  background:#0c3445;
+  border:1px solid #46828a;
+  border-radius:99px;
+  transition:color .15s,background-color .15s,border-color .15s
+}
+.quiet .hero-chips .chip-line{background:transparent;border-color:transparent;color:#61e4ce;padding-inline:9px}
+.quiet .hero-chips .chip:is(:hover,:focus-visible){color:var(--amber);border-color:var(--amber);background:#112c38}
+@media(min-width:801px){
+  .quiet .hero-search{margin-bottom:18px}
+  .quiet{padding-bottom:calc(clamp(44px,4.6vw,84px) - 8px)}
+}
+@media(max-width:800px){
+  .quiet .hero-chips{gap:8px}
+  .quiet .hero-chips .chip{font-size:14px;padding-inline:12px;min-height:44px}
+}
+@media(max-width:600px){
+  .quiet .hero-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:356px;margin-inline:auto}
+  .quiet .hero-chips .chip{width:100%;padding-inline:4px;white-space:normal}
+  .quiet .hero-chips .chip-line:not(:hover,:focus-visible){background:#062534;border-color:#326470}
+}
+@media(max-width:365px){.quiet .hero-chips .chip{font-size:13px}}
 </style>
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
