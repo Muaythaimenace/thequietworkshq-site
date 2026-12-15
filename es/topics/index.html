@@ -403,7 +403,7 @@ function clean(u,camp){try{var x=new URL(u,location.href),q=new URLSearchParams(
 c.page_location=clean(location.href,1);if(document.referrer)c.page_referrer=clean(document.referrer,0);try{s=new URLSearchParams(location.search);if(s.get("qw_internal")==="1")localStorage.setItem("qwInternal","1");if(s.get("qw_internal")==="0")localStorage.removeItem("qwInternal");if(localStorage.getItem("qwInternal"))c.traffic_type="internal";if(s.get("qw_debug")==="1")c.debug_mode=true;a=sessionStorage.getItem("qwAutoFrom");if(a)sessionStorage.removeItem("qwAutoFrom");}catch(e){}
 window.QW_GA=c;gtag("js",new Date());gtag("set",c);gtag("config","G-ELV1NXREQ1",c);
 if(a){a={language_from:a,language_to:"es",method:"auto",content_group:c.content_group,content_language:c.content_language};if(c.debug_mode)a.debug_mode=true;gtag("event","language_switch",a);}})();</script>
-<link rel="stylesheet" href="../../css/quiet-7e9a23e286.css"><style>.topic-row-img img{display:block;width:100%}
+<link rel="stylesheet" href="../../css/quiet-11e73c0603.css"><style>.topic-row-img img{display:block;width:100%}
 .coming-topics .mini-list{padding:0;list-style:none}
 .coming-topics .mini-list li{display:grid;align-items:center;gap:18px;grid-template-columns:128px 1fr;margin:0;padding:14px 0}
 .coming-topics .mini-list li+li{border-top:1px solid var(--line)}

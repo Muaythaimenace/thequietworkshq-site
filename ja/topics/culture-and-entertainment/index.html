@@ -393,7 +393,7 @@ function clean(u,camp){try{var x=new URL(u,location.href),q=new URLSearchParams(
 c.page_location=clean(location.href,1);if(document.referrer)c.page_referrer=clean(document.referrer,0);try{s=new URLSearchParams(location.search);if(s.get("qw_internal")==="1")localStorage.setItem("qwInternal","1");if(s.get("qw_internal")==="0")localStorage.removeItem("qwInternal");if(localStorage.getItem("qwInternal"))c.traffic_type="internal";if(s.get("qw_debug")==="1")c.debug_mode=true;a=sessionStorage.getItem("qwAutoFrom");if(a)sessionStorage.removeItem("qwAutoFrom");}catch(e){}
 window.QW_GA=c;gtag("js",new Date());gtag("set",c);gtag("config","G-ELV1NXREQ1",c);
 if(a){a={language_from:a,language_to:"ja",method:"auto",content_group:c.content_group,content_language:c.content_language};if(c.debug_mode)a.debug_mode=true;gtag("event","language_switch",a);}})();</script>
-<link rel="stylesheet" href="../../../css/quiet-7e9a23e286.css"><style>main .page-head.topic-head{background:#001929;position:relative;isolation:isolate;overflow:hidden}
+<link rel="stylesheet" href="../../../css/quiet-11e73c0603.css"><style>main .page-head.topic-head{background:#001929;position:relative;isolation:isolate;overflow:hidden}
 .topic-head .topic-feature{display:block;position:absolute;z-index:-1;top:0;height:100%;width:auto;max-width:min(52%,690px);right:max(0px,50% - 665px);object-fit:cover;object-position:50% 47%;mask-image:linear-gradient(to right,transparent,#0003 14%,#000 39%)}
 .topic-head :is(.lead,h1,.crumbs){max-width:58%}
 @media(min-width:1330px){
