@@ -392,7 +392,7 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
 function clean(u,camp){try{var x=new URL(u,location.href),q=new URLSearchParams();if(camp)x.searchParams.forEach(function(v,n){if(/^(utm_(source|medium|campaign|term|content|id)|gclid|gbraid|wbraid|dclid)$/i.test(n))q.set(n,v);});return x.origin+x.pathname+(q.toString()?"?"+q.toString():"");}catch(e){return "";}}
 c.page_location=clean(location.href,1);if(document.referrer)c.page_referrer=clean(document.referrer,0);try{s=new URLSearchParams(location.search);if(s.get("qw_internal")==="1")localStorage.setItem("qwInternal","1");if(s.get("qw_internal")==="0")localStorage.removeItem("qwInternal");if(localStorage.getItem("qwInternal"))c.traffic_type="internal";if(s.get("qw_debug")==="1")c.debug_mode=true;a=sessionStorage.getItem("qwAutoFrom");if(a)sessionStorage.removeItem("qwAutoFrom");}catch(e){}
 window.QW_GA=c;gtag("js",new Date());gtag("set",c);gtag("config","G-ELV1NXREQ1",c);
-if(a)gtag("event","language_switch",{language_from:a,language_to:"pt",method:"auto"});})();</script>
+if(a){a={language_from:a,language_to:"pt",method:"auto",content_group:c.content_group,content_language:c.content_language};if(c.debug_mode)a.debug_mode=true;gtag("event","language_switch",a);}})();</script>
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>

@@ -19,6 +19,10 @@
       var q = {}, k; p = p || {};
       if (STORY && !p.story_id) p.story_id = STORY;
       for (k in p) if (ALLOW.test(k) && p[k] !== undefined && p[k] !== "") q[k] = p[k];
+      /* page context on every event: the Google tag can ignore the parameters of the on-page config command */
+      if (GA.content_group) q.content_group = GA.content_group;
+      if (GA.content_language) q.content_language = GA.content_language;
+      if (GA.debug_mode) q.debug_mode = true;
       window.gtag("event", name, q);
     } catch (x) {}
   }
