@@ -215,17 +215,17 @@
       });
       countEl.textContent = T(n === 1 ? "{n} story" : "{n} stories", { n: n });
       emptyEl.hidden = n > 0;
-      $$("[data-cat]", br).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-cat") === st.cat); });
+      $$("button[data-cat]", br).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-cat") === st.cat); });
       $$("[data-sub-chips]", br).forEach(function (u) {
         u.hidden = u.getAttribute("data-sub-chips") !== st.cat;
-        $$("[data-sub]", u).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-sub") === st.sub); });
+        $$("button[data-sub]", u).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-sub") === st.sub); });
       });
       var p = new URLSearchParams();
       if (st.cat) p.set("topic", st.cat); if (st.sub) p.set("sub", st.sub); if (st.q) p.set("q", st.q);
       history.replaceState(null, "", p.toString() ? "#" + p.toString() : location.pathname + location.search);
     }
-    $$("[data-cat]", br).forEach(function (b) { b.addEventListener("click", function () { st.cat = b.getAttribute("data-cat"); st.sub = ""; apply(); }); });
-    $$("[data-sub]", br).forEach(function (b) { b.addEventListener("click", function () { st.sub = b.getAttribute("data-sub"); apply(); }); });
+    $$("button[data-cat]", br).forEach(function (b) { b.addEventListener("click", function () { st.cat = b.getAttribute("data-cat"); st.sub = ""; apply(); }); });
+    $$("button[data-sub]", br).forEach(function (b) { b.addEventListener("click", function () { st.sub = b.getAttribute("data-sub"); apply(); }); });
     fq.addEventListener("input", function () { st.q = fq.value; apply(); });
     sortSel.addEventListener("change", function () {
       var v = sortSel.value;
