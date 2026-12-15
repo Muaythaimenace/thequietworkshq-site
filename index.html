@@ -17,6 +17,7 @@
 (function(){try{var A={ "es":"https://thequietworkshq.com/es/","pt":"https://thequietworkshq.com/pt/","fr":"https://thequietworkshq.com/fr/","de":"https://thequietworkshq.com/de/","id":"https://thequietworkshq.com/id/","ja":"https://thequietworkshq.com/ja/" };if(localStorage.getItem("qwLang")||sessionStorage.getItem("qwAuto")||/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent))return;var L=navigator.languages||[navigator.language||""];for(var i=0;i<L.length;i++){var p=(L[i]||"").slice(0,2).toLowerCase();if(p==="en")return;if(A[p]){sessionStorage.setItem("qwAuto","1");sessionStorage.setItem("qwAutoFrom","en");location.replace(A[p].replace(/^https?:\/\/[^\/]+/,"")+location.search+location.hash);return;}}}catch(e){}})();</script>
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="theme-color" content="#001929">
 <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/quiet-light-9069fae7.webp" type="image/webp">
 <style>@font-face{font-family:"Inter";src:url(fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--navy:#001929;--navy2:#062a40;--navy3:#0d3a55;--amber:#FFB122;--amber-d:#c77f00;--cream:#FFF1D4;--paper:#FFFAF0;--ink:#0b2233;--muted:#4f6474;--line:#e8dcc4;--radius:14px;--wrap:1180px}
 *{box-sizing:border-box}
@@ -375,7 +376,126 @@ html,body{overflow-x:clip}
 .next-story p:last-child{margin-bottom:0;color:var(--muted)}
 .watch-k{font-weight:700;color:var(--navy)}
 @media (min-width:901px){.hero-grid{grid-template-areas:"copy feature" "tools feature";align-items:start}.hero-copy{grid-area:copy;align-self:end}.hero-feature{grid-area:feature;align-self:center}.hero-tools{grid-area:tools;align-self:start}.hero-grid{row-gap:0}}
-:target{scroll-margin-top:84px}</style>
+:target{scroll-margin-top:84px}
+body{background:#fffcf5}
+.site-header{background:#001929}
+.quiet{text-align:center;background:#001929 url(img/quiet-light-9069fae7.webp) center 50%/cover no-repeat;padding:clamp(44px,4.6vw,84px) 0}
+.signal{display:flex;align-items:center;justify-content:center;gap:16px;color:#55dac6;font-size:12px;text-transform:uppercase;letter-spacing:.19em;font-weight:750;margin-bottom:18px}
+.signal svg:first-child{transform:rotate(180deg)}
+.quiet h1{color:#fff1d4;font-size:clamp(42px,4.45vw,84px);letter-spacing:-.051em;line-height:1.065;font-weight:830;margin:0}
+.quiet em{color:#ffb122;font-style:normal}
+.quiet .hero-search{margin:30px auto 22px;max-width:495px;box-shadow:none}
+.hero-search:focus-within{outline:3px solid #55dac6;outline-offset:4px}
+.quiet .chips{justify-content:center;gap:20px;margin:0}
+.quiet .chip{padding:3px 0;font-size:14px;background:none;border:0;border-radius:0;font-weight:550}
+.quiet .chip-line{color:#55dac6}
+.quiet .chip-line:after{content:" →"}
+.quiet .n{display:none}
+.spotlight{display:grid;grid-template-columns:1.07fr 1fr;align-items:center;gap:5%;padding-block:52px;border-bottom:1px solid #d6dcd8}
+.spotlight .yt{border-radius:16px}
+.label{color:#07685e;display:flex;align-items:center;gap:12px;text-transform:uppercase;font-weight:800;font-size:12px;letter-spacing:.14em;margin:0}
+.label:before{content:"";width:34px;height:3px;background:#ffb122}
+.spotlight h2{font-size:clamp(27px,2.55vw,40px);letter-spacing:-.035em;margin:12px 0 14px;line-height:1.12}
+.spotlight h2 a{color:var(--navy)}
+.spotlight h2 a:hover{color:#07685e}
+.summary{color:#435465;line-height:1.55;margin-bottom:23px}
+.spotlight .btn-cream{background:#001929;color:white}
+.spotlight .btn-ghost{color:#001929;border-color:#cbd0ca}
+.spotlight .btn:hover{background:#ffb122;color:#001929}
+@media(max-width:1050px){.hdr{gap:8px}.nav a{padding-inline:6px}.spotlight{gap:3%}.spotlight .btn{font-size:14px}.quiet{background-size:110% 100%}}
+@media(max-width:800px){.spotlight{display:flex;flex-direction:column;gap:24px;padding-block:32px}.spotlight .yt{width:100%}.quiet{background-size:100% auto;background-position:center top;padding:34px 0 24px;background-image:linear-gradient(transparent 30%,#001929 73%),url(img/quiet-light-9069fae7.webp)}.quiet h1{font-size:5.6vw}.quiet .chips{gap:6px 18px}.quiet .chip{font-size:13px}.signal{font-size:10px;gap:8px}.signal svg{width:44px}}
+@media(max-width:560px){.quiet{padding-top:25px;background-size:100% 222px,100% 222px;background-image:linear-gradient(transparent 57%,#001929 100%),url(img/quiet-light-9069fae7.webp)}.quiet h1{font-size:8vw;margin:auto;max-width:66vw}.signal{margin-bottom:10px;font-size:9px}.quiet .hero-search{margin:26px auto 15px;padding-left:12px;gap:6px}.quiet input{font-size:14px}.quiet button{padding:10px 13px;font-size:14px}.hdr{padding:0 12px;gap:5px}.hdr .brand{font-size:15px;gap:6px}.hdr .brand img{width:29px;height:29px}.hdr .search-btn,.hdr .menu-btn{padding:6px}.spotlight .btn{padding:12px}.quiet .chips{max-width:310px;margin:auto}.quiet .chip{padding:5px}}
+.quiet .chip-line:after{margin-left:5px}
+@media(max-width:560px){.quiet h1{font-size:7.45vw;text-wrap:balance}.quiet h1 em{white-space:nowrap}.section-head .more{font-size:13px}.section-head{gap:8px}.quiet .hero-search input{font-size:16px}}
+@media(max-width:360px){.hdr .brand{font-size:13px}.hdr{padding:0 6px;gap:2px}.hdr .brand img{width:24px;height:24px}.spotlight .btn{font-size:13px;padding:11px 9px}.wrap:not(.hdr){padding-inline:15px}.hero-search>svg{display:none}}
+@media(max-width:560px){.section-head{flex-wrap:wrap}.foot-brand,.foot-col{min-width:0}.site-footer .wrap{grid-template-columns:minmax(0,1fr)}.foot-brand .social{gap:6px}.foot-brand .brand{white-space:normal}.footer-grid{grid-template-columns:minmax(0,1fr)!important}}
+p .more{white-space:normal}
+/* Decorative layers. No navigation, text, or layout depends on motion. */
+.quiet{position:relative;isolation:isolate}
+.flight,.progress{display:none}
+.quiet .hero-chips{gap:10px clamp(15px,2vw,30px)}
+.quiet .hero-chips .chip:first-child{line-height:1.55}
+.quiet .hero-chips .chip:focus-visible,.quiet .hero-chips .chip:hover{color:var(--amber)}
+.quiet .hero-chips li:first-child .chip::before{content:"";width:6px;height:6px;margin-right:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px #ffb122aa}
+.spotlight{border:0}
+.subjects{background:#f5f1e7;padding-block:46px 52px}
+.subjects .topic-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.subjects .topic-card{position:relative;background:radial-gradient(ellipse at 50% 18%,#074050,transparent 58%),#001929;isolation:isolate}
+.subjects .topic-card::before{content:"";position:absolute;inset:0 0 29%;z-index:-1;background:radial-gradient(circle at 1px 1px,#6ae8d855 1px,transparent 1.1px) 50% 0/19px 19px;mask-image:linear-gradient(black,transparent)}
+.diagram{width:100%;height:auto;display:block}
+.track,.coin,.rungs,.pulse,.hot{stroke:#55dac6;stroke-width:1.8}
+.track{stroke-width:2.3}
+.rungs{opacity:.6;stroke-width:1.3}
+.pins{fill:#ffb122}
+.coin{fill:#023242;stroke-width:1.5}
+.pulse,.hot{stroke:#ffbc41;stroke-width:3;stroke-dasharray:22 100;stroke-dashoffset:-38}
+.hot{stroke-dasharray:none}
+.subjects .topic-body{padding:4px clamp(18px,2.1vw,28px) 25px;border:0}
+.subjects .topic-body h3{display:flex;align-items:center;justify-content:space-between;color:#fff1d4;font-size:clamp(18px,1.8vw,23px);gap:6px;margin:0 0 10px}
+.subjects .topic-body h3 span{color:#ffb122;font-size:23px;font-weight:400}
+.subjects .topic-body p{font-size:15px;line-height:1.5;color:#cbdce0;margin:0}
+.subjects .topic-card:is(:hover,:focus-visible) h3{color:#ffbd40}
+.subjects .topic-card:is(:hover,:focus-visible) .track{stroke:#a3fff0}
+@media(max-width:800px){
+  .subjects{padding-block:32px}
+  .subjects .topic-grid{grid-template-columns:1fr;gap:14px}
+  .subjects .topic-card{display:grid;grid-template-columns:35% 1fr;align-items:center}
+  .subjects .topic-body{padding:22px 20px}
+  .subjects .diagram{height:100%;width:100%}
+  .subjects .topic-body h3{font-size:21px}
+}
+@media(max-width:560px){
+  .quiet{padding-bottom:32px}
+  .quiet .hero-chips{display:grid;grid-template-columns:auto auto;justify-content:center;column-gap:24px;row-gap:0}
+  .subjects .topic-card{display:flex;align-items:stretch}
+  .subjects .diagram{height:auto;max-height:138px}
+  .subjects .topic-body{padding:0 22px 22px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .diagram{transition:transform .35s ease-out}
+  .topic-card:is(:hover,:focus-visible) .diagram{transform:scale(1.06)}
+}
+@media(prefers-reduced-motion:reduce){
+  .subjects .topic-card:hover{transform:none}
+}
+@supports (animation-timeline:scroll()) and (animation-range:0px 240px){
+ @media(prefers-reduced-motion:no-preference){
+  .flight,.progress{display:block;position:absolute;pointer-events:none}
+  .flight{inset:0;width:100%;height:100%;z-index:-1;stroke-linecap:round;fill:none}
+  .flight.slim{display:none}
+  
+  .flight use{stroke:#ffb122;animation:fly linear both;animation-timeline:scroll(root block);animation-range:0px 285px}
+  .tail{stroke-width:2;stroke-dasharray:170 1200;--length:170;--end:-830}
+  .beads{stroke-width:2.4;stroke-dasharray:.1 13;--length:0}
+  .flight .beads{animation-name:glimmer}
+  .aura,.heart{stroke-dasharray:.1 1200;--length:0}
+  .flight .aura{stroke-width:19;stroke:#ffaf224f}
+  .flight .heart{stroke-width:7;stroke:#fffad9}
+  .progress{height:2px;bottom:-1px;left:0;width:100%;background:linear-gradient(to right,#55dac6 70%,#ffb122);transform-origin:left center;animation:read linear both;animation-timeline:scroll(root block)}
+  .progress:after{content:"";position:absolute;right:0;bottom:-2px;background:#ffcc64;width:6px;height:6px;box-shadow:0 0 8px #ffb122;border-radius:100%}
+  .subjects .topic-card{view-timeline:--subject block}
+  .pulse{animation:flow linear both;animation-timeline:--subject;animation-range:entry 0% cover 70%}
+  .pins{animation:shine linear both;animation-timeline:--subject;animation-range:entry 0% cover 70%}
+  @media(max-width:800px){
+    .flight.wide{display:none}
+    .flight.slim{display:block}
+    .flight use{animation-range:0px 198px}.flight .heart{stroke-width:6}.flight .aura{stroke-width:18}
+  }
+ }
+}
+@keyframes read{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fly{
+  0%{stroke-dashoffset:var(--length);opacity:0}
+  6%,84%{opacity:1}
+  100%{stroke-dashoffset:var(--end,-1000);opacity:0}
+}
+@keyframes glimmer{0%,100%{opacity:0}35%{opacity:.45}70%{opacity:.25}}
+@keyframes flow{from{stroke-dashoffset:20}to{stroke-dashoffset:-97}}
+@keyframes shine{0%,100%{fill:#ffb122}50%{fill:#fff1d4}}
+
+
+
+</style>
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -426,7 +546,7 @@ if(a){a={language_from:a,language_to:"en",method:"auto",content_group:c.content_
     <a class="btn btn-amber sub-btn" href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank" aria-label="Subscribe on YouTube">Subscribe</a>
     <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" data-menu><span></span><span></span><span></span></button>
   </div>
-</header>
+<span class="progress" aria-hidden="true"></span></header>
 <div class="search-overlay" hidden data-search-overlay>
   <div class="search-box" role="dialog" aria-modal="true" aria-label="Search the site">
     <form action="search/" method="get" class="search-form" data-search-form>
@@ -438,42 +558,47 @@ if(a){a={language_from:a,language_to:"en",method:"auto",content_group:c.content_
   </div>
 </div>
 <main id="main">
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow amber">Animated explainers · New every day</p>
-      <h1>How the world <em>quietly</em> works</h1>
-      <p class="lead">Discover the extraordinary behind the ordinary.<br>Follow a suitcase, a deleted photo or a casino chip through the hidden systems behind them.</p>
-    </div>
-    <div class="hero-feature">
-      <p class="eyebrow amber"><span class="dot"></span> Just published</p>
-      <div class="yt" data-yt="MEt8CralfnA" data-story="where-your-deleted-photos-actually-go">
-        <img src="img/v/where-your-deleted-photos-actually-go-eeaa388e-640.webp" srcset="img/v/where-your-deleted-photos-actually-go-eeaa388e-640.webp 640w, img/v/where-your-deleted-photos-actually-go-eeaa388e-960.webp 960w, img/v/where-your-deleted-photos-actually-go-eeaa388e-1280.webp 1280w" sizes="(min-width: 900px) 560px, calc(100vw - 44px)" width="640" height="360" alt="Where Your Deleted Photos Actually Go" fetchpriority="high">
-        <button class="play" type="button" aria-label="Play: Where Your Deleted Photos Actually Go"><svg viewBox="0 0 68 48" width="68" height="48" aria-hidden="true"><rect width="68" height="48" rx="12" fill="#FFB122"/><path d="M27 15l18 9-18 9z" fill="#001929"/></svg></button>
-      </div>
-      <h2 class="feature-title"><a href="blog/where-your-deleted-photos-actually-go/">Where Do Deleted Photos Go on iPhone and Google Photos?</a></h2>
-      <p class="feature-meta">Technology · <time datetime="2026-12-14T13:00:00-05:00">December 14, 2026</time></p>
-      <div class="btn-row">
-        <a class="btn btn-cream" href="blog/where-your-deleted-photos-actually-go/">Read the full story</a>
-<a class="btn btn-ghost" href="blog/where-your-deleted-photos-actually-go/#watch">Watch the video</a>      </div>
-    </div>
-    <div class="hero-tools">
-      <form class="hero-search" action="search/" method="get" data-hero-search>
+<section class="quiet"><svg class="flight wide" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+    <defs><path id="ray" pathLength="1000" d="M107 235 C143 243 226 340 280 301 C321 269 245 251 257 304 S366 369 500 370 S703 394 828 356 Q895 333 932 285"/></defs>
+    <use href="#ray" class="tail"/><use href="#ray" class="beads"/>
+    <use href="#ray" class="aura"/><use href="#ray" class="heart"/></svg><svg class="flight slim" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true">
+    <defs><path id="ray-small" pathLength="1000" d="M35 143 C26 162 6 166 10 253 S4 385 42 380 Q126 366 200 383 T361 379 C403 377 384 291 390 238 Q394 163 340 141"/></defs>
+    <use href="#ray-small" class="tail"/><use href="#ray-small" class="beads"/>
+    <use href="#ray-small" class="aura"/><use href="#ray-small" class="heart"/></svg><div class="wrap">
+   <p class="signal"><svg aria-hidden="true" width="76" height="22" viewBox="0 0 76 22"><path stroke="#55dac6" stroke-width="2" fill="none" d="M1 11 Q12 11 20 6 T38 11 T56 16 T75 11 M1 11 Q12 11 20 16 T38 11 T56 6 T75 11"/><circle cx="72" cy="11" r="3" fill="#ffb122"/></svg>Animated explainers<svg aria-hidden="true" width="76" height="22" viewBox="0 0 76 22"><path stroke="#55dac6" stroke-width="2" fill="none" d="M1 11 Q12 11 20 6 T38 11 T56 16 T75 11 M1 11 Q12 11 20 16 T38 11 T56 6 T75 11"/><circle cx="72" cy="11" r="3" fill="#ffb122"/></svg></p>
+   <h1>How everyday things<br><em>actually work.</em></h1>
+   <form class="hero-search" action="search/" method="get" data-hero-search>
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
         <input type="search" name="q" placeholder="Search explainers…" aria-label="Search articles and videos">
         <button class="btn btn-amber" type="submit">Search</button>
       </form>
       <ul class="chips hero-chips" aria-label="Browse topics">
-<li><a class="chip" href="topics/travel-and-transport/">Travel &amp; Transport <span class="n">2</span></a></li><li><a class="chip" href="topics/technology/">Technology <span class="n">1</span></a></li><li><a class="chip" href="topics/money-and-business/">Money &amp; Business <span class="n">1</span></a></li>        <li><a class="chip chip-line" href="topics/">All topics</a></li>
-      </ul>
+<li><a class="chip" href="topics/science/">Science</a></li><li><a class="chip" href="topics/technology/">Technology</a></li><li><a class="chip" href="topics/money-and-business/">Money &amp; Business</a></li>        <li><a class="chip chip-line" href="topics/">All topics</a></li>
+      </ul></div></section>
+   <section class="wrap spotlight"><div class="yt" data-yt="MEt8CralfnA" data-story="where-your-deleted-photos-actually-go">
+        <img src="img/v/where-your-deleted-photos-actually-go-eeaa388e-640.webp" srcset="img/v/where-your-deleted-photos-actually-go-eeaa388e-640.webp 640w, img/v/where-your-deleted-photos-actually-go-eeaa388e-960.webp 960w, img/v/where-your-deleted-photos-actually-go-eeaa388e-1280.webp 1280w" sizes="(min-width: 900px) 560px, calc(100vw - 44px)" width="640" height="360" alt="Where Your Deleted Photos Actually Go" fetchpriority="high">
+        <button class="play" type="button" aria-label="Play: Where Your Deleted Photos Actually Go"><svg viewBox="0 0 68 48" width="68" height="48" aria-hidden="true"><rect width="68" height="48" rx="12" fill="#FFB122"/><path d="M27 15l18 9-18 9z" fill="#001929"/></svg></button>
+      </div>
+      <div><p class="label">Featured explainer</p><h2 class="feature-title"><a href="blog/where-your-deleted-photos-actually-go/">Where Do Deleted Photos Go on iPhone and Google Photos?</a></h2>
+      <p class="summary">You tap the trash icon. What happens to the photo on your phone, in the cloud, and on your other devices?</p><div class="btn-row">
+        <a class="btn btn-cream" href="blog/where-your-deleted-photos-actually-go/">Read the full story</a>
+<a class="btn btn-ghost" href="blog/where-your-deleted-photos-actually-go/#watch">Watch the video</a>      </div></div></section>
+<section class="section subjects">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Browse by topic</h2>
+      <a class="more" href="topics/">All topics →</a>
     </div>
-  </div>
-</section>
+    <div class="topic-grid"><a class="topic-card" href="topics/science/"><svg viewBox="0 0 360 164" class="diagram" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-12 180 82)"><path class="rungs" d="M0 102.9V61.1M10 92.9V71.1M30 71.1V92.9M40 61.1V102.9M50 52.9V111.1M60 47.1V116.9M70 44.3V119.7M80 44.6V119.4M90 48.0V116.0M100 54.4V109.6M110 63.0V101.0M120 73.2V90.8M140 95.0V69.0M150 104.7V59.3M160 112.5V51.5M170 117.7V46.3M180 119.9V44.1M190 119.0V45.0M200 114.9V49.1M210 108.1V55.9M220 99.1V64.9M230 88.6V75.4M250 66.9V97.1M260 57.6V106.4M270 50.3V113.7M280 45.6V118.4M290 44.0V120.0M300 45.6V118.4M310 50.3V113.7M320 57.6V106.4M330 66.9V97.1M350 88.6V75.4M360 99.1V64.9"/><path class="track" d="M-88 82C-52 132 -16 132 20 82C56 32 92 32 128 82C164 132 200 132 236 82C272 32 308 32 344 82C380 132 416 132 452 82"/><path class="pulse" pathLength="100" d="M-88 82C-52 132 -16 132 20 82C56 32 92 32 128 82C164 132 200 132 236 82C272 32 308 32 344 82C380 132 416 132 452 82"/><path class="track" d="M-88 82C-52 32 -16 32 20 82C56 132 92 132 128 82C164 32 200 32 236 82C272 132 308 132 344 82C380 32 416 32 452 82"/><path class="pulse" pathLength="100" d="M-88 82C-52 32 -16 32 20 82C56 132 92 132 128 82C164 32 200 32 236 82C272 132 308 132 344 82C380 32 416 32 452 82"/><g class="pins"><circle cx="20" cy="82" r="3.6"/><circle cx="128" cy="82" r="3.6"/><circle cx="236" cy="82" r="3.6"/><circle cx="344" cy="82" r="3.6"/></g></g></svg>
+        <div class="topic-body"><h3>Science<span aria-hidden="true">↗</span></h3><p>From a firefly’s glow to the forces that shape our planet.</p></div></a><a class="topic-card" href="topics/technology/"><svg viewBox="0 0 360 164" class="diagram" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="rungs" d="M0 79H75L91 63H144 M0 117H48L73 92H144 M56 147H92L130 109H144 M85 20H104L131 47H144"/><g class="pins"><circle cx="56" cy="147" r="2.6"/><circle cx="85" cy="20" r="2.6"/><circle cx="75" cy="79" r="2.6"/><circle cx="73" cy="92" r="2.6"/><circle cx="130" cy="109" r="2.6"/></g><path class="track" d="M0 44H46L82 80H144"/><path class="pulse" pathLength="100" d="M0 44H46L82 80H144"/><g transform="rotate(180 180 82)"><path class="rungs" d="M0 79H75L91 63H144 M0 117H48L73 92H144 M56 147H92L130 109H144 M85 20H104L131 47H144"/><g class="pins"><circle cx="56" cy="147" r="2.6"/><circle cx="85" cy="20" r="2.6"/><circle cx="75" cy="79" r="2.6"/><circle cx="73" cy="92" r="2.6"/><circle cx="130" cy="109" r="2.6"/></g><path class="track" d="M0 44H46L82 80H144"/><path class="pulse" pathLength="100" d="M0 44H46L82 80H144"/></g><rect x="144" y="46" width="72" height="72" rx="9" class="track"/><rect x="156" y="58" width="48" height="48" rx="5" class="rungs"/><path class="hot" d="M166 82h6l5-11 6 22 5-11h6"/><path class="rungs" transform="rotate(0 180 82)" d="M156 46V29M168 46V29M180 46V29M192 46V29M204 46V29"/><path class="rungs" transform="rotate(90 180 82)" d="M156 46V29M168 46V29M180 46V29M192 46V29M204 46V29"/><path class="rungs" transform="rotate(180 180 82)" d="M156 46V29M168 46V29M180 46V29M192 46V29M204 46V29"/><path class="rungs" transform="rotate(270 180 82)" d="M156 46V29M168 46V29M180 46V29M192 46V29M204 46V29"/></svg>
+        <div class="topic-body"><h3>Technology<span aria-hidden="true">↗</span></h3><p>Inside the devices, apps and networks you use every day.</p></div></a><a class="topic-card" href="topics/money-and-business/"><svg viewBox="0 0 360 164" class="diagram" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="coin" d="M79 125v7a29 9 0 0 0 58 0v-7"/><path class="coin" d="M79 116v7a29 9 0 0 0 58 0v-7"/><ellipse class="coin" cx="108" cy="116" rx="29" ry="9"/><path class="coin" d="M151 125v7a29 9 0 0 0 58 0v-7"/><path class="coin" d="M151 116v7a29 9 0 0 0 58 0v-7"/><path class="coin" d="M151 107v7a29 9 0 0 0 58 0v-7"/><path class="coin" d="M151 98v7a29 9 0 0 0 58 0v-7"/><ellipse class="coin" cx="180" cy="98" rx="29" ry="9"/><path class="coin" d="M223 125v7a29 9 0 0 0 58 0v-7"/><path class="coin" d="M223 116v7a29 9 0 0 0 58 0v-7"/><path class="coin" d="M223 107v7a29 9 0 0 0 58 0v-7"/><path class="coin" d="M223 98v7a29 9 0 0 0 58 0v-7"/><path class="coin" d="M223 89v7a29 9 0 0 0 58 0v-7"/><path class="coin" d="M223 80v7a29 9 0 0 0 58 0v-7"/><path class="coin" d="M223 71v7a29 9 0 0 0 58 0v-7"/><ellipse class="coin" cx="252" cy="71" rx="29" ry="9"/><path class="track" d="M0 110L68 83L123 63L174 69L237 30L276 40L360 5"/><path class="pulse" pathLength="100" d="M0 110L68 83L123 63L174 69L237 30L276 40L360 5"/><g class="pins"><circle cx="68" cy="83" r="3"/><circle cx="123" cy="63" r="3"/><circle cx="174" cy="69" r="3"/><circle cx="237" cy="30" r="3"/><circle cx="276" cy="40" r="3"/></g></svg>
+        <div class="topic-body"><h3>Money &amp; Business<span aria-hidden="true">↗</span></h3><p>How money moves between people, shops and banks.</p></div></a></div></div></section>
+
 <section class="section">
   <div class="wrap">
     <div class="section-head">
-      <h2>New this week</h2>
-      <a class="more" href="blog/">See everything →</a>
+      <h2>More explainers</h2>
+      <a class="more" href="blog/">All articles →</a>
     </div>
     <div class="grid">
 <article class="card" data-cat="money-and-business" data-sub="">
@@ -512,37 +637,7 @@ if(a){a={language_from:a,language_to:"en",method:"auto",content_group:c.content_
     </div>
   </div>
 </section>
-<section class="section alt">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Browse by topic</h2>
-      <a class="more" href="topics/">All topics →</a>
-    </div>
-    <div class="topic-grid">
-      <a class="topic-card" href="topics/travel-and-transport/">
-<img src="img/v/where-does-airplane-toilet-waste-go-how-plane-toilets-work-e5627a7f-640.webp" width="640" height="360" alt="" loading="lazy" decoding="async">        <div class="topic-body">
-          <h3>Travel &amp; Transport</h3>
-          <p>Planes, ships, trains, cars, hotels and how packages get to your door.</p>
-          <p class="meta">2 stories</p>
-        </div>
-      </a>
-      <a class="topic-card" href="topics/technology/">
-<img src="img/v/where-your-deleted-photos-actually-go-eeaa388e-640.webp" width="640" height="360" alt="" loading="lazy" decoding="async">        <div class="topic-body">
-          <h3>Technology</h3>
-          <p>Computers, phones, the internet, AI, cybersecurity and the tech that&#39;s coming next.</p>
-          <p class="meta">1 story</p>
-        </div>
-      </a>
-      <a class="topic-card" href="topics/money-and-business/">
-<img src="img/v/how-do-casinos-track-chips-rfid-casino-chips-explained-dabe6fc9-640.webp" width="640" height="360" alt="" loading="lazy" decoding="async">        <div class="topic-body">
-          <h3>Money &amp; Business</h3>
-          <p>Banking, payments, shopping, investing, taxes, casinos and how companies really make money.</p>
-          <p class="meta">1 story</p>
-        </div>
-      </a>
-    </div>
-<p class="small more-topics">9 more topics are coming as new videos are published. <a href="ask/">Suggest a question</a>.</p>  </div>
-</section>
+
 <section class="section">
   <div class="wrap"><section class="ask" aria-labelledby="ask-h">
 <div>
@@ -616,7 +711,7 @@ if(a){a={language_from:a,language_to:"en",method:"auto",content_group:c.content_
       <ul>
         <li><a href="blog/">Latest articles</a></li>
         <li><a href="videos/">All videos</a></li>
-<li><a href="topics/travel-and-transport/">Travel &amp; Transport</a></li><li><a href="topics/technology/">Technology</a></li><li><a href="topics/money-and-business/">Money &amp; Business</a></li>        <li><a href="topics/">All topics</a></li>
+<li><a href="topics/science/">Science</a></li><li><a href="topics/technology/">Technology</a></li><li><a href="topics/money-and-business/">Money &amp; Business</a></li>        <li><a href="topics/">All topics</a></li>
       </ul>
     </div>
     <div class="foot-col">
