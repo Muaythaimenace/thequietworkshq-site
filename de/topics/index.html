@@ -403,7 +403,19 @@ function clean(u,camp){try{var x=new URL(u,location.href),q=new URLSearchParams(
 c.page_location=clean(location.href,1);if(document.referrer)c.page_referrer=clean(document.referrer,0);try{s=new URLSearchParams(location.search);if(s.get("qw_internal")==="1")localStorage.setItem("qwInternal","1");if(s.get("qw_internal")==="0")localStorage.removeItem("qwInternal");if(localStorage.getItem("qwInternal"))c.traffic_type="internal";if(s.get("qw_debug")==="1")c.debug_mode=true;a=sessionStorage.getItem("qwAutoFrom");if(a)sessionStorage.removeItem("qwAutoFrom");}catch(e){}
 window.QW_GA=c;gtag("js",new Date());gtag("set",c);gtag("config","G-ELV1NXREQ1",c);
 if(a){a={language_from:a,language_to:"de",method:"auto",content_group:c.content_group,content_language:c.content_language};if(c.debug_mode)a.debug_mode=true;gtag("event","language_switch",a);}})();</script>
-<link rel="stylesheet" href="../../css/quiet-7e9a23e286.css"></head>
+<link rel="stylesheet" href="../../css/quiet-7e9a23e286.css"><style>.topic-row-img img{display:block;width:100%}
+.coming-topics .mini-list{padding:0;list-style:none}
+.coming-topics .mini-list li{display:grid;align-items:center;gap:18px;grid-template-columns:128px 1fr;margin:0;padding:14px 0}
+.coming-topics .mini-list li+li{border-top:1px solid var(--line)}
+.coming-topics .mini-list img{display:block;width:100%;height:auto;border-radius:8px}
+@media(max-width:630px){
+ .coming-topics .mini-list li{grid-template-columns:clamp(72px,21vw,110px) 1fr;align-items:start;gap:12px}
+ .coming-topics .mini-list img{margin-top:4px}
+}
+@media(max-width:480px){
+ .coming-topics .mini-list li{display:flow-root;overflow-wrap:anywhere}
+ .coming-topics .mini-list img{float:left;width:clamp(82px,28vw,128px);margin:4px 14px 5px 0}
+}</style></head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <header class="site-header grouped">
@@ -453,7 +465,7 @@ if(a){a={language_from:a,language_to:"de",method:"auto",content_group:c.content_
 <div class="wrap section-tight">
   <div class="topics-list">
     <section class="topic-row">
-      <a class="topic-row-img" href="../../de/topics/travel-and-transport/" tabindex="-1" aria-hidden="true"><img src="../../img/v/article-where-does-airplane-toilet-waste-go-how-plane-toilets-work-86b597dd-640.webp" width="640" height="360" alt="" loading="lazy"></a>
+      <a class="topic-row-img" href="../../de/topics/travel-and-transport/" tabindex="-1" aria-hidden="true"><img class="topic-directory" src="../../img/topics/travel-and-transport-ef8aaf77-640.webp" srcset="../../img/topics/travel-and-transport-ef8aaf77-320.webp 320w, ../../img/topics/travel-and-transport-ef8aaf77-640.webp 640w, ../../img/topics/travel-and-transport-ef8aaf77-960.webp 960w" sizes="(max-width:700px) calc(100vw - 82px), 280px" width="640" height="360" alt="" decoding="async" loading="lazy"></a>
       <div>
         <h2><a href="../../de/topics/travel-and-transport/">Reisen und Verkehr</a> <span class="n">2</span></h2>
         <p>Flugzeuge, Schiffe, Züge, Autos, Hotels und wie Pakete zu deiner Tür kommen.</p>
@@ -461,7 +473,7 @@ if(a){a={language_from:a,language_to:"de",method:"auto",content_group:c.content_
       </div>
     </section>
     <section class="topic-row">
-      <a class="topic-row-img" href="../../de/topics/technology/" tabindex="-1" aria-hidden="true"><img src="../../img/v/article-where-your-deleted-photos-actually-go-b08dc129-640.webp" width="640" height="360" alt="" loading="lazy"></a>
+      <a class="topic-row-img" href="../../de/topics/technology/" tabindex="-1" aria-hidden="true"><img class="topic-directory" src="../../img/topics/technology-5cefaec8-640.webp" srcset="../../img/topics/technology-5cefaec8-320.webp 320w, ../../img/topics/technology-5cefaec8-640.webp 640w, ../../img/topics/technology-5cefaec8-960.webp 960w" sizes="(max-width:700px) calc(100vw - 82px), 280px" width="640" height="360" alt="" decoding="async" loading="lazy"></a>
       <div>
         <h2><a href="../../de/topics/technology/">Technik</a> <span class="n">1</span></h2>
         <p>Computer, Smartphones, das Internet, KI, Cybersicherheit und die Technik von morgen.</p>
@@ -469,7 +481,7 @@ if(a){a={language_from:a,language_to:"de",method:"auto",content_group:c.content_
       </div>
     </section>
     <section class="topic-row">
-      <a class="topic-row-img" href="../../de/topics/money-and-business/" tabindex="-1" aria-hidden="true"><img src="../../img/v/article-how-do-casinos-track-chips-rfid-casino-chips-explained-e6b342fd-640.webp" width="640" height="360" alt="" loading="lazy"></a>
+      <a class="topic-row-img" href="../../de/topics/money-and-business/" tabindex="-1" aria-hidden="true"><img class="topic-directory" src="../../img/topics/money-and-business-e548b864-640.webp" srcset="../../img/topics/money-and-business-e548b864-320.webp 320w, ../../img/topics/money-and-business-e548b864-640.webp 640w, ../../img/topics/money-and-business-e548b864-960.webp 960w" sizes="(max-width:700px) calc(100vw - 82px), 280px" width="640" height="360" alt="" decoding="async" loading="lazy"></a>
       <div>
         <h2><a href="../../de/topics/money-and-business/">Geld und Wirtschaft</a> <span class="n">1</span></h2>
         <p>Banken, Zahlungen, Einkaufen, Geldanlage, Steuern, Casinos und wie Unternehmen wirklich Geld verdienen.</p>
@@ -480,7 +492,7 @@ if(a){a={language_from:a,language_to:"de",method:"auto",content_group:c.content_
   <details class="coming-topics">
     <summary>Demnächst: 9 weitere Themen</summary>
     <p>Zu diesen Themen ist noch keine Geschichte erschienen. Sie erscheinen oben, sobald ihr erstes Video veröffentlicht ist.</p>
-    <ul class="mini-list"><li><strong>Wissenschaft</strong>: Weltraum, Ozeane, Wetter, Tiere, Pflanzen und die Physik und Chemie dahinter.</li><li><strong>Körper und Gesundheit</strong>: Wie dein Körper funktioniert, von Gehirn und Blut bis zu Medizin, Schlaf und Fitness.</li><li><strong>Alltag</strong>: Was du jeden Tag nutzt: dein Zuhause, Wasser, Müll und Recycling, Produkte, Kleidung und Dienstleistungen.</li><li><strong>Essen und Trinken</strong>: Wie Essen und Getränke angebaut, hergestellt, transportiert und serviert werden, vom Hof bis auf deinen Teller.</li><li><strong>Ingenieurwesen</strong>: Energie, Gebäude, Städte, Fabriken, Bergwerke und die Großprojekte, die die Welt am Laufen halten.</li><li><strong>Gesellschaft und Staat</strong>: Gesetze, Gerichte, Polizei, Rettungsdienste, Wahlen, Grenzen und das Militär.</li><li><strong>Kultur und Unterhaltung</strong>: Filme, Musik, Sport, Spiele, Schulen und die verborgenen Berufe dahinter.</li><li><strong>Geschichte</strong>: Antike Wunder, verlorene Technologien und Ereignisse, die prägen, wie die Dinge heute funktionieren.</li><li><strong>Wahre Geschichten</strong>: Echte Ereignisse, so seltsam, dass sie erfunden klingen, sorgfältig geprüft.</li></ul>
+    <ul class="mini-list"><li><img class="topic-small" src="../../img/topics/science-c967d4b2-320.webp" width="320" height="180" loading="lazy" decoding="async" alt=""><span><strong>Wissenschaft</strong>: Weltraum, Ozeane, Wetter, Tiere, Pflanzen und die Physik und Chemie dahinter.</span></li><li><img class="topic-small" src="../../img/topics/human-body-and-health-d3a22074-320.webp" width="320" height="180" loading="lazy" decoding="async" alt=""><span><strong>Körper und Gesundheit</strong>: Wie dein Körper funktioniert, von Gehirn und Blut bis zu Medizin, Schlaf und Fitness.</span></li><li><img class="topic-small" src="../../img/topics/everyday-life-9424e1a4-320.webp" width="320" height="180" loading="lazy" decoding="async" alt=""><span><strong>Alltag</strong>: Was du jeden Tag nutzt: dein Zuhause, Wasser, Müll und Recycling, Produkte, Kleidung und Dienstleistungen.</span></li><li><img class="topic-small" src="../../img/topics/food-and-drink-fd6f5468-320.webp" width="320" height="180" loading="lazy" decoding="async" alt=""><span><strong>Essen und Trinken</strong>: Wie Essen und Getränke angebaut, hergestellt, transportiert und serviert werden, vom Hof bis auf deinen Teller.</span></li><li><img class="topic-small" src="../../img/topics/engineering-14c55408-320.webp" width="320" height="180" loading="lazy" decoding="async" alt=""><span><strong>Ingenieurwesen</strong>: Energie, Gebäude, Städte, Fabriken, Bergwerke und die Großprojekte, die die Welt am Laufen halten.</span></li><li><img class="topic-small" src="../../img/topics/society-and-government-928d01a4-320.webp" width="320" height="180" loading="lazy" decoding="async" alt=""><span><strong>Gesellschaft und Staat</strong>: Gesetze, Gerichte, Polizei, Rettungsdienste, Wahlen, Grenzen und das Militär.</span></li><li><img class="topic-small" src="../../img/topics/culture-and-entertainment-1dc9f459-320.webp" width="320" height="180" loading="lazy" decoding="async" alt=""><span><strong>Kultur und Unterhaltung</strong>: Filme, Musik, Sport, Spiele, Schulen und die verborgenen Berufe dahinter.</span></li><li><img class="topic-small" src="../../img/topics/history-33668174-320.webp" width="320" height="180" loading="lazy" decoding="async" alt=""><span><strong>Geschichte</strong>: Antike Wunder, verlorene Technologien und Ereignisse, die prägen, wie die Dinge heute funktionieren.</span></li><li><img class="topic-small" src="../../img/topics/true-stories-7e601840-320.webp" width="320" height="180" loading="lazy" decoding="async" alt=""><span><strong>Wahre Geschichten</strong>: Echte Ereignisse, so seltsam, dass sie erfunden klingen, sorgfältig geprüft.</span></li></ul>
     <p>Willst du eines davon früher? <a href="../../de/ask/">Schlag eine Frage vor</a>.</p>
   </details>
   <p class="small center">Neue Themen kommen mit neuen Videos dazu. Fehlt etwas? <a href="../../de/ask/">Bitte uns, es zu erklären.</a></p>
