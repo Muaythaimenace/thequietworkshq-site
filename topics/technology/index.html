@@ -15,7 +15,7 @@
 <link rel="alternate" hreflang="ja" href="https://thequietworkshq.com/ja/topics/technology/">
 <link rel="alternate" hreflang="x-default" href="https://thequietworkshq.com/topics/technology/">
 <script>/* send visitors whose browser prefers another language to that version of this page, once, unless they picked a language */
-(function(){try{var A={ "es":"https://thequietworkshq.com/es/topics/technology/","pt":"https://thequietworkshq.com/pt/topics/technology/","fr":"https://thequietworkshq.com/fr/topics/technology/","de":"https://thequietworkshq.com/de/topics/technology/","id":"https://thequietworkshq.com/id/topics/technology/","ja":"https://thequietworkshq.com/ja/topics/technology/" };if(localStorage.getItem("qwLang")||sessionStorage.getItem("qwAuto")||/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent))return;var L=navigator.languages||[navigator.language||""];for(var i=0;i<L.length;i++){var p=(L[i]||"").slice(0,2).toLowerCase();if(p==="en")return;if(A[p]){sessionStorage.setItem("qwAuto","1");location.replace(A[p].replace(/^https?:\/\/[^\/]+/,"")+location.search+location.hash);return;}}}catch(e){}})();</script>
+(function(){try{var A={ "es":"https://thequietworkshq.com/es/topics/technology/","pt":"https://thequietworkshq.com/pt/topics/technology/","fr":"https://thequietworkshq.com/fr/topics/technology/","de":"https://thequietworkshq.com/de/topics/technology/","id":"https://thequietworkshq.com/id/topics/technology/","ja":"https://thequietworkshq.com/ja/topics/technology/" };if(localStorage.getItem("qwLang")||sessionStorage.getItem("qwAuto")||/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent))return;var L=navigator.languages||[navigator.language||""];for(var i=0;i<L.length;i++){var p=(L[i]||"").slice(0,2).toLowerCase();if(p==="en")return;if(A[p]){sessionStorage.setItem("qwAuto","1");sessionStorage.setItem("qwAutoFrom","en");location.replace(A[p].replace(/^https?:\/\/[^\/]+/,"")+location.search+location.hash);return;}}}catch(e){}})();</script>
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="theme-color" content="#001929">
 <link rel="preload" href="../../fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../css/site.css">
@@ -34,7 +34,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="msvalidate.01" content="29D60944ABF781EA3B60078EF2284173">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ELV1NXREQ1"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-ELV1NXREQ1",{anonymize_ip:true});</script>
+<script>/* GA4: page type + language on every hit; ?qw_internal=1 marks this browser as internal traffic (filtered out), ?qw_internal=0 undoes it; ?qw_debug=1 shows hits in GA DebugView */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(){var c={content_group:"Topic page",content_language:"en"},s,a;try{s=new URLSearchParams(location.search);if(s.get("qw_internal")==="1")localStorage.setItem("qwInternal","1");if(s.get("qw_internal")==="0")localStorage.removeItem("qwInternal");if(localStorage.getItem("qwInternal"))c.traffic_type="internal";if(s.get("qw_debug")==="1")c.debug_mode=true;a=sessionStorage.getItem("qwAutoFrom");if(a)sessionStorage.removeItem("qwAutoFrom");}catch(e){}
+window.QW_GA=c;gtag("js",new Date());gtag("config","G-ELV1NXREQ1",c);
+if(a)gtag("event","language_switch",{language_from:a,language_to:"en",method:"auto"});})();</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

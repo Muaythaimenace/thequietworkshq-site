@@ -6,10 +6,40 @@
   var LPRE = me.getAttribute("data-lang-pre") || "";
   var TT = window.QW_T || {};
   function T(s, kw) { var t = TT[s] || s; for (var k in (kw || {})) t = t.split("{" + k + "}").join(kw[k]); return t; }
-  /* remember a language the visitor picks, so the automatic switch never overrides it */
+  /* Google Analytics 4 events (no-op when GA isn't loaded) */
+  var GA = window.QW_GA || {};
+  function track(name, p) { try { if (window.gtag) window.gtag("event", name, p || {}); } catch (x) {} }
+  function where(el) {
+    if (el.closest("header")) return "header";
+    if (el.closest("footer")) return "footer";
+    if (el.closest(".search-overlay")) return "search";
+    if (el.closest("[data-share]")) return "share";
+    var s = el.closest("section[class], div[class]");
+    return (GA.content_group || "page") + (s ? ":" + s.className.split(" ")[0] : "");
+  }
+  function ytId(u) { var m = /[?&]v=([\w-]{11})/.exec(u) || /(?:youtu\.be|shorts|embed)\/([\w-]{11})/.exec(u); return m ? m[1] : ""; }
+  var SOCIAL = { "instagram.com": "Instagram", "tiktok.com": "TikTok", "facebook.com": "Facebook", "pinterest.com": "Pinterest", "x.com": "X", "twitter.com": "X" };
   document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest("[data-set-lang]");
-    if (a) try { localStorage.setItem("qwLang", a.getAttribute("data-set-lang")); } catch (x) {}
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    /* remember a language the visitor picks, so the automatic switch never overrides it */
+    if (a.hasAttribute("data-set-lang")) {
+      var to = a.getAttribute("data-set-lang");
+      try { localStorage.setItem("qwLang", to); } catch (x) {}
+      if (to !== (GA.content_language || "")) track("language_switch", { language_from: GA.content_language, language_to: to, method: "menu" });
+      return;
+    }
+    if (a.hasAttribute("data-seek") || a.closest("[data-share]")) return; /* tracked by their own handlers */
+    var u = a.href, host = a.hostname.replace(/^www\./, "");
+    if (/(^|\.)youtube\.com$|^youtu\.be$/.test(host)) {
+      var vid = ytId(u);
+      if (/sub_confirmation=1/.test(u)) track("subscribe_click", { link_url: u, link_location: where(a) });
+      else track("youtube_click", { link_url: u, link_type: vid ? "video" : "channel", video_id: vid, link_location: where(a) });
+    } else if (a.protocol === "mailto:") {
+      track("email_click", { link_url: u.split("?")[0], link_location: where(a) });
+    } else {
+      for (var d in SOCIAL) if (host === d || host.slice(-d.length - 1) === "." + d) { track("social_click", { platform: SOCIAL[d], link_url: u, link_location: where(a) }); break; }
+    }
   });
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
@@ -27,8 +57,9 @@
     el.addEventListener("click", function () {
       if (el.querySelector("iframe")) return;
       var id = el.getAttribute("data-yt");
+      track("video_play_click", { video_id: id, video_type: el.hasAttribute("data-short") ? "short" : "long", link_location: where(el) });
       var f = document.createElement("iframe");
-      f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&playsinline=1";
+      f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
       f.title = (el.querySelector("img") || {}).alt || "Video";
       f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
       f.allowFullscreen = true;
@@ -43,6 +74,7 @@
       if (!player) return;
       e.preventDefault();
       var t = +a.getAttribute("data-seek");
+      track("chapter_click", { video_id: ytId(a.href), seconds: t, chapter: (a.textContent || "").replace(/^\s*\d+:\d+\s*/, "").trim().slice(0, 90) });
       function cmd(func, args) { player.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: args || [] }), "*"); }
       cmd("seekTo", [t, true]); cmd("playVideo");
       player.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -74,6 +106,20 @@
       return { it: it, score: all ? score : score / 3 };
     }).filter(function (r) { return r.score > 1; }).sort(function (a, b) { return b.score - a.score || (a.it.dt < b.it.dt ? 1 : -1); });
   }
+  var lastQ = "", qTimer = null;
+  function trackSearch(q, n, loc) {
+    clearTimeout(qTimer);
+    qTimer = setTimeout(function () {
+      var k = norm(q).trim();
+      if (k.length < 2 || k === lastQ) return;
+      lastQ = k;
+      track("search", { search_term: q.slice(0, 100), results_count: n, search_location: loc });
+    }, 1500);
+  }
+  document.addEventListener("click", function (e) {
+    var r = e.target.closest && e.target.closest(".sr-item, [data-page-results] .card-link");
+    if (r) track("search_result_click", { search_term: (lastQ || "").slice(0, 100), link_url: r.href, search_location: r.closest("[data-page-results]") ? "page" : "overlay" });
+  });
   function hl(text, q) {
     var out = esc(text);
     norm(q).split(WORDSEP).filter(function (t) { return t.length > 2; }).forEach(function (w) {
@@ -93,7 +139,8 @@
         sres.innerHTML = '<p class="sr-head">' + esc(T("Newest")) + '</p>' + index.slice(0, 5).map(function (it) { return row(it, ""); }).join("");
         return;
       }
-      var r = search(q).slice(0, 8);
+      var all = search(q), r = all.slice(0, 8);
+      trackSearch(q, all.length, "overlay");
       sres.innerHTML = r.length ? r.map(function (x) { return row(x.it, q); }).join("") :
         '<p class="sr-empty">' + esc(T("No matches for “{q}”.", { q: q })) + ' <a href="' + href(LPRE + "ask/") + '">' + esc(T("Ask us to explain it")) + '</a>.</p>';
     });
@@ -133,6 +180,7 @@
       var q = form.q.value.trim();
       loadIndex().then(function () {
         var list = q ? search(q).map(function (r) { return r.it; }) : index;
+        if (q) trackSearch(q, list.length, "page");
         cnt.textContent = q ? T(list.length === 1 ? "{n} result for “{q}”" : "{n} results for “{q}”", { n: list.length, q: q }) : T("Everything, newest first");
         pr.innerHTML = list.map(function (it) {
           return '<article class="card"><a class="card-link" href="' + href(it.u) + '">' + (it.i ? '<div class="thumb"><img src="' + ROOT + it.i + '" alt="" width="640" height="360" loading="lazy">' + (it.v ? '<span class="dur">' + esc(it.vd) + "</span>" : "") + "</div>" : "") +
@@ -205,8 +253,9 @@
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({ access_key: f.getAttribute("data-key"), subject: "Website question: " + q.slice(0, 60), from_name: "The Quiet Works website", question: q, name: n || "(not given)", page: location.href, botcheck: false })
       }).then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== "true") throw new Error(j.message || "failed"); }); })
-        .then(function () { f.q.value = ""; f.n.value = ""; say(T("Thanks! Your question is in. The best ones become videos."), true); })
-        .catch(function () {
+        .then(function () { track("generate_lead", { form_name: "ask_question", link_location: where(f) }); f.q.value = ""; f.n.value = ""; say(T("Thanks! Your question is in. The best ones become videos."), true); })
+        .catch(function (err) {
+          track("form_error", { form_name: "ask_question", error_message: String((err && err.message) || "failed").slice(0, 90) });
           say(T("Sorry, that didn't go through. You can email it to {to} instead.", { to: to }), false);
           var a = document.createElement("a");
           a.href = "mailto:" + to + "?subject=" + encodeURIComponent("Question: " + q.slice(0, 70)) + "&body=" + encodeURIComponent(q + (n ? "\n\nFrom: " + n : ""));
@@ -227,8 +276,8 @@
         .then(function (r) { return r.json(); })
         .then(function (j) {
           st.hidden = false;
-          if (j.status === "success") { f.hidden = true; st.textContent = T("Almost done! Check your inbox and click the confirm link."); }
-          else { st.textContent = (j.errors && j.errors.messages && j.errors.messages[0]) || T("That didn't work. Please try again."); }
+          if (j.status === "success") { track("sign_up", { method: "newsletter", link_location: where(f) }); f.hidden = true; st.textContent = T("Almost done! Check your inbox and click the confirm link."); }
+          else { track("form_error", { form_name: "newsletter", error_message: String((j.errors && j.errors.messages && j.errors.messages[0]) || "failed").slice(0, 90) }); st.textContent = (j.errors && j.errors.messages && j.errors.messages[0]) || T("That didn't work. Please try again."); }
         })
         .catch(function () { st.hidden = false; st.textContent = T("That didn't work. Please try again."); })
         .then(function () { btn.disabled = false; btn.textContent = T("Subscribe"); });
@@ -238,15 +287,32 @@
   /* share */
   $$("[data-share]").forEach(function (s) {
     var url = s.getAttribute("data-url"), title = s.getAttribute("data-title");
-    var ns = $("[data-native-share]", s);
-    if (navigator.share && ns) { ns.hidden = false; ns.addEventListener("click", function () { navigator.share({ title: title, url: url }).catch(function () {}); }); }
+    var ns = $("[data-native-share]", s), item = GA.content_group === "Article" ? location.pathname : url;
+    $$("a.icon-btn", s).forEach(function (a) {
+      a.addEventListener("click", function () { track("share", { method: a.hostname.replace(/^www\./, "").split(".")[0], content_type: "article", item_id: item }); });
+    });
+    if (navigator.share && ns) { ns.hidden = false; ns.addEventListener("click", function () { track("share", { method: "native", content_type: "article", item_id: item }); navigator.share({ title: title, url: url }).catch(function () {}); }); }
     var cp = $("[data-copy]", s);
     if (cp) cp.addEventListener("click", function () {
+      track("share", { method: "copy_link", content_type: "article", item_id: item });
       (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () {
         cp.setAttribute("aria-label", T("Link copied")); cp.title = T("Link copied"); cp.style.borderColor = "#FFB122";
       }).catch(function () { prompt(T("Copy this link:"), url); });
     });
   });
+
+  /* article reading depth: article_scroll at 25/50/75/100 %, article_read once 75 % is reached after 30 s on the page */
+  if (GA.content_group === "Article") {
+    var t0 = Date.now(), marks = [25, 50, 75, 100], sent = {}, readSent = false, body = $(".prose") || $("article.post") || document.body;
+    var onScroll = function () {
+      var r = body.getBoundingClientRect(), h = r.height - window.innerHeight;
+      var pct = h <= 0 ? 100 : Math.min(100, Math.max(0, (-r.top) / h * 100));
+      marks.forEach(function (m) { if (pct >= m && !sent[m]) { sent[m] = 1; track("article_scroll", { percent_scrolled: m }); } });
+      if (!readSent && pct >= 75 && Date.now() - t0 >= 30000) { readSent = true; track("article_read", { engagement_seconds: Math.round((Date.now() - t0) / 1000) }); }
+    };
+    var sch = null;
+    window.addEventListener("scroll", function () { if (!sch) sch = setTimeout(function () { sch = null; onScroll(); }, 250); }, { passive: true });
+  }
 
   /* table of contents highlight */
   var tocLinks = $$(".toc a");
