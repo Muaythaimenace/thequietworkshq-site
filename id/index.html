@@ -384,12 +384,14 @@ html,body{overflow-x:clip}
 <meta property="og:image:alt" content="The Quiet Works: cara dunia bekerja dalam diam"><meta name="twitter:card" content="summary_large_image">
 <meta name="msvalidate.01" content="29D60944ABF781EA3B60078EF2284173">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ELV1NXREQ1"></script><script>/* GA4: page type + language on every hit; ?qw_internal=1 marks this browser as internal traffic (filtered out), ?qw_internal=0 undoes it; ?qw_debug=1 shows hits in GA DebugView.
-Privacy: page_location and page_referrer are sent without query strings (search terms or anything typed), keeping only campaign tags. */
+Privacy: page_location and page_referrer are sent without query strings (search terms or anything typed), keeping only campaign tags.
+The values go through gtag("set") as well as "config": the Google tag ignores parameters on an on-page config command when its
+"ignore duplicate instances of on-page configuration" setting is on (seen live 2026-12-15), but always applies "set" values. */
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 (function(){var c={content_group:"Home",content_language:"id"},s,a;
 function clean(u,camp){try{var x=new URL(u,location.href),q=new URLSearchParams();if(camp)x.searchParams.forEach(function(v,n){if(/^(utm_(source|medium|campaign|term|content|id)|gclid|gbraid|wbraid|dclid)$/i.test(n))q.set(n,v);});return x.origin+x.pathname+(q.toString()?"?"+q.toString():"");}catch(e){return "";}}
 c.page_location=clean(location.href,1);if(document.referrer)c.page_referrer=clean(document.referrer,0);try{s=new URLSearchParams(location.search);if(s.get("qw_internal")==="1")localStorage.setItem("qwInternal","1");if(s.get("qw_internal")==="0")localStorage.removeItem("qwInternal");if(localStorage.getItem("qwInternal"))c.traffic_type="internal";if(s.get("qw_debug")==="1")c.debug_mode=true;a=sessionStorage.getItem("qwAutoFrom");if(a)sessionStorage.removeItem("qwAutoFrom");}catch(e){}
-window.QW_GA=c;gtag("js",new Date());gtag("config","G-ELV1NXREQ1",c);
+window.QW_GA=c;gtag("js",new Date());gtag("set",c);gtag("config","G-ELV1NXREQ1",c);
 if(a)gtag("event","language_switch",{language_from:a,language_to:"id",method:"auto"});})();</script>
 </head>
 <body>
