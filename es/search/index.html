@@ -289,6 +289,13 @@ html,body{overflow-x:clip}
 .foot a:hover{color:var(--amber)}
 .foot-brand p{margin-top:14px}
 .news-form{display:flex;gap:8px;margin:10px 0}
+.news-form[hidden]{display:none}
+.news-status a{color:inherit;text-decoration:underline}
+.kit-check{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.65)}
+.kit-check-box{position:relative;max-width:100%;max-height:100%;padding:48px 8px 8px;border-radius:12px;background:#fff}
+.kit-check-box iframe{display:block;border:0;width:min(420px,calc(100vw - 48px));height:min(520px,calc(100vh - 120px))}
+.kit-check-close{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.08);color:#222;font:600 18px/40px Inter,sans-serif;cursor:pointer}
+.kit-check-close:focus-visible{outline:2px solid #FFB122;outline-offset:2px}
 .news-form input{flex:1;min-width:0;border-radius:99px;border:1px solid rgba(255,241,212,.25);background:rgba(255,241,212,.06);padding:10px 14px;color:var(--cream);font:500 .9rem Inter,sans-serif}
 .site-footer .small{color:rgba(255,241,212,.55)}
 .site-footer .small a{text-decoration:underline}
@@ -374,6 +381,9 @@ html,body{overflow-x:clip}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Quiet Works: cómo funciona el mundo en silencio"><meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Quiet Works">
+<meta name="twitter:description" content="Descubre lo extraordinario detrás de lo cotidiano. Explicaciones animadas de cómo funcionan las cosas de todos los días.">
+<meta name="twitter:image" content="https://thequietworkshq.com/img/og-default.jpg">
 <script>/* Search words live in the #fragment, never in the query string: GA4 records a page_view with the full URL whenever
 the query string changes, and servers log query strings. An old-style ?q= link is moved to #q= here, before analytics loads. */
 (function(){try{var s=new URLSearchParams(location.search),q=s.get("q");if(q===null)return;s.delete("q");var r=s.toString();history.replaceState(null,"",location.pathname+(r?"?"+r:"")+"#q="+encodeURIComponent(q));}catch(e){}})();</script><meta name="msvalidate.01" content="29D60944ABF781EA3B60078EF2284173">
@@ -475,7 +485,7 @@ if(a){a={language_from:a,language_to:"es",method:"auto",content_group:c.content_
     <div class="foot-col news">
       <h2 id="news-h">Recibe el correo semanal</h2>
       <p>Un correo breve a la semana con nuestros vídeos más nuevos y los datos sorprendentes que hay detrás. Gratis, sin spam, puedes darte de baja cuando quieras. (en inglés)</p>
-      <form class="news-form" data-news-form action="https://app.kit.com/forms/10325728/subscriptions" method="post" aria-labelledby="news-h">
+      <form class="news-form" data-news-form data-kit-page="https://thequietworks.kit.com/e547060e1e" action="https://app.kit.com/forms/10325728/subscriptions" method="post" aria-labelledby="news-h">
         <label class="sr" for="news-email">Correo electrónico</label>
         <input id="news-email" type="email" name="email_address" placeholder="you@example.com" required autocomplete="email">
         <button class="btn btn-amber" type="submit">Suscribirme</button>
@@ -489,7 +499,7 @@ if(a){a={language_from:a,language_to:"es",method:"auto",content_group:c.content_
 <a href="../../search/" hreflang="en" lang="en" data-set-lang="en">English</a><a href="../../es/search/" hreflang="es" lang="es" data-set-lang="es" aria-current="true">Español</a><a href="../../pt/search/" hreflang="pt" lang="pt" data-set-lang="pt">Português</a><a href="../../fr/search/" hreflang="fr" lang="fr" data-set-lang="fr">Français</a><a href="../../de/search/" hreflang="de" lang="de" data-set-lang="de">Deutsch</a><a href="../../id/search/" hreflang="id" lang="id" data-set-lang="id">Bahasa Indonesia</a><a href="../../ja/search/" hreflang="ja" lang="ja" data-set-lang="ja">日本語</a>  </nav>
   <div class="wrap copy">© 2026 The Quiet Works. Explicaciones animadas hechas con cuidado y verificadas con fuentes públicas. Contacto: <a href="mailto:contact@thequietworkshq.com">contact@thequietworkshq.com</a></div>
 </footer>
-<script>window.QW_T={"Newest": "Lo más nuevo", "No matches for “{q}”.": "No hay resultados para “{q}”.", "Ask us to explain it": "Pídenos que lo expliquemos", "{n} result for “{q}”": "{n} resultado para “{q}”", "{n} results for “{q}”": "{n} resultados para “{q}”", "Everything, newest first": "Todo, lo más nuevo primero", "{m} min read": "{m} min de lectura", "{d} video": "vídeo de {d}", "Nothing yet.": "Todavía nada.", "and it could be our next video.": "y podría ser nuestro próximo vídeo.", "{n} story": "{n} historia", "{n} stories": "{n} historias", "Sending...": "Enviando...", "Thanks! Your question is in. The best ones become videos.": "¡Gracias! Hemos recibido tu pregunta. Las mejores se convierten en vídeos.", "Sorry, that didn't go through. You can email it to {to} instead.": "Lo sentimos, no se pudo enviar. Puedes enviarla por correo a {to}.", "Open email": "Abrir correo", "Send my question": "Enviar mi pregunta", "Almost done! Check your inbox and click the confirm link.": "¡Casi listo! Revisa tu bandeja de entrada y haz clic en el enlace de confirmación.", "That didn't work. Please try again.": "No funcionó. Inténtalo de nuevo.", "Subscribe": "Suscríbete", "Link copied": "Enlace copiado", "Copy this link:": "Copia este enlace:"};</script>
+<script>window.QW_T={"Newest": "Lo más nuevo", "No matches for “{q}”.": "No hay resultados para “{q}”.", "Ask us to explain it": "Pídenos que lo expliquemos", "{n} result for “{q}”": "{n} resultado para “{q}”", "{n} results for “{q}”": "{n} resultados para “{q}”", "Everything, newest first": "Todo, lo más nuevo primero", "{m} min read": "{m} min de lectura", "{d} video": "vídeo de {d}", "Nothing yet.": "Todavía nada.", "and it could be our next video.": "y podría ser nuestro próximo vídeo.", "{n} story": "{n} historia", "{n} stories": "{n} historias", "Sending...": "Enviando...", "Thanks! Your question is in. The best ones become videos.": "¡Gracias! Hemos recibido tu pregunta. Las mejores se convierten en vídeos.", "Sorry, that didn't go through. You can email it to {to} instead.": "Lo sentimos, no se pudo enviar. Puedes enviarla por correo a {to}.", "Open email": "Abrir correo", "Send my question": "Enviar mi pregunta", "Almost done! Check your inbox and click the confirm link.": "¡Casi listo! Revisa tu bandeja de entrada y haz clic en el enlace de confirmación.", "That didn't work. Please try again.": "No funcionó. Inténtalo de nuevo.", "Subscribe": "Suscríbete", "Quick check from our email service": "Comprobación rápida de nuestro servicio de correo", "Close": "Cerrar", "Please finish the quick check to sign up.": "Completa la comprobación rápida para suscribirte.", "Or sign up on our email page": "O suscríbete en nuestra página de correo", "Link copied": "Enlace copiado", "Copy this link:": "Copia este enlace:"};</script>
 <script src="../../js/site.js" defer data-root="../../" data-lang-pre="es/" data-preview=""></script>
 </body>
 </html>

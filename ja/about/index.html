@@ -297,6 +297,13 @@ html,body{overflow-x:clip}
 .foot a:hover{color:var(--amber)}
 .foot-brand p{margin-top:14px}
 .news-form{display:flex;gap:8px;margin:10px 0}
+.news-form[hidden]{display:none}
+.news-status a{color:inherit;text-decoration:underline}
+.kit-check{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.65)}
+.kit-check-box{position:relative;max-width:100%;max-height:100%;padding:48px 8px 8px;border-radius:12px;background:#fff}
+.kit-check-box iframe{display:block;border:0;width:min(420px,calc(100vw - 48px));height:min(520px,calc(100vh - 120px))}
+.kit-check-close{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.08);color:#222;font:600 18px/40px Inter,sans-serif;cursor:pointer}
+.kit-check-close:focus-visible{outline:2px solid #FFB122;outline-offset:2px}
 .news-form input{flex:1;min-width:0;border-radius:99px;border:1px solid rgba(255,241,212,.25);background:rgba(255,241,212,.06);padding:10px 14px;color:var(--cream);font:500 .9rem Inter,sans-serif}
 .site-footer .small{color:rgba(255,241,212,.55)}
 .site-footer .small a{text-decoration:underline}
@@ -382,6 +389,9 @@ html,body{overflow-x:clip}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Quiet Works：世界が静かに動く仕組み"><meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Quiet Works について">
+<meta name="twitter:description" content="The Quiet Works は、科学、テクノロジー、そして日常を形づくる仕組みについて、事実確認済みでわかりやすい解説をつくる教育ブランドです。">
+<meta name="twitter:image" content="https://thequietworkshq.com/img/og-default.jpg">
 <meta name="msvalidate.01" content="29D60944ABF781EA3B60078EF2284173">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ELV1NXREQ1"></script><script>/* GA4: page type + language on every hit; ?qw_internal=1 marks this browser as internal traffic (filtered out), ?qw_internal=0 undoes it; ?qw_debug=1 shows hits in GA DebugView.
 Privacy: page_location and page_referrer are sent without query strings (search terms or anything typed), keeping only campaign tags.
@@ -504,7 +514,7 @@ if(a){a={language_from:a,language_to:"ja",method:"auto",content_group:c.content_
     <div class="foot-col news">
       <h2 id="news-h">週刊メールを受け取る</h2>
       <p>最新の動画と、その裏にある驚きの事実を週に1通の短いメールでお届けします。無料、スパムなし、いつでも解除できます。 （英語）</p>
-      <form class="news-form" data-news-form action="https://app.kit.com/forms/10325728/subscriptions" method="post" aria-labelledby="news-h">
+      <form class="news-form" data-news-form data-kit-page="https://thequietworks.kit.com/e547060e1e" action="https://app.kit.com/forms/10325728/subscriptions" method="post" aria-labelledby="news-h">
         <label class="sr" for="news-email">メールアドレス</label>
         <input id="news-email" type="email" name="email_address" placeholder="you@example.com" required autocomplete="email">
         <button class="btn btn-amber" type="submit">登録する</button>
@@ -518,7 +528,7 @@ if(a){a={language_from:a,language_to:"ja",method:"auto",content_group:c.content_
 <a href="../../about/" hreflang="en" lang="en" data-set-lang="en">English</a><a href="../../es/about/" hreflang="es" lang="es" data-set-lang="es">Español</a><a href="../../pt/about/" hreflang="pt" lang="pt" data-set-lang="pt">Português</a><a href="../../fr/about/" hreflang="fr" lang="fr" data-set-lang="fr">Français</a><a href="../../de/about/" hreflang="de" lang="de" data-set-lang="de">Deutsch</a><a href="../../id/about/" hreflang="id" lang="id" data-set-lang="id">Bahasa Indonesia</a><a href="../../ja/about/" hreflang="ja" lang="ja" data-set-lang="ja" aria-current="true">日本語</a>  </nav>
   <div class="wrap copy">© 2026 The Quiet Works. 丁寧に作り、公開情報で事実確認したアニメーション解説。 連絡先： <a href="mailto:contact@thequietworkshq.com">contact@thequietworkshq.com</a></div>
 </footer>
-<script>window.QW_T={"Newest": "新着", "No matches for “{q}”.": "「{q}」に一致する結果はありません。", "Ask us to explain it": "解説をリクエスト", "{n} result for “{q}”": "「{q}」の検索結果 {n}件", "{n} results for “{q}”": "「{q}」の検索結果 {n}件", "Everything, newest first": "すべて（新しい順）", "{m} min read": "{m}分で読めます", "{d} video": "{d}の動画", "Nothing yet.": "まだありません。", "and it could be our next video.": "次の動画になるかもしれません。", "{n} story": "{n}件の記事", "{n} stories": "{n}件の記事", "Sending...": "送信中...", "Thanks! Your question is in. The best ones become videos.": "ありがとうございます！ 質問を受け付けました。優れた質問は動画になります。", "Sorry, that didn't go through. You can email it to {to} instead.": "送信できませんでした。代わりに {to} までメールでお送りください。", "Open email": "メールを開く", "Send my question": "質問を送信", "Almost done! Check your inbox and click the confirm link.": "あと少しです！ 受信箱を確認して、確認リンクをクリックしてください。", "That didn't work. Please try again.": "うまくいきませんでした。もう一度お試しください。", "Subscribe": "チャンネル登録", "Link copied": "リンクをコピーしました", "Copy this link:": "このリンクをコピー："};</script>
+<script>window.QW_T={"Newest": "新着", "No matches for “{q}”.": "「{q}」に一致する結果はありません。", "Ask us to explain it": "解説をリクエスト", "{n} result for “{q}”": "「{q}」の検索結果 {n}件", "{n} results for “{q}”": "「{q}」の検索結果 {n}件", "Everything, newest first": "すべて（新しい順）", "{m} min read": "{m}分で読めます", "{d} video": "{d}の動画", "Nothing yet.": "まだありません。", "and it could be our next video.": "次の動画になるかもしれません。", "{n} story": "{n}件の記事", "{n} stories": "{n}件の記事", "Sending...": "送信中...", "Thanks! Your question is in. The best ones become videos.": "ありがとうございます！ 質問を受け付けました。優れた質問は動画になります。", "Sorry, that didn't go through. You can email it to {to} instead.": "送信できませんでした。代わりに {to} までメールでお送りください。", "Open email": "メールを開く", "Send my question": "質問を送信", "Almost done! Check your inbox and click the confirm link.": "あと少しです！ 受信箱を確認して、確認リンクをクリックしてください。", "That didn't work. Please try again.": "うまくいきませんでした。もう一度お試しください。", "Subscribe": "チャンネル登録", "Quick check from our email service": "メール配信サービスによる簡単な確認", "Close": "閉じる", "Please finish the quick check to sign up.": "登録するには、簡単な確認を完了してください。", "Or sign up on our email page": "メール登録ページから登録することもできます", "Link copied": "リンクをコピーしました", "Copy this link:": "このリンクをコピー："};</script>
 <script src="../../js/site.js" defer data-root="../../" data-lang-pre="ja/" data-preview=""></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "url": "https://thequietworkshq.com/ja/about/", "inLanguage": "ja", "mainEntity": {"@type": "Organization", "@id": "https://thequietworkshq.com/#org", "name": "The Quiet Works", "url": "https://thequietworkshq.com/", "logo": "https://thequietworkshq.com/img/logo-512.png", "email": "contact@thequietworkshq.com", "sameAs": ["https://www.youtube.com/@thequietworkshq", "https://www.instagram.com/thequietworkshq/", "https://www.tiktok.com/@thequietworks", "https://www.facebook.com/thequietworkshq", "https://www.pinterest.com/TheQuietWorksHQ/", "https://x.com/TheQuietWorksHQ"]}}</script>
 </body>

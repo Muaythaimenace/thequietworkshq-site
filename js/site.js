@@ -323,22 +323,83 @@
     });
   });
 
-  /* weekly email -> Kit (double opt-in). sign_up = Kit accepted the request; the subscription is confirmed by email later. */
+  /* weekly email -> Kit (double opt-in). sign_up = Kit accepted the request; the subscription is confirmed by email later.
+     Kit can answer "quarantined" with a url instead of "success": a short "are you human?" check that Kit's own forms
+     show in a pop-up. We show the same check (Kit's page in a frame) and count the signup only when Kit's page reports
+     "ckjs:guard:confirmed". If anything else goes wrong, the message links to Kit's own page for this form. */
+  function kitCheck(url, done) {
+    var u;
+    try { u = new URL(url, location.href); } catch (e) { return done(false); }
+    if (u.protocol !== "https:" || !/(^|\.)(kit|convertkit)\.com$/.test(u.hostname)) return done(false);
+    var back = document.activeElement, over = document.createElement("div"), box = document.createElement("div"),
+        x = document.createElement("button"), fr = document.createElement("iframe"), ended = false;
+    over.className = "kit-check"; box.className = "kit-check-box";
+    box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", T("Quick check from our email service"));
+    x.type = "button"; x.className = "kit-check-close"; x.setAttribute("aria-label", T("Close")); x.textContent = "✕";
+    fr.title = T("Quick check from our email service"); fr.src = u.href;
+    box.appendChild(x); box.appendChild(fr); over.appendChild(box); document.body.appendChild(over);
+    function end(ok) {
+      if (ended) return; ended = true;
+      window.removeEventListener("message", msg); document.removeEventListener("keydown", key);
+      if (over.parentNode) over.parentNode.removeChild(over);
+      if (back && back.focus) back.focus();
+      done(ok);
+    }
+    function msg(ev) {
+      var d = ev.data;
+      if (ev.source !== fr.contentWindow || !d || typeof d !== "object") return;
+      if (d.name === "ckjs:guard:confirmed") end(true);
+      else if (d.name === "ckjs:guard:size") {
+        var h = +d.height, w = +d.width;
+        if (h > 0) fr.style.height = Math.min(h, window.innerHeight - 96) + "px";
+        if (w > 0) fr.style.width = Math.min(w, window.innerWidth - 32) + "px";
+      }
+    }
+    function key(e) { if (e.key === "Escape") end(false); else if (e.key === "Tab") { e.preventDefault(); (document.activeElement === x ? fr : x).focus(); } }
+    window.addEventListener("message", msg); document.addEventListener("keydown", key);
+    x.addEventListener("click", function () { end(false); });
+    over.addEventListener("click", function (e) { if (e.target === over) end(false); });
+    x.focus();
+  }
   $$("[data-news-form]").forEach(function (f) {
-    var st = f.parentNode.querySelector(".news-status"), btn = $("button", f), busy = false, label = btn.textContent;
+    var st = f.parentNode.querySelector(".news-status"), btn = $("button", f), busy = false, label = btn.textContent,
+        page = f.getAttribute("data-kit-page") || "";
+    function idle() { busy = false; btn.disabled = false; btn.textContent = label; }
+    function ok() {
+      track("sign_up", { method: "newsletter", link_location: where(f) });
+      f.hidden = true; st.hidden = false; st.textContent = T("Almost done! Check your inbox and click the confirm link.");
+    }
+    function fail(kind, text) {
+      track("form_error", { form_name: "newsletter", error_type: kind });
+      st.hidden = false; st.textContent = text || T("That didn't work. Please try again.");
+      if (/^https:\/\//.test(page)) {
+        var a = document.createElement("a");
+        a.href = page; a.target = "_blank"; a.rel = "noopener"; a.textContent = T("Or sign up on our email page");
+        st.appendChild(document.createTextNode(" ")); st.appendChild(a);
+      }
+    }
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       if (busy) return;
-      busy = true; btn.disabled = true; btn.textContent = "...";
+      busy = true; btn.disabled = true; btn.textContent = "..."; st.hidden = true;
       post(f.action, { method: "POST", body: new FormData(f), headers: { "Accept": "application/json" } }, 15000)
-        .then(function (r) { return r.json().catch(function () { return {}; }); })
+        .then(function (r) { return r.json().catch(function () { return { status: "http_" + r.status }; }); })
         .then(function (j) {
-          st.hidden = false;
-          if (j.status === "success") { track("sign_up", { method: "newsletter", link_location: where(f) }); f.hidden = true; st.textContent = T("Almost done! Check your inbox and click the confirm link."); }
-          else { track("form_error", { form_name: "newsletter", error_type: "rejected" }); st.textContent = (j.errors && j.errors.messages && j.errors.messages[0]) || T("That didn't work. Please try again."); }
+          j = j || {};
+          if (j.status === "success") { ok(); idle(); }
+          else if (j.status === "quarantined" && j.url) {
+            kitCheck(j.url, function (passed) {
+              if (passed) ok(); else fail("check_not_finished", T("Please finish the quick check to sign up."));
+              idle();
+            });
+          }
+          else {
+            fail(/^http_\d{3}$/.test(j.status) ? j.status : j.status === "quarantined" ? "check_unavailable" : "rejected",
+                 j.errors && j.errors.messages && j.errors.messages[0]);
+            idle();
+          }
         })
-        .catch(function (x) { track("form_error", { form_name: "newsletter", error_type: x && x.message === "timeout" ? "timeout" : "network" }); st.hidden = false; st.textContent = T("That didn't work. Please try again."); })
-        .then(function () { busy = false; btn.disabled = false; btn.textContent = label; });
+        .catch(function (x) { fail(x && x.message === "timeout" ? "timeout" : "network"); idle(); });
     });
   });
 

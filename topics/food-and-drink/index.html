@@ -289,6 +289,13 @@ html,body{overflow-x:clip}
 .foot a:hover{color:var(--amber)}
 .foot-brand p{margin-top:14px}
 .news-form{display:flex;gap:8px;margin:10px 0}
+.news-form[hidden]{display:none}
+.news-status a{color:inherit;text-decoration:underline}
+.kit-check{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.65)}
+.kit-check-box{position:relative;max-width:100%;max-height:100%;padding:48px 8px 8px;border-radius:12px;background:#fff}
+.kit-check-box iframe{display:block;border:0;width:min(420px,calc(100vw - 48px));height:min(520px,calc(100vh - 120px))}
+.kit-check-close{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.08);color:#222;font:600 18px/40px Inter,sans-serif;cursor:pointer}
+.kit-check-close:focus-visible{outline:2px solid #FFB122;outline-offset:2px}
 .news-form input{flex:1;min-width:0;border-radius:99px;border:1px solid rgba(255,241,212,.25);background:rgba(255,241,212,.06);padding:10px 14px;color:var(--cream);font:500 .9rem Inter,sans-serif}
 .site-footer .small{color:rgba(255,241,212,.55)}
 .site-footer .small a{text-decoration:underline}
@@ -372,6 +379,9 @@ html,body{overflow-x:clip}
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://thequietworkshq.com/img/og-default.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Food &amp; Drink | The Quiet Works">
+<meta name="twitter:description" content="How food and drinks are grown, made, shipped and served, from the farm to your plate. 0 explainers with videos, key facts and sources.">
+<meta name="twitter:image" content="https://thequietworkshq.com/img/og-default.jpg">
 <meta name="msvalidate.01" content="29D60944ABF781EA3B60078EF2284173">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ELV1NXREQ1"></script><script>/* GA4: page type + language on every hit; ?qw_internal=1 marks this browser as internal traffic (filtered out), ?qw_internal=0 undoes it; ?qw_debug=1 shows hits in GA DebugView.
 Privacy: page_location and page_referrer are sent without query strings (search terms or anything typed), keeping only campaign tags.
@@ -497,7 +507,7 @@ if(a){a={language_from:a,language_to:"en",method:"auto",content_group:c.content_
     <div class="foot-col news">
       <h2 id="news-h">Get the weekly email</h2>
       <p>One short email a week with our newest videos and the surprising facts behind them. Free, no spam, unsubscribe anytime.</p>
-      <form class="news-form" data-news-form action="https://app.kit.com/forms/10325728/subscriptions" method="post" aria-labelledby="news-h">
+      <form class="news-form" data-news-form data-kit-page="https://thequietworks.kit.com/e547060e1e" action="https://app.kit.com/forms/10325728/subscriptions" method="post" aria-labelledby="news-h">
         <label class="sr" for="news-email">Email address</label>
         <input id="news-email" type="email" name="email_address" placeholder="you@example.com" required autocomplete="email">
         <button class="btn btn-amber" type="submit">Sign up</button>

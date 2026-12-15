@@ -289,6 +289,13 @@ html,body{overflow-x:clip}
 .foot a:hover{color:var(--amber)}
 .foot-brand p{margin-top:14px}
 .news-form{display:flex;gap:8px;margin:10px 0}
+.news-form[hidden]{display:none}
+.news-status a{color:inherit;text-decoration:underline}
+.kit-check{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.65)}
+.kit-check-box{position:relative;max-width:100%;max-height:100%;padding:48px 8px 8px;border-radius:12px;background:#fff}
+.kit-check-box iframe{display:block;border:0;width:min(420px,calc(100vw - 48px));height:min(520px,calc(100vh - 120px))}
+.kit-check-close{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.08);color:#222;font:600 18px/40px Inter,sans-serif;cursor:pointer}
+.kit-check-close:focus-visible{outline:2px solid #FFB122;outline-offset:2px}
 .news-form input{flex:1;min-width:0;border-radius:99px;border:1px solid rgba(255,241,212,.25);background:rgba(255,241,212,.06);padding:10px 14px;color:var(--cream);font:500 .9rem Inter,sans-serif}
 .site-footer .small{color:rgba(255,241,212,.55)}
 .site-footer .small a{text-decoration:underline}
@@ -372,6 +379,9 @@ html,body{overflow-x:clip}
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://thequietworkshq.com/img/og-default.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Geschichte | The Quiet Works">
+<meta name="twitter:description" content="Antike Wunder, verlorene Technologien und Ereignisse, die prägen, wie die Dinge heute funktionieren. 0 Erklärungen mit Videos, wichtigen Fakten und Quellen.">
+<meta name="twitter:image" content="https://thequietworkshq.com/img/og-default.jpg">
 <meta name="msvalidate.01" content="29D60944ABF781EA3B60078EF2284173">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ELV1NXREQ1"></script><script>/* GA4: page type + language on every hit; ?qw_internal=1 marks this browser as internal traffic (filtered out), ?qw_internal=0 undoes it; ?qw_debug=1 shows hits in GA DebugView.
 Privacy: page_location and page_referrer are sent without query strings (search terms or anything typed), keeping only campaign tags.
@@ -497,7 +507,7 @@ if(a){a={language_from:a,language_to:"de",method:"auto",content_group:c.content_
     <div class="foot-col news">
       <h2 id="news-h">Die wöchentliche E-Mail erhalten</h2>
       <p>Eine kurze E-Mail pro Woche mit unseren neuesten Videos und den überraschenden Fakten dahinter. Kostenlos, kein Spam, jederzeit abbestellbar. (auf Englisch)</p>
-      <form class="news-form" data-news-form action="https://app.kit.com/forms/10325728/subscriptions" method="post" aria-labelledby="news-h">
+      <form class="news-form" data-news-form data-kit-page="https://thequietworks.kit.com/e547060e1e" action="https://app.kit.com/forms/10325728/subscriptions" method="post" aria-labelledby="news-h">
         <label class="sr" for="news-email">E-Mail-Adresse</label>
         <input id="news-email" type="email" name="email_address" placeholder="you@example.com" required autocomplete="email">
         <button class="btn btn-amber" type="submit">Anmelden</button>
@@ -511,7 +521,7 @@ if(a){a={language_from:a,language_to:"de",method:"auto",content_group:c.content_
 <a href="../../../topics/history/" hreflang="en" lang="en" data-set-lang="en">English</a><a href="../../../es/topics/history/" hreflang="es" lang="es" data-set-lang="es">Español</a><a href="../../../pt/topics/history/" hreflang="pt" lang="pt" data-set-lang="pt">Português</a><a href="../../../fr/topics/history/" hreflang="fr" lang="fr" data-set-lang="fr">Français</a><a href="../../../de/topics/history/" hreflang="de" lang="de" data-set-lang="de" aria-current="true">Deutsch</a><a href="../../../id/topics/history/" hreflang="id" lang="id" data-set-lang="id">Bahasa Indonesia</a><a href="../../../ja/topics/history/" hreflang="ja" lang="ja" data-set-lang="ja">日本語</a>  </nav>
   <div class="wrap copy">© 2026 The Quiet Works. Animierte Erklärungen, mit Sorgfalt gemacht und anhand öffentlicher Quellen geprüft. Kontakt: <a href="mailto:contact@thequietworkshq.com">contact@thequietworkshq.com</a></div>
 </footer>
-<script>window.QW_T={"Newest": "Neueste", "No matches for “{q}”.": "Keine Treffer für „{q}“.", "Ask us to explain it": "Bitte uns, es zu erklären", "{n} result for “{q}”": "{n} Treffer für „{q}“", "{n} results for “{q}”": "{n} Treffer für „{q}“", "Everything, newest first": "Alles, die neuesten zuerst", "{m} min read": "{m} Min. Lesezeit", "{d} video": "{d} Video", "Nothing yet.": "Noch nichts.", "and it could be our next video.": "und vielleicht wird es unser nächstes Video.", "{n} story": "{n} Geschichte", "{n} stories": "{n} Geschichten", "Sending...": "Wird gesendet...", "Thanks! Your question is in. The best ones become videos.": "Danke! Deine Frage ist angekommen. Die besten werden zu Videos.", "Sorry, that didn't go through. You can email it to {to} instead.": "Das hat leider nicht geklappt. Du kannst sie stattdessen per E-Mail an {to} schicken.", "Open email": "E-Mail öffnen", "Send my question": "Meine Frage senden", "Almost done! Check your inbox and click the confirm link.": "Fast geschafft! Schau in dein Postfach und klick auf den Bestätigungslink.", "That didn't work. Please try again.": "Das hat nicht geklappt. Bitte versuch es noch einmal.", "Subscribe": "Abonnieren", "Link copied": "Link kopiert", "Copy this link:": "Diesen Link kopieren:"};</script>
+<script>window.QW_T={"Newest": "Neueste", "No matches for “{q}”.": "Keine Treffer für „{q}“.", "Ask us to explain it": "Bitte uns, es zu erklären", "{n} result for “{q}”": "{n} Treffer für „{q}“", "{n} results for “{q}”": "{n} Treffer für „{q}“", "Everything, newest first": "Alles, die neuesten zuerst", "{m} min read": "{m} Min. Lesezeit", "{d} video": "{d} Video", "Nothing yet.": "Noch nichts.", "and it could be our next video.": "und vielleicht wird es unser nächstes Video.", "{n} story": "{n} Geschichte", "{n} stories": "{n} Geschichten", "Sending...": "Wird gesendet...", "Thanks! Your question is in. The best ones become videos.": "Danke! Deine Frage ist angekommen. Die besten werden zu Videos.", "Sorry, that didn't go through. You can email it to {to} instead.": "Das hat leider nicht geklappt. Du kannst sie stattdessen per E-Mail an {to} schicken.", "Open email": "E-Mail öffnen", "Send my question": "Meine Frage senden", "Almost done! Check your inbox and click the confirm link.": "Fast geschafft! Schau in dein Postfach und klick auf den Bestätigungslink.", "That didn't work. Please try again.": "Das hat nicht geklappt. Bitte versuch es noch einmal.", "Subscribe": "Abonnieren", "Quick check from our email service": "Kurze Prüfung durch unseren E-Mail-Dienst", "Close": "Schließen", "Please finish the quick check to sign up.": "Schließ bitte die kurze Prüfung ab, um dich anzumelden.", "Or sign up on our email page": "Oder melde dich auf unserer E-Mail-Seite an", "Link copied": "Link kopiert", "Copy this link:": "Diesen Link kopieren:"};</script>
 <script src="../../../js/site.js" defer data-root="../../../" data-lang-pre="de/" data-preview=""></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Geschichte", "url": "https://thequietworkshq.com/de/topics/history/", "description": "Antike Wunder, verlorene Technologien und Ereignisse, die prägen, wie die Dinge heute funktionieren.", "mainEntity": {"@type": "ItemList", "itemListElement": []}}</script>
 </body>

@@ -289,6 +289,13 @@ html,body{overflow-x:clip}
 .foot a:hover{color:var(--amber)}
 .foot-brand p{margin-top:14px}
 .news-form{display:flex;gap:8px;margin:10px 0}
+.news-form[hidden]{display:none}
+.news-status a{color:inherit;text-decoration:underline}
+.kit-check{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.65)}
+.kit-check-box{position:relative;max-width:100%;max-height:100%;padding:48px 8px 8px;border-radius:12px;background:#fff}
+.kit-check-box iframe{display:block;border:0;width:min(420px,calc(100vw - 48px));height:min(520px,calc(100vh - 120px))}
+.kit-check-close{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.08);color:#222;font:600 18px/40px Inter,sans-serif;cursor:pointer}
+.kit-check-close:focus-visible{outline:2px solid #FFB122;outline-offset:2px}
 .news-form input{flex:1;min-width:0;border-radius:99px;border:1px solid rgba(255,241,212,.25);background:rgba(255,241,212,.06);padding:10px 14px;color:var(--cream);font:500 .9rem Inter,sans-serif}
 .site-footer .small{color:rgba(255,241,212,.55)}
 .site-footer .small a{text-decoration:underline}
@@ -372,6 +379,9 @@ html,body{overflow-x:clip}
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://thequietworkshq.com/img/og-default.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Makanan dan minuman | The Quiet Works">
+<meta name="twitter:description" content="Cara makanan dan minuman ditanam, dibuat, dikirim, dan disajikan, dari pertanian ke piringmu. 0 penjelasan dengan video, fakta penting, dan sumber.">
+<meta name="twitter:image" content="https://thequietworkshq.com/img/og-default.jpg">
 <meta name="msvalidate.01" content="29D60944ABF781EA3B60078EF2284173">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ELV1NXREQ1"></script><script>/* GA4: page type + language on every hit; ?qw_internal=1 marks this browser as internal traffic (filtered out), ?qw_internal=0 undoes it; ?qw_debug=1 shows hits in GA DebugView.
 Privacy: page_location and page_referrer are sent without query strings (search terms or anything typed), keeping only campaign tags.
@@ -497,7 +507,7 @@ if(a){a={language_from:a,language_to:"id",method:"auto",content_group:c.content_
     <div class="foot-col news">
       <h2 id="news-h">Dapatkan email mingguan</h2>
       <p>Satu email singkat setiap minggu berisi video terbaru kami dan fakta mengejutkan di baliknya. Gratis, tanpa spam, bisa berhenti kapan saja. (dalam bahasa Inggris)</p>
-      <form class="news-form" data-news-form action="https://app.kit.com/forms/10325728/subscriptions" method="post" aria-labelledby="news-h">
+      <form class="news-form" data-news-form data-kit-page="https://thequietworks.kit.com/e547060e1e" action="https://app.kit.com/forms/10325728/subscriptions" method="post" aria-labelledby="news-h">
         <label class="sr" for="news-email">Alamat email</label>
         <input id="news-email" type="email" name="email_address" placeholder="you@example.com" required autocomplete="email">
         <button class="btn btn-amber" type="submit">Daftar</button>
@@ -511,7 +521,7 @@ if(a){a={language_from:a,language_to:"id",method:"auto",content_group:c.content_
 <a href="../../../topics/food-and-drink/" hreflang="en" lang="en" data-set-lang="en">English</a><a href="../../../es/topics/food-and-drink/" hreflang="es" lang="es" data-set-lang="es">Español</a><a href="../../../pt/topics/food-and-drink/" hreflang="pt" lang="pt" data-set-lang="pt">Português</a><a href="../../../fr/topics/food-and-drink/" hreflang="fr" lang="fr" data-set-lang="fr">Français</a><a href="../../../de/topics/food-and-drink/" hreflang="de" lang="de" data-set-lang="de">Deutsch</a><a href="../../../id/topics/food-and-drink/" hreflang="id" lang="id" data-set-lang="id" aria-current="true">Bahasa Indonesia</a><a href="../../../ja/topics/food-and-drink/" hreflang="ja" lang="ja" data-set-lang="ja">日本語</a>  </nav>
   <div class="wrap copy">© 2026 The Quiet Works. Penjelasan animasi yang dibuat dengan cermat dan diperiksa dengan sumber publik. Kontak: <a href="mailto:contact@thequietworkshq.com">contact@thequietworkshq.com</a></div>
 </footer>
-<script>window.QW_T={"Newest": "Terbaru", "No matches for “{q}”.": "Tidak ada hasil untuk “{q}”.", "Ask us to explain it": "Minta kami menjelaskannya", "{n} result for “{q}”": "{n} hasil untuk “{q}”", "{n} results for “{q}”": "{n} hasil untuk “{q}”", "Everything, newest first": "Semua, terbaru lebih dulu", "{m} min read": "{m} menit baca", "{d} video": "video {d}", "Nothing yet.": "Belum ada.", "and it could be our next video.": "dan bisa jadi video kami berikutnya.", "{n} story": "{n} cerita", "{n} stories": "{n} cerita", "Sending...": "Mengirim...", "Thanks! Your question is in. The best ones become videos.": "Terima kasih! Pertanyaanmu sudah masuk. Pertanyaan terbaik akan jadi video.", "Sorry, that didn't go through. You can email it to {to} instead.": "Maaf, gagal terkirim. Kamu bisa mengirimnya lewat email ke {to}.", "Open email": "Buka email", "Send my question": "Kirim pertanyaanku", "Almost done! Check your inbox and click the confirm link.": "Hampir selesai! Cek kotak masukmu dan klik tautan konfirmasi.", "That didn't work. Please try again.": "Gagal. Silakan coba lagi.", "Subscribe": "Berlangganan", "Link copied": "Tautan disalin", "Copy this link:": "Salin tautan ini:"};</script>
+<script>window.QW_T={"Newest": "Terbaru", "No matches for “{q}”.": "Tidak ada hasil untuk “{q}”.", "Ask us to explain it": "Minta kami menjelaskannya", "{n} result for “{q}”": "{n} hasil untuk “{q}”", "{n} results for “{q}”": "{n} hasil untuk “{q}”", "Everything, newest first": "Semua, terbaru lebih dulu", "{m} min read": "{m} menit baca", "{d} video": "video {d}", "Nothing yet.": "Belum ada.", "and it could be our next video.": "dan bisa jadi video kami berikutnya.", "{n} story": "{n} cerita", "{n} stories": "{n} cerita", "Sending...": "Mengirim...", "Thanks! Your question is in. The best ones become videos.": "Terima kasih! Pertanyaanmu sudah masuk. Pertanyaan terbaik akan jadi video.", "Sorry, that didn't go through. You can email it to {to} instead.": "Maaf, gagal terkirim. Kamu bisa mengirimnya lewat email ke {to}.", "Open email": "Buka email", "Send my question": "Kirim pertanyaanku", "Almost done! Check your inbox and click the confirm link.": "Hampir selesai! Cek kotak masukmu dan klik tautan konfirmasi.", "That didn't work. Please try again.": "Gagal. Silakan coba lagi.", "Subscribe": "Berlangganan", "Quick check from our email service": "Pemeriksaan singkat dari layanan email kami", "Close": "Tutup", "Please finish the quick check to sign up.": "Selesaikan pemeriksaan singkat untuk mendaftar.", "Or sign up on our email page": "Atau daftar di halaman email kami", "Link copied": "Tautan disalin", "Copy this link:": "Salin tautan ini:"};</script>
 <script src="../../../js/site.js" defer data-root="../../../" data-lang-pre="id/" data-preview=""></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Makanan dan minuman", "url": "https://thequietworkshq.com/id/topics/food-and-drink/", "description": "Cara makanan dan minuman ditanam, dibuat, dikirim, dan disajikan, dari pertanian ke piringmu.", "mainEntity": {"@type": "ItemList", "itemListElement": []}}</script>
 </body>
