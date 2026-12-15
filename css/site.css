@@ -230,6 +230,7 @@ html,body{overflow-x:clip}
 .prose ul,.prose ol{padding-left:1.3em}
 .prose li{margin:.4em 0}
 .prose strong{color:var(--navy)}
+.dc-sp{font-size:0}
 .prose p:first-child::first-letter{font-size:3.1em;float:left;line-height:.9;margin:.06em .1em 0 0;font-weight:800;color:var(--amber-d)}
 .faq,.sources,.shorts-sec{margin-top:48px}
 .faq details{border:1px solid var(--line);background:#fff;border-radius:12px;margin:10px 0;padding:0 18px}
@@ -322,3 +323,45 @@ html,body{overflow-x:clip}
 .empty-topic{color:var(--muted);padding:24px 0}
 
 .vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* audit repair (Dec 2026): answer + routes, data tables, step sequence, forms, topics, next story */
+.post-head .answer{color:var(--cream)}.answer-k{color:var(--amber)}
+.routes{margin:14px 0 0;font-weight:600;font-size:.95rem}.routes a{color:var(--amber)}.routes a:hover{color:var(--cream)}
+.post-head .meta a{color:inherit}
+.audio-note{color:var(--muted);margin:8px 0 0}
+.dtable{margin:28px 0;overflow-x:auto}
+.dtable table{border-collapse:collapse;width:100%;font-size:.95rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+.dtable caption{text-align:left;font-weight:800;color:var(--navy);padding:0 0 10px}
+.dtable th,.dtable td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+.dtable thead th{background:var(--navy);color:var(--cream);font-size:.85rem;letter-spacing:.02em}
+.dtable tbody th{color:var(--navy)}
+.dtable tbody tr:last-child>*{border-bottom:0}
+.dtable figcaption{color:var(--muted);margin-top:8px}
+.steps{margin:28px 0;padding:22px 24px;background:var(--cream);border:1px solid var(--line);border-radius:var(--radius)}
+.steps figcaption{font-weight:800;color:var(--navy);margin-bottom:12px}
+.steps ol{list-style:none;margin:0;padding:0;counter-reset:st}
+.steps li{position:relative;padding:0 0 16px 48px;margin:0}
+.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--amber);font-weight:800;display:flex;align-items:center;justify-content:center}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:15px;top:36px;bottom:4px;width:2px;background:var(--amber)}
+.steps li strong{display:block;color:var(--navy)}
+.src-detail{color:var(--muted);font-size:.9rem}
+.sources ol{padding-left:1.4em}.sources ol li{margin:.45em 0}
+.corrections{margin-top:18px;padding:14px 16px;border-left:4px solid var(--amber);background:var(--cream);border-radius:8px}
+.corrections h3{margin:0 0 6px;font-size:1rem}.corrections ul{margin:0;padding-left:1.1em}
+.report{margin-top:14px}
+.transcript-note{color:var(--muted);margin-top:28px}
+.field-label{display:block;font-weight:700;color:var(--navy);margin:10px 0 6px;font-size:.92rem}
+.field-label .req,.field-label .opt{font-weight:500;color:var(--muted)}
+.field-err{color:#a3341b;font-weight:600;margin:6px 0 0}
+.ask-form [aria-invalid=true]{border-color:#a3341b}
+.ask-status:focus{outline:none}
+.chip .n{margin-left:6px}
+.hero-chips .chip-line{border-style:dashed}
+.more-topics{margin-top:18px;color:var(--muted)}
+.coming-topics{margin:28px 0 8px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:14px 18px}
+.coming-topics summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.next-story{background:#fff;border:1px solid var(--line);border-left:6px solid var(--amber);border-radius:var(--radius);padding:20px 24px;margin-bottom:34px}
+.next-story h2{margin:.2em 0 .3em;font-size:1.35rem}.next-story h2 a{color:var(--navy);text-decoration:none}.next-story h2 a:hover{text-decoration:underline}
+.next-story p:last-child{margin-bottom:0;color:var(--muted)}
+.watch-k{font-weight:700;color:var(--navy)}
+@media (min-width:901px){.hero-grid{grid-template-areas:"copy feature" "tools feature";align-items:start}.hero-copy{grid-area:copy;align-self:end}.hero-feature{grid-area:feature;align-self:center}.hero-tools{grid-area:tools;align-self:start}.hero-grid{row-gap:0}}
+:target{scroll-margin-top:84px}

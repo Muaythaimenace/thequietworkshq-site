@@ -6,9 +6,23 @@
   var LPRE = me.getAttribute("data-lang-pre") || "";
   var TT = window.QW_T || {};
   function T(s, kw) { var t = TT[s] || s; for (var k in (kw || {})) t = t.split("{" + k + "}").join(kw[k]); return t; }
-  /* Google Analytics 4 events (no-op when GA isn't loaded) */
+  /* Google Analytics 4 events (no-op when GA isn't loaded).
+     Privacy rule: events carry only allow-listed public context (story ID, language, page type, placement, video ID,
+     numeric offsets, result-count bands, controlled error types). Never search words, form text, names, emails,
+     provider error messages or user-entered URLs. See tools/website/EVENTS.md. */
   var GA = window.QW_GA || {};
-  function track(name, p) { try { if (window.gtag) window.gtag("event", name, p || {}); } catch (x) {} }
+  var STORY = document.body.getAttribute("data-story") || "";
+  var ALLOW = /^(story_id|dest_story_id|placement|link_location|link_url|link_type|video_id|video_type|platform|seconds|chapter|percent_scrolled|engagement_seconds|results_band|results_count|search_location|form_name|error_type|method|content_type|item_id|language_from|language_to|source_id|source_position)$/;
+  function track(name, p) {
+    try {
+      if (!window.gtag) return;
+      var q = {}, k; p = p || {};
+      if (STORY && !p.story_id) p.story_id = STORY;
+      for (k in p) if (ALLOW.test(k) && p[k] !== undefined && p[k] !== "") q[k] = p[k];
+      window.gtag("event", name, q);
+    } catch (x) {}
+  }
+  function band(n) { return n === 0 ? "0" : n === 1 ? "1" : "2+"; }
   function where(el) {
     if (el.closest("header")) return "header";
     if (el.closest("footer")) return "footer";
@@ -30,6 +44,18 @@
       return;
     }
     if (a.hasAttribute("data-seek") || a.closest("[data-share]")) return; /* tracked by their own handlers */
+    /* evidence: a source in the list, or a cited link inside the story text */
+    if (a.closest("#sources") && a.hasAttribute("data-source")) {
+      var li = a.closest("li"), pos = li ? Array.prototype.indexOf.call(li.parentNode.children, li) + 1 : 0;
+      track("source_click", { source_id: a.getAttribute("data-source"), source_position: pos, link_location: "sources" });
+      return;
+    }
+    if (a.closest(".prose, .facts, .dtable, .steps") && a.hostname && a.hostname !== location.hostname && a.protocol.indexOf("http") === 0) {
+      track("source_click", { source_id: a.hostname.replace(/^www\./, ""), link_location: "inline" });
+      return;
+    }
+    var rel = a.closest("[data-related] [data-placement]");
+    if (rel && a.hasAttribute("data-dest")) { track("related_story_click", { dest_story_id: a.getAttribute("data-dest"), placement: rel.getAttribute("data-placement") }); return; }
     var u = a.href, host = a.hostname.replace(/^www\./, "");
     if (/(^|\.)youtube\.com$|^youtu\.be$/.test(host)) {
       var vid = ytId(u);
@@ -57,7 +83,7 @@
     el.addEventListener("click", function () {
       if (el.querySelector("iframe")) return;
       var id = el.getAttribute("data-yt");
-      track("video_play_click", { video_id: id, video_type: el.hasAttribute("data-short") ? "short" : "long", link_location: where(el) });
+      track("video_play_click", { video_id: id, video_type: el.hasAttribute("data-short") ? "short" : "long", link_location: where(el), story_id: el.getAttribute("data-story") || STORY });
       var f = document.createElement("iframe");
       f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
       f.title = (el.querySelector("img") || {}).alt || "Video";
@@ -67,18 +93,31 @@
     });
   });
 
-  /* chapter links seek the article player */
+  /* chapter links (?t=SECONDS on this page) seek the article player in place: no reload, no URL change (no extra page view).
+     Without JavaScript the link still works: the page reloads with ?t= and the player is cued there (inline script). */
   var player = $("[data-player]");
   $$("[data-seek]").forEach(function (a) {
     a.addEventListener("click", function (e) {
-      if (!player) return;
+      if (!player || !player.contentWindow) return;
+      var t = parseInt(a.getAttribute("data-seek"), 10), d = +player.getAttribute("data-duration") || 0;
+      if (!(t >= 0) || (d && t >= d)) return;
       e.preventDefault();
-      var t = +a.getAttribute("data-seek");
-      track("chapter_click", { video_id: ytId(a.href), seconds: t, chapter: (a.textContent || "").replace(/^\s*\d+:\d+\s*/, "").trim().slice(0, 90) });
+      track("chapter_click", { video_id: ytId(player.src), seconds: t, chapter: (a.textContent || "").replace(/^\s*\d+:\d+\s*/, "").trim().slice(0, 90) });
       function cmd(func, args) { player.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: args || [] }), "*"); }
       cmd("seekTo", [t, true]); cmd("playVideo");
       player.scrollIntoView({ behavior: "smooth", block: "center" });
     });
+  });
+  /* first opening of the transcript */
+  var tr = $("details.transcript");
+  if (tr) tr.addEventListener("toggle", function once() { if (tr.open) { track("transcript_open", {}); tr.removeEventListener("toggle", once); } });
+  /* in-page jumps (contents, "Check the sources"...): move keyboard focus to the target so the next Tab continues there */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || a.getAttribute("href").length < 2) return;
+    var t = document.getElementById(a.getAttribute("href").slice(1));
+    if (!t) return;
+    setTimeout(function () { if (!t.hasAttribute("tabindex") && !/^(A|BUTTON|INPUT|TEXTAREA|SELECT|IFRAME)$/.test(t.tagName)) t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); }, 0);
   });
 
   /* search */
@@ -106,19 +145,21 @@
       return { it: it, score: all ? score : score / 3 };
     }).filter(function (r) { return r.score > 1; }).sort(function (a, b) { return b.score - a.score || (a.it.dt < b.it.dt ? 1 : -1); });
   }
-  var lastQ = "", qTimer = null;
+  /* site search analytics: whether a search found anything (0 / 1 / 2+ results) and which story was picked.
+     The words searched are never sent. One event per settled search (1.5 s after typing stops), deduplicated. */
+  var lastQ = "", lastBand = "", qTimer = null;
   function trackSearch(q, n, loc) {
     clearTimeout(qTimer);
     qTimer = setTimeout(function () {
       var k = norm(q).trim();
       if (k.length < 2 || k === lastQ) return;
-      lastQ = k;
-      track("search", { search_term: q.slice(0, 100), results_count: n, search_location: loc });
+      lastQ = k; lastBand = band(n);
+      track("search_results_seen", { results_band: lastBand, search_location: loc });
     }, 1500);
   }
   document.addEventListener("click", function (e) {
     var r = e.target.closest && e.target.closest(".sr-item, [data-page-results] .card-link");
-    if (r) track("search_result_click", { search_term: (lastQ || "").slice(0, 100), link_url: r.href, search_location: r.closest("[data-page-results]") ? "page" : "overlay" });
+    if (r) track("search_result_click", { dest_story_id: r.getAttribute("data-dest") || "", results_band: lastBand, search_location: r.closest("[data-page-results]") ? "page" : "overlay" });
   });
   function hl(text, q) {
     var out = esc(text);
@@ -128,7 +169,7 @@
     return out;
   }
   function row(it, q) {
-    return '<a class="sr-item" href="' + href(it.u) + '">' + (it.i ? '<img src="' + ROOT + it.i + '" alt="" width="112" height="63" loading="lazy">' : "") +
+    return '<a class="sr-item" data-dest="' + esc(it.id || "") + '" href="' + href(it.u) + '">' + (it.i ? '<img src="' + ROOT + it.i + '" alt="" width="112" height="63" loading="lazy">' : "") +
       "<div><strong>" + hl(it.t, q) + "</strong><span>" + esc(it.c) + (it.s ? " · " + esc(it.s) : "") + " · " + esc(it.dd) + (it.v ? " · " + esc(T("{d} video", { d: it.vd })) : "") + "</span></div></a>";
   }
   var ov = $("[data-search-overlay]"), sin = $("[data-search-input]"), sres = $("[data-search-results]");
@@ -167,14 +208,14 @@
   if (hs) hs.addEventListener("submit", function (e) {
     e.preventDefault();
     var q = hs.q.value.trim();
-    location.href = href(LPRE + "search/") + (q ? "?q=" + encodeURIComponent(q) : "");
+    location.href = href(LPRE + "search/") + (q ? "#q=" + encodeURIComponent(q) : "");  /* fragment, not query: see search.html */
   });
 
   /* search page */
   var pr = $("[data-page-results]");
   if (pr) {
     var form = $("[data-page-search]"), cnt = $("[data-page-count]");
-    var q0 = new URLSearchParams(location.search).get("q") || "";
+    var q0 = new URLSearchParams(location.hash.slice(1)).get("q") || new URLSearchParams(location.search).get("q") || "";
     form.q.value = q0;
     var run = function () {
       var q = form.q.value.trim();
@@ -183,14 +224,14 @@
         if (q) trackSearch(q, list.length, "page");
         cnt.textContent = q ? T(list.length === 1 ? "{n} result for “{q}”" : "{n} results for “{q}”", { n: list.length, q: q }) : T("Everything, newest first");
         pr.innerHTML = list.map(function (it) {
-          return '<article class="card"><a class="card-link" href="' + href(it.u) + '">' + (it.i ? '<div class="thumb"><img src="' + ROOT + it.i + '" alt="" width="640" height="360" loading="lazy">' + (it.v ? '<span class="dur">' + esc(it.vd) + "</span>" : "") + "</div>" : "") +
+          return '<article class="card"><a class="card-link" data-dest="' + esc(it.id || "") + '" href="' + href(it.u) + '">' + (it.i ? '<div class="thumb"><img src="' + ROOT + it.i + '" alt="" width="640" height="360" loading="lazy">' + (it.v ? '<span class="dur">' + esc(it.vd) + "</span>" : "") + "</div>" : "") +
             '<div class="card-body"><p class="eyebrow">' + esc(it.c) + (it.s ? " · " + esc(it.s) : "") + "</p><h3>" + hl(it.t, q) + '</h3><p class="card-desc">' + hl(it.d, q) + '</p><p class="meta">' + esc(it.dd) + " · " + esc(T("{m} min read", { m: it.m })) + "</p></div></a></article>";
         }).join("") || '<p class="empty">' + esc(T("Nothing yet.")) + ' <a href="' + href(LPRE + "ask/") + '">' + esc(T("Ask us to explain it")) + "</a> " + esc(T("and it could be our next video.")) + "</p>";
       });
     };
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      history.replaceState(null, "", "?q=" + encodeURIComponent(form.q.value.trim()));
+      history.replaceState(null, "", "#q=" + encodeURIComponent(form.q.value.trim()));  /* hash-only change: no extra GA page_view (tested live) */
       run();
     });
     form.q.addEventListener("input", run);
@@ -238,49 +279,62 @@
     apply();
   }
 
-  /* ask form -> Web3Forms (falls back to mailto) */
+  /* ask form -> Web3Forms. Without JavaScript the form still POSTs to Web3Forms (never a GET to this page).
+     With it: inline validation, one send at a time, 15 s timeout, text kept on failure, success announced.
+     generate_lead fires only after Web3Forms confirms success. */
+  function post(url, opts, ms) {
+    var ctl = window.AbortController ? new AbortController() : null, timer;
+    if (ctl) { opts.signal = ctl.signal; timer = setTimeout(function () { ctl.abort(); }, ms); }
+    return fetch(url, opts).then(function (r) { clearTimeout(timer); return r; }, function (e) { clearTimeout(timer); throw new Error(e && e.name === "AbortError" ? "timeout" : "network"); });
+  }
   $$("[data-ask-form]").forEach(function (f) {
-    var st = $(".ask-status", f), btn = $("button[type=submit]", f);
+    var st = $(".ask-status", f), btn = $("button[type=submit]", f), qf = f.elements.question, nf = f.elements.name, err = $(".field-err", f), busy = false;
+    var label = btn.textContent;
+    f.noValidate = true; /* our inline, translated message replaces the browser's bubble; without JS the native "required" check still applies */
     function say(msg, ok) { st.hidden = false; st.textContent = msg; st.className = "ask-status " + (ok ? "ok" : "err"); }
+    qf.addEventListener("input", function () { if (qf.value.trim()) { err.hidden = true; qf.removeAttribute("aria-invalid"); } });
     f.addEventListener("submit", function (e) {
       e.preventDefault();
-      var q = f.q.value.trim(); if (!q) return;
-      var n = f.n.value.trim(), to = f.getAttribute("data-email");
-      if (f._honey && f._honey.value) return;
-      btn.disabled = true; btn.textContent = T("Sending...");
-      fetch("https://api.web3forms.com/submit", {
+      if (busy) return;
+      var q = qf.value.trim(), n = nf.value.trim(), to = f.getAttribute("data-email");
+      if (!q) { err.hidden = false; qf.setAttribute("aria-invalid", "true"); qf.focus(); return; }
+      if (f.elements.botcheck && f.elements.botcheck.checked) return;
+      busy = true; btn.disabled = true; btn.textContent = T("Sending..."); st.hidden = true;
+      post("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({ access_key: f.getAttribute("data-key"), subject: "Website question: " + q.slice(0, 60), from_name: "The Quiet Works website", question: q, name: n || "(not given)", page: location.href, botcheck: false })
-      }).then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== "true") throw new Error(j.message || "failed"); }); })
-        .then(function () { track("generate_lead", { form_name: "ask_question", link_location: where(f) }); f.q.value = ""; f.n.value = ""; say(T("Thanks! Your question is in. The best ones become videos."), true); })
-        .catch(function (err) {
-          track("form_error", { form_name: "ask_question", error_message: String((err && err.message) || "failed").slice(0, 90) });
+        body: JSON.stringify({ access_key: f.elements.access_key.value, subject: "Website question: " + q.slice(0, 60), from_name: "The Quiet Works website", question: q, name: n || "(not given)", language: f.elements.language ? f.elements.language.value : "", page: location.origin + location.pathname, botcheck: false })
+      }, 15000).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || String(j.success) !== "true") throw new Error("rejected"); }); })
+        .then(function () { track("generate_lead", { form_name: "ask_question", link_location: where(f) }); qf.value = ""; nf.value = ""; say(T("Thanks! Your question is in. The best ones become videos."), true); st.focus(); })
+        .catch(function (x) {
+          var kind = x && /^(timeout|network|rejected)$/.test(x.message) ? x.message : "network";
+          track("form_error", { form_name: "ask_question", error_type: kind });
           say(T("Sorry, that didn't go through. You can email it to {to} instead.", { to: to }), false);
           var a = document.createElement("a");
           a.href = "mailto:" + to + "?subject=" + encodeURIComponent("Question: " + q.slice(0, 70)) + "&body=" + encodeURIComponent(q + (n ? "\n\nFrom: " + n : ""));
           a.textContent = " " + T("Open email");
-          st.appendChild(a);
+          st.appendChild(a); st.focus();
         })
-        .then(function () { btn.disabled = false; btn.textContent = T("Send my question"); });
+        .then(function () { busy = false; btn.disabled = false; btn.textContent = label; });
     });
   });
 
-  /* weekly email -> Kit */
+  /* weekly email -> Kit (double opt-in). sign_up = Kit accepted the request; the subscription is confirmed by email later. */
   $$("[data-news-form]").forEach(function (f) {
-    var st = f.parentNode.querySelector(".news-status"), btn = $("button", f);
+    var st = f.parentNode.querySelector(".news-status"), btn = $("button", f), busy = false, label = btn.textContent;
     f.addEventListener("submit", function (e) {
       e.preventDefault();
-      btn.disabled = true; btn.textContent = "...";
-      fetch(f.action, { method: "POST", body: new FormData(f), headers: { "Accept": "application/json" } })
-        .then(function (r) { return r.json(); })
+      if (busy) return;
+      busy = true; btn.disabled = true; btn.textContent = "...";
+      post(f.action, { method: "POST", body: new FormData(f), headers: { "Accept": "application/json" } }, 15000)
+        .then(function (r) { return r.json().catch(function () { return {}; }); })
         .then(function (j) {
           st.hidden = false;
           if (j.status === "success") { track("sign_up", { method: "newsletter", link_location: where(f) }); f.hidden = true; st.textContent = T("Almost done! Check your inbox and click the confirm link."); }
-          else { track("form_error", { form_name: "newsletter", error_message: String((j.errors && j.errors.messages && j.errors.messages[0]) || "failed").slice(0, 90) }); st.textContent = (j.errors && j.errors.messages && j.errors.messages[0]) || T("That didn't work. Please try again."); }
+          else { track("form_error", { form_name: "newsletter", error_type: "rejected" }); st.textContent = (j.errors && j.errors.messages && j.errors.messages[0]) || T("That didn't work. Please try again."); }
         })
-        .catch(function () { st.hidden = false; st.textContent = T("That didn't work. Please try again."); })
-        .then(function () { btn.disabled = false; btn.textContent = T("Subscribe"); });
+        .catch(function (x) { track("form_error", { form_name: "newsletter", error_type: x && x.message === "timeout" ? "timeout" : "network" }); st.hidden = false; st.textContent = T("That didn't work. Please try again."); })
+        .then(function () { busy = false; btn.disabled = false; btn.textContent = label; });
     });
   });
 

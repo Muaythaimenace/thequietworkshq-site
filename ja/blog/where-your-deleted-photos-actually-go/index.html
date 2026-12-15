@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>削除した写真はどこへ行く？写真を消したときに本当に起きていること | The Quiet Works</title>
-<meta name="description" content="写真を削除しても、すぐには消えません。30日間のゴミ箱、スマホのフラッシュメモリ、暗号化、クラウドまで1枚の写真を追い、本当に消えるタイミングを解説します。"><link rel="canonical" href="https://thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/">
+<title>iPhoneとGoogleフォトで削除した写真はどこへ行く？ | The Quiet Works</title>
+<meta name="description" content="iCloud写真やGoogleフォトで写真を削除すると何が起きるのか、いつまで復元できるのか、バックアップが残るのはどんなときかを解説します。"><link rel="canonical" href="https://thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/">
 <link rel="alternate" hreflang="en" href="https://thequietworkshq.com/blog/where-your-deleted-photos-actually-go/">
 <link rel="alternate" hreflang="es" href="https://thequietworkshq.com/es/blog/where-your-deleted-photos-actually-go/">
 <link rel="alternate" hreflang="pt" href="https://thequietworkshq.com/pt/blog/where-your-deleted-photos-actually-go/">
@@ -236,6 +236,7 @@ html,body{overflow-x:clip}
 .prose ul,.prose ol{padding-left:1.3em}
 .prose li{margin:.4em 0}
 .prose strong{color:var(--navy)}
+.dc-sp{font-size:0}
 .prose p:first-child::first-letter{font-size:3.1em;float:left;line-height:.9;margin:.06em .1em 0 0;font-weight:800;color:var(--amber-d)}
 .faq,.sources,.shorts-sec{margin-top:48px}
 .faq details{border:1px solid var(--line);background:#fff;border-radius:12px;margin:10px 0;padding:0 18px}
@@ -323,7 +324,49 @@ html,body{overflow-x:clip}
 .topic-ph{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#0b3a4a,#001929);color:var(--amber,#FFB122);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
 .topic-row-img .topic-ph{border-radius:10px}
 .empty-topic{color:var(--muted);padding:24px 0}
-.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}</style>
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* audit repair (Dec 2026): answer + routes, data tables, step sequence, forms, topics, next story */
+.post-head .answer{color:var(--cream)}.answer-k{color:var(--amber)}
+.routes{margin:14px 0 0;font-weight:600;font-size:.95rem}.routes a{color:var(--amber)}.routes a:hover{color:var(--cream)}
+.post-head .meta a{color:inherit}
+.audio-note{color:var(--muted);margin:8px 0 0}
+.dtable{margin:28px 0;overflow-x:auto}
+.dtable table{border-collapse:collapse;width:100%;font-size:.95rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+.dtable caption{text-align:left;font-weight:800;color:var(--navy);padding:0 0 10px}
+.dtable th,.dtable td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+.dtable thead th{background:var(--navy);color:var(--cream);font-size:.85rem;letter-spacing:.02em}
+.dtable tbody th{color:var(--navy)}
+.dtable tbody tr:last-child>*{border-bottom:0}
+.dtable figcaption{color:var(--muted);margin-top:8px}
+.steps{margin:28px 0;padding:22px 24px;background:var(--cream);border:1px solid var(--line);border-radius:var(--radius)}
+.steps figcaption{font-weight:800;color:var(--navy);margin-bottom:12px}
+.steps ol{list-style:none;margin:0;padding:0;counter-reset:st}
+.steps li{position:relative;padding:0 0 16px 48px;margin:0}
+.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--amber);font-weight:800;display:flex;align-items:center;justify-content:center}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:15px;top:36px;bottom:4px;width:2px;background:var(--amber)}
+.steps li strong{display:block;color:var(--navy)}
+.src-detail{color:var(--muted);font-size:.9rem}
+.sources ol{padding-left:1.4em}.sources ol li{margin:.45em 0}
+.corrections{margin-top:18px;padding:14px 16px;border-left:4px solid var(--amber);background:var(--cream);border-radius:8px}
+.corrections h3{margin:0 0 6px;font-size:1rem}.corrections ul{margin:0;padding-left:1.1em}
+.report{margin-top:14px}
+.transcript-note{color:var(--muted);margin-top:28px}
+.field-label{display:block;font-weight:700;color:var(--navy);margin:10px 0 6px;font-size:.92rem}
+.field-label .req,.field-label .opt{font-weight:500;color:var(--muted)}
+.field-err{color:#a3341b;font-weight:600;margin:6px 0 0}
+.ask-form [aria-invalid=true]{border-color:#a3341b}
+.ask-status:focus{outline:none}
+.chip .n{margin-left:6px}
+.hero-chips .chip-line{border-style:dashed}
+.more-topics{margin-top:18px;color:var(--muted)}
+.coming-topics{margin:28px 0 8px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:14px 18px}
+.coming-topics summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.next-story{background:#fff;border:1px solid var(--line);border-left:6px solid var(--amber);border-radius:var(--radius);padding:20px 24px;margin-bottom:34px}
+.next-story h2{margin:.2em 0 .3em;font-size:1.35rem}.next-story h2 a{color:var(--navy);text-decoration:none}.next-story h2 a:hover{text-decoration:underline}
+.next-story p:last-child{margin-bottom:0;color:var(--muted)}
+.watch-k{font-weight:700;color:var(--navy)}
+@media (min-width:901px){.hero-grid{grid-template-areas:"copy feature" "tools feature";align-items:start}.hero-copy{grid-area:copy;align-self:end}.hero-feature{grid-area:feature;align-self:center}.hero-tools{grid-area:tools;align-self:start}.hero-grid{row-gap:0}}
+:target{scroll-margin-top:84px}</style>
 <link rel="icon" href="../../../favicon.ico" sizes="48x48">
 <link rel="icon" href="../../../img/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../../img/apple-touch-icon.png">
@@ -332,13 +375,13 @@ html,body{overflow-x:clip}
 <meta property="og:site_name" content="The Quiet Works">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:url" content="https://thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/">
-<meta property="og:title" content="削除した写真はどこへ行く？写真を消したときに本当に起きていること">
-<meta property="og:description" content="写真を削除しても、すぐには消えません。30日間のゴミ箱、スマホのフラッシュメモリ、暗号化、クラウドまで1枚の写真を追い、本当に消えるタイミングを解説します。">
+<meta property="og:title" content="iPhoneとGoogleフォトで削除した写真はどこへ行く？">
+<meta property="og:description" content="iCloud写真やGoogleフォトで写真を削除すると何が起きるのか、いつまで復元できるのか、バックアップが残るのはどんなときかを解説します。">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://thequietworkshq.com/img/v/where-your-deleted-photos-actually-go-eeaa388e-1280.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="article:published_time" content="2026-12-14T13:00:00-05:00">
-<meta property="article:section" content="テクノロジー">
+<meta property="article:modified_time" content="2026-12-15T12:00:00+00:00"><meta property="article:section" content="テクノロジー">
 <meta property="article:tag" content="削除した写真 どこへ">
 <meta property="article:tag" content="写真 削除 どうなる">
 <meta property="article:tag" content="最近削除した項目">
@@ -346,14 +389,16 @@ html,body{overflow-x:clip}
 <meta property="article:tag" content="削除した写真 復元できる">
 <meta property="article:tag" content="フラッシュメモリ データ削除">
 <meta property="og:video" content="https://www.youtube.com/embed/MEt8CralfnA"><meta name="msvalidate.01" content="29D60944ABF781EA3B60078EF2284173">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ELV1NXREQ1"></script>
-<script>/* GA4: page type + language on every hit; ?qw_internal=1 marks this browser as internal traffic (filtered out), ?qw_internal=0 undoes it; ?qw_debug=1 shows hits in GA DebugView */
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ELV1NXREQ1"></script><script>/* GA4: page type + language on every hit; ?qw_internal=1 marks this browser as internal traffic (filtered out), ?qw_internal=0 undoes it; ?qw_debug=1 shows hits in GA DebugView.
+Privacy: page_location and page_referrer are sent without query strings (search terms or anything typed), keeping only campaign tags. */
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-(function(){var c={content_group:"Article",content_language:"ja"},s,a;try{s=new URLSearchParams(location.search);if(s.get("qw_internal")==="1")localStorage.setItem("qwInternal","1");if(s.get("qw_internal")==="0")localStorage.removeItem("qwInternal");if(localStorage.getItem("qwInternal"))c.traffic_type="internal";if(s.get("qw_debug")==="1")c.debug_mode=true;a=sessionStorage.getItem("qwAutoFrom");if(a)sessionStorage.removeItem("qwAutoFrom");}catch(e){}
+(function(){var c={content_group:"Article",content_language:"ja"},s,a;
+function clean(u,camp){try{var x=new URL(u,location.href),q=new URLSearchParams();if(camp)x.searchParams.forEach(function(v,n){if(/^(utm_(source|medium|campaign|term|content|id)|gclid|gbraid|wbraid|dclid)$/i.test(n))q.set(n,v);});return x.origin+x.pathname+(q.toString()?"?"+q.toString():"");}catch(e){return "";}}
+c.page_location=clean(location.href,1);if(document.referrer)c.page_referrer=clean(document.referrer,0);c.story_id="where-your-deleted-photos-actually-go";try{s=new URLSearchParams(location.search);if(s.get("qw_internal")==="1")localStorage.setItem("qwInternal","1");if(s.get("qw_internal")==="0")localStorage.removeItem("qwInternal");if(localStorage.getItem("qwInternal"))c.traffic_type="internal";if(s.get("qw_debug")==="1")c.debug_mode=true;a=sessionStorage.getItem("qwAutoFrom");if(a)sessionStorage.removeItem("qwAutoFrom");}catch(e){}
 window.QW_GA=c;gtag("js",new Date());gtag("config","G-ELV1NXREQ1",c);
 if(a)gtag("event","language_switch",{language_from:a,language_to:"ja",method:"auto"});})();</script>
 </head>
-<body>
+<body data-story="where-your-deleted-photos-actually-go">
 <a class="skip" href="#main">本文へスキップ</a>
 <header class="site-header">
   <div class="wrap hdr">
@@ -365,12 +410,12 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"ja",method:"au
       <a href="../../../ja/ask/">質問する</a>
     </nav>
     <details class="lang-menu">
-      <summary aria-label="言語"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>JA</span></summary>
+      <summary aria-label="言語: JA"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>JA</span></summary>
       <ul>
 <li><a href="../../../blog/where-your-deleted-photos-actually-go/" hreflang="en" lang="en" data-set-lang="en">English</a></li><li><a href="../../../es/blog/where-your-deleted-photos-actually-go/" hreflang="es" lang="es" data-set-lang="es">Español</a></li><li><a href="../../../pt/blog/where-your-deleted-photos-actually-go/" hreflang="pt" lang="pt" data-set-lang="pt">Português</a></li><li><a href="../../../fr/blog/where-your-deleted-photos-actually-go/" hreflang="fr" lang="fr" data-set-lang="fr">Français</a></li><li><a href="../../../de/blog/where-your-deleted-photos-actually-go/" hreflang="de" lang="de" data-set-lang="de">Deutsch</a></li><li><a href="../../../id/blog/where-your-deleted-photos-actually-go/" hreflang="id" lang="id" data-set-lang="id">Bahasa Indonesia</a></li><li><a href="../../../ja/blog/where-your-deleted-photos-actually-go/" hreflang="ja" lang="ja" data-set-lang="ja" aria-current="true">日本語</a></li>      </ul>
     </details>
     <button class="search-btn" type="button" data-open-search aria-label="検索"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>検索</span></button>
-    <a class="btn btn-amber sub-btn" href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank">チャンネル登録</a>
+    <a class="btn btn-amber sub-btn" href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank" aria-label="YouTubeでチャンネル登録">チャンネル登録</a>
     <button class="menu-btn" type="button" aria-label="メニュー" aria-expanded="false" data-menu><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -388,77 +433,83 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"ja",method:"au
 <article class="post">
   <header class="post-head">
     <div class="wrap narrow">
-      <nav class="crumbs" aria-label="Breadcrumb"><ol>
-<li><a href="../../../ja/">ホーム</a></li><li><a href="../../../ja/blog/">ブログ</a></li><li><a href="../../../ja/topics/technology/">テクノロジー</a></li><li><span aria-current="page">削除した写真はどこへ行く？写真を消したときに本当に起きていること</span></li></ol></nav>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://thequietworkshq.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://thequietworkshq.com/ja/blog/"}, {"@type": "ListItem", "position": 3, "name": "テクノロジー", "item": "https://thequietworkshq.com/ja/topics/technology/"}, {"@type": "ListItem", "position": 4, "name": "削除した写真はどこへ行く？写真を消したときに本当に起きていること", "item": "https://thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/"}]}</script>
-      <p class="eyebrow amber"><a href="../../../ja/topics/technology/">テクノロジー</a></p>
-      <h1>削除した写真はどこへ行く？写真を消したときに本当に起きていること</h1>
-      <p class="lead">写真を削除しても、すぐには消えません。30日間のゴミ箱、スマホのフラッシュメモリ、暗号化、クラウドまで1枚の写真を追い、本当に消えるタイミングを解説します。</p>
-      <p class="meta">The Quiet Works 編集部 · <time datetime="2026-12-14T13:00:00-05:00">2026年12月14日</time> · 5分で読めます · 3:42の動画</p>
+      <nav class="crumbs" aria-label="パンくずリスト"><ol>
+<li><a href="../../../ja/">ホーム</a></li><li><a href="../../../ja/blog/">ブログ</a></li><li><a href="../../../ja/topics/technology/">テクノロジー</a></li></ol></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://thequietworkshq.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://thequietworkshq.com/ja/blog/"}, {"@type": "ListItem", "position": 3, "name": "テクノロジー", "item": "https://thequietworkshq.com/ja/topics/technology/"}, {"@type": "ListItem", "position": 4, "name": "iPhoneとGoogleフォトで削除した写真はどこへ行く？", "item": "https://thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/"}]}</script>
+      <h1>iPhoneとGoogleフォトで削除した写真はどこへ行く？</h1>
+<p class="lead answer"><strong class="answer-k">短い答え：</strong> どの削除ボタンを使うかによります。同期しているライブラリから削除すると、すべてのデバイスから写真が消えることがあります。端末内のコピーだけを削除した場合は、オンラインのバックアップが残ることがあります。</p>
+      <p class="routes"><a href="#watch">動画を見る (3:42)</a> · <a href="#story">記事を読む</a> · <a href="#sources">出典を確認する</a></p>
+      <p class="meta"><a href="../../../ja/about/#standards">The Quiet Works</a> 編集部 · <time datetime="2026-12-14T13:00:00-05:00">2026年12月14日</time> · 更新 <time datetime="2026-12-15T12:00:00+00:00">2026年12月15日</time> · 7分で読めます</p>
     </div>
   </header>
-  <div class="wrap narrow video-wrap">
+  <div class="wrap narrow video-wrap" id="watch">
     <div class="player">
-      <iframe src="https://www.youtube.com/embed/MEt8CralfnA?rel=0&amp;modestbranding=1&amp;enablejsapi=1&amp;hl=ja&amp;cc_lang_pref=ja" title="削除した写真はどこへ行く？写真を消したときに本当に起きていること" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen data-player></iframe>
+      <iframe src="https://www.youtube.com/embed/MEt8CralfnA?rel=0&amp;enablejsapi=1&amp;hl=ja&amp;cc_lang_pref=ja" title="動画：iPhoneとGoogleフォトで削除した写真はどこへ行く？ （オリジナル音声は英語）" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen data-player data-duration="222"></iframe>
+      <script>/* ?t=SECONDS on this page cues the video at that moment (never autoplays); invalid values are ignored */
+(function(){try{var m=/[?&]t=(\d{1,5})(?:&|#|$)/.exec(location.search),f=document.querySelector("[data-player]"),d=+f.getAttribute("data-duration");if(!m)return;var t=parseInt(m[1],10);if(!(t>0)||(d&&t>=d))return;f.src=f.src+"&start="+t;f.setAttribute("data-start",t);}catch(e){}})();</script>
     </div>
-    <div class="under-video">
-      <a class="btn btn-amber" href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>チャンネル登録</a>
+<p class="small audio-note">オリジナル音声は英語です。YouTube のプレーヤー設定で、日本語の字幕や吹き替え音声を選べる場合があります。</p>    <div class="under-video">
+      <a class="btn btn-amber" href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTubeでチャンネル登録</a>
       <a class="btn btn-line" href="https://www.youtube.com/watch?v=MEt8CralfnA" rel="noopener" target="_blank">YouTubeで見る</a>
-<span class="share" data-share data-url="https://thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/" data-title="削除した写真はどこへ行く？写真を消したときに本当に起きていること">
+<span class="share" data-share data-url="https://thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/" data-title="iPhoneとGoogleフォトで削除した写真はどこへ行く？">
   <button class="icon-btn" type="button" data-native-share aria-label="シェア" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg></button>
-  <a class="icon-btn" href="https://x.com/intent/post?url=https%3A//thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/&amp;text=%E5%89%8A%E9%99%A4%E3%81%97%E3%81%9F%E5%86%99%E7%9C%9F%E3%81%AF%E3%81%A9%E3%81%93%E3%81%B8%E8%A1%8C%E3%81%8F%EF%BC%9F%E5%86%99%E7%9C%9F%E3%82%92%E6%B6%88%E3%81%97%E3%81%9F%E3%81%A8%E3%81%8D%E3%81%AB%E6%9C%AC%E5%BD%93%E3%81%AB%E8%B5%B7%E3%81%8D%E3%81%A6%E3%81%84%E3%82%8B%E3%81%93%E3%81%A8&amp;via=TheQuietWorksHQ" rel="noopener" target="_blank" aria-label="Xでシェア"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
+  <a class="icon-btn" href="https://x.com/intent/post?url=https%3A//thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/&amp;text=iPhone%E3%81%A8Google%E3%83%95%E3%82%A9%E3%83%88%E3%81%A7%E5%89%8A%E9%99%A4%E3%81%97%E3%81%9F%E5%86%99%E7%9C%9F%E3%81%AF%E3%81%A9%E3%81%93%E3%81%B8%E8%A1%8C%E3%81%8F%EF%BC%9F&amp;via=TheQuietWorksHQ" rel="noopener" target="_blank" aria-label="Xでシェア"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
   <a class="icon-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/" rel="noopener" target="_blank" aria-label="Facebookでシェア"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
-  <a class="icon-btn" href="https://www.pinterest.com/pin/create/button/?url=https%3A//thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/&amp;media=https%3A//thequietworkshq.com/img/v/where-your-deleted-photos-actually-go-eeaa388e-1280.jpg&amp;description=%E5%89%8A%E9%99%A4%E3%81%97%E3%81%9F%E5%86%99%E7%9C%9F%E3%81%AF%E3%81%A9%E3%81%93%E3%81%B8%E8%A1%8C%E3%81%8F%EF%BC%9F%E5%86%99%E7%9C%9F%E3%82%92%E6%B6%88%E3%81%97%E3%81%9F%E3%81%A8%E3%81%8D%E3%81%AB%E6%9C%AC%E5%BD%93%E3%81%AB%E8%B5%B7%E3%81%8D%E3%81%A6%E3%81%84%E3%82%8B%E3%81%93%E3%81%A8" rel="noopener" target="_blank" aria-label="Pinterestに保存"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></svg></a>
+  <a class="icon-btn" href="https://www.pinterest.com/pin/create/button/?url=https%3A//thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/&amp;media=https%3A//thequietworkshq.com/img/v/where-your-deleted-photos-actually-go-eeaa388e-1280.jpg&amp;description=iPhone%E3%81%A8Google%E3%83%95%E3%82%A9%E3%83%88%E3%81%A7%E5%89%8A%E9%99%A4%E3%81%97%E3%81%9F%E5%86%99%E7%9C%9F%E3%81%AF%E3%81%A9%E3%81%93%E3%81%B8%E8%A1%8C%E3%81%8F%EF%BC%9F" rel="noopener" target="_blank" aria-label="Pinterestに保存"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></svg></a>
   <button class="icon-btn" type="button" data-copy aria-label="リンクをコピー"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg></button>
 </span>    </div>
     <details class="chapters" open>
       <summary>見たい場面へ移動</summary>
       <ol>
-<li><a href="https://www.youtube.com/watch?v=MEt8CralfnA&amp;t=0s" data-seek="0"><span class="t">0:00</span> 削除した写真が戻ってきた</a></li><li><a href="https://www.youtube.com/watch?v=MEt8CralfnA&amp;t=24s" data-seek="24"><span class="t">0:24</span> 写真の正体とは</a></li><li><a href="https://www.youtube.com/watch?v=MEt8CralfnA&amp;t=39s" data-seek="39"><span class="t">0:39</span> 最近削除した項目：30日間の待機</a></li><li><a href="https://www.youtube.com/watch?v=MEt8CralfnA&amp;t=66s" data-seek="66"><span class="t">1:06</span> 完全に削除？実はまだ</a></li><li><a href="https://www.youtube.com/watch?v=MEt8CralfnA&amp;t=89s" data-seek="89"><span class="t">1:29</span> フラッシュメモリの奇妙なルール</a></li><li><a href="https://www.youtube.com/watch?v=MEt8CralfnA&amp;t=107s" data-seek="107"><span class="t">1:47</span> TRIMとガベージコレクション</a></li><li><a href="https://www.youtube.com/watch?v=MEt8CralfnA&amp;t=135s" data-seek="135"><span class="t">2:15</span> 写真ごとの暗号鍵</a></li><li><a href="https://www.youtube.com/watch?v=MEt8CralfnA&amp;t=153s" data-seek="153"><span class="t">2:33</span> クラウド上のコピー</a></li><li><a href="https://www.youtube.com/watch?v=MEt8CralfnA&amp;t=181s" data-seek="181"><span class="t">3:01</span> 自分では消せないコピー</a></li><li><a href="https://www.youtube.com/watch?v=MEt8CralfnA&amp;t=193s" data-seek="193"><span class="t">3:13</span> 写真がたどる道のまとめ</a></li>      </ol>
+<li><a href="?t=0#watch" data-seek="0"><span class="t">0:00</span> 削除した写真が戻ってきた</a></li><li><a href="?t=24#watch" data-seek="24"><span class="t">0:24</span> 写真の正体とは</a></li><li><a href="?t=39#watch" data-seek="39"><span class="t">0:39</span> 最近削除した項目：30日間の待機</a></li><li><a href="?t=66#watch" data-seek="66"><span class="t">1:06</span> 完全に削除？実はまだ</a></li><li><a href="?t=89#watch" data-seek="89"><span class="t">1:29</span> フラッシュメモリの奇妙なルール</a></li><li><a href="?t=107#watch" data-seek="107"><span class="t">1:47</span> TRIMとガベージコレクション</a></li><li><a href="?t=135#watch" data-seek="135"><span class="t">2:15</span> 写真ごとの暗号鍵</a></li><li><a href="?t=153#watch" data-seek="153"><span class="t">2:33</span> クラウド上のコピー</a></li><li><a href="?t=181#watch" data-seek="181"><span class="t">3:01</span> 自分では消せないコピー</a></li><li><a href="?t=193#watch" data-seek="193"><span class="t">3:13</span> 写真がたどる道のまとめ</a></li>      </ol>
     </details>
   </div>
   <div class="wrap post-grid">
     <aside class="toc" aria-label="このページの内容">
       <p class="toc-h">このページの内容</p>
       <ol>
-<li><a href="#in-short">要点</a></li><li><a href="#_1">写真の正体とは</a></li><li><a href="#30">削除をタップ：30日間の待合室</a></li><li><a href="#_2">「完全に削除」でも、まだ消えていない</a></li><li><a href="#_3">スマホが違う理由：フラッシュメモリ</a></li><li><a href="#_4">もう一つの鍵：暗号化</a></li><li><a href="#_5">クラウドでは何が起きているか</a></li><li><a href="#_6">手の届かないコピー</a></li><li><a href="#_7">では、削除した写真はどこへ行くのか？</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#sources">出典</a></li>      </ol>
+<li><a href="#watch">動画を見る</a></li><li><a href="#in-short">要点</a></li><li><a href="#写真の正体">写真の正体</a></li><li><a href="#30">削除をタップ：30日間の待合室</a></li><li><a href="#delete-buttons">どの削除ボタンを押しましたか？</a></li><li><a href="#完全に削除でもまだ消去ではない">「完全に削除」でも、まだ消去ではない</a></li><li><a href="#スマホが違う理由フラッシュメモリ">スマホが違う理由：フラッシュメモリ</a></li><li><a href="#もう一つの鍵暗号化">もう一つの鍵：暗号化</a></li><li><a href="#クラウドで起きること">クラウドで起きること</a></li><li><a href="#手の届かないコピー">手の届かないコピー</a></li><li><a href="#では削除した写真はどこへ行くのか">では、削除した写真はどこへ行くのか？</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#sources">出典</a></li>      </ol>
     </aside>
-    <div class="post-body">
+    <div class="post-body" id="story">
       <section class="facts" id="in-short" aria-labelledby="in-short-h">
         <h2 id="in-short-h">要点</h2>
-        <ul><li>写真を削除すると、まずゴミ箱のアルバムに移ります。iPhoneでは「最近削除した項目」に30日間保管され、Googleフォトにもゴミ箱があります。</li><li>写真を完全に削除すると、スマホはその記録を消して領域を空きとして扱います。画像そのものが消されるのは後になってからです。</li><li>フラッシュメモリは古いデータの上にそのまま書き込めません。先にブロック全体を消去する必要があるため、スマホはTRIMとバックグラウンドのガベージコレクションで片付けをします。</li><li>iPhoneの写真はファイルごとの鍵で暗号化されています。ファイルの記録が消えると、残った断片は解読できません。</li><li>同期している写真をスマホで削除すると、クラウド上のコピーもゴミ箱に移り、ほかのデバイスからも削除されます。</li><li>Googleによると、同社のシステムから完全に削除されるまでには通常約2か月かかり、災害復旧用の暗号化バックアップには最長6か月データが残ることがあります。</li><li>ほかの人に送ったコピーは別のファイルです。自分の写真を削除しても、相手のコピーには影響しません。</li></ul>
+        <ul><li>iPhoneでは、削除した写真は「最近削除した項目」で30日間待機します。iCloud写真がオンなら、1台で削除するとiCloud写真を使うすべてのデバイスから削除されます。</li><li>Googleフォトでは、バックアップ済みの写真を削除するとゴミ箱に30日間残ります。アプリで削除すると、バックアップがオンのほかのデバイスからも削除されます。</li><li>Googleフォトの「デバイスから削除」と「空き容量を増やす」は、スマホ内のコピーだけを削除します。バックアップはGoogleフォトのライブラリに残ります。</li><li>Googleフォトのロックされたフォルダから削除したアイテムはゴミ箱を経由せず、完全に削除されます。完全に削除したアイテムは復元できません。</li><li>フラッシュメモリは古いデータの上にそのまま書き込めません。まずブロック全体を消去する必要があるため、削除したデータはあとでバックグラウンドの整理によって消されます。</li><li>Appleのデバイスでは、ファイルごとに専用の鍵で暗号化され、その鍵はラップされた形でファイルのメタデータに保存されます。</li><li>Googleによると、システムからデータを削除するには通常2か月ほどかかり、そのうち最大1か月は誤削除の復元のための期間です。暗号化されたバックアップには最長6か月データが残ることがあります。</li><li>メッセージやほかのアプリで送ったコピーは別のファイルです。自分の写真を削除しても、そちらには影響しません。</li></ul>
       </section>
-      <div class="prose"><p>2024年5月、一部のiPhoneユーザーがアップデートをインストールして写真アプリを開くと、削除したはずの写真が表示されていました。中には何年も前のものもありました。Appleは約1週間で修正し、珍しいデータベースの不具合だと説明しました。それでも、多くの人が同じ疑問を抱きました。写真を削除したとき、その写真は実際どこへ行くのでしょうか？</p>
-<p>1枚を追いかけてみましょう。たとえば、誰にも見られたくないピンぼけの自撮り写真です。削除をタップした瞬間から、スマホのメモリチップを通り、クラウドまでたどっていきます。</p>
-<h2 id="_1">写真の正体とは</h2>
-<p>スマホにとって、写真は1つのファイルです。メモリチップに保存された、何百万もの小さな1と0の集まりです。それとは別に、図書館の貸し出しカードのような記録があり、ファイルの名前と、その断片がどこにあるかが書かれています。</p>
+      <div class="prose"><p>2024年5月、ソフトウェアアップデートをインストールした一部のiPhoneユーザーが写真を開くと、削除したはずの写真が表示されていました。何年も前に消したものもありました。Appleは、データベースの破損によるまれな問題だとして、iOS 17.5.1で修正しました（<a href="https://support.apple.com/118723">Apple</a>）。けれども多くの人に同じ疑問が残りました。写真を削除すると、実際にはどこへ行くのでしょう？</p>
+<p>答えは、どの削除ボタンを押したか、そして写真が同期されているかどうかで変わります。1枚を追いかけてみましょう。たとえば、誰にも見られたくないピンぼけの自撮り。削除をタップした瞬間から、スマホのメモリチップを通って、クラウドまでたどります。</p>
+<h2 id="写真の正体">写真の正体</h2>
+<p>スマホにとって、写真はファイルです。メモリチップに保存された、何百万もの0と1の並びです。その隣には、図書館の目録カードのような別の記録があり、ファイルの名前と各部分の置き場所が書かれています。</p>
 <h2 id="30">削除をタップ：30日間の待合室</h2>
-<p>最初の驚きはここです。ゴミ箱のアイコンをタップしても、何も消去されません。写真は<strong>最近削除した項目</strong>というアルバムに移るだけです。iPhoneでは、そこで30日間待機します。Googleフォトにもゴミ箱があります。</p>
-<p>これは安全網です。人は間違った写真を削除してしまうことがよくあるからです。iPhoneではこのアルバムがFace IDやパスコードでロックされているので、スマホを眺めている友人が勝手に取り出すこともできません。</p>
-<h2 id="_2">「完全に削除」でも、まだ消えていない</h2>
-<p>30日が過ぎるか、自分でアルバムを空にすると、スマホは写真を完全に削除します。しかし、この時点でも画像そのものは消しません。破り捨てるのは貸し出しカードのほうです。記録が削除され、写真が使っていた領域が空きとして扱われます。</p>
-<p>画像そのものは、新しいデータがその領域を必要とするまで、手つかずのまま残ることがあります。古いパソコンやメモリカードで、復元ソフトが削除したファイルを取り戻せることが多いのはこのためです。</p>
-<h2 id="_3">スマホが違う理由：フラッシュメモリ</h2>
-<p>スマホは<strong>フラッシュ</strong>と呼ばれる種類のメモリを使っていて、フラッシュには奇妙なルールがあります。古いデータの上にそのまま書き込むことができないのです。まずブロック全体をきれいに消去しなければならず、1つのブロックには多くのファイルの断片がたくさん入っています。</p>
-<p>そこでスマホは、バックグラウンドで静かに片付けをしています。まず、もう必要ない断片がどれかをメモリチップに伝えます。この通知を<strong>TRIM</strong>コマンドといいます。その後、多くはスマホを使っていないときに、チップが<strong>ガベージコレクション</strong>を実行します。まだ使われている断片を新しいブロックにコピーし、古いブロックを一度に消去するのです。</p>
-<p>私たちの自撮り写真が最終的に消去されるのは、このときです。削除をタップした瞬間ではなく、しばらく経って、片付けがそのブロックに届いたときです。</p>
-<h2 id="_4">もう一つの鍵：暗号化</h2>
-<p>最新のスマホには、さらにもう一層の守りがあります。iPhoneの写真は暗号化されていて、各ファイルには作成時に専用の鍵が与えられます。その鍵はファイルの記録と一緒に保存されています。</p>
-<p>そのため、記録が消えると、残った断片は解読する手段のない、ただのごちゃ混ぜのデータになります。最新のスマホで、きちんと削除された写真を取り戻すのが非常に難しい大きな理由の一つです。</p>
-<h2 id="_5">クラウドでは何が起きているか</h2>
-<p>あなたの写真は、おそらくスマホの中だけにあったわけではありません。iCloud写真やGoogleフォトを使っていれば、撮影後まもなくコピーがデータセンターにアップロードされていることがよくあります。</p>
-<p>スマホで削除すると、クラウド上でも、ほかのデバイスでも削除され、クラウドのコピーはゴミ箱に移ります。その後、たとえばGoogleは、データをすぐに表示されないようにしたうえで、ストレージシステムから削除する処理を行うとしています。この処理には通常約2か月かかり、誤って削除された場合に備えた最長1か月の期間も含まれます。災害復旧のために保管される暗号化バックアップシステムには、データが最長6か月残ってから消えていくことがあります。</p>
-<h2 id="_6">手の届かないコピー</h2>
-<p>そして、あなたのものではないコピーもあります。友人に送った写真、グループチャットの写真、ノートパソコンの古いバックアップにある写真です。それぞれが独立したファイルで、それぞれの道をたどります。自分の写真を削除しても、相手のコピーには影響しません。</p>
-<h2 id="_7">では、削除した写真はどこへ行くのか？</h2>
-<p>まずは待合室へ。iPhoneなら「最近削除した項目」で30日間です。次に記録が破り捨てられ、片付けが届いたときにフラッシュメモリが断片を消去します。クラウドでは、数週間から数か月かけて消去されます。</p>
-<p>写真の削除は一瞬の出来事ではありません。ゆっくりと慎重に消えていくプロセスであり、最も生き残りやすいのは、ほかの誰かに送ったコピーなのです。</p></div>
+<p>最初の驚きです。ゴミ箱のアイコンをタップしても、何も消えません。iPhoneでは、写真は<strong>最近削除した項目</strong>というアルバムに移り、そこで30日間待ちます（<a href="https://support.apple.com/124460">Apple</a>）。Googleフォトでは、バックアップ済みの写真を削除するとゴミ箱に入り、こちらも30日間残ります（<a href="https://support.google.com/photos/answer/6128858?hl=en">Google</a>）。</p>
+<p>これは安全網です。人はしょっちゅう間違った写真を消してしまうからです。iPhoneではこのアルバムにFace ID、Touch ID、パスコードのロックまでかかっていて、友だちがあなたのスマホをスクロールしてものぞけないようになっています。</p>
+<h2 id="delete-buttons">どの削除ボタンを押しましたか？</h2>
+<p>写真を同期しているなら、「削除」の意味は大きく変わります。</p>
+<figure class="dtable" id="table-1"><table><caption>削除ボタンごとの違い</caption><thead><tr><th scope="col">操作</th><th scope="col">このスマホでは</th><th scope="col">クラウドでは</th><th scope="col">復元できる？</th></tr></thead><tbody><tr><th scope="row">iPhone：iCloud写真オンで写真アプリから削除</th><td>「最近削除した項目」へ移動</td><td>iCloud写真を使うすべてのデバイスから削除</td><td>はい、「最近削除した項目」から30日間</td></tr><tr><th scope="row">Googleフォト：バックアップ済みの写真を削除</th><td>このスマホと、バックアップがオンのほかのデバイスから削除</td><td>ゴミ箱へ移動</td><td>はい、ゴミ箱から30日間</td></tr><tr><th scope="row">Googleフォト：デバイスから削除</th><td>このスマホのコピーだけを削除</td><td>バックアップはライブラリに残る</td><td>不要：バックアップが残っている</td></tr><tr><th scope="row">Googleフォト：空き容量を増やす</th><td>バックアップ済みのコピーを端末から削除（30日未満のものは残る場合あり）</td><td>バックアップはライブラリに残る</td><td>不要：バックアップが残っている</td></tr><tr><th scope="row">Googleフォト：ロックされたフォルダから削除</th><td>完全に削除</td><td>完全に削除</td><td>いいえ</td></tr><tr><th scope="row">「最近削除した項目」やゴミ箱を空にする</th><td>完全に削除</td><td>ライブラリから消え、その後サービス側が時間をかけてシステムから消去</td><td>いいえ</td></tr></tbody></table><figcaption class="small">詳細はアプリのバージョン、スマホ、設定によって異なります。出典（英語）：Apple［<a href="https://support.apple.com/108782" rel="noopener" target="_blank">iCloud写真</a>、<a href="https://support.apple.com/124460" rel="noopener" target="_blank">削除した写真の復元</a>］、Google［<a href="https://support.google.com/photos/answer/6128858?hl=en" rel="noopener" target="_blank">写真の削除</a>、<a href="https://support.google.com/photos/answer/6128843?hl=en" rel="noopener" target="_blank">空き容量を増やす</a>］</figcaption></figure>
+<p>大きな違いはここです。同期しているライブラリからの削除はすべてのデバイスに及びますが、「デバイスから削除」や「空き容量を増やす」はスマホの中だけを空にし、バックアップはオンラインに残します。</p>
+<h2 id="完全に削除でもまだ消去ではない">「完全に削除」でも、まだ消去ではない</h2>
+<p>30日たつか、自分でアルバムを空にすると、写真は完全に削除され、AppleもGoogleも元に戻す方法を用意していません。それでも、スマホはこの時点ですぐに写真を消し去るわけではありません。目録カードを破り捨てるのです。記録が消され、写真が使っていた領域が空きとして扱われます。</p>
+<p>写真のデータそのものは、新しいデータがその領域を必要とするまで残っていることがあります。古いパソコンやメモリカードで、復元ソフトが削除したファイルを取り戻せることが多いのはそのためです。Googleも、削除した写真が取り外し可能なメモリカードに残る場合があると注意しています。</p>
+<h2 id="スマホが違う理由フラッシュメモリ">スマホが違う理由：フラッシュメモリ</h2>
+<p>スマホはデータを<strong>フラッシュ</strong>メモリに保存しますが、フラッシュには妙なルールがあります。古いデータの上にそのまま書き込むことができないのです。まずブロック全体を消去する必要があり、一つのブロックには多くのファイルの断片が入っています。</p>
+<p>そこでストレージは、バックグラウンドで静かに整理を行います。まずシステムが、もう要らない断片を<strong>TRIM</strong>という命令でメモリに伝えます。その後、メモリが<strong>ガベージコレクション</strong>を実行し、まだ使われている断片を新しいブロックにコピーしてから、古いブロックをまとめて消去します（<a href="https://www.thessdreview.com/daily-news/latest-buzz/garbage-collection-and-trim-in-ssds-explained-an-ssd-primer/">The SSD Review</a>）。</p>
+<p>私たちの自撮りが本当に消えるのはこのときです。削除をタップした瞬間ではなく、しばらくして整理がそのブロックに回ってきたときです。正確なタイミングはデバイスによって異なります。</p>
+<h2 id="もう一つの鍵暗号化">もう一つの鍵：暗号化</h2>
+<p>最近のスマホには、さらにもう一層の守りがあります。Appleのデバイスでは、新しいファイルごとに専用の暗号鍵が作られ、写真アプリもこの方法で保護されています（<a href="https://support.apple.com/guide/security/data-protection-overview-secf6276da8a/web">Apple</a>）。その鍵はラップされた形でファイルのメタデータに保存され、メタデータ自体も暗号化されています（<a href="https://support.apple.com/guide/security/data-protection-sece8608431d/web">Apple</a>）。</p>
+<p>この設計から私たちが読み取れるのは、ファイルとメタデータが消えれば、残った断片は開ける鍵のない、ばらばらのデータになるということです。正しく削除された写真を最近のiPhoneから取り戻すのがとても難しい大きな理由の一つです。ただし、どんな場合でも復元が不可能だとAppleは約束していませんし、私たちも約束はできません。</p>
+<h2 id="クラウドで起きること">クラウドで起きること</h2>
+<p>あなたの写真は、おそらくスマホの中だけにあったわけではありません。iCloud写真やGoogleフォトを使っているなら、撮影後まもなく、コピーがデータセンターにアップロードされていることが多いはずです。</p>
+<p>iCloud写真では、1台で写真を削除すると、iCloud写真を使っているすべてのデバイスから削除されます（<a href="https://support.apple.com/108782">Apple</a>）。Googleフォトでは、通常の削除で、バックアップがオンのほかのデバイスからも消えます（<a href="https://support.google.com/photos/answer/6128858?hl=en">Google</a>）。ゴミ箱を空にしたあとも、サービス側は自社のシステムから写真を消す必要があります。Googleのすべてのサービスに共通する一般的なポリシーによると、データはすぐに表示されなくなり、その後の削除処理には通常2か月ほどかかります。そのうち最大1か月は誤って削除された場合に備える期間で、災害復旧用の暗号化されたバックアップには最長6か月データが残ることがあります（<a href="https://policies.google.com/technologies/retention">Google</a>）。</p>
+<h2 id="手の届かないコピー">手の届かないコピー</h2>
+<p>そして、あなたのものではないコピーもあります。友だちに送った写真、グループチャットの写真、ノートパソコンの古いバックアップにある写真。それぞれが独立したファイルで、それぞれの道をたどります。あなたが自分の写真を削除しても、相手のものには影響しません。</p>
+<h2 id="では削除した写真はどこへ行くのか">では、削除した写真はどこへ行くのか？</h2>
+<p>まずは待合室へ。「最近削除した項目」かGoogleフォトのゴミ箱で30日間。それから目録カードが破り捨てられ、整理が回ってきたときにフラッシュメモリが断片を消去します。クラウドでは、数週間から数か月かけて消えていきます。</p>
+<p>写真の削除は一瞬の出来事ではありません。ゆっくりと丁寧に薄れていく過程です。そして、いちばん生き残りやすいのは、ほかの誰かに送ったコピーなのです。</p></div>
       <section class="faq" id="faq">
         <h2>よくある質問</h2>
-        <details open><summary>削除した写真はどこへ行くのですか？</summary><p>まずゴミ箱のアルバムに入ります。iPhoneなら「最近削除した項目」で30日間待機し、GoogleフォトならGoogleフォトのゴミ箱に入ります。その後、スマホは写真の記録を消して領域を空きとして扱い、実際のデータはフラッシュメモリがバックグラウンドの片付けの際に後から消去します。</p></details>
-        <details><summary>削除した写真は復元できますか？</summary><p>ゴミ箱にあるうちは可能です。iPhoneなら30日以内に「最近削除した項目」を開いて復元できます。Googleフォトにも復元できるゴミ箱があります。それを過ぎると、最新のスマホでは非常に難しくなります。メモリの片付けでデータが消去され、iPhoneの写真はファイルごとの鍵で暗号化されていて、その鍵もファイルと一緒に削除されるからです。</p></details>
-        <details><summary>2024年に一部のiPhoneで削除した写真が復活したのはなぜですか？</summary><p>2024年5月のiOS 17.5アップデート後、一部のユーザーの端末で、以前に削除した写真が再び表示されました。Appleは約1週間後のiOS 17.5.1で修正し、端末上のデータベース破損による珍しい不具合だと説明しました。</p></details>
-        <details><summary>スマホで写真を削除すると、クラウドからも削除されますか？</summary><p>iCloud写真やGoogleフォトのような同期サービスを使っていれば、削除されます。1台のデバイスで削除するとクラウド上のコピーがゴミ箱に移り、ほかのデバイスからも削除されます。その後、サービス提供会社が数週間から数か月かけてストレージシステムから消去します。</p></details>
+        <details open><summary>削除した写真はどこへ行くの？</summary><p>まずゴミ箱のアルバムに移ります。iPhoneでは「最近削除した項目」、Googleフォトではゴミ箱で、そこで30日間待機します。その後、完全に削除されます。スマホはファイルの記録を消してその領域を空きとして扱い、フラッシュメモリはあとでバックグラウンドの整理のときにデータを消去します。写真がiCloud写真やGoogleフォトにあった場合は、その後数週間から数か月かけて、サービス側がシステムから削除します。</p></details>
+        <details><summary>削除した写真は復元できる？</summary><p>ゴミ箱にあるあいだは復元できます。iPhoneでは「最近削除した項目」から、Googleフォトではゴミ箱から、30日以内なら戻せます。完全に削除された写真について、AppleもGoogleも元に戻せないとしています。Googleは、取り外し可能なメモリカードにコピーが残る場合があると注意しています。</p></details>
+        <details><summary>スマホから写真を削除すると、クラウドからも消える？</summary><p>ボタンによります。iCloud写真がオンなら、1台で写真を削除すると、iCloud写真を使っているすべてのデバイスから削除されます。Googleフォトの通常の削除はライブラリとバックアップがオンのほかのデバイスから写真を消しますが、「デバイスから削除」と「空き容量を増やす」はスマホ内のコピーだけを消し、バックアップは残します。</p></details>
+        <details><summary>2024年に一部のiPhoneで削除した写真が復活したのはなぜ？</summary><p>2024年5月のiOS 17.5へのアップデート後、一部のユーザーが以前に削除した写真が戻ってきたのを目にしました。AppleのiOS 17.5.1アップデートは、データベースが破損した写真が、削除済みでも写真ライブラリに再表示されることがあるというまれな問題を修正したと説明しています。</p></details>
       </section>
       <section class="shorts-sec">
         <h2>この動画のショート解説</h2>
@@ -479,59 +530,55 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"ja",method:"au
       </section>
       <section class="sources" id="sources">
         <h2>出典</h2>
-<ul><li><a href="https://support.apple.com/124460" rel="noopener nofollow" target="_blank">Apple Support: How to recover deleted photos</a></li><li><a href="https://support.apple.com/guide/security/welcome/web" rel="noopener nofollow" target="_blank">Apple Platform Security guide (Data Protection)</a></li><li><a href="https://policies.google.com/technologies/retention" rel="noopener nofollow" target="_blank">Google: How Google retains data that we collect</a></li><li><a href="https://www.macrumors.com/2024/05/24/apple-explains-resurfaced-deleted-photos-bug/" rel="noopener nofollow" target="_blank">MacRumors: Apple explains the iOS 17.5 bug that resurfaced deleted photos</a></li></ul><p class="note">実際の動作は、スマホの機種、OSのバージョン、アプリによって異なります。出典は英語です。</p>      </section>
+<ol><li><a href="https://support.apple.com/108782" rel="noopener" target="_blank" data-source="support.apple.com">Apple Support: Set up and use iCloud Photos</a><span class="src-detail"> · deleting on one device deletes everywhere; Recently Deleted for 30 days</span></li><li><a href="https://support.apple.com/124460" rel="noopener" target="_blank" data-source="support.apple.com">Apple Support: How to recover deleted photos</a><span class="src-detail"> · Recently Deleted keeps items 30 days; unlocking the album</span></li><li><a href="https://support.google.com/photos/answer/6128858?hl=en" rel="noopener" target="_blank" data-source="support.google.com">Google Photos Help: Delete photos and videos</a><span class="src-detail"> · 30-day trash, where deletions apply, Delete from device, Locked Folder, memory cards</span></li><li><a href="https://support.google.com/photos/answer/6128843?hl=en" rel="noopener" target="_blank" data-source="support.google.com">Google Photos Help: Free up space on your device</a><span class="src-detail"> · removes device copies of backed-up items; the backups stay</span></li><li><a href="https://support.apple.com/guide/security/data-protection-overview-secf6276da8a/web" rel="noopener" target="_blank" data-source="support.apple.com">Apple Platform Security: Data Protection overview</a><span class="src-detail"> · a new per-file key for every file; Photos uses Data Protection</span></li><li><a href="https://support.apple.com/guide/security/data-protection-sece8608431d/web" rel="noopener" target="_blank" data-source="support.apple.com">Apple Platform Security: Data Protection in Apple devices</a><span class="src-detail"> · the wrapped per-file key is stored in the file&#39;s encrypted metadata</span></li><li><a href="https://www.thessdreview.com/daily-news/latest-buzz/garbage-collection-and-trim-in-ssds-explained-an-ssd-primer/" rel="noopener" target="_blank" data-source="www.thessdreview.com">The SSD Review: Garbage collection and TRIM in SSDs explained (LSI, 2012)</a><span class="src-detail"> · why flash erases whole blocks; TRIM and garbage collection (written by a flash-controller maker)</span></li><li><a href="https://policies.google.com/technologies/retention" rel="noopener" target="_blank" data-source="policies.google.com">Google: How Google retains data we collect</a><span class="src-detail"> · Google&#39;s general deletion timeline, not specific to Photos</span></li><li><a href="https://support.apple.com/118723" rel="noopener" target="_blank" data-source="support.apple.com">Apple Support: About iOS 17 updates</a><span class="src-detail"> · iOS 17.5.1 fix for deleted photos reappearing</span></li><li><a href="https://www.macrumors.com/2024/05/24/apple-explains-resurfaced-deleted-photos-bug/" rel="noopener" target="_blank" data-source="www.macrumors.com">MacRumors: Apple explains the iOS 17.5 bug that resurfaced deleted photos</a><span class="src-detail"> · news report on the May 2024 bug</span></li></ol><p class="note">実際の動作は、スマホの機種、OSのバージョン、アプリによって異なります。出典は英語です。</p>        <div class="corrections" id="corrections">
+          <h3>訂正と更新</h3>
+          <ul><li><time datetime="2026-12-15">2026年12月15日</time>: タイトルと冒頭を改め、同期しているライブラリからの削除と、スマホ内のコピーだけの削除を分けて説明しました。バックアップ済みの写真に関するGoogleフォトのゴミ箱の30日間、削除ボタンの比較、GoogleとAppleのヘルプページ、暗号化の説明の根拠となるAppleのセキュリティ文書の該当箇所を加えました。暗号化については、Appleはファイルごとの鍵を説明しているものの、削除した写真が決して復元できないとは約束していないことが分かるよう、より慎重に書き直しました。</li></ul>
+        </div>
+        <p class="report small">誤りを見つけたら<a href="mailto:contact@thequietworkshq.com?subject=Correction%3A%20iPhone%E3%81%A8Google%E3%83%95%E3%82%A9%E3%83%88%E3%81%A7%E5%89%8A%E9%99%A4%E3%81%97%E3%81%9F%E5%86%99%E7%9C%9F%E3%81%AF%E3%81%A9%E3%81%93%E3%81%B8%E8%A1%8C%E3%81%8F%EF%BC%9F">お知らせください</a>。確認します。記事の調査と訂正の方針：<a href="../../../ja/about/#standards">編集方針</a>。</p>
+      </section>
+      <p class="small transcript-note">動画の文字起こし全文は<a href="../../../blog/where-your-deleted-photos-actually-go/#transcript" hreflang="en" lang="en">英語で</a>読めます。</p>
       <div class="end-cta">
         <img src="../../../img/logo.svg" alt="" width="48" height="48" loading="lazy">
         <div><strong>気に入りましたか？</strong> 新しい解説を毎日公開しています。次の動画を見逃さないよう、チャンネル登録をお願いします。</div>
-        <a class="btn btn-amber" href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank">チャンネル登録</a>
+        <a class="btn btn-amber" href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank">YouTubeでチャンネル登録</a>
       </div>
-      <div class="share-end"><span>この記事をシェア：</span> <span class="share" data-share data-url="https://thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/" data-title="削除した写真はどこへ行く？写真を消したときに本当に起きていること">
+      <div class="share-end"><span>この記事をシェア：</span> <span class="share" data-share data-url="https://thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/" data-title="iPhoneとGoogleフォトで削除した写真はどこへ行く？">
   <button class="icon-btn" type="button" data-native-share aria-label="シェア" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg></button>
-  <a class="icon-btn" href="https://x.com/intent/post?url=https%3A//thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/&amp;text=%E5%89%8A%E9%99%A4%E3%81%97%E3%81%9F%E5%86%99%E7%9C%9F%E3%81%AF%E3%81%A9%E3%81%93%E3%81%B8%E8%A1%8C%E3%81%8F%EF%BC%9F%E5%86%99%E7%9C%9F%E3%82%92%E6%B6%88%E3%81%97%E3%81%9F%E3%81%A8%E3%81%8D%E3%81%AB%E6%9C%AC%E5%BD%93%E3%81%AB%E8%B5%B7%E3%81%8D%E3%81%A6%E3%81%84%E3%82%8B%E3%81%93%E3%81%A8&amp;via=TheQuietWorksHQ" rel="noopener" target="_blank" aria-label="Xでシェア"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
+  <a class="icon-btn" href="https://x.com/intent/post?url=https%3A//thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/&amp;text=iPhone%E3%81%A8Google%E3%83%95%E3%82%A9%E3%83%88%E3%81%A7%E5%89%8A%E9%99%A4%E3%81%97%E3%81%9F%E5%86%99%E7%9C%9F%E3%81%AF%E3%81%A9%E3%81%93%E3%81%B8%E8%A1%8C%E3%81%8F%EF%BC%9F&amp;via=TheQuietWorksHQ" rel="noopener" target="_blank" aria-label="Xでシェア"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
   <a class="icon-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/" rel="noopener" target="_blank" aria-label="Facebookでシェア"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
-  <a class="icon-btn" href="https://www.pinterest.com/pin/create/button/?url=https%3A//thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/&amp;media=https%3A//thequietworkshq.com/img/v/where-your-deleted-photos-actually-go-eeaa388e-1280.jpg&amp;description=%E5%89%8A%E9%99%A4%E3%81%97%E3%81%9F%E5%86%99%E7%9C%9F%E3%81%AF%E3%81%A9%E3%81%93%E3%81%B8%E8%A1%8C%E3%81%8F%EF%BC%9F%E5%86%99%E7%9C%9F%E3%82%92%E6%B6%88%E3%81%97%E3%81%9F%E3%81%A8%E3%81%8D%E3%81%AB%E6%9C%AC%E5%BD%93%E3%81%AB%E8%B5%B7%E3%81%8D%E3%81%A6%E3%81%84%E3%82%8B%E3%81%93%E3%81%A8" rel="noopener" target="_blank" aria-label="Pinterestに保存"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></svg></a>
+  <a class="icon-btn" href="https://www.pinterest.com/pin/create/button/?url=https%3A//thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/&amp;media=https%3A//thequietworkshq.com/img/v/where-your-deleted-photos-actually-go-eeaa388e-1280.jpg&amp;description=iPhone%E3%81%A8Google%E3%83%95%E3%82%A9%E3%83%88%E3%81%A7%E5%89%8A%E9%99%A4%E3%81%97%E3%81%9F%E5%86%99%E7%9C%9F%E3%81%AF%E3%81%A9%E3%81%93%E3%81%B8%E8%A1%8C%E3%81%8F%EF%BC%9F" rel="noopener" target="_blank" aria-label="Pinterestに保存"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></svg></a>
   <button class="icon-btn" type="button" data-copy aria-label="リンクをコピー"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg></button>
 </span></div>
     </div>
   </div>
 </article>
-<section class="section alt">
+<section class="section alt" data-related>
   <div class="wrap">
-    <div class="section-head"><h2>さらに探す</h2><a class="more" href="../../../ja/topics/technology/">テクノロジーをもっと見る →</a></div>
-    <div class="grid"><article class="card" data-cat="money-and-business" data-sub="">
-  <a class="card-link" href="../../../ja/blog/how-do-casinos-track-chips-rfid-casino-chips-explained/">
-    <div class="thumb">
-      <img src="../../../img/v/how-do-casinos-track-chips-rfid-casino-chips-explained-dabe6fc9-640.webp" srcset="../../../img/v/how-do-casinos-track-chips-rfid-casino-chips-explained-dabe6fc9-640.webp 640w, ../../../img/v/how-do-casinos-track-chips-rfid-casino-chips-explained-dabe6fc9-960.webp 960w, ../../../img/v/how-do-casinos-track-chips-rfid-casino-chips-explained-dabe6fc9-1280.webp 1280w" sizes="(min-width: 981px) 380px, (min-width: 621px) calc(50vw - 35px), calc(100vw - 44px)" width="640" height="360" alt="" loading="lazy" decoding="async">
-<span class="dur"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M7 4l14 8-14 8z"/></svg>6:03</span>    </div>
-    <div class="card-body">
-      <p class="eyebrow">お金とビジネス</p>
-      <h3>カジノはチップを1枚残らずどう管理している？ 補充伝票・監視カメラ・RFID</h3>
-      <p class="meta"><time datetime="2026-12-13T12:00:00-05:00">2026年12月13日</time> · 5分で読めます · 動画</p>
-    </div>
-  </a>
-</article>
-<article class="card" data-cat="travel-and-transport" data-sub="">
-  <a class="card-link" href="../../../ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/">
+    <div class="next-story" data-placement="next">
+      <p class="eyebrow">次に読む</p>
+      <h2><a href="../../../ja/blog/how-do-casinos-track-chips-rfid-casino-chips-explained/" data-dest="how-do-casinos-track-chips-rfid-casino-chips-explained">カジノはチップをどう管理し、RFIDはいつ使うのか</a></h2>
+<p>スマホは削除した写真を消し去りたい。カジノは逆の問題を抱えています。一晩中、チップがどこにあるかを知っていなければならないのです。</p>    </div>
+    <div class="section-head"><h2>最新の記事</h2><a class="more" href="../../../ja/blog/">すべて見る →</a></div>
+    <div class="grid" data-placement="latest"><article class="card" data-cat="travel-and-transport" data-sub="">
+  <a class="card-link" href="../../../ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/" data-dest="where-does-airplane-toilet-waste-go-how-plane-toilets-work">
     <div class="thumb">
       <img src="../../../img/v/where-does-airplane-toilet-waste-go-how-plane-toilets-work-e5627a7f-640.webp" srcset="../../../img/v/where-does-airplane-toilet-waste-go-how-plane-toilets-work-e5627a7f-640.webp 640w, ../../../img/v/where-does-airplane-toilet-waste-go-how-plane-toilets-work-e5627a7f-960.webp 960w, ../../../img/v/where-does-airplane-toilet-waste-go-how-plane-toilets-work-e5627a7f-1280.webp 1280w" sizes="(min-width: 981px) 380px, (min-width: 621px) calc(50vw - 35px), calc(100vw - 44px)" width="640" height="360" alt="" loading="lazy" decoding="async">
 <span class="dur"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M7 4l14 8-14 8z"/></svg>5:54</span>    </div>
     <div class="card-body">
       <p class="eyebrow">旅行と交通</p>
-      <h3>飛行機のトイレの汚物はどこへ行く？ 機内トイレの本当の仕組み</h3>
-      <p class="meta"><time datetime="2026-12-12T12:00:00-05:00">2026年12月12日</time> · 5分で読めます · 動画</p>
-    </div>
+      <h3>飛行機のトイレの汚物はどこへ行く？</h3>
+<p class="meta"><time datetime="2026-12-12T12:00:00-05:00">2026年12月12日</time> · 6分で読めます · 動画</p>    </div>
   </a>
 </article>
 <article class="card" data-cat="travel-and-transport" data-sub="">
-  <a class="card-link" href="../../../ja/blog/why-your-bag-missed-the-flight-airport-baggage-handling-explained/">
+  <a class="card-link" href="../../../ja/blog/why-your-bag-missed-the-flight-airport-baggage-handling-explained/" data-dest="why-your-bag-missed-the-flight-airport-baggage-handling-explained">
     <div class="thumb">
       <img src="../../../img/v/why-your-bag-missed-the-flight-airport-baggage-handling-explained-bbe27b96-640.webp" srcset="../../../img/v/why-your-bag-missed-the-flight-airport-baggage-handling-explained-bbe27b96-640.webp 640w, ../../../img/v/why-your-bag-missed-the-flight-airport-baggage-handling-explained-bbe27b96-960.webp 960w, ../../../img/v/why-your-bag-missed-the-flight-airport-baggage-handling-explained-bbe27b96-1280.webp 1280w" sizes="(min-width: 981px) 380px, (min-width: 621px) calc(50vw - 35px), calc(100vw - 44px)" width="640" height="360" alt="" loading="lazy" decoding="async">
 <span class="dur"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M7 4l14 8-14 8z"/></svg>5:21</span>    </div>
     <div class="card-body">
       <p class="eyebrow">旅行と交通</p>
-      <h3>乗り継ぎは間に合ったのに荷物だけ届かないのはなぜ？ 空港の手荷物処理の仕組み</h3>
-      <p class="meta"><time datetime="2026-12-12T07:15:00+00:00">2026年12月12日</time> · 5分で読めます · 動画</p>
-    </div>
+      <h3>乗り継ぎに間に合ったのに、荷物だけが乗り遅れるのはなぜ？</h3>
+<p class="meta"><time datetime="2026-12-12T07:15:00+00:00">2026年12月12日</time> · 6分で読めます · 動画</p>    </div>
   </a>
 </article>
 </div>
@@ -542,16 +589,23 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"ja",method:"au
     <p class="eyebrow">あなたの番です</p>
     <h2 id="ask-h">次に何を解説してほしいですか？</h2>
     <p>何かの仕組みや、物がどこへ行くのか気になったことはありませんか？ 質問を送ってください。優れた質問は動画になります。</p>
-  </div>  <form id="ask-form" class="ask-form" data-ask-form data-email="ask@thequietworkshq.com" data-key="d26c9acd-84ab-412b-a378-2056c314a301">
-    <label for="ask-q" class="sr">あなたの質問</label>
-    <textarea id="ask-q" name="q" rows="3" maxlength="500" placeholder="例：プールの水を抜くと、その水はどこへ行くの？" required></textarea>
+  </div>  <form id="ask-form" class="ask-form" action="https://api.web3forms.com/submit" method="post" accept-charset="UTF-8" data-ask-form data-email="ask@thequietworkshq.com">
+    <input type="hidden" name="access_key" value="d26c9acd-84ab-412b-a378-2056c314a301">
+    <input type="hidden" name="subject" value="Website question">
+    <input type="hidden" name="from_name" value="The Quiet Works website">
+    <input type="hidden" name="language" value="ja">
+    <label for="ask-q" class="field-label">あなたの質問 <span class="req">（必須）</span></label>
+    <textarea id="ask-q" name="question" rows="3" maxlength="500" placeholder="例：プールの水を抜くと、その水はどこへ行くの？" required aria-describedby="ask-q-err"></textarea>
+    <p class="field-err" id="ask-q-err" hidden>先に質問を入力してください。</p>
+    <label for="ask-n" class="field-label">名前（下の名前） <span class="opt">（任意）</span></label>
     <div class="ask-row">
-      <input type="text" name="n" maxlength="60" placeholder="名前（任意、動画内で紹介する場合）" aria-label="名前（任意）">
+      <input id="ask-n" type="text" name="name" maxlength="60" autocomplete="given-name" placeholder="名前（任意、動画内で紹介する場合）" aria-describedby="ask-n-hint">
       <button class="btn btn-amber" type="submit">質問を送信</button>
     </div>
-    <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-    <p class="ask-status" role="status" aria-live="polite" hidden></p>
-    <p class="small">質問は私たちの受信箱に直接届きます。コメントのほうがいいですか？ <a href="https://www.youtube.com/@thequietworkshq" rel="noopener" target="_blank">YouTube</a>のどの動画の下でも質問できます。</p>
+    <p class="small" id="ask-n-hint">あなたの質問が動画になった場合、説明欄で下の名前をあげてお礼を伝えることがあります。匿名を希望する場合は名前を空欄のままにしてください。</p>
+    <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <p class="ask-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
+    <p class="small">質問は Web3Forms を通じて私たちの受信箱に直接届きます。<a href="../../../privacy/#questions">質問の取り扱いについて</a>。コメントで質問したい場合は、<a href="https://www.youtube.com/@thequietworkshq" rel="noopener" target="_blank">YouTube</a> の動画のコメント欄からどうぞ。</p>
   </form>
 </section>
 </div></section>
@@ -575,7 +629,8 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"ja",method:"au
       <ul>
         <li><a href="../../../ja/blog/">最新記事</a></li>
         <li><a href="../../../ja/videos/">すべての動画</a></li>
-<li><a href="../../../ja/topics/science/">科学</a></li><li><a href="../../../ja/topics/technology/">テクノロジー</a></li><li><a href="../../../ja/topics/human-body-and-health/">人体と健康</a></li><li><a href="../../../ja/topics/money-and-business/">お金とビジネス</a></li><li><a href="../../../ja/topics/everyday-life/">暮らし</a></li><li><a href="../../../ja/topics/travel-and-transport/">旅行と交通</a></li><li><a href="../../../ja/topics/food-and-drink/">食べ物と飲み物</a></li><li><a href="../../../ja/topics/engineering/">エンジニアリング</a></li><li><a href="../../../ja/topics/society-and-government/">社会と政治</a></li><li><a href="../../../ja/topics/culture-and-entertainment/">文化とエンタメ</a></li><li><a href="../../../ja/topics/history/">歴史</a></li><li><a href="../../../ja/topics/true-stories/">実話</a></li>      </ul>
+<li><a href="../../../ja/topics/travel-and-transport/">旅行と交通</a></li><li><a href="../../../ja/topics/technology/">テクノロジー</a></li><li><a href="../../../ja/topics/money-and-business/">お金とビジネス</a></li>        <li><a href="../../../ja/topics/">すべてのトピック</a></li>
+      </ul>
     </div>
     <div class="foot-col">
       <h2>チャンネル</h2>
@@ -584,17 +639,19 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"ja",method:"au
         <li><a href="../../../ja/ask/">質問する</a></li>
         <li><a href="mailto:contact@thequietworkshq.com">お問い合わせ</a></li>
         <li><a href="https://thequietworkshq.com/feed.xml">RSSフィード</a></li>
-        <li><a href="../../../privacy/">プライバシー</a></li>
+        <li><a href="../../../privacy/" hreflang="en">プライバシー （英語）</a></li>
       </ul>
     </div>
     <div class="foot-col news">
-      <h2>週刊メール</h2>
+      <h2 id="news-h">週刊メールを受け取る</h2>
       <p>最新の動画と、その裏にある驚きの事実を週に1通の短いメールでお届けします。無料、スパムなし、いつでも解除できます。 （英語）</p>
-      <form class="news-form" data-news-form action="https://app.kit.com/forms/10325728/subscriptions" method="post">
-        <input type="email" name="email_address" placeholder="you@example.com" aria-label="メールアドレス" required autocomplete="email">
-        <button class="btn btn-amber" type="submit">チャンネル登録</button>
+      <form class="news-form" data-news-form action="https://app.kit.com/forms/10325728/subscriptions" method="post" aria-labelledby="news-h">
+        <label class="sr" for="news-email">メールアドレス</label>
+        <input id="news-email" type="email" name="email_address" placeholder="you@example.com" required autocomplete="email">
+        <button class="btn btn-amber" type="submit">登録する</button>
       </form>
       <p class="news-status small" role="status" aria-live="polite" hidden></p>
+      <p class="small">最初に Kit から確認メールが届きます。<a href="../../../privacy/#email">メールアドレスの利用方法</a>。</p>
       <p class="small">動画派ですか？ <a href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank">YouTubeでチャンネル登録</a>すると、毎日新しい動画が見られます。</p>
     </div>
   </div>
@@ -604,7 +661,7 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"ja",method:"au
 </footer>
 <script>window.QW_T={"Newest": "新着", "No matches for “{q}”.": "「{q}」に一致する結果はありません。", "Ask us to explain it": "解説をリクエスト", "{n} result for “{q}”": "「{q}」の検索結果 {n}件", "{n} results for “{q}”": "「{q}」の検索結果 {n}件", "Everything, newest first": "すべて（新しい順）", "{m} min read": "{m}分で読めます", "{d} video": "{d}の動画", "Nothing yet.": "まだありません。", "and it could be our next video.": "次の動画になるかもしれません。", "{n} story": "{n}件の記事", "{n} stories": "{n}件の記事", "Sending...": "送信中...", "Thanks! Your question is in. The best ones become videos.": "ありがとうございます！ 質問を受け付けました。優れた質問は動画になります。", "Sorry, that didn't go through. You can email it to {to} instead.": "送信できませんでした。代わりに {to} までメールでお送りください。", "Open email": "メールを開く", "Send my question": "質問を送信", "Almost done! Check your inbox and click the confirm link.": "あと少しです！ 受信箱を確認して、確認リンクをクリックしてください。", "That didn't work. Please try again.": "うまくいきませんでした。もう一度お試しください。", "Subscribe": "チャンネル登録", "Link copied": "リンクをコピーしました", "Copy this link:": "このリンクをコピー："};</script>
 <script src="../../../js/site.js" defer data-root="../../../" data-lang-pre="ja/" data-preview=""></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/#article", "mainEntityOfPage": "https://thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/", "headline": "削除した写真はどこへ行く？写真を消したときに本当に起きていること", "description": "写真を削除しても、すぐには消えません。30日間のゴミ箱、スマホのフラッシュメモリ、暗号化、クラウドまで1枚の写真を追い、本当に消えるタイミングを解説します。", "image": ["https://thequietworkshq.com/img/v/where-your-deleted-photos-actually-go-eeaa388e-1280.jpg"], "datePublished": "2026-12-14T13:00:00-05:00", "dateModified": "2026-12-14T13:00:00-05:00", "author": {"@type": "Organization", "name": "The Quiet Works", "url": "https://thequietworkshq.com/", "logo": {"@type": "ImageObject", "url": "https://thequietworkshq.com/img/logo-512.png", "width": 512, "height": 512}}, "publisher": {"@type": "Organization", "name": "The Quiet Works", "url": "https://thequietworkshq.com/", "logo": {"@type": "ImageObject", "url": "https://thequietworkshq.com/img/logo-512.png", "width": 512, "height": 512}}, "articleSection": "テクノロジー", "keywords": "削除した写真 どこへ, 写真 削除 どうなる, 最近削除した項目, 削除した写真 復元, 削除した写真 復元できる, フラッシュメモリ データ削除, trim ガベージコレクション, icloud写真 削除, googleフォト ゴミ箱", "wordCount": 1017, "inLanguage": "ja", "video": {"@type": "VideoObject", "name": "削除した写真はどこへ行く？写真を消したときに本当に起きていること", "description": "写真を削除しても、すぐには消えません。30日間のゴミ箱、スマホのフラッシュメモリ、暗号化、クラウドまで1枚の写真を追い、本当に消えるタイミングを解説します。", "thumbnailUrl": ["https://thequietworkshq.com/img/v/where-your-deleted-photos-actually-go-eeaa388e-1280.jpg", "https://i.ytimg.com/vi/MEt8CralfnA/maxresdefault.jpg"], "uploadDate": "2026-12-14T13:00:00-05:00", "embedUrl": "https://www.youtube.com/embed/MEt8CralfnA", "creator": {"@type": "Organization", "name": "The Quiet Works", "url": "https://www.youtube.com/@thequietworkshq"}, "publisher": {"@type": "Organization", "name": "The Quiet Works", "url": "https://thequietworkshq.com/", "logo": {"@type": "ImageObject", "url": "https://thequietworkshq.com/img/logo-512.png", "width": 512, "height": 512}}, "inLanguage": "en", "isFamilyFriendly": true, "duration": "PT3M42S", "hasPart": [{"@type": "Clip", "name": "削除した写真が戻ってきた", "startOffset": 0, "url": "https://www.youtube.com/watch?v=MEt8CralfnA&t=0s", "endOffset": 24}, {"@type": "Clip", "name": "写真の正体とは", "startOffset": 24, "url": "https://www.youtube.com/watch?v=MEt8CralfnA&t=24s", "endOffset": 39}, {"@type": "Clip", "name": "最近削除した項目：30日間の待機", "startOffset": 39, "url": "https://www.youtube.com/watch?v=MEt8CralfnA&t=39s", "endOffset": 66}, {"@type": "Clip", "name": "完全に削除？実はまだ", "startOffset": 66, "url": "https://www.youtube.com/watch?v=MEt8CralfnA&t=66s", "endOffset": 89}, {"@type": "Clip", "name": "フラッシュメモリの奇妙なルール", "startOffset": 89, "url": "https://www.youtube.com/watch?v=MEt8CralfnA&t=89s", "endOffset": 107}, {"@type": "Clip", "name": "TRIMとガベージコレクション", "startOffset": 107, "url": "https://www.youtube.com/watch?v=MEt8CralfnA&t=107s", "endOffset": 135}, {"@type": "Clip", "name": "写真ごとの暗号鍵", "startOffset": 135, "url": "https://www.youtube.com/watch?v=MEt8CralfnA&t=135s", "endOffset": 153}, {"@type": "Clip", "name": "クラウド上のコピー", "startOffset": 153, "url": "https://www.youtube.com/watch?v=MEt8CralfnA&t=153s", "endOffset": 181}, {"@type": "Clip", "name": "自分では消せないコピー", "startOffset": 181, "url": "https://www.youtube.com/watch?v=MEt8CralfnA&t=181s", "endOffset": 193}, {"@type": "Clip", "name": "写真がたどる道のまとめ", "startOffset": 193, "url": "https://www.youtube.com/watch?v=MEt8CralfnA&t=193s", "endOffset": 222}]}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "削除した写真はどこへ行くのですか？", "acceptedAnswer": {"@type": "Answer", "text": "まずゴミ箱のアルバムに入ります。iPhoneなら「最近削除した項目」で30日間待機し、GoogleフォトならGoogleフォトのゴミ箱に入ります。その後、スマホは写真の記録を消して領域を空きとして扱い、実際のデータはフラッシュメモリがバックグラウンドの片付けの際に後から消去します。"}}, {"@type": "Question", "name": "削除した写真は復元できますか？", "acceptedAnswer": {"@type": "Answer", "text": "ゴミ箱にあるうちは可能です。iPhoneなら30日以内に「最近削除した項目」を開いて復元できます。Googleフォトにも復元できるゴミ箱があります。それを過ぎると、最新のスマホでは非常に難しくなります。メモリの片付けでデータが消去され、iPhoneの写真はファイルごとの鍵で暗号化されていて、その鍵もファイルと一緒に削除されるからです。"}}, {"@type": "Question", "name": "2024年に一部のiPhoneで削除した写真が復活したのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "2024年5月のiOS 17.5アップデート後、一部のユーザーの端末で、以前に削除した写真が再び表示されました。Appleは約1週間後のiOS 17.5.1で修正し、端末上のデータベース破損による珍しい不具合だと説明しました。"}}, {"@type": "Question", "name": "スマホで写真を削除すると、クラウドからも削除されますか？", "acceptedAnswer": {"@type": "Answer", "text": "iCloud写真やGoogleフォトのような同期サービスを使っていれば、削除されます。1台のデバイスで削除するとクラウド上のコピーがゴミ箱に移り、ほかのデバイスからも削除されます。その後、サービス提供会社が数週間から数か月かけてストレージシステムから消去します。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/#article", "mainEntityOfPage": "https://thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/", "headline": "iPhoneとGoogleフォトで削除した写真はどこへ行く？", "description": "iCloud写真やGoogleフォトで写真を削除すると何が起きるのか、いつまで復元できるのか、バックアップが残るのはどんなときかを解説します。", "image": ["https://thequietworkshq.com/img/v/where-your-deleted-photos-actually-go-eeaa388e-1280.jpg"], "datePublished": "2026-12-14T13:00:00-05:00", "dateModified": "2026-12-15T12:00:00+00:00", "author": {"@type": "Organization", "@id": "https://thequietworkshq.com/#org", "name": "The Quiet Works", "url": "https://thequietworkshq.com/", "logo": {"@type": "ImageObject", "url": "https://thequietworkshq.com/img/logo-512.png", "width": 512, "height": 512}}, "publisher": {"@type": "Organization", "@id": "https://thequietworkshq.com/#org", "name": "The Quiet Works", "url": "https://thequietworkshq.com/", "logo": {"@type": "ImageObject", "url": "https://thequietworkshq.com/img/logo-512.png", "width": 512, "height": 512}}, "articleSection": "テクノロジー", "keywords": "削除した写真 どこへ, 写真 削除 どうなる, 最近削除した項目, 削除した写真 復元, 削除した写真 復元できる, フラッシュメモリ データ削除, trim ガベージコレクション, icloud写真 削除, googleフォト ゴミ箱", "wordCount": 1521, "inLanguage": "ja", "video": {"@type": "VideoObject", "name": "iPhoneとGoogleフォトで削除した写真はどこへ行く？", "description": "iCloud写真やGoogleフォトで写真を削除すると何が起きるのか、いつまで復元できるのか、バックアップが残るのはどんなときかを解説します。", "thumbnailUrl": ["https://thequietworkshq.com/img/v/where-your-deleted-photos-actually-go-eeaa388e-1280.jpg", "https://i.ytimg.com/vi/MEt8CralfnA/maxresdefault.jpg"], "uploadDate": "2026-12-14T13:00:00-05:00", "embedUrl": "https://www.youtube.com/embed/MEt8CralfnA", "url": "https://thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/", "creator": {"@type": "Organization", "name": "The Quiet Works", "url": "https://www.youtube.com/@thequietworkshq"}, "publisher": {"@type": "Organization", "@id": "https://thequietworkshq.com/#org", "name": "The Quiet Works", "url": "https://thequietworkshq.com/", "logo": {"@type": "ImageObject", "url": "https://thequietworkshq.com/img/logo-512.png", "width": 512, "height": 512}}, "inLanguage": "en", "isFamilyFriendly": true, "duration": "PT3M42S", "hasPart": [{"@type": "Clip", "name": "削除した写真が戻ってきた", "startOffset": 0, "url": "https://thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/?t=0", "endOffset": 24}, {"@type": "Clip", "name": "写真の正体とは", "startOffset": 24, "url": "https://thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/?t=24", "endOffset": 39}, {"@type": "Clip", "name": "最近削除した項目：30日間の待機", "startOffset": 39, "url": "https://thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/?t=39", "endOffset": 66}, {"@type": "Clip", "name": "完全に削除？実はまだ", "startOffset": 66, "url": "https://thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/?t=66", "endOffset": 89}, {"@type": "Clip", "name": "フラッシュメモリの奇妙なルール", "startOffset": 89, "url": "https://thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/?t=89", "endOffset": 107}, {"@type": "Clip", "name": "TRIMとガベージコレクション", "startOffset": 107, "url": "https://thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/?t=107", "endOffset": 135}, {"@type": "Clip", "name": "写真ごとの暗号鍵", "startOffset": 135, "url": "https://thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/?t=135", "endOffset": 153}, {"@type": "Clip", "name": "クラウド上のコピー", "startOffset": 153, "url": "https://thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/?t=153", "endOffset": 181}, {"@type": "Clip", "name": "自分では消せないコピー", "startOffset": 181, "url": "https://thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/?t=181", "endOffset": 193}, {"@type": "Clip", "name": "写真がたどる道のまとめ", "startOffset": 193, "url": "https://thequietworkshq.com/ja/blog/where-your-deleted-photos-actually-go/?t=193", "endOffset": 222}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "削除した写真はどこへ行くの？", "acceptedAnswer": {"@type": "Answer", "text": "まずゴミ箱のアルバムに移ります。iPhoneでは「最近削除した項目」、Googleフォトではゴミ箱で、そこで30日間待機します。その後、完全に削除されます。スマホはファイルの記録を消してその領域を空きとして扱い、フラッシュメモリはあとでバックグラウンドの整理のときにデータを消去します。写真がiCloud写真やGoogleフォトにあった場合は、その後数週間から数か月かけて、サービス側がシステムから削除します。"}}, {"@type": "Question", "name": "削除した写真は復元できる？", "acceptedAnswer": {"@type": "Answer", "text": "ゴミ箱にあるあいだは復元できます。iPhoneでは「最近削除した項目」から、Googleフォトではゴミ箱から、30日以内なら戻せます。完全に削除された写真について、AppleもGoogleも元に戻せないとしています。Googleは、取り外し可能なメモリカードにコピーが残る場合があると注意しています。"}}, {"@type": "Question", "name": "スマホから写真を削除すると、クラウドからも消える？", "acceptedAnswer": {"@type": "Answer", "text": "ボタンによります。iCloud写真がオンなら、1台で写真を削除すると、iCloud写真を使っているすべてのデバイスから削除されます。Googleフォトの通常の削除はライブラリとバックアップがオンのほかのデバイスから写真を消しますが、「デバイスから削除」と「空き容量を増やす」はスマホ内のコピーだけを消し、バックアップは残します。"}}, {"@type": "Question", "name": "2024年に一部のiPhoneで削除した写真が復活したのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "2024年5月のiOS 17.5へのアップデート後、一部のユーザーが以前に削除した写真が戻ってきたのを目にしました。AppleのiOS 17.5.1アップデートは、データベースが破損した写真が、削除済みでも写真ライブラリに再表示されることがあるというまれな問題を修正したと説明しています。"}}]}</script>
 </body>
 </html>

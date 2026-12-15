@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>飛行機のトイレの汚物はどこへ行く？ 機内トイレの本当の仕組み | The Quiet Works</title>
-<meta name="description" content="高度1万メートルに下水道はありません。機内トイレで流したものが密閉タンク、トイレ処理車、トリチュレーターへと進む流れを追い、「ブルーアイス」の真相も紹介します。"><link rel="canonical" href="https://thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/">
+<title>飛行機のトイレの汚物はどこへ行く？ | The Quiet Works</title>
+<meta name="description" content="客室での1回の水洗から、密閉タンク、空港のサービス車両までをたどり、「ブルーアイス」の正体を解き明かします。"><link rel="canonical" href="https://thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/">
 <link rel="alternate" hreflang="en" href="https://thequietworkshq.com/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/">
 <link rel="alternate" hreflang="es" href="https://thequietworkshq.com/es/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/">
 <link rel="alternate" hreflang="pt" href="https://thequietworkshq.com/pt/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/">
@@ -236,6 +236,7 @@ html,body{overflow-x:clip}
 .prose ul,.prose ol{padding-left:1.3em}
 .prose li{margin:.4em 0}
 .prose strong{color:var(--navy)}
+.dc-sp{font-size:0}
 .prose p:first-child::first-letter{font-size:3.1em;float:left;line-height:.9;margin:.06em .1em 0 0;font-weight:800;color:var(--amber-d)}
 .faq,.sources,.shorts-sec{margin-top:48px}
 .faq details{border:1px solid var(--line);background:#fff;border-radius:12px;margin:10px 0;padding:0 18px}
@@ -323,7 +324,49 @@ html,body{overflow-x:clip}
 .topic-ph{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#0b3a4a,#001929);color:var(--amber,#FFB122);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
 .topic-row-img .topic-ph{border-radius:10px}
 .empty-topic{color:var(--muted);padding:24px 0}
-.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}</style>
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* audit repair (Dec 2026): answer + routes, data tables, step sequence, forms, topics, next story */
+.post-head .answer{color:var(--cream)}.answer-k{color:var(--amber)}
+.routes{margin:14px 0 0;font-weight:600;font-size:.95rem}.routes a{color:var(--amber)}.routes a:hover{color:var(--cream)}
+.post-head .meta a{color:inherit}
+.audio-note{color:var(--muted);margin:8px 0 0}
+.dtable{margin:28px 0;overflow-x:auto}
+.dtable table{border-collapse:collapse;width:100%;font-size:.95rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+.dtable caption{text-align:left;font-weight:800;color:var(--navy);padding:0 0 10px}
+.dtable th,.dtable td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+.dtable thead th{background:var(--navy);color:var(--cream);font-size:.85rem;letter-spacing:.02em}
+.dtable tbody th{color:var(--navy)}
+.dtable tbody tr:last-child>*{border-bottom:0}
+.dtable figcaption{color:var(--muted);margin-top:8px}
+.steps{margin:28px 0;padding:22px 24px;background:var(--cream);border:1px solid var(--line);border-radius:var(--radius)}
+.steps figcaption{font-weight:800;color:var(--navy);margin-bottom:12px}
+.steps ol{list-style:none;margin:0;padding:0;counter-reset:st}
+.steps li{position:relative;padding:0 0 16px 48px;margin:0}
+.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--amber);font-weight:800;display:flex;align-items:center;justify-content:center}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:15px;top:36px;bottom:4px;width:2px;background:var(--amber)}
+.steps li strong{display:block;color:var(--navy)}
+.src-detail{color:var(--muted);font-size:.9rem}
+.sources ol{padding-left:1.4em}.sources ol li{margin:.45em 0}
+.corrections{margin-top:18px;padding:14px 16px;border-left:4px solid var(--amber);background:var(--cream);border-radius:8px}
+.corrections h3{margin:0 0 6px;font-size:1rem}.corrections ul{margin:0;padding-left:1.1em}
+.report{margin-top:14px}
+.transcript-note{color:var(--muted);margin-top:28px}
+.field-label{display:block;font-weight:700;color:var(--navy);margin:10px 0 6px;font-size:.92rem}
+.field-label .req,.field-label .opt{font-weight:500;color:var(--muted)}
+.field-err{color:#a3341b;font-weight:600;margin:6px 0 0}
+.ask-form [aria-invalid=true]{border-color:#a3341b}
+.ask-status:focus{outline:none}
+.chip .n{margin-left:6px}
+.hero-chips .chip-line{border-style:dashed}
+.more-topics{margin-top:18px;color:var(--muted)}
+.coming-topics{margin:28px 0 8px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:14px 18px}
+.coming-topics summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.next-story{background:#fff;border:1px solid var(--line);border-left:6px solid var(--amber);border-radius:var(--radius);padding:20px 24px;margin-bottom:34px}
+.next-story h2{margin:.2em 0 .3em;font-size:1.35rem}.next-story h2 a{color:var(--navy);text-decoration:none}.next-story h2 a:hover{text-decoration:underline}
+.next-story p:last-child{margin-bottom:0;color:var(--muted)}
+.watch-k{font-weight:700;color:var(--navy)}
+@media (min-width:901px){.hero-grid{grid-template-areas:"copy feature" "tools feature";align-items:start}.hero-copy{grid-area:copy;align-self:end}.hero-feature{grid-area:feature;align-self:center}.hero-tools{grid-area:tools;align-self:start}.hero-grid{row-gap:0}}
+:target{scroll-margin-top:84px}</style>
 <link rel="icon" href="../../../favicon.ico" sizes="48x48">
 <link rel="icon" href="../../../img/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../../img/apple-touch-icon.png">
@@ -332,13 +375,13 @@ html,body{overflow-x:clip}
 <meta property="og:site_name" content="The Quiet Works">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:url" content="https://thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/">
-<meta property="og:title" content="飛行機のトイレの汚物はどこへ行く？ 機内トイレの本当の仕組み">
-<meta property="og:description" content="高度1万メートルに下水道はありません。機内トイレで流したものが密閉タンク、トイレ処理車、トリチュレーターへと進む流れを追い、「ブルーアイス」の真相も紹介します。">
+<meta property="og:title" content="飛行機のトイレの汚物はどこへ行く？">
+<meta property="og:description" content="客室での1回の水洗から、密閉タンク、空港のサービス車両までをたどり、「ブルーアイス」の正体を解き明かします。">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://thequietworkshq.com/img/v/where-does-airplane-toilet-waste-go-how-plane-toilets-work-e5627a7f-1280.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="article:published_time" content="2026-12-12T12:00:00-05:00">
-<meta property="article:section" content="旅行と交通">
+<meta property="article:modified_time" content="2026-12-15T12:00:00+00:00"><meta property="article:section" content="旅行と交通">
 <meta property="article:tag" content="飛行機 トイレ 汚物 どこへ">
 <meta property="article:tag" content="機内トイレ 仕組み">
 <meta property="article:tag" content="飛行機 トイレ 音 大きい 理由">
@@ -346,14 +389,16 @@ html,body{overflow-x:clip}
 <meta property="article:tag" content="ブルーアイス">
 <meta property="article:tag" content="真空式トイレ">
 <meta property="og:video" content="https://www.youtube.com/embed/VyPUQjYPMXY"><meta name="msvalidate.01" content="29D60944ABF781EA3B60078EF2284173">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ELV1NXREQ1"></script>
-<script>/* GA4: page type + language on every hit; ?qw_internal=1 marks this browser as internal traffic (filtered out), ?qw_internal=0 undoes it; ?qw_debug=1 shows hits in GA DebugView */
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ELV1NXREQ1"></script><script>/* GA4: page type + language on every hit; ?qw_internal=1 marks this browser as internal traffic (filtered out), ?qw_internal=0 undoes it; ?qw_debug=1 shows hits in GA DebugView.
+Privacy: page_location and page_referrer are sent without query strings (search terms or anything typed), keeping only campaign tags. */
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-(function(){var c={content_group:"Article",content_language:"ja"},s,a;try{s=new URLSearchParams(location.search);if(s.get("qw_internal")==="1")localStorage.setItem("qwInternal","1");if(s.get("qw_internal")==="0")localStorage.removeItem("qwInternal");if(localStorage.getItem("qwInternal"))c.traffic_type="internal";if(s.get("qw_debug")==="1")c.debug_mode=true;a=sessionStorage.getItem("qwAutoFrom");if(a)sessionStorage.removeItem("qwAutoFrom");}catch(e){}
+(function(){var c={content_group:"Article",content_language:"ja"},s,a;
+function clean(u,camp){try{var x=new URL(u,location.href),q=new URLSearchParams();if(camp)x.searchParams.forEach(function(v,n){if(/^(utm_(source|medium|campaign|term|content|id)|gclid|gbraid|wbraid|dclid)$/i.test(n))q.set(n,v);});return x.origin+x.pathname+(q.toString()?"?"+q.toString():"");}catch(e){return "";}}
+c.page_location=clean(location.href,1);if(document.referrer)c.page_referrer=clean(document.referrer,0);c.story_id="where-does-airplane-toilet-waste-go-how-plane-toilets-work";try{s=new URLSearchParams(location.search);if(s.get("qw_internal")==="1")localStorage.setItem("qwInternal","1");if(s.get("qw_internal")==="0")localStorage.removeItem("qwInternal");if(localStorage.getItem("qwInternal"))c.traffic_type="internal";if(s.get("qw_debug")==="1")c.debug_mode=true;a=sessionStorage.getItem("qwAutoFrom");if(a)sessionStorage.removeItem("qwAutoFrom");}catch(e){}
 window.QW_GA=c;gtag("js",new Date());gtag("config","G-ELV1NXREQ1",c);
 if(a)gtag("event","language_switch",{language_from:a,language_to:"ja",method:"auto"});})();</script>
 </head>
-<body>
+<body data-story="where-does-airplane-toilet-waste-go-how-plane-toilets-work">
 <a class="skip" href="#main">本文へスキップ</a>
 <header class="site-header">
   <div class="wrap hdr">
@@ -365,12 +410,12 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"ja",method:"au
       <a href="../../../ja/ask/">質問する</a>
     </nav>
     <details class="lang-menu">
-      <summary aria-label="言語"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>JA</span></summary>
+      <summary aria-label="言語: JA"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>JA</span></summary>
       <ul>
 <li><a href="../../../blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/" hreflang="en" lang="en" data-set-lang="en">English</a></li><li><a href="../../../es/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/" hreflang="es" lang="es" data-set-lang="es">Español</a></li><li><a href="../../../pt/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/" hreflang="pt" lang="pt" data-set-lang="pt">Português</a></li><li><a href="../../../fr/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/" hreflang="fr" lang="fr" data-set-lang="fr">Français</a></li><li><a href="../../../de/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/" hreflang="de" lang="de" data-set-lang="de">Deutsch</a></li><li><a href="../../../id/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/" hreflang="id" lang="id" data-set-lang="id">Bahasa Indonesia</a></li><li><a href="../../../ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/" hreflang="ja" lang="ja" data-set-lang="ja" aria-current="true">日本語</a></li>      </ul>
     </details>
     <button class="search-btn" type="button" data-open-search aria-label="検索"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>検索</span></button>
-    <a class="btn btn-amber sub-btn" href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank">チャンネル登録</a>
+    <a class="btn btn-amber sub-btn" href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank" aria-label="YouTubeでチャンネル登録">チャンネル登録</a>
     <button class="menu-btn" type="button" aria-label="メニュー" aria-expanded="false" data-menu><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -388,79 +433,83 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"ja",method:"au
 <article class="post">
   <header class="post-head">
     <div class="wrap narrow">
-      <nav class="crumbs" aria-label="Breadcrumb"><ol>
-<li><a href="../../../ja/">ホーム</a></li><li><a href="../../../ja/blog/">ブログ</a></li><li><a href="../../../ja/topics/travel-and-transport/">旅行と交通</a></li><li><span aria-current="page">飛行機のトイレの汚物はどこへ行く？ 機内トイレの本当の仕組み</span></li></ol></nav>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://thequietworkshq.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://thequietworkshq.com/ja/blog/"}, {"@type": "ListItem", "position": 3, "name": "旅行と交通", "item": "https://thequietworkshq.com/ja/topics/travel-and-transport/"}, {"@type": "ListItem", "position": 4, "name": "飛行機のトイレの汚物はどこへ行く？ 機内トイレの本当の仕組み", "item": "https://thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/"}]}</script>
-      <p class="eyebrow amber"><a href="../../../ja/topics/travel-and-transport/">旅行と交通</a></p>
-      <h1>飛行機のトイレの汚物はどこへ行く？ 機内トイレの本当の仕組み</h1>
-      <p class="lead">高度1万メートルに下水道はありません。機内トイレで流したものが密閉タンク、トイレ処理車、トリチュレーターへと進む流れを追い、「ブルーアイス」の真相も紹介します。</p>
-      <p class="meta">The Quiet Works 編集部 · <time datetime="2026-12-12T12:00:00-05:00">2026年12月12日</time> · 5分で読めます · 5:54の動画</p>
+      <nav class="crumbs" aria-label="パンくずリスト"><ol>
+<li><a href="../../../ja/">ホーム</a></li><li><a href="../../../ja/blog/">ブログ</a></li><li><a href="../../../ja/topics/travel-and-transport/">旅行と交通</a></li></ol></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://thequietworkshq.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://thequietworkshq.com/ja/blog/"}, {"@type": "ListItem", "position": 3, "name": "旅行と交通", "item": "https://thequietworkshq.com/ja/topics/travel-and-transport/"}, {"@type": "ListItem", "position": 4, "name": "飛行機のトイレの汚物はどこへ行く？", "item": "https://thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/"}]}</script>
+      <h1>飛行機のトイレの汚物はどこへ行く？</h1>
+<p class="lead answer"><strong class="answer-k">短い答え：</strong> 客室の床下にある密閉タンクに入り、飛行機が地上に降りるまでそこにとどまります。着陸後、サービス車両が機体の外側からタンクを空にし、汚物を処理場所へ運びます。たとえば、下水に流す前に汚物を細かく砕くトリチュレーター（粉砕施設）です。</p>
+      <p class="routes"><a href="#watch">動画を見る (5:54)</a> · <a href="#story">記事を読む</a> · <a href="#sources">出典を確認する</a></p>
+      <p class="meta"><a href="../../../ja/about/#standards">The Quiet Works</a> 編集部 · <time datetime="2026-12-12T12:00:00-05:00">2026年12月12日</time> · 更新 <time datetime="2026-12-15T12:00:00+00:00">2026年12月15日</time> · 6分で読めます</p>
     </div>
   </header>
-  <div class="wrap narrow video-wrap">
+  <div class="wrap narrow video-wrap" id="watch">
     <div class="player">
-      <iframe src="https://www.youtube.com/embed/VyPUQjYPMXY?rel=0&amp;modestbranding=1&amp;enablejsapi=1&amp;hl=ja&amp;cc_lang_pref=ja" title="飛行機のトイレの汚物はどこへ行く？ 機内トイレの本当の仕組み" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen data-player></iframe>
+      <iframe src="https://www.youtube.com/embed/VyPUQjYPMXY?rel=0&amp;enablejsapi=1&amp;hl=ja&amp;cc_lang_pref=ja" title="動画：飛行機のトイレの汚物はどこへ行く？ （オリジナル音声は英語）" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen data-player data-duration="354"></iframe>
+      <script>/* ?t=SECONDS on this page cues the video at that moment (never autoplays); invalid values are ignored */
+(function(){try{var m=/[?&]t=(\d{1,5})(?:&|#|$)/.exec(location.search),f=document.querySelector("[data-player]"),d=+f.getAttribute("data-duration");if(!m)return;var t=parseInt(m[1],10);if(!(t>0)||(d&&t>=d))return;f.src=f.src+"&start="+t;f.setAttribute("data-start",t);}catch(e){}})();</script>
     </div>
-    <div class="under-video">
-      <a class="btn btn-amber" href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>チャンネル登録</a>
+<p class="small audio-note">オリジナル音声は英語です。YouTube のプレーヤー設定で、日本語の字幕や吹き替え音声を選べる場合があります。</p>    <div class="under-video">
+      <a class="btn btn-amber" href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTubeでチャンネル登録</a>
       <a class="btn btn-line" href="https://www.youtube.com/watch?v=VyPUQjYPMXY" rel="noopener" target="_blank">YouTubeで見る</a>
-<span class="share" data-share data-url="https://thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/" data-title="飛行機のトイレの汚物はどこへ行く？ 機内トイレの本当の仕組み">
+<span class="share" data-share data-url="https://thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/" data-title="飛行機のトイレの汚物はどこへ行く？">
   <button class="icon-btn" type="button" data-native-share aria-label="シェア" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg></button>
-  <a class="icon-btn" href="https://x.com/intent/post?url=https%3A//thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/&amp;text=%E9%A3%9B%E8%A1%8C%E6%A9%9F%E3%81%AE%E3%83%88%E3%82%A4%E3%83%AC%E3%81%AE%E6%B1%9A%E7%89%A9%E3%81%AF%E3%81%A9%E3%81%93%E3%81%B8%E8%A1%8C%E3%81%8F%EF%BC%9F%20%E6%A9%9F%E5%86%85%E3%83%88%E3%82%A4%E3%83%AC%E3%81%AE%E6%9C%AC%E5%BD%93%E3%81%AE%E4%BB%95%E7%B5%84%E3%81%BF&amp;via=TheQuietWorksHQ" rel="noopener" target="_blank" aria-label="Xでシェア"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
+  <a class="icon-btn" href="https://x.com/intent/post?url=https%3A//thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/&amp;text=%E9%A3%9B%E8%A1%8C%E6%A9%9F%E3%81%AE%E3%83%88%E3%82%A4%E3%83%AC%E3%81%AE%E6%B1%9A%E7%89%A9%E3%81%AF%E3%81%A9%E3%81%93%E3%81%B8%E8%A1%8C%E3%81%8F%EF%BC%9F&amp;via=TheQuietWorksHQ" rel="noopener" target="_blank" aria-label="Xでシェア"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
   <a class="icon-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/" rel="noopener" target="_blank" aria-label="Facebookでシェア"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
-  <a class="icon-btn" href="https://www.pinterest.com/pin/create/button/?url=https%3A//thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/&amp;media=https%3A//thequietworkshq.com/img/v/where-does-airplane-toilet-waste-go-how-plane-toilets-work-e5627a7f-1280.jpg&amp;description=%E9%A3%9B%E8%A1%8C%E6%A9%9F%E3%81%AE%E3%83%88%E3%82%A4%E3%83%AC%E3%81%AE%E6%B1%9A%E7%89%A9%E3%81%AF%E3%81%A9%E3%81%93%E3%81%B8%E8%A1%8C%E3%81%8F%EF%BC%9F%20%E6%A9%9F%E5%86%85%E3%83%88%E3%82%A4%E3%83%AC%E3%81%AE%E6%9C%AC%E5%BD%93%E3%81%AE%E4%BB%95%E7%B5%84%E3%81%BF" rel="noopener" target="_blank" aria-label="Pinterestに保存"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></svg></a>
+  <a class="icon-btn" href="https://www.pinterest.com/pin/create/button/?url=https%3A//thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/&amp;media=https%3A//thequietworkshq.com/img/v/where-does-airplane-toilet-waste-go-how-plane-toilets-work-e5627a7f-1280.jpg&amp;description=%E9%A3%9B%E8%A1%8C%E6%A9%9F%E3%81%AE%E3%83%88%E3%82%A4%E3%83%AC%E3%81%AE%E6%B1%9A%E7%89%A9%E3%81%AF%E3%81%A9%E3%81%93%E3%81%B8%E8%A1%8C%E3%81%8F%EF%BC%9F" rel="noopener" target="_blank" aria-label="Pinterestに保存"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></svg></a>
   <button class="icon-btn" type="button" data-copy aria-label="リンクをコピー"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg></button>
 </span>    </div>
     <details class="chapters" open>
       <summary>見たい場面へ移動</summary>
       <ol>
-<li><a href="https://www.youtube.com/watch?v=VyPUQjYPMXY&amp;t=0s" data-seek="0"><span class="t">0:00</span> 空の上に下水道はない</a></li><li><a href="https://www.youtube.com/watch?v=VyPUQjYPMXY&amp;t=30s" data-seek="30"><span class="t">0:30</span> 家庭のトイレと飛行機のトイレ</a></li><li><a href="https://www.youtube.com/watch?v=VyPUQjYPMXY&amp;t=66s" data-seek="66"><span class="t">1:06</span> 床下に隠れた通り道</a></li><li><a href="https://www.youtube.com/watch?v=VyPUQjYPMXY&amp;t=86s" data-seek="86"><span class="t">1:26</span> なぜ洗浄音が大きいのか</a></li><li><a href="https://www.youtube.com/watch?v=VyPUQjYPMXY&amp;t=129s" data-seek="129"><span class="t">2:09</span> 地上では：真空ファン</a></li><li><a href="https://www.youtube.com/watch?v=VyPUQjYPMXY&amp;t=164s" data-seek="164"><span class="t">2:44</span> 機外には何も出ない</a></li><li><a href="https://www.youtube.com/watch?v=VyPUQjYPMXY&amp;t=191s" data-seek="191"><span class="t">3:11</span> 乗務員は飛行中に捨てられる？</a></li><li><a href="https://www.youtube.com/watch?v=VyPUQjYPMXY&amp;t=216s" data-seek="216"><span class="t">3:36</span> ブルーアイスの真相</a></li><li><a href="https://www.youtube.com/watch?v=VyPUQjYPMXY&amp;t=254s" data-seek="254"><span class="t">4:14</span> 着陸後：トイレ処理車</a></li><li><a href="https://www.youtube.com/watch?v=VyPUQjYPMXY&amp;t=285s" data-seek="285"><span class="t">4:45</span> トリチュレーター</a></li><li><a href="https://www.youtube.com/watch?v=VyPUQjYPMXY&amp;t=321s" data-seek="321"><span class="t">5:21</span> 全行程をおさらい</a></li>      </ol>
+<li><a href="?t=0#watch" data-seek="0"><span class="t">0:00</span> 空の上に下水道はない</a></li><li><a href="?t=30#watch" data-seek="30"><span class="t">0:30</span> 家庭のトイレと飛行機のトイレ</a></li><li><a href="?t=66#watch" data-seek="66"><span class="t">1:06</span> 床下に隠れた通り道</a></li><li><a href="?t=86#watch" data-seek="86"><span class="t">1:26</span> なぜ洗浄音が大きいのか</a></li><li><a href="?t=129#watch" data-seek="129"><span class="t">2:09</span> 地上では：真空ファン</a></li><li><a href="?t=164#watch" data-seek="164"><span class="t">2:44</span> 機外には何も出ない</a></li><li><a href="?t=191#watch" data-seek="191"><span class="t">3:11</span> 乗務員は飛行中に捨てられる？</a></li><li><a href="?t=216#watch" data-seek="216"><span class="t">3:36</span> ブルーアイスの真相</a></li><li><a href="?t=254#watch" data-seek="254"><span class="t">4:14</span> 着陸後：トイレ処理車</a></li><li><a href="?t=285#watch" data-seek="285"><span class="t">4:45</span> トリチュレーター</a></li><li><a href="?t=321#watch" data-seek="321"><span class="t">5:21</span> 全行程をおさらい</a></li>      </ol>
     </details>
   </div>
   <div class="wrap post-grid">
     <aside class="toc" aria-label="このページの内容">
       <p class="toc-h">このページの内容</p>
       <ol>
-<li><a href="#in-short">要点</a></li><li><a href="#_1">家庭のトイレと飛行機のトイレ</a></li><li><a href="#_2">床下に隠れた通り道</a></li><li><a href="#_3">なぜ洗浄音が大きいのか</a></li><li><a href="#_4">地上では：真空ファン</a></li><li><a href="#_5">機外には何も出ない</a></li><li><a href="#_6">乗務員は飛行中に捨てられる？</a></li><li><a href="#_7">ブルーアイスの真相</a></li><li><a href="#_8">着陸後：トイレ処理車</a></li><li><a href="#_9">トリチュレーター</a></li><li><a href="#_10">全行程をおさらい</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#sources">出典</a></li>      </ol>
+<li><a href="#watch">動画を見る</a></li><li><a href="#in-short">要点</a></li><li><a href="#家のトイレと飛行機のトイレ">家のトイレと飛行機のトイレ</a></li><li><a href="#床下の隠れた通り道">床下の隠れた通り道</a></li><li><a href="#水洗の音が大きいわけ">水洗の音が大きいわけ</a></li><li><a href="#地上では真空ポンプ">地上では真空ポンプ</a></li><li><a href="#機体からは何も出ていかない">機体からは何も出ていかない</a></li><li><a href="#乗務員が海の上で空にすることはできる">乗務員が海の上で空にすることはできる？</a></li><li><a href="#blue-ice">ブルーアイスの本当の話</a></li><li><a href="#着陸後トイレのサービス車両">着陸後：トイレのサービス車両</a></li><li><a href="#トリチュレーター">トリチュレーター</a></li><li><a href="#旅のまとめ">旅のまとめ</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#sources">出典</a></li>      </ol>
     </aside>
-    <div class="post-body">
+    <div class="post-body" id="story">
       <section class="facts" id="in-short" aria-labelledby="in-short-h">
         <h2 id="in-short-h">要点</h2>
-        <ul><li>飛行機の真空式トイレは1回の洗浄で約2リットル以下の液体しか使いません。家庭の節水型トイレは約6リットルです。</li><li>巡航中は、客室と外の薄い空気との気圧差が洗浄を行います。その空気の流れが、あの轟音の正体です。</li><li>地上や低い高度では、代わりに真空発生装置がタンクから空気を吸い出します。</li><li>汚物タンクは地上で外側からしか排出できません。乗務員が飛行中に捨てることはできません。</li><li>「ブルーアイス」は、まれに青いトイレ用液体が漏れて機体の外で凍ったもので、FAAは航空会社にバルブやキャップの適切な整備を求めています。</li><li>着陸後、トイレ処理車がタンクを空にし、汚物をトリチュレーターへ運びます。そこで細かく砕かれてから下水道に流れます。</li></ul>
+        <ul><li>飛行機のトイレは重力ではなく気圧で動きます。弁が開くと、気圧の差が便器の中身をタンクへ押し出します。</li><li>そのため家庭のトイレより水の使用量が少なくて済みます。汚物を運ぶのは水ではなく空気で、配管は上向きでもかまいません。</li><li>巡航中は、与圧された客室と外の薄い空気との気圧差が仕事をします。地上では、機体が十分な高度に達するまで真空ポンプがその差をつくります。</li><li>汚物は機内のタンクにとどまり、地上スタッフが機体外側のサービスパネルから抜き取ります。</li><li>「ブルーアイス」は、トイレの排水系統から液体が漏れて機体の外で凍ったものです。FAAは特定の機種について漏れ検査や弁の交換を命じてきました。</li><li>着陸後はサービス車両が汚物を運び出します。たとえばデンバー国際空港では、トリチュレーター施設でしか下水に流せません。</li></ul>
       </section>
-      <div class="prose"><p>海の上のどこかで、誰かが小さな銀色のボタンを押します。突然の轟音とともに、1秒ほどで便器は空になります。</p>
-<p>でも、飛行機の下に下水道はありません。地上へ伸びる管もなく、一番近い処理場は何千キロも離れているかもしれません。では、流したものはどこへ行ったのでしょう。雲の上の小さなトイレから地上に戻るまで、1回の洗浄を追ってみましょう。</p>
-<h2 id="_1">家庭のトイレと飛行機のトイレ</h2>
-<p>飛行機の便器は家のものとよく似ていますが、仕組みはまったく違います。家庭のトイレは重さを利用します。タンクの水を流し、重力がすべてを排水管へ運びます。節水型でも約6リットルを使います。</p>
-<p>飛行機ではそうはいきません。水は重く、1キロ増えるごとに燃料が余分にかかります。そこで多くの旅客機は<strong>真空式トイレ</strong>を使っています。1回の洗浄に使う液体は約2リットル以下、多くの場合はそれよりずっと少量です。</p>
-<h2 id="_2">床下に隠れた通り道</h2>
-<p>客室の床下には、密閉された汚物タンクがあります。機内のすべてのトイレが配管でそこにつながっていて、各便器の底には固く閉じたバルブがあります。</p>
-<p>ボタンを押すと、少量のすすぎ液が便器に吹き付けられます。そしてバルブが一気に開きます。</p>
-<h2 id="_3">なぜ洗浄音が大きいのか</h2>
-<p>ここが巧みなところです。巡航高度では外の空気はとても薄く、快適に呼吸できるよう与圧された客室の空気よりずっと希薄です。汚物タンクはその外の薄い空気につながっています。バルブが開くと、客室の濃い空気がタンクへ一気に流れ込み、便器の中のものをすべて運んでいきます。</p>
-<p>ポンプは不要です。飛行機の高度そのものが仕事をしてくれるのです。小さな開口部を通るこの空気の流れが、あなたが聞く轟音です。一瞬後にバルブが閉じ、また静かになります。</p>
-<h2 id="_4">地上では：真空ファン</h2>
-<p>地上や低い高度では、気圧差が十分ではありません。そこで飛行機は<strong>真空発生装置</strong>を使います。要するに、タンクから空気を吸い出す強力なファンです。技術資料によると、切り替えはシステムによって高度約15,000〜16,000フィート（約4,600〜4,900メートル）です。それより下ではファンが助け、上では空が仕事を引き継ぎます。</p>
-<p>汚物は勢いよく流れるため、配管はわざと曲げてあります。曲がり角で速度を落とし、タンクの壁に激しくぶつからないようにしているのです。</p>
-<h2 id="_5">機外には何も出ない</h2>
-<p>さて、大きな疑問への答えです。飛行中に流されたものはすべてこの密閉タンクに入り、着陸まであなたの足元で一緒に旅をします。タンクが1つの飛行機もあれば、複数ある飛行機もあります。たとえばエアバスA321の床下タンクは約170リットルです。</p>
-<h2 id="_6">乗務員は飛行中に捨てられる？</h2>
-<p>いいえ。排出バルブは地上で外側からしか開けられません。代わりにセンサーがタンクの量を監視し、満杯に近づいたら乗務員が着陸までトイレを閉鎖できます。</p>
-<h2 id="_7">ブルーアイスの真相</h2>
-<p>では、空から汚物が降ってきたという話は？ 古い飛行機では、青い消毒液を入れた化学式トイレがよく使われていました。排出バルブやそのキャップがしっかり閉まっていないと、液体の一部が漏れ出して機体の外側で凍り、暖かい空気の中へ降下するときにはがれ落ちることがありました。これが<strong>ブルーアイス</strong>と呼ばれるものです。</p>
-<p>FAA（米連邦航空局）は航空会社に注意を呼びかけ、バルブやキャップを適切に整備するよう求めています。投棄ではなく漏れであり、まれな現象です。</p>
-<h2 id="_8">着陸後：トイレ処理車</h2>
-<p>飛行機がゲートに着くと、荷物が降ろされている間に小さな車両がその下に停まります。トイレ処理車です。タンクには機体の腹にある小さなパネルから、外側からしかアクセスできません。作業員がホースをつないで排出バルブを開けると、タンクの中身が車両に移ります。その後タンクはすすがれ、少量の消毒液を補充されて、次のフライトに備えます。</p>
-<h2 id="_9">トリチュレーター</h2>
-<p>処理車はどこにでも中身を捨てられるわけではありません。多くの空港では、<strong>トリチュレーター</strong>（「すりつぶす」という意味の古い言葉に由来）と呼ばれる専用施設へ向かいます。ピットの上に停まって中身を流すと、施設がすべてを細かく砕き、汚水用の下水道へ送ります。あなたの家のトイレがつながっているのと同じ種類の下水道です。そこから先は、街のトイレと同じ道のり。配管を通って処理場へ行き、最後にはきれいな水になります。</p>
-<h2 id="_10">全行程をおさらい</h2>
-<p>次に高度1万メートルであの轟音に驚いたら、その正体がわかるはずです。あなたが吸っている空気と外の薄い空との差が、ひとりでに仕事をしているのです。そして流したものはすべて機内に残り、地上の誰かを静かに待っています。</p></div>
+      <div class="prose"><p>海の上のどこかで、誰かが小さな銀色のボタンを押します。突然ゴーッという音がして、1秒ほどで便器は空になります。</p>
+<p>でも、飛行機の下に下水道はありません。地上まで続く配管もなく、いちばん近い処理場は何千キロも先かもしれません。では、あれはどこへ行ったのでしょう？ 雲の上の小さなトイレから地上に戻るまで、1回の水洗を追いかけてみましょう。</p>
+<figure class="steps" id="steps"><figcaption>1回の水洗の行き先</figcaption><ol><li><strong>便器</strong> ボタンを押すと、少量のすすぎ液が吹きつけられ、便器の底の弁が開きます。</li><li><strong>配管</strong> 気圧差が中身を床下の配管へ押し出します。配管の曲がりが勢いを弱めます。</li><li><strong>タンク</strong> すべてが密閉タンクにたまり、着陸まで一緒に運ばれます。</li><li><strong>サービス車両</strong> 地上では、スタッフが機体外側のサービスパネルにホースをつなぎ、タンクの中身を車両に抜き取り、すすぎ液を補充します。</li><li><strong>処理場所</strong> 車両は指定された施設で中身を空にします。たとえばデンバー国際空港では、汚物を細かく砕いてから衛生下水に流すトリチュレーターでしか認められていません。</li></ol><p class="small">仕組みや空港の規則はさまざまです。地上での工程の出典：<a href="https://cdn.flydenver.com/app/uploads/2026/01/22095543/Aircraft-Operations-Aircraft-Lavatory-Service.pdf" rel="noopener" target="_blank">デンバー国際空港「航空機トイレサービス」ガイドライン（PDF、英語）</a></p></figure>
+<h2 id="家のトイレと飛行機のトイレ">家のトイレと飛行機のトイレ</h2>
+<p>飛行機の便器は家のものとよく似ていますが、仕組みはまったく違います。家のトイレは重さを使います。タンクの水を流し、重力ですべてを排水管へ運びます。</p>
+<p>飛行機ではそうはいきません。水は重く、1キロ増えるごとに燃料がかかります。そこで旅客機は<strong>真空式トイレ</strong>を使います。汚物を運ぶのは水ではなく空気なので、普通のトイレより水が少なくて済みます。重力に頼らないため、配管は汚物を上向きにタンクへ運ぶこともできます（<a href="https://howthingsfly.si.edu/ask-an-explainer/how-do-toilets-work-airplane">Smithsonian</a>）。</p>
+<h2 id="床下の隠れた通り道">床下の隠れた通り道</h2>
+<p>客室の床下には、密閉された汚物タンクがあります。配管がトイレとタンクをつなぎ、それぞれの便器の底には固く閉じた弁があります。</p>
+<p>ボタンを押すと、少量のすすぎ液が便器のまわりに吹きつけられます。そして弁がパッと開きます。</p>
+<h2 id="水洗の音が大きいわけ">水洗の音が大きいわけ</h2>
+<p>ここがよくできているところです。巡航高度では外の空気がとても薄く、客室の空気よりはるかに薄くなっています。客室は快適に呼吸できるよう与圧されているからです。汚物タンクはその薄い外気につながっています。そのため弁が開くと、気圧の差が便器の中身をすべてタンクのほうへ押し出します（<a href="https://howthingsfly.si.edu/ask-an-explainer/how-do-toilets-work-airplane">Smithsonian</a>）。</p>
+<p>ポンプは要りません。飛行機の高度そのものが仕事をしてくれます。小さな開口部を空気が勢いよく通る音が、あなたが聞く轟音です。一瞬後には弁が閉じ、また静かになります。</p>
+<h2 id="地上では真空ポンプ">地上では真空ポンプ</h2>
+<p>地上や低い高度では、気圧差が足りません。そこでシステムは、タンクから空気を抜く<strong>真空ポンプ</strong>を使います。ポンプは、外気だけで用が足りる高さまで機体が上がるまで動き、その後は止まります（<a href="https://www.popsci.com/science/how-do-airplane-toilets-work/">Popular Science</a>）。正確な切り替え点はシステムによって異なります。</p>
+<p>汚物は勢いよく流れるので、配管はわざと曲がりくねっています。その曲がりが勢いを弱め、タンクの壁に激しくぶつからないようにしています。</p>
+<h2 id="機体からは何も出ていかない">機体からは何も出ていかない</h2>
+<p>というわけで、大きな疑問への答えはこうです。フライト中のすべての水洗は密閉タンクに入り、着陸まであなたの足元で一緒に運ばれます。すべてのトイレを一つのタンクにまとめる機体もあれば、小さなタンクを複数使う機体もあります。</p>
+<h2 id="乗務員が海の上で空にすることはできる">乗務員が海の上で空にすることはできる？</h2>
+<p>そういう設計にはなっていません。タンクは地上で、機体外側のパネルで作業するサービススタッフが空にします。トイレ系統の漏れに関するFAAの安全指示には、まさにこのサービスパネルの排水弁のことが書かれています（<a href="https://www.govinfo.gov/content/pkg/FR-2002-02-12/html/02-3311.htm">Federal Register</a>）。</p>
+<h2 id="blue-ice">ブルーアイスの本当の話</h2>
+<p>では、空から汚物が降ってくるという話は？ 真空式トイレの前、飛行機は青い消毒液を入れた化学式トイレを使っていて、<strong>ブルーアイス</strong>という名前はそこから来ています。排水弁やキャップ、シールから液体が漏れると、それが機体の外で凍りつき、暖かい空気の中へ降下するときに剥がれ落ちることがあります。</p>
+<p>FAAはこれを安全上の問題として扱ってきました。たとえば2002年には、一部のマクドネル・ダグラスDC-8型機に対し、繰り返しの漏れ検査、新しいキャップや弁の取り付け、定期的なシール交換を命じ、エンジンや機体、地上の財産に被害が出たという報告を挙げています（<a href="https://www.govinfo.gov/content/pkg/FR-2002-02-12/html/02-3311.htm">Federal Register</a>）。この命令は一つの機種が対象で、すべての飛行機ではありません。この危険に関するFAAの古い勧告文書AC 120-39は1980年に出され、2023年12月に廃止されたので、いまでは過去の文書です（<a href="https://www.faa.gov/regulations_policies/advisory_circulars/index.cfm/go/document.information/documentID/22761">FAA</a>）。</p>
+<p>つまりブルーアイスは漏れであって投棄ではなく、対策は弁やシールをしっかり閉じておくことです。</p>
+<h2 id="着陸後トイレのサービス車両">着陸後：トイレのサービス車両</h2>
+<p>飛行機がゲートに着くと、<a href="../why-your-bag-missed-the-flight-airport-baggage-handling-explained/">手荷物が降ろされているあいだ</a>、小さな車両が機体の下に止まります。トイレのサービス車両です。作業員がサービスパネルにホースをつなぎ、排水弁を開けると、タンクの中身が車両に流れ込みます。その後、系統がすすがれ、新しいすすぎ液が補充されて、次のフライトの準備が整います。</p>
+<h2 id="トリチュレーター">トリチュレーター</h2>
+<p>この車両は、どこでも中身を空にしていいわけではありません。規則は空港ごとに決められています。たとえばデンバー国際空港では、トイレの汚物を衛生下水に流せるのは、汚物を細かく砕く<strong>トリチュレーター</strong>（「すりつぶす」という意味の言葉から）施設だけで、車両の洗浄もそこでしか認められていません（<a href="https://cdn.flydenver.com/app/uploads/2026/01/22095543/Aircraft-Operations-Aircraft-Lavatory-Service.pdf">デンバー国際空港</a>）。下水に入ってからは、街のトイレと同じ道をたどります。配管、処理場、そして最後はきれいな水へ。</p>
+<h2 id="旅のまとめ">旅のまとめ</h2>
+<p>次に高度1万メートルであの轟音にびっくりしたら、その正体が分かるはずです。あなたが吸っている空気と外の薄い空との差が、ひとりでに仕事をしているのです。そして流したものはすべて機内に残り、地上の誰かを静かに待っています。</p></div>
       <section class="faq" id="faq">
         <h2>よくある質問</h2>
-        <details open><summary>飛行機のトイレの汚物はどこへ行くの？</summary><p>客室の床下にある密閉された汚物タンクに入ります。飛行中に機外へ出ることはありません。着陸後、トイレ処理車が機体の腹にあるパネルからタンクを空にし、トリチュレーターと呼ばれる施設へ運びます。そこで細かく砕かれ、通常の下水道へ流れていきます。</p></details>
-        <details><summary>飛行機のトイレはなぜあんなに音が大きいの？</summary><p>巡航高度では、汚物タンクは外の薄い空気につながっている一方、客室は与圧されています。便器の底のバルブが開くと、客室の濃い空気が小さな開口部からタンクへ一気に流れ込み、すべてを運び去ります。その空気の流れが轟音です。</p></details>
-        <details><summary>飛行機は空中でトイレの汚物を捨てているの？</summary><p>いいえ。排出バルブは地上で外側からしか開けられません。タンクが満杯に近づいたら、乗務員は着陸までトイレを閉鎖できます。空から汚物が降ってきたという話は、まれに青い液体が漏れて機体の外で「ブルーアイス」として凍ったものが原因です。</p></details>
-        <details><summary>ブルーアイスとは？</summary><p>古い飛行機では、青い消毒液を使う化学式トイレがよく使われていました。排出バルブやキャップの密閉が不十分だと液体が漏れ、機体で凍り、暖かい空気の中へ降下するときにはがれ落ちることがありました。投棄ではなく漏れであり、まれな現象です。</p></details>
+        <details open><summary>飛行機のトイレの汚物はどこへ行くの？</summary><p>機内の密閉タンクに入ります。飛行機が地上に降りるまで、汚物はそこにとどまります。着陸後、トイレのサービス車両が機体外側のサービスパネルからタンクを空にし、汚物を処理場所へ運びます。たとえばデンバー国際空港では、それはトリチュレーター施設で、汚物を細かく砕いてから衛生下水に流します。</p></details>
+        <details><summary>なぜ飛行機のトイレはあんなに音が大きいの？</summary><p>巡航高度では客室は与圧され、外の空気ははるかに薄くなっています。便器の底の弁が開くと、その気圧差が中身を小さな開口部からタンクへ押し出し、同時に空気が勢いよく流れ込みます。その空気の流れがあの轟音です。</p></details>
+        <details><summary>飛行機は飛行中にトイレの汚物を捨てているの？</summary><p>そういう設計にはなっていません。タンクは地上でサービススタッフが空にします。空から汚物が降ってくるという話は、漏れが原因です。排水系統から漏れた液体が機体の外で凍って「ブルーアイス」になることがあり、FAAはこれを安全上の問題として扱っています。</p></details>
+        <details><summary>ブルーアイスとは？</summary><p>漏れ出したトイレの液体が凍ったものです。真空式トイレの前、飛行機は青い消毒液を使う化学式トイレを使っていて、名前はそこから来ています。排水弁やキャップ、シールから漏れると、液体が機体の外で凍り、のちに剥がれ落ちることがあります。FAAはこれを防ぐため、特定の機種に漏れ検査や弁の修理を義務づけてきました。</p></details>
       </section>
       <section class="shorts-sec">
         <h2>この動画のショート解説</h2>
@@ -481,59 +530,55 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"ja",method:"au
       </section>
       <section class="sources" id="sources">
         <h2>出典</h2>
-<ul><li><a href="https://howthingsfly.si.edu/ask-an-explainer/how-do-toilets-work-airplane" rel="noopener nofollow" target="_blank">Smithsonian National Air and Space Museum: How do toilets work on an airplane?</a></li><li><a href="https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-39.pdf" rel="noopener nofollow" target="_blank">FAA Advisory Circular 120-39: Hazards of waste water ice accumulation separating from aircraft in flight (PDF)</a></li><li><a href="https://www.govinfo.gov/content/pkg/FR-2002-02-12/html/02-3311.htm" rel="noopener nofollow" target="_blank">Federal Register: Airworthiness directive on lavatory drain system leaks (2002)</a></li><li><a href="https://www.popsci.com/science/how-do-airplane-toilets-work/" rel="noopener nofollow" target="_blank">Popular Science: How do airplane toilets work?</a></li></ul><p class="note">詳細は機種や航空会社によって異なります。出典は英語です。</p>      </section>
+<ol><li><a href="https://howthingsfly.si.edu/ask-an-explainer/how-do-toilets-work-airplane" rel="noopener" target="_blank" data-source="howthingsfly.si.edu">Smithsonian National Air and Space Museum: How do toilets work on an airplane?</a><span class="src-detail"> · pressure difference, less water, pipes can run upward (2012)</span></li><li><a href="https://www.popsci.com/science/how-do-airplane-toilets-work/" rel="noopener" target="_blank" data-source="www.popsci.com">Popular Science: How do airplane toilets work?</a><span class="src-detail"> · vacuum pump on the ground, tank layouts, why the pipes bend, origin of blue ice (July 2025)</span></li><li><a href="https://www.govinfo.gov/content/pkg/FR-2002-02-12/html/02-3311.htm" rel="noopener" target="_blank" data-source="www.govinfo.gov">Federal Register: Airworthiness directive 2002-03-05, McDonnell Douglas DC-8</a><span class="src-detail"> · leak tests, caps and valve changes to prevent blue ice, for certain DC-8 airplanes only (2002)</span></li><li><a href="https://www.faa.gov/regulations_policies/advisory_circulars/index.cfm/go/document.information/documentID/22761" rel="noopener" target="_blank" data-source="www.faa.gov">FAA: Advisory Circular 120-39 status record</a><span class="src-detail"> · issued Oct 31, 1980; cancelled Dec 21, 2023, so historical only</span></li><li><a href="https://cdn.flydenver.com/app/uploads/2026/01/22095543/Aircraft-Operations-Aircraft-Lavatory-Service.pdf" rel="noopener" target="_blank" data-source="cdn.flydenver.com">Denver International Airport: Aircraft Lavatory Service environmental guideline (PDF)</a><span class="src-detail"> · one airport&#39;s rules: waste to the sewer only at triturator facilities (2026)</span></li></ol><p class="note">詳細は機種、航空会社、空港によって異なります。出典は英語です。</p>        <div class="corrections" id="corrections">
+          <h3>訂正と更新</h3>
+          <ul><li><time datetime="2026-12-15">2026年12月15日</time>: 一次資料で確認できなかった数値と記述を削除しました。1回の水洗に使う液体の量、真空ポンプが止まる高度、特定機種のタンク容量、タンクが満杯に近いと乗務員がトイレを閉鎖するという記述です。動画ではまだ触れています。また、ブルーアイスに関するFAAの指針の説明を訂正しました。引用していた勧告文書は2023年12月に廃止されており、2002年の耐空性改善命令は一部のDC-8型機だけが対象です。地上での工程について出典を追加しました。</li></ul>
+        </div>
+        <p class="report small">誤りを見つけたら<a href="mailto:contact@thequietworkshq.com?subject=Correction%3A%20%E9%A3%9B%E8%A1%8C%E6%A9%9F%E3%81%AE%E3%83%88%E3%82%A4%E3%83%AC%E3%81%AE%E6%B1%9A%E7%89%A9%E3%81%AF%E3%81%A9%E3%81%93%E3%81%B8%E8%A1%8C%E3%81%8F%EF%BC%9F">お知らせください</a>。確認します。記事の調査と訂正の方針：<a href="../../../ja/about/#standards">編集方針</a>。</p>
+      </section>
+      <p class="small transcript-note">動画の文字起こし全文は<a href="../../../blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/#transcript" hreflang="en" lang="en">英語で</a>読めます。</p>
       <div class="end-cta">
         <img src="../../../img/logo.svg" alt="" width="48" height="48" loading="lazy">
         <div><strong>気に入りましたか？</strong> 新しい解説を毎日公開しています。次の動画を見逃さないよう、チャンネル登録をお願いします。</div>
-        <a class="btn btn-amber" href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank">チャンネル登録</a>
+        <a class="btn btn-amber" href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank">YouTubeでチャンネル登録</a>
       </div>
-      <div class="share-end"><span>この記事をシェア：</span> <span class="share" data-share data-url="https://thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/" data-title="飛行機のトイレの汚物はどこへ行く？ 機内トイレの本当の仕組み">
+      <div class="share-end"><span>この記事をシェア：</span> <span class="share" data-share data-url="https://thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/" data-title="飛行機のトイレの汚物はどこへ行く？">
   <button class="icon-btn" type="button" data-native-share aria-label="シェア" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg></button>
-  <a class="icon-btn" href="https://x.com/intent/post?url=https%3A//thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/&amp;text=%E9%A3%9B%E8%A1%8C%E6%A9%9F%E3%81%AE%E3%83%88%E3%82%A4%E3%83%AC%E3%81%AE%E6%B1%9A%E7%89%A9%E3%81%AF%E3%81%A9%E3%81%93%E3%81%B8%E8%A1%8C%E3%81%8F%EF%BC%9F%20%E6%A9%9F%E5%86%85%E3%83%88%E3%82%A4%E3%83%AC%E3%81%AE%E6%9C%AC%E5%BD%93%E3%81%AE%E4%BB%95%E7%B5%84%E3%81%BF&amp;via=TheQuietWorksHQ" rel="noopener" target="_blank" aria-label="Xでシェア"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
+  <a class="icon-btn" href="https://x.com/intent/post?url=https%3A//thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/&amp;text=%E9%A3%9B%E8%A1%8C%E6%A9%9F%E3%81%AE%E3%83%88%E3%82%A4%E3%83%AC%E3%81%AE%E6%B1%9A%E7%89%A9%E3%81%AF%E3%81%A9%E3%81%93%E3%81%B8%E8%A1%8C%E3%81%8F%EF%BC%9F&amp;via=TheQuietWorksHQ" rel="noopener" target="_blank" aria-label="Xでシェア"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
   <a class="icon-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/" rel="noopener" target="_blank" aria-label="Facebookでシェア"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
-  <a class="icon-btn" href="https://www.pinterest.com/pin/create/button/?url=https%3A//thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/&amp;media=https%3A//thequietworkshq.com/img/v/where-does-airplane-toilet-waste-go-how-plane-toilets-work-e5627a7f-1280.jpg&amp;description=%E9%A3%9B%E8%A1%8C%E6%A9%9F%E3%81%AE%E3%83%88%E3%82%A4%E3%83%AC%E3%81%AE%E6%B1%9A%E7%89%A9%E3%81%AF%E3%81%A9%E3%81%93%E3%81%B8%E8%A1%8C%E3%81%8F%EF%BC%9F%20%E6%A9%9F%E5%86%85%E3%83%88%E3%82%A4%E3%83%AC%E3%81%AE%E6%9C%AC%E5%BD%93%E3%81%AE%E4%BB%95%E7%B5%84%E3%81%BF" rel="noopener" target="_blank" aria-label="Pinterestに保存"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></svg></a>
+  <a class="icon-btn" href="https://www.pinterest.com/pin/create/button/?url=https%3A//thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/&amp;media=https%3A//thequietworkshq.com/img/v/where-does-airplane-toilet-waste-go-how-plane-toilets-work-e5627a7f-1280.jpg&amp;description=%E9%A3%9B%E8%A1%8C%E6%A9%9F%E3%81%AE%E3%83%88%E3%82%A4%E3%83%AC%E3%81%AE%E6%B1%9A%E7%89%A9%E3%81%AF%E3%81%A9%E3%81%93%E3%81%B8%E8%A1%8C%E3%81%8F%EF%BC%9F" rel="noopener" target="_blank" aria-label="Pinterestに保存"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></svg></a>
   <button class="icon-btn" type="button" data-copy aria-label="リンクをコピー"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg></button>
 </span></div>
     </div>
   </div>
 </article>
-<section class="section alt">
+<section class="section alt" data-related>
   <div class="wrap">
-    <div class="section-head"><h2>さらに探す</h2><a class="more" href="../../../ja/topics/travel-and-transport/">旅行と交通をもっと見る →</a></div>
-    <div class="grid"><article class="card" data-cat="travel-and-transport" data-sub="">
-  <a class="card-link" href="../../../ja/blog/why-your-bag-missed-the-flight-airport-baggage-handling-explained/">
-    <div class="thumb">
-      <img src="../../../img/v/why-your-bag-missed-the-flight-airport-baggage-handling-explained-bbe27b96-640.webp" srcset="../../../img/v/why-your-bag-missed-the-flight-airport-baggage-handling-explained-bbe27b96-640.webp 640w, ../../../img/v/why-your-bag-missed-the-flight-airport-baggage-handling-explained-bbe27b96-960.webp 960w, ../../../img/v/why-your-bag-missed-the-flight-airport-baggage-handling-explained-bbe27b96-1280.webp 1280w" sizes="(min-width: 981px) 380px, (min-width: 621px) calc(50vw - 35px), calc(100vw - 44px)" width="640" height="360" alt="" loading="lazy" decoding="async">
-<span class="dur"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M7 4l14 8-14 8z"/></svg>5:21</span>    </div>
-    <div class="card-body">
-      <p class="eyebrow">旅行と交通</p>
-      <h3>乗り継ぎは間に合ったのに荷物だけ届かないのはなぜ？ 空港の手荷物処理の仕組み</h3>
-      <p class="meta"><time datetime="2026-12-12T07:15:00+00:00">2026年12月12日</time> · 5分で読めます · 動画</p>
-    </div>
-  </a>
-</article>
-<article class="card" data-cat="technology" data-sub="">
-  <a class="card-link" href="../../../ja/blog/where-your-deleted-photos-actually-go/">
+    <div class="next-story" data-placement="next">
+      <p class="eyebrow">次に読む</p>
+      <h2><a href="../../../ja/blog/why-your-bag-missed-the-flight-airport-baggage-handling-explained/" data-dest="why-your-bag-missed-the-flight-airport-baggage-handling-explained">乗り継ぎに間に合ったのに、荷物だけが乗り遅れるのはなぜ？</a></h2>
+<p>トイレのサービス車両は、機体の下で働くチームの一つにすぎません。手荷物のスタッフも、同じ時間と競争しています。</p>    </div>
+    <div class="section-head"><h2>最新の記事</h2><a class="more" href="../../../ja/blog/">すべて見る →</a></div>
+    <div class="grid" data-placement="latest"><article class="card" data-cat="technology" data-sub="">
+  <a class="card-link" href="../../../ja/blog/where-your-deleted-photos-actually-go/" data-dest="where-your-deleted-photos-actually-go">
     <div class="thumb">
       <img src="../../../img/v/where-your-deleted-photos-actually-go-eeaa388e-640.webp" srcset="../../../img/v/where-your-deleted-photos-actually-go-eeaa388e-640.webp 640w, ../../../img/v/where-your-deleted-photos-actually-go-eeaa388e-960.webp 960w, ../../../img/v/where-your-deleted-photos-actually-go-eeaa388e-1280.webp 1280w" sizes="(min-width: 981px) 380px, (min-width: 621px) calc(50vw - 35px), calc(100vw - 44px)" width="640" height="360" alt="" loading="lazy" decoding="async">
 <span class="dur"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M7 4l14 8-14 8z"/></svg>3:42</span>    </div>
     <div class="card-body">
       <p class="eyebrow">テクノロジー</p>
-      <h3>削除した写真はどこへ行く？写真を消したときに本当に起きていること</h3>
-      <p class="meta"><time datetime="2026-12-14T13:00:00-05:00">2026年12月14日</time> · 5分で読めます · 動画</p>
-    </div>
+      <h3>iPhoneとGoogleフォトで削除した写真はどこへ行く？</h3>
+<p class="meta"><time datetime="2026-12-14T13:00:00-05:00">2026年12月14日</time> · 7分で読めます · 動画</p>    </div>
   </a>
 </article>
 <article class="card" data-cat="money-and-business" data-sub="">
-  <a class="card-link" href="../../../ja/blog/how-do-casinos-track-chips-rfid-casino-chips-explained/">
+  <a class="card-link" href="../../../ja/blog/how-do-casinos-track-chips-rfid-casino-chips-explained/" data-dest="how-do-casinos-track-chips-rfid-casino-chips-explained">
     <div class="thumb">
       <img src="../../../img/v/how-do-casinos-track-chips-rfid-casino-chips-explained-dabe6fc9-640.webp" srcset="../../../img/v/how-do-casinos-track-chips-rfid-casino-chips-explained-dabe6fc9-640.webp 640w, ../../../img/v/how-do-casinos-track-chips-rfid-casino-chips-explained-dabe6fc9-960.webp 960w, ../../../img/v/how-do-casinos-track-chips-rfid-casino-chips-explained-dabe6fc9-1280.webp 1280w" sizes="(min-width: 981px) 380px, (min-width: 621px) calc(50vw - 35px), calc(100vw - 44px)" width="640" height="360" alt="" loading="lazy" decoding="async">
 <span class="dur"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M7 4l14 8-14 8z"/></svg>6:03</span>    </div>
     <div class="card-body">
       <p class="eyebrow">お金とビジネス</p>
-      <h3>カジノはチップを1枚残らずどう管理している？ 補充伝票・監視カメラ・RFID</h3>
-      <p class="meta"><time datetime="2026-12-13T12:00:00-05:00">2026年12月13日</time> · 5分で読めます · 動画</p>
-    </div>
+      <h3>カジノはチップをどう管理し、RFIDはいつ使うのか</h3>
+<p class="meta"><time datetime="2026-12-13T12:00:00-05:00">2026年12月13日</time> · 7分で読めます · 動画</p>    </div>
   </a>
 </article>
 </div>
@@ -544,16 +589,23 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"ja",method:"au
     <p class="eyebrow">あなたの番です</p>
     <h2 id="ask-h">次に何を解説してほしいですか？</h2>
     <p>何かの仕組みや、物がどこへ行くのか気になったことはありませんか？ 質問を送ってください。優れた質問は動画になります。</p>
-  </div>  <form id="ask-form" class="ask-form" data-ask-form data-email="ask@thequietworkshq.com" data-key="d26c9acd-84ab-412b-a378-2056c314a301">
-    <label for="ask-q" class="sr">あなたの質問</label>
-    <textarea id="ask-q" name="q" rows="3" maxlength="500" placeholder="例：プールの水を抜くと、その水はどこへ行くの？" required></textarea>
+  </div>  <form id="ask-form" class="ask-form" action="https://api.web3forms.com/submit" method="post" accept-charset="UTF-8" data-ask-form data-email="ask@thequietworkshq.com">
+    <input type="hidden" name="access_key" value="d26c9acd-84ab-412b-a378-2056c314a301">
+    <input type="hidden" name="subject" value="Website question">
+    <input type="hidden" name="from_name" value="The Quiet Works website">
+    <input type="hidden" name="language" value="ja">
+    <label for="ask-q" class="field-label">あなたの質問 <span class="req">（必須）</span></label>
+    <textarea id="ask-q" name="question" rows="3" maxlength="500" placeholder="例：プールの水を抜くと、その水はどこへ行くの？" required aria-describedby="ask-q-err"></textarea>
+    <p class="field-err" id="ask-q-err" hidden>先に質問を入力してください。</p>
+    <label for="ask-n" class="field-label">名前（下の名前） <span class="opt">（任意）</span></label>
     <div class="ask-row">
-      <input type="text" name="n" maxlength="60" placeholder="名前（任意、動画内で紹介する場合）" aria-label="名前（任意）">
+      <input id="ask-n" type="text" name="name" maxlength="60" autocomplete="given-name" placeholder="名前（任意、動画内で紹介する場合）" aria-describedby="ask-n-hint">
       <button class="btn btn-amber" type="submit">質問を送信</button>
     </div>
-    <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-    <p class="ask-status" role="status" aria-live="polite" hidden></p>
-    <p class="small">質問は私たちの受信箱に直接届きます。コメントのほうがいいですか？ <a href="https://www.youtube.com/@thequietworkshq" rel="noopener" target="_blank">YouTube</a>のどの動画の下でも質問できます。</p>
+    <p class="small" id="ask-n-hint">あなたの質問が動画になった場合、説明欄で下の名前をあげてお礼を伝えることがあります。匿名を希望する場合は名前を空欄のままにしてください。</p>
+    <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <p class="ask-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
+    <p class="small">質問は Web3Forms を通じて私たちの受信箱に直接届きます。<a href="../../../privacy/#questions">質問の取り扱いについて</a>。コメントで質問したい場合は、<a href="https://www.youtube.com/@thequietworkshq" rel="noopener" target="_blank">YouTube</a> の動画のコメント欄からどうぞ。</p>
   </form>
 </section>
 </div></section>
@@ -577,7 +629,8 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"ja",method:"au
       <ul>
         <li><a href="../../../ja/blog/">最新記事</a></li>
         <li><a href="../../../ja/videos/">すべての動画</a></li>
-<li><a href="../../../ja/topics/science/">科学</a></li><li><a href="../../../ja/topics/technology/">テクノロジー</a></li><li><a href="../../../ja/topics/human-body-and-health/">人体と健康</a></li><li><a href="../../../ja/topics/money-and-business/">お金とビジネス</a></li><li><a href="../../../ja/topics/everyday-life/">暮らし</a></li><li><a href="../../../ja/topics/travel-and-transport/">旅行と交通</a></li><li><a href="../../../ja/topics/food-and-drink/">食べ物と飲み物</a></li><li><a href="../../../ja/topics/engineering/">エンジニアリング</a></li><li><a href="../../../ja/topics/society-and-government/">社会と政治</a></li><li><a href="../../../ja/topics/culture-and-entertainment/">文化とエンタメ</a></li><li><a href="../../../ja/topics/history/">歴史</a></li><li><a href="../../../ja/topics/true-stories/">実話</a></li>      </ul>
+<li><a href="../../../ja/topics/travel-and-transport/">旅行と交通</a></li><li><a href="../../../ja/topics/technology/">テクノロジー</a></li><li><a href="../../../ja/topics/money-and-business/">お金とビジネス</a></li>        <li><a href="../../../ja/topics/">すべてのトピック</a></li>
+      </ul>
     </div>
     <div class="foot-col">
       <h2>チャンネル</h2>
@@ -586,17 +639,19 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"ja",method:"au
         <li><a href="../../../ja/ask/">質問する</a></li>
         <li><a href="mailto:contact@thequietworkshq.com">お問い合わせ</a></li>
         <li><a href="https://thequietworkshq.com/feed.xml">RSSフィード</a></li>
-        <li><a href="../../../privacy/">プライバシー</a></li>
+        <li><a href="../../../privacy/" hreflang="en">プライバシー （英語）</a></li>
       </ul>
     </div>
     <div class="foot-col news">
-      <h2>週刊メール</h2>
+      <h2 id="news-h">週刊メールを受け取る</h2>
       <p>最新の動画と、その裏にある驚きの事実を週に1通の短いメールでお届けします。無料、スパムなし、いつでも解除できます。 （英語）</p>
-      <form class="news-form" data-news-form action="https://app.kit.com/forms/10325728/subscriptions" method="post">
-        <input type="email" name="email_address" placeholder="you@example.com" aria-label="メールアドレス" required autocomplete="email">
-        <button class="btn btn-amber" type="submit">チャンネル登録</button>
+      <form class="news-form" data-news-form action="https://app.kit.com/forms/10325728/subscriptions" method="post" aria-labelledby="news-h">
+        <label class="sr" for="news-email">メールアドレス</label>
+        <input id="news-email" type="email" name="email_address" placeholder="you@example.com" required autocomplete="email">
+        <button class="btn btn-amber" type="submit">登録する</button>
       </form>
       <p class="news-status small" role="status" aria-live="polite" hidden></p>
+      <p class="small">最初に Kit から確認メールが届きます。<a href="../../../privacy/#email">メールアドレスの利用方法</a>。</p>
       <p class="small">動画派ですか？ <a href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank">YouTubeでチャンネル登録</a>すると、毎日新しい動画が見られます。</p>
     </div>
   </div>
@@ -606,7 +661,7 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"ja",method:"au
 </footer>
 <script>window.QW_T={"Newest": "新着", "No matches for “{q}”.": "「{q}」に一致する結果はありません。", "Ask us to explain it": "解説をリクエスト", "{n} result for “{q}”": "「{q}」の検索結果 {n}件", "{n} results for “{q}”": "「{q}」の検索結果 {n}件", "Everything, newest first": "すべて（新しい順）", "{m} min read": "{m}分で読めます", "{d} video": "{d}の動画", "Nothing yet.": "まだありません。", "and it could be our next video.": "次の動画になるかもしれません。", "{n} story": "{n}件の記事", "{n} stories": "{n}件の記事", "Sending...": "送信中...", "Thanks! Your question is in. The best ones become videos.": "ありがとうございます！ 質問を受け付けました。優れた質問は動画になります。", "Sorry, that didn't go through. You can email it to {to} instead.": "送信できませんでした。代わりに {to} までメールでお送りください。", "Open email": "メールを開く", "Send my question": "質問を送信", "Almost done! Check your inbox and click the confirm link.": "あと少しです！ 受信箱を確認して、確認リンクをクリックしてください。", "That didn't work. Please try again.": "うまくいきませんでした。もう一度お試しください。", "Subscribe": "チャンネル登録", "Link copied": "リンクをコピーしました", "Copy this link:": "このリンクをコピー："};</script>
 <script src="../../../js/site.js" defer data-root="../../../" data-lang-pre="ja/" data-preview=""></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/#article", "mainEntityOfPage": "https://thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/", "headline": "飛行機のトイレの汚物はどこへ行く？ 機内トイレの本当の仕組み", "description": "高度1万メートルに下水道はありません。機内トイレで流したものが密閉タンク、トイレ処理車、トリチュレーターへと進む流れを追い、「ブルーアイス」の真相も紹介します。", "image": ["https://thequietworkshq.com/img/v/where-does-airplane-toilet-waste-go-how-plane-toilets-work-e5627a7f-1280.jpg"], "datePublished": "2026-12-12T12:00:00-05:00", "dateModified": "2026-12-12T12:00:00-05:00", "author": {"@type": "Organization", "name": "The Quiet Works", "url": "https://thequietworkshq.com/", "logo": {"@type": "ImageObject", "url": "https://thequietworkshq.com/img/logo-512.png", "width": 512, "height": 512}}, "publisher": {"@type": "Organization", "name": "The Quiet Works", "url": "https://thequietworkshq.com/", "logo": {"@type": "ImageObject", "url": "https://thequietworkshq.com/img/logo-512.png", "width": 512, "height": 512}}, "articleSection": "旅行と交通", "keywords": "飛行機 トイレ 汚物 どこへ, 機内トイレ 仕組み, 飛行機 トイレ 音 大きい 理由, 飛行機 汚物 空中 捨てる, ブルーアイス, 真空式トイレ, トイレ処理車, トリチュレーター", "wordCount": 945, "inLanguage": "ja", "video": {"@type": "VideoObject", "name": "飛行機のトイレの汚物はどこへ行く？ 機内トイレの本当の仕組み", "description": "高度1万メートルに下水道はありません。機内トイレで流したものが密閉タンク、トイレ処理車、トリチュレーターへと進む流れを追い、「ブルーアイス」の真相も紹介します。", "thumbnailUrl": ["https://thequietworkshq.com/img/v/where-does-airplane-toilet-waste-go-how-plane-toilets-work-e5627a7f-1280.jpg", "https://i.ytimg.com/vi/VyPUQjYPMXY/maxresdefault.jpg"], "uploadDate": "2026-12-12T12:00:00-05:00", "embedUrl": "https://www.youtube.com/embed/VyPUQjYPMXY", "creator": {"@type": "Organization", "name": "The Quiet Works", "url": "https://www.youtube.com/@thequietworkshq"}, "publisher": {"@type": "Organization", "name": "The Quiet Works", "url": "https://thequietworkshq.com/", "logo": {"@type": "ImageObject", "url": "https://thequietworkshq.com/img/logo-512.png", "width": 512, "height": 512}}, "inLanguage": "en", "isFamilyFriendly": true, "duration": "PT5M54S", "hasPart": [{"@type": "Clip", "name": "空の上に下水道はない", "startOffset": 0, "url": "https://www.youtube.com/watch?v=VyPUQjYPMXY&t=0s", "endOffset": 30}, {"@type": "Clip", "name": "家庭のトイレと飛行機のトイレ", "startOffset": 30, "url": "https://www.youtube.com/watch?v=VyPUQjYPMXY&t=30s", "endOffset": 66}, {"@type": "Clip", "name": "床下に隠れた通り道", "startOffset": 66, "url": "https://www.youtube.com/watch?v=VyPUQjYPMXY&t=66s", "endOffset": 86}, {"@type": "Clip", "name": "なぜ洗浄音が大きいのか", "startOffset": 86, "url": "https://www.youtube.com/watch?v=VyPUQjYPMXY&t=86s", "endOffset": 129}, {"@type": "Clip", "name": "地上では：真空ファン", "startOffset": 129, "url": "https://www.youtube.com/watch?v=VyPUQjYPMXY&t=129s", "endOffset": 164}, {"@type": "Clip", "name": "機外には何も出ない", "startOffset": 164, "url": "https://www.youtube.com/watch?v=VyPUQjYPMXY&t=164s", "endOffset": 191}, {"@type": "Clip", "name": "乗務員は飛行中に捨てられる？", "startOffset": 191, "url": "https://www.youtube.com/watch?v=VyPUQjYPMXY&t=191s", "endOffset": 216}, {"@type": "Clip", "name": "ブルーアイスの真相", "startOffset": 216, "url": "https://www.youtube.com/watch?v=VyPUQjYPMXY&t=216s", "endOffset": 254}, {"@type": "Clip", "name": "着陸後：トイレ処理車", "startOffset": 254, "url": "https://www.youtube.com/watch?v=VyPUQjYPMXY&t=254s", "endOffset": 285}, {"@type": "Clip", "name": "トリチュレーター", "startOffset": 285, "url": "https://www.youtube.com/watch?v=VyPUQjYPMXY&t=285s", "endOffset": 321}, {"@type": "Clip", "name": "全行程をおさらい", "startOffset": 321, "url": "https://www.youtube.com/watch?v=VyPUQjYPMXY&t=321s", "endOffset": 354}]}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "飛行機のトイレの汚物はどこへ行くの？", "acceptedAnswer": {"@type": "Answer", "text": "客室の床下にある密閉された汚物タンクに入ります。飛行中に機外へ出ることはありません。着陸後、トイレ処理車が機体の腹にあるパネルからタンクを空にし、トリチュレーターと呼ばれる施設へ運びます。そこで細かく砕かれ、通常の下水道へ流れていきます。"}}, {"@type": "Question", "name": "飛行機のトイレはなぜあんなに音が大きいの？", "acceptedAnswer": {"@type": "Answer", "text": "巡航高度では、汚物タンクは外の薄い空気につながっている一方、客室は与圧されています。便器の底のバルブが開くと、客室の濃い空気が小さな開口部からタンクへ一気に流れ込み、すべてを運び去ります。その空気の流れが轟音です。"}}, {"@type": "Question", "name": "飛行機は空中でトイレの汚物を捨てているの？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。排出バルブは地上で外側からしか開けられません。タンクが満杯に近づいたら、乗務員は着陸までトイレを閉鎖できます。空から汚物が降ってきたという話は、まれに青い液体が漏れて機体の外で「ブルーアイス」として凍ったものが原因です。"}}, {"@type": "Question", "name": "ブルーアイスとは？", "acceptedAnswer": {"@type": "Answer", "text": "古い飛行機では、青い消毒液を使う化学式トイレがよく使われていました。排出バルブやキャップの密閉が不十分だと液体が漏れ、機体で凍り、暖かい空気の中へ降下するときにはがれ落ちることがありました。投棄ではなく漏れであり、まれな現象です。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/#article", "mainEntityOfPage": "https://thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/", "headline": "飛行機のトイレの汚物はどこへ行く？", "description": "客室での1回の水洗から、密閉タンク、空港のサービス車両までをたどり、「ブルーアイス」の正体を解き明かします。", "image": ["https://thequietworkshq.com/img/v/where-does-airplane-toilet-waste-go-how-plane-toilets-work-e5627a7f-1280.jpg"], "datePublished": "2026-12-12T12:00:00-05:00", "dateModified": "2026-12-15T12:00:00+00:00", "author": {"@type": "Organization", "@id": "https://thequietworkshq.com/#org", "name": "The Quiet Works", "url": "https://thequietworkshq.com/", "logo": {"@type": "ImageObject", "url": "https://thequietworkshq.com/img/logo-512.png", "width": 512, "height": 512}}, "publisher": {"@type": "Organization", "@id": "https://thequietworkshq.com/#org", "name": "The Quiet Works", "url": "https://thequietworkshq.com/", "logo": {"@type": "ImageObject", "url": "https://thequietworkshq.com/img/logo-512.png", "width": 512, "height": 512}}, "articleSection": "旅行と交通", "keywords": "飛行機 トイレ 汚物 どこへ, 機内トイレ 仕組み, 飛行機 トイレ 音 大きい 理由, 飛行機 汚物 空中 捨てる, ブルーアイス, 真空式トイレ, トイレ処理車, トリチュレーター", "wordCount": 1225, "inLanguage": "ja", "video": {"@type": "VideoObject", "name": "飛行機のトイレの汚物はどこへ行く？", "description": "客室での1回の水洗から、密閉タンク、空港のサービス車両までをたどり、「ブルーアイス」の正体を解き明かします。", "thumbnailUrl": ["https://thequietworkshq.com/img/v/where-does-airplane-toilet-waste-go-how-plane-toilets-work-e5627a7f-1280.jpg", "https://i.ytimg.com/vi/VyPUQjYPMXY/maxresdefault.jpg"], "uploadDate": "2026-12-12T12:00:00-05:00", "embedUrl": "https://www.youtube.com/embed/VyPUQjYPMXY", "url": "https://thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/", "creator": {"@type": "Organization", "name": "The Quiet Works", "url": "https://www.youtube.com/@thequietworkshq"}, "publisher": {"@type": "Organization", "@id": "https://thequietworkshq.com/#org", "name": "The Quiet Works", "url": "https://thequietworkshq.com/", "logo": {"@type": "ImageObject", "url": "https://thequietworkshq.com/img/logo-512.png", "width": 512, "height": 512}}, "inLanguage": "en", "isFamilyFriendly": true, "duration": "PT5M54S", "hasPart": [{"@type": "Clip", "name": "空の上に下水道はない", "startOffset": 0, "url": "https://thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/?t=0", "endOffset": 30}, {"@type": "Clip", "name": "家庭のトイレと飛行機のトイレ", "startOffset": 30, "url": "https://thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/?t=30", "endOffset": 66}, {"@type": "Clip", "name": "床下に隠れた通り道", "startOffset": 66, "url": "https://thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/?t=66", "endOffset": 86}, {"@type": "Clip", "name": "なぜ洗浄音が大きいのか", "startOffset": 86, "url": "https://thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/?t=86", "endOffset": 129}, {"@type": "Clip", "name": "地上では：真空ファン", "startOffset": 129, "url": "https://thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/?t=129", "endOffset": 164}, {"@type": "Clip", "name": "機外には何も出ない", "startOffset": 164, "url": "https://thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/?t=164", "endOffset": 191}, {"@type": "Clip", "name": "乗務員は飛行中に捨てられる？", "startOffset": 191, "url": "https://thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/?t=191", "endOffset": 216}, {"@type": "Clip", "name": "ブルーアイスの真相", "startOffset": 216, "url": "https://thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/?t=216", "endOffset": 254}, {"@type": "Clip", "name": "着陸後：トイレ処理車", "startOffset": 254, "url": "https://thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/?t=254", "endOffset": 285}, {"@type": "Clip", "name": "トリチュレーター", "startOffset": 285, "url": "https://thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/?t=285", "endOffset": 321}, {"@type": "Clip", "name": "全行程をおさらい", "startOffset": 321, "url": "https://thequietworkshq.com/ja/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/?t=321", "endOffset": 354}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "飛行機のトイレの汚物はどこへ行くの？", "acceptedAnswer": {"@type": "Answer", "text": "機内の密閉タンクに入ります。飛行機が地上に降りるまで、汚物はそこにとどまります。着陸後、トイレのサービス車両が機体外側のサービスパネルからタンクを空にし、汚物を処理場所へ運びます。たとえばデンバー国際空港では、それはトリチュレーター施設で、汚物を細かく砕いてから衛生下水に流します。"}}, {"@type": "Question", "name": "なぜ飛行機のトイレはあんなに音が大きいの？", "acceptedAnswer": {"@type": "Answer", "text": "巡航高度では客室は与圧され、外の空気ははるかに薄くなっています。便器の底の弁が開くと、その気圧差が中身を小さな開口部からタンクへ押し出し、同時に空気が勢いよく流れ込みます。その空気の流れがあの轟音です。"}}, {"@type": "Question", "name": "飛行機は飛行中にトイレの汚物を捨てているの？", "acceptedAnswer": {"@type": "Answer", "text": "そういう設計にはなっていません。タンクは地上でサービススタッフが空にします。空から汚物が降ってくるという話は、漏れが原因です。排水系統から漏れた液体が機体の外で凍って「ブルーアイス」になることがあり、FAAはこれを安全上の問題として扱っています。"}}, {"@type": "Question", "name": "ブルーアイスとは？", "acceptedAnswer": {"@type": "Answer", "text": "漏れ出したトイレの液体が凍ったものです。真空式トイレの前、飛行機は青い消毒液を使う化学式トイレを使っていて、名前はそこから来ています。排水弁やキャップ、シールから漏れると、液体が機体の外で凍り、のちに剥がれ落ちることがあります。FAAはこれを防ぐため、特定の機種に漏れ検査や弁の修理を義務づけてきました。"}}]}</script>
 </body>
 </html>

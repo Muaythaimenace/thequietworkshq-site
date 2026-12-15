@@ -236,6 +236,7 @@ html,body{overflow-x:clip}
 .prose ul,.prose ol{padding-left:1.3em}
 .prose li{margin:.4em 0}
 .prose strong{color:var(--navy)}
+.dc-sp{font-size:0}
 .prose p:first-child::first-letter{font-size:3.1em;float:left;line-height:.9;margin:.06em .1em 0 0;font-weight:800;color:var(--amber-d)}
 .faq,.sources,.shorts-sec{margin-top:48px}
 .faq details{border:1px solid var(--line);background:#fff;border-radius:12px;margin:10px 0;padding:0 18px}
@@ -323,7 +324,49 @@ html,body{overflow-x:clip}
 .topic-ph{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#0b3a4a,#001929);color:var(--amber,#FFB122);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
 .topic-row-img .topic-ph{border-radius:10px}
 .empty-topic{color:var(--muted);padding:24px 0}
-.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}</style>
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* audit repair (Dec 2026): answer + routes, data tables, step sequence, forms, topics, next story */
+.post-head .answer{color:var(--cream)}.answer-k{color:var(--amber)}
+.routes{margin:14px 0 0;font-weight:600;font-size:.95rem}.routes a{color:var(--amber)}.routes a:hover{color:var(--cream)}
+.post-head .meta a{color:inherit}
+.audio-note{color:var(--muted);margin:8px 0 0}
+.dtable{margin:28px 0;overflow-x:auto}
+.dtable table{border-collapse:collapse;width:100%;font-size:.95rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+.dtable caption{text-align:left;font-weight:800;color:var(--navy);padding:0 0 10px}
+.dtable th,.dtable td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+.dtable thead th{background:var(--navy);color:var(--cream);font-size:.85rem;letter-spacing:.02em}
+.dtable tbody th{color:var(--navy)}
+.dtable tbody tr:last-child>*{border-bottom:0}
+.dtable figcaption{color:var(--muted);margin-top:8px}
+.steps{margin:28px 0;padding:22px 24px;background:var(--cream);border:1px solid var(--line);border-radius:var(--radius)}
+.steps figcaption{font-weight:800;color:var(--navy);margin-bottom:12px}
+.steps ol{list-style:none;margin:0;padding:0;counter-reset:st}
+.steps li{position:relative;padding:0 0 16px 48px;margin:0}
+.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--amber);font-weight:800;display:flex;align-items:center;justify-content:center}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:15px;top:36px;bottom:4px;width:2px;background:var(--amber)}
+.steps li strong{display:block;color:var(--navy)}
+.src-detail{color:var(--muted);font-size:.9rem}
+.sources ol{padding-left:1.4em}.sources ol li{margin:.45em 0}
+.corrections{margin-top:18px;padding:14px 16px;border-left:4px solid var(--amber);background:var(--cream);border-radius:8px}
+.corrections h3{margin:0 0 6px;font-size:1rem}.corrections ul{margin:0;padding-left:1.1em}
+.report{margin-top:14px}
+.transcript-note{color:var(--muted);margin-top:28px}
+.field-label{display:block;font-weight:700;color:var(--navy);margin:10px 0 6px;font-size:.92rem}
+.field-label .req,.field-label .opt{font-weight:500;color:var(--muted)}
+.field-err{color:#a3341b;font-weight:600;margin:6px 0 0}
+.ask-form [aria-invalid=true]{border-color:#a3341b}
+.ask-status:focus{outline:none}
+.chip .n{margin-left:6px}
+.hero-chips .chip-line{border-style:dashed}
+.more-topics{margin-top:18px;color:var(--muted)}
+.coming-topics{margin:28px 0 8px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:14px 18px}
+.coming-topics summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.next-story{background:#fff;border:1px solid var(--line);border-left:6px solid var(--amber);border-radius:var(--radius);padding:20px 24px;margin-bottom:34px}
+.next-story h2{margin:.2em 0 .3em;font-size:1.35rem}.next-story h2 a{color:var(--navy);text-decoration:none}.next-story h2 a:hover{text-decoration:underline}
+.next-story p:last-child{margin-bottom:0;color:var(--muted)}
+.watch-k{font-weight:700;color:var(--navy)}
+@media (min-width:901px){.hero-grid{grid-template-areas:"copy feature" "tools feature";align-items:start}.hero-copy{grid-area:copy;align-self:end}.hero-feature{grid-area:feature;align-self:center}.hero-tools{grid-area:tools;align-self:start}.hero-grid{row-gap:0}}
+:target{scroll-margin-top:84px}</style>
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
@@ -340,10 +383,12 @@ html,body{overflow-x:clip}
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Quiet Works: como o mundo funciona em silêncio"><meta name="twitter:card" content="summary_large_image">
 <meta name="msvalidate.01" content="29D60944ABF781EA3B60078EF2284173">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ELV1NXREQ1"></script>
-<script>/* GA4: page type + language on every hit; ?qw_internal=1 marks this browser as internal traffic (filtered out), ?qw_internal=0 undoes it; ?qw_debug=1 shows hits in GA DebugView */
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ELV1NXREQ1"></script><script>/* GA4: page type + language on every hit; ?qw_internal=1 marks this browser as internal traffic (filtered out), ?qw_internal=0 undoes it; ?qw_debug=1 shows hits in GA DebugView.
+Privacy: page_location and page_referrer are sent without query strings (search terms or anything typed), keeping only campaign tags. */
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-(function(){var c={content_group:"Home",content_language:"pt"},s,a;try{s=new URLSearchParams(location.search);if(s.get("qw_internal")==="1")localStorage.setItem("qwInternal","1");if(s.get("qw_internal")==="0")localStorage.removeItem("qwInternal");if(localStorage.getItem("qwInternal"))c.traffic_type="internal";if(s.get("qw_debug")==="1")c.debug_mode=true;a=sessionStorage.getItem("qwAutoFrom");if(a)sessionStorage.removeItem("qwAutoFrom");}catch(e){}
+(function(){var c={content_group:"Home",content_language:"pt"},s,a;
+function clean(u,camp){try{var x=new URL(u,location.href),q=new URLSearchParams();if(camp)x.searchParams.forEach(function(v,n){if(/^(utm_(source|medium|campaign|term|content|id)|gclid|gbraid|wbraid|dclid)$/i.test(n))q.set(n,v);});return x.origin+x.pathname+(q.toString()?"?"+q.toString():"");}catch(e){return "";}}
+c.page_location=clean(location.href,1);if(document.referrer)c.page_referrer=clean(document.referrer,0);try{s=new URLSearchParams(location.search);if(s.get("qw_internal")==="1")localStorage.setItem("qwInternal","1");if(s.get("qw_internal")==="0")localStorage.removeItem("qwInternal");if(localStorage.getItem("qwInternal"))c.traffic_type="internal";if(s.get("qw_debug")==="1")c.debug_mode=true;a=sessionStorage.getItem("qwAutoFrom");if(a)sessionStorage.removeItem("qwAutoFrom");}catch(e){}
 window.QW_GA=c;gtag("js",new Date());gtag("config","G-ELV1NXREQ1",c);
 if(a)gtag("event","language_switch",{language_from:a,language_to:"pt",method:"auto"});})();</script>
 </head>
@@ -359,12 +404,12 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"pt",method:"au
       <a href="../pt/ask/">Faça uma pergunta</a>
     </nav>
     <details class="lang-menu">
-      <summary aria-label="Idioma"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>PT</span></summary>
+      <summary aria-label="Idioma: PT"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>PT</span></summary>
       <ul>
 <li><a href="../" hreflang="en" lang="en" data-set-lang="en">English</a></li><li><a href="../es/" hreflang="es" lang="es" data-set-lang="es">Español</a></li><li><a href="../pt/" hreflang="pt" lang="pt" data-set-lang="pt" aria-current="true">Português</a></li><li><a href="../fr/" hreflang="fr" lang="fr" data-set-lang="fr">Français</a></li><li><a href="../de/" hreflang="de" lang="de" data-set-lang="de">Deutsch</a></li><li><a href="../id/" hreflang="id" lang="id" data-set-lang="id">Bahasa Indonesia</a></li><li><a href="../ja/" hreflang="ja" lang="ja" data-set-lang="ja">日本語</a></li>      </ul>
     </details>
     <button class="search-btn" type="button" data-open-search aria-label="Buscar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Buscar</span></button>
-    <a class="btn btn-amber sub-btn" href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank">Inscreva-se</a>
+    <a class="btn btn-amber sub-btn" href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank" aria-label="Inscreva-se no YouTube">Inscreva-se</a>
     <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" data-menu><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -384,27 +429,29 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"pt",method:"au
     <div class="hero-copy">
       <p class="eyebrow amber">Explicações animadas · Novas todo dia</p>
       <h1>Como o mundo funciona <em>em silêncio</em></h1>
-      <p class="lead">Descubra o extraordinário por trás do comum.<br>Explicações animadas de como as coisas do dia a dia funcionam.</p>
+      <p class="lead">Descubra o extraordinário por trás do comum.<br>Acompanhe uma mala, uma foto apagada ou uma ficha de cassino pelos sistemas ocultos por trás delas.</p>
+    </div>
+    <div class="hero-feature">
+      <p class="eyebrow amber"><span class="dot"></span> Acabou de sair</p>
+      <div class="yt" data-yt="MEt8CralfnA" data-story="where-your-deleted-photos-actually-go">
+        <img src="../img/v/where-your-deleted-photos-actually-go-eeaa388e-640.webp" srcset="../img/v/where-your-deleted-photos-actually-go-eeaa388e-640.webp 640w, ../img/v/where-your-deleted-photos-actually-go-eeaa388e-960.webp 960w, ../img/v/where-your-deleted-photos-actually-go-eeaa388e-1280.webp 1280w" sizes="(min-width: 900px) 560px, calc(100vw - 44px)" width="640" height="360" alt="Para onde vão as fotos apagadas no iPhone e no Google Fotos?" fetchpriority="high">
+        <button class="play" type="button" aria-label="Reproduzir: Para onde vão as fotos apagadas no iPhone e no Google Fotos?"><svg viewBox="0 0 68 48" width="68" height="48" aria-hidden="true"><rect width="68" height="48" rx="12" fill="#FFB122"/><path d="M27 15l18 9-18 9z" fill="#001929"/></svg></button>
+      </div>
+      <h2 class="feature-title"><a href="../pt/blog/where-your-deleted-photos-actually-go/">Para onde vão as fotos apagadas no iPhone e no Google Fotos?</a></h2>
+      <p class="feature-meta">Tecnologia · <time datetime="2026-12-14T13:00:00-05:00">14 de dezembro de 2026</time></p>
+      <div class="btn-row">
+        <a class="btn btn-cream" href="../pt/blog/where-your-deleted-photos-actually-go/">Ler a história completa</a>
+<a class="btn btn-ghost" href="../pt/blog/where-your-deleted-photos-actually-go/#watch">Assistir ao vídeo</a>      </div>
+    </div>
+    <div class="hero-tools">
       <form class="hero-search" action="../pt/search/" method="get" data-hero-search>
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
         <input type="search" name="q" placeholder="Buscar explicações…" aria-label="Buscar artigos e vídeos">
         <button class="btn btn-amber" type="submit">Buscar</button>
       </form>
       <ul class="chips hero-chips" aria-label="Explorar temas">
-<li><a class="chip" href="../pt/topics/science/">Ciência</a></li><li><a class="chip" href="../pt/topics/technology/">Tecnologia</a></li><li><a class="chip" href="../pt/topics/human-body-and-health/">Corpo humano e saúde</a></li><li><a class="chip" href="../pt/topics/money-and-business/">Dinheiro e negócios</a></li><li><a class="chip" href="../pt/topics/everyday-life/">Vida cotidiana</a></li><li><a class="chip" href="../pt/topics/travel-and-transport/">Viagens e transporte</a></li><li><a class="chip" href="../pt/topics/food-and-drink/">Comida e bebida</a></li><li><a class="chip" href="../pt/topics/engineering/">Engenharia</a></li><li><a class="chip" href="../pt/topics/society-and-government/">Sociedade e governo</a></li><li><a class="chip" href="../pt/topics/culture-and-entertainment/">Cultura e entretenimento</a></li><li><a class="chip" href="../pt/topics/history/">História</a></li><li><a class="chip" href="../pt/topics/true-stories/">Histórias reais</a></li>      </ul>
-    </div>
-    <div class="hero-feature">
-      <p class="eyebrow amber"><span class="dot"></span> Acabou de sair</p>
-      <div class="yt" data-yt="MEt8CralfnA">
-        <img src="../img/v/where-your-deleted-photos-actually-go-eeaa388e-640.webp" srcset="../img/v/where-your-deleted-photos-actually-go-eeaa388e-640.webp 640w, ../img/v/where-your-deleted-photos-actually-go-eeaa388e-960.webp 960w, ../img/v/where-your-deleted-photos-actually-go-eeaa388e-1280.webp 1280w" sizes="(min-width: 900px) 560px, calc(100vw - 44px)" width="640" height="360" alt="Para onde vão as fotos apagadas? O que realmente acontece quando você apaga uma foto" fetchpriority="high">
-        <button class="play" type="button" aria-label="Reproduzir: Para onde vão as fotos apagadas? O que realmente acontece quando você apaga uma foto"><svg viewBox="0 0 68 48" width="68" height="48" aria-hidden="true"><rect width="68" height="48" rx="12" fill="#FFB122"/><path d="M27 15l18 9-18 9z" fill="#001929"/></svg></button>
-      </div>
-      <h2 class="feature-title"><a href="../pt/blog/where-your-deleted-photos-actually-go/">Para onde vão as fotos apagadas? O que realmente acontece quando você apaga uma foto</a></h2>
-      <p class="feature-meta">Tecnologia · <time datetime="2026-12-14T13:00:00-05:00">14 de dezembro de 2026</time></p>
-      <div class="btn-row">
-        <a class="btn btn-cream" href="../pt/blog/where-your-deleted-photos-actually-go/">Ler a história completa</a>
-        <a class="btn btn-ghost" href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank">Inscreva-se no YouTube</a>
-      </div>
+<li><a class="chip" href="../pt/topics/travel-and-transport/">Viagens e transporte <span class="n">2</span></a></li><li><a class="chip" href="../pt/topics/technology/">Tecnologia <span class="n">1</span></a></li><li><a class="chip" href="../pt/topics/money-and-business/">Dinheiro e negócios <span class="n">1</span></a></li>        <li><a class="chip chip-line" href="../pt/topics/">Todos os temas</a></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -416,39 +463,36 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"pt",method:"au
     </div>
     <div class="grid">
 <article class="card" data-cat="money-and-business" data-sub="">
-  <a class="card-link" href="../pt/blog/how-do-casinos-track-chips-rfid-casino-chips-explained/">
+  <a class="card-link" href="../pt/blog/how-do-casinos-track-chips-rfid-casino-chips-explained/" data-dest="how-do-casinos-track-chips-rfid-casino-chips-explained">
     <div class="thumb">
       <img src="../img/v/how-do-casinos-track-chips-rfid-casino-chips-explained-dabe6fc9-640.webp" srcset="../img/v/how-do-casinos-track-chips-rfid-casino-chips-explained-dabe6fc9-640.webp 640w, ../img/v/how-do-casinos-track-chips-rfid-casino-chips-explained-dabe6fc9-960.webp 960w, ../img/v/how-do-casinos-track-chips-rfid-casino-chips-explained-dabe6fc9-1280.webp 1280w" sizes="(min-width: 981px) 380px, (min-width: 621px) calc(50vw - 35px), calc(100vw - 44px)" width="640" height="360" alt="" loading="lazy" decoding="async">
 <span class="dur"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M7 4l14 8-14 8z"/></svg>6:03</span>    </div>
     <div class="card-body">
       <p class="eyebrow">Dinheiro e negócios</p>
-      <h3>Como os cassinos rastreiam cada ficha: guias de reposição, câmeras e RFID</h3>
-      <p class="meta"><time datetime="2026-12-13T12:00:00-05:00">13 de dezembro de 2026</time> · 4 min de leitura · Vídeo</p>
-    </div>
+      <h3>Como os cassinos controlam as fichas e quando usam RFID</h3>
+<p class="meta"><time datetime="2026-12-13T12:00:00-05:00">13 de dezembro de 2026</time> · 6 min de leitura · Vídeo</p>    </div>
   </a>
 </article>
 <article class="card" data-cat="travel-and-transport" data-sub="">
-  <a class="card-link" href="../pt/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/">
+  <a class="card-link" href="../pt/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/" data-dest="where-does-airplane-toilet-waste-go-how-plane-toilets-work">
     <div class="thumb">
       <img src="../img/v/where-does-airplane-toilet-waste-go-how-plane-toilets-work-e5627a7f-640.webp" srcset="../img/v/where-does-airplane-toilet-waste-go-how-plane-toilets-work-e5627a7f-640.webp 640w, ../img/v/where-does-airplane-toilet-waste-go-how-plane-toilets-work-e5627a7f-960.webp 960w, ../img/v/where-does-airplane-toilet-waste-go-how-plane-toilets-work-e5627a7f-1280.webp 1280w" sizes="(min-width: 981px) 380px, (min-width: 621px) calc(50vw - 35px), calc(100vw - 44px)" width="640" height="360" alt="" loading="lazy" decoding="async">
 <span class="dur"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M7 4l14 8-14 8z"/></svg>5:54</span>    </div>
     <div class="card-body">
       <p class="eyebrow">Viagens e transporte</p>
-      <h3>Para onde vão os dejetos do banheiro do avião? Como os vasos sanitários de avião realmente funcionam</h3>
-      <p class="meta"><time datetime="2026-12-12T12:00:00-05:00">12 de dezembro de 2026</time> · 4 min de leitura · Vídeo</p>
-    </div>
+      <h3>Para onde vão os dejetos do banheiro do avião?</h3>
+<p class="meta"><time datetime="2026-12-12T12:00:00-05:00">12 de dezembro de 2026</time> · 5 min de leitura · Vídeo</p>    </div>
   </a>
 </article>
 <article class="card" data-cat="travel-and-transport" data-sub="">
-  <a class="card-link" href="../pt/blog/why-your-bag-missed-the-flight-airport-baggage-handling-explained/">
+  <a class="card-link" href="../pt/blog/why-your-bag-missed-the-flight-airport-baggage-handling-explained/" data-dest="why-your-bag-missed-the-flight-airport-baggage-handling-explained">
     <div class="thumb">
       <img src="../img/v/why-your-bag-missed-the-flight-airport-baggage-handling-explained-bbe27b96-640.webp" srcset="../img/v/why-your-bag-missed-the-flight-airport-baggage-handling-explained-bbe27b96-640.webp 640w, ../img/v/why-your-bag-missed-the-flight-airport-baggage-handling-explained-bbe27b96-960.webp 960w, ../img/v/why-your-bag-missed-the-flight-airport-baggage-handling-explained-bbe27b96-1280.webp 1280w" sizes="(min-width: 981px) 380px, (min-width: 621px) calc(50vw - 35px), calc(100vw - 44px)" width="640" height="360" alt="" loading="lazy" decoding="async">
 <span class="dur"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M7 4l14 8-14 8z"/></svg>5:21</span>    </div>
     <div class="card-body">
       <p class="eyebrow">Viagens e transporte</p>
-      <h3>Por que sua mala perdeu o voo (e você não): como funciona o manuseio de bagagens no aeroporto</h3>
-      <p class="meta"><time datetime="2026-12-12T07:15:00+00:00">12 de dezembro de 2026</time> · 4 min de leitura · Vídeo</p>
-    </div>
+      <h3>Por que sua mala pode perder um voo que você pegou</h3>
+<p class="meta"><time datetime="2026-12-12T07:15:00+00:00">12 de dezembro de 2026</time> · 5 min de leitura · Vídeo</p>    </div>
   </a>
 </article>
     </div>
@@ -461,11 +505,11 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"pt",method:"au
       <a class="more" href="../pt/topics/">Todos os temas →</a>
     </div>
     <div class="topic-grid">
-      <a class="topic-card" href="../pt/topics/science/">
-<div class="topic-ph" aria-hidden="true"><span>Em breve</span></div>        <div class="topic-body">
-          <h3>Ciência</h3>
-          <p>O espaço, os oceanos, o clima, os animais, as plantas e a física e a química por trás de tudo.</p>
-          <p class="meta">0 histórias</p>
+      <a class="topic-card" href="../pt/topics/travel-and-transport/">
+<img src="../img/v/where-does-airplane-toilet-waste-go-how-plane-toilets-work-e5627a7f-640.webp" width="640" height="360" alt="" loading="lazy" decoding="async">        <div class="topic-body">
+          <h3>Viagens e transporte</h3>
+          <p>Aviões, navios, trens, carros, hotéis e como as encomendas chegam à sua porta.</p>
+          <p class="meta">2 histórias</p>
         </div>
       </a>
       <a class="topic-card" href="../pt/topics/technology/">
@@ -475,13 +519,6 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"pt",method:"au
           <p class="meta">1 história</p>
         </div>
       </a>
-      <a class="topic-card" href="../pt/topics/human-body-and-health/">
-<div class="topic-ph" aria-hidden="true"><span>Em breve</span></div>        <div class="topic-body">
-          <h3>Corpo humano e saúde</h3>
-          <p>Como seu corpo funciona, do cérebro e do sangue à medicina, ao sono e à forma física.</p>
-          <p class="meta">0 histórias</p>
-        </div>
-      </a>
       <a class="topic-card" href="../pt/topics/money-and-business/">
 <img src="../img/v/how-do-casinos-track-chips-rfid-casino-chips-explained-dabe6fc9-640.webp" width="640" height="360" alt="" loading="lazy" decoding="async">        <div class="topic-body">
           <h3>Dinheiro e negócios</h3>
@@ -489,64 +526,8 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"pt",method:"au
           <p class="meta">1 história</p>
         </div>
       </a>
-      <a class="topic-card" href="../pt/topics/everyday-life/">
-<div class="topic-ph" aria-hidden="true"><span>Em breve</span></div>        <div class="topic-body">
-          <h3>Vida cotidiana</h3>
-          <p>O que você usa todo dia: sua casa, a água, o lixo e a reciclagem, os produtos, as roupas e os serviços.</p>
-          <p class="meta">0 histórias</p>
-        </div>
-      </a>
-      <a class="topic-card" href="../pt/topics/travel-and-transport/">
-<img src="../img/v/where-does-airplane-toilet-waste-go-how-plane-toilets-work-e5627a7f-640.webp" width="640" height="360" alt="" loading="lazy" decoding="async">        <div class="topic-body">
-          <h3>Viagens e transporte</h3>
-          <p>Aviões, navios, trens, carros, hotéis e como as encomendas chegam à sua porta.</p>
-          <p class="meta">2 histórias</p>
-        </div>
-      </a>
-      <a class="topic-card" href="../pt/topics/food-and-drink/">
-<div class="topic-ph" aria-hidden="true"><span>Em breve</span></div>        <div class="topic-body">
-          <h3>Comida e bebida</h3>
-          <p>Como comidas e bebidas são cultivadas, produzidas, transportadas e servidas, da fazenda ao seu prato.</p>
-          <p class="meta">0 histórias</p>
-        </div>
-      </a>
-      <a class="topic-card" href="../pt/topics/engineering/">
-<div class="topic-ph" aria-hidden="true"><span>Em breve</span></div>        <div class="topic-body">
-          <h3>Engenharia</h3>
-          <p>Energia, prédios, cidades, fábricas, minas e os projetos gigantes que mantêm o mundo funcionando.</p>
-          <p class="meta">0 histórias</p>
-        </div>
-      </a>
-      <a class="topic-card" href="../pt/topics/society-and-government/">
-<div class="topic-ph" aria-hidden="true"><span>Em breve</span></div>        <div class="topic-body">
-          <h3>Sociedade e governo</h3>
-          <p>Leis, tribunais, polícia, serviços de emergência, eleições, fronteiras e as forças armadas.</p>
-          <p class="meta">0 histórias</p>
-        </div>
-      </a>
-      <a class="topic-card" href="../pt/topics/culture-and-entertainment/">
-<div class="topic-ph" aria-hidden="true"><span>Em breve</span></div>        <div class="topic-body">
-          <h3>Cultura e entretenimento</h3>
-          <p>Filmes, música, esportes, jogos, escolas e as profissões ocultas por trás deles.</p>
-          <p class="meta">0 histórias</p>
-        </div>
-      </a>
-      <a class="topic-card" href="../pt/topics/history/">
-<div class="topic-ph" aria-hidden="true"><span>Em breve</span></div>        <div class="topic-body">
-          <h3>História</h3>
-          <p>Maravilhas antigas, tecnologias perdidas e os acontecimentos que moldaram como as coisas funcionam hoje.</p>
-          <p class="meta">0 histórias</p>
-        </div>
-      </a>
-      <a class="topic-card" href="../pt/topics/true-stories/">
-<div class="topic-ph" aria-hidden="true"><span>Em breve</span></div>        <div class="topic-body">
-          <h3>Histórias reais</h3>
-          <p>Fatos reais tão estranhos que parecem inventados, checados com cuidado.</p>
-          <p class="meta">0 histórias</p>
-        </div>
-      </a>
     </div>
-  </div>
+<p class="small more-topics">Mais 9 temas virão à medida que publicarmos novos vídeos. <a href="../pt/ask/">Sugira uma pergunta</a>.</p>  </div>
 </section>
 <section class="section">
   <div class="wrap"><section class="ask" aria-labelledby="ask-h">
@@ -554,16 +535,23 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"pt",method:"au
     <p class="eyebrow">Sua vez</p>
     <h2 id="ask-h">O que devemos explicar agora?</h2>
     <p>Já se perguntou como algo funciona ou para onde algo vai? Envie sua pergunta. As melhores viram vídeos.</p>
-  </div>  <form id="ask-form" class="ask-form" data-ask-form data-email="ask@thequietworkshq.com" data-key="d26c9acd-84ab-412b-a378-2056c314a301">
-    <label for="ask-q" class="sr">Sua pergunta</label>
-    <textarea id="ask-q" name="q" rows="3" maxlength="500" placeholder="ex.: Para onde vai a água quando uma piscina é esvaziada?" required></textarea>
+  </div>  <form id="ask-form" class="ask-form" action="https://api.web3forms.com/submit" method="post" accept-charset="UTF-8" data-ask-form data-email="ask@thequietworkshq.com">
+    <input type="hidden" name="access_key" value="d26c9acd-84ab-412b-a378-2056c314a301">
+    <input type="hidden" name="subject" value="Website question">
+    <input type="hidden" name="from_name" value="The Quiet Works website">
+    <input type="hidden" name="language" value="pt">
+    <label for="ask-q" class="field-label">Sua pergunta <span class="req">(obrigatório)</span></label>
+    <textarea id="ask-q" name="question" rows="3" maxlength="500" placeholder="ex.: Para onde vai a água quando uma piscina é esvaziada?" required aria-describedby="ask-q-err"></textarea>
+    <p class="field-err" id="ask-q-err" hidden>Escreva sua pergunta primeiro.</p>
+    <label for="ask-n" class="field-label">Primeiro nome <span class="opt">(opcional)</span></label>
     <div class="ask-row">
-      <input type="text" name="n" maxlength="60" placeholder="Primeiro nome (opcional, para uma menção)" aria-label="Primeiro nome (opcional)">
+      <input id="ask-n" type="text" name="name" maxlength="60" autocomplete="given-name" placeholder="Primeiro nome (opcional, para uma menção)" aria-describedby="ask-n-hint">
       <button class="btn btn-amber" type="submit">Enviar minha pergunta</button>
     </div>
-    <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-    <p class="ask-status" role="status" aria-live="polite" hidden></p>
-    <p class="small">As perguntas chegam direto à nossa caixa de entrada. Prefere comentar? Pergunte embaixo de qualquer vídeo no <a href="https://www.youtube.com/@thequietworkshq" rel="noopener" target="_blank">YouTube</a>.</p>
+    <p class="small" id="ask-n-hint">Se a sua pergunta virar vídeo, podemos agradecer pelo seu primeiro nome na descrição. Deixe o nome em branco para ficar anônimo.</p>
+    <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <p class="ask-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
+    <p class="small">As perguntas chegam direto à nossa caixa de entrada pelo Web3Forms. <a href="../privacy/#questions">Como tratamos as perguntas</a>. Prefere comentar? Pergunte embaixo de qualquer vídeo no <a href="https://www.youtube.com/@thequietworkshq" rel="noopener" target="_blank">YouTube</a>.</p>
   </form>
 </section>
 </div>
@@ -614,7 +602,8 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"pt",method:"au
       <ul>
         <li><a href="../pt/blog/">Artigos recentes</a></li>
         <li><a href="../pt/videos/">Todos os vídeos</a></li>
-<li><a href="../pt/topics/science/">Ciência</a></li><li><a href="../pt/topics/technology/">Tecnologia</a></li><li><a href="../pt/topics/human-body-and-health/">Corpo humano e saúde</a></li><li><a href="../pt/topics/money-and-business/">Dinheiro e negócios</a></li><li><a href="../pt/topics/everyday-life/">Vida cotidiana</a></li><li><a href="../pt/topics/travel-and-transport/">Viagens e transporte</a></li><li><a href="../pt/topics/food-and-drink/">Comida e bebida</a></li><li><a href="../pt/topics/engineering/">Engenharia</a></li><li><a href="../pt/topics/society-and-government/">Sociedade e governo</a></li><li><a href="../pt/topics/culture-and-entertainment/">Cultura e entretenimento</a></li><li><a href="../pt/topics/history/">História</a></li><li><a href="../pt/topics/true-stories/">Histórias reais</a></li>      </ul>
+<li><a href="../pt/topics/travel-and-transport/">Viagens e transporte</a></li><li><a href="../pt/topics/technology/">Tecnologia</a></li><li><a href="../pt/topics/money-and-business/">Dinheiro e negócios</a></li>        <li><a href="../pt/topics/">Todos os temas</a></li>
+      </ul>
     </div>
     <div class="foot-col">
       <h2>O canal</h2>
@@ -623,17 +612,19 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"pt",method:"au
         <li><a href="../pt/ask/">Faça uma pergunta</a></li>
         <li><a href="mailto:contact@thequietworkshq.com">Contato</a></li>
         <li><a href="https://thequietworkshq.com/feed.xml">Feed RSS</a></li>
-        <li><a href="../privacy/">Privacidade</a></li>
+        <li><a href="../privacy/" hreflang="en">Privacidade (em inglês)</a></li>
       </ul>
     </div>
     <div class="foot-col news">
-      <h2>O e-mail semanal</h2>
+      <h2 id="news-h">Receba o e-mail semanal</h2>
       <p>Um e-mail curto por semana com nossos vídeos mais novos e os fatos surpreendentes por trás deles. Grátis, sem spam, cancele quando quiser. (em inglês)</p>
-      <form class="news-form" data-news-form action="https://app.kit.com/forms/10325728/subscriptions" method="post">
-        <input type="email" name="email_address" placeholder="you@example.com" aria-label="Endereço de e-mail" required autocomplete="email">
-        <button class="btn btn-amber" type="submit">Inscreva-se</button>
+      <form class="news-form" data-news-form action="https://app.kit.com/forms/10325728/subscriptions" method="post" aria-labelledby="news-h">
+        <label class="sr" for="news-email">Endereço de e-mail</label>
+        <input id="news-email" type="email" name="email_address" placeholder="you@example.com" required autocomplete="email">
+        <button class="btn btn-amber" type="submit">Inscrever-me</button>
       </form>
       <p class="news-status small" role="status" aria-live="polite" hidden></p>
+      <p class="small">O Kit envia primeiro um e-mail de confirmação. <a href="../privacy/#email">Como usamos o seu e-mail</a>.</p>
       <p class="small">Prefere vídeo? <a href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank">Inscreva-se no YouTube</a> para ver um vídeo novo todo dia.</p>
     </div>
   </div>

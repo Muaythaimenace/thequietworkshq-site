@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blog: todas las historias, de la más nueva a la más antigua</title>
-<meta name="description" content="Todas las explicaciones de The Quiet Works en un solo lugar, de la más nueva a la más antigua. Filtra por tema, busca por palabra clave y lee la historia…"><link rel="canonical" href="https://thequietworkshq.com/es/blog/">
+<meta name="description" content="Todas las explicaciones de The Quiet Works en un solo lugar, de la más nueva a la más antigua."><link rel="canonical" href="https://thequietworkshq.com/es/blog/">
 <link rel="alternate" hreflang="en" href="https://thequietworkshq.com/blog/">
 <link rel="alternate" hreflang="es" href="https://thequietworkshq.com/es/blog/">
 <link rel="alternate" hreflang="pt" href="https://thequietworkshq.com/pt/blog/">
@@ -236,6 +236,7 @@ html,body{overflow-x:clip}
 .prose ul,.prose ol{padding-left:1.3em}
 .prose li{margin:.4em 0}
 .prose strong{color:var(--navy)}
+.dc-sp{font-size:0}
 .prose p:first-child::first-letter{font-size:3.1em;float:left;line-height:.9;margin:.06em .1em 0 0;font-weight:800;color:var(--amber-d)}
 .faq,.sources,.shorts-sec{margin-top:48px}
 .faq details{border:1px solid var(--line);background:#fff;border-radius:12px;margin:10px 0;padding:0 18px}
@@ -323,7 +324,49 @@ html,body{overflow-x:clip}
 .topic-ph{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#0b3a4a,#001929);color:var(--amber,#FFB122);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
 .topic-row-img .topic-ph{border-radius:10px}
 .empty-topic{color:var(--muted);padding:24px 0}
-.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}</style>
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* audit repair (Dec 2026): answer + routes, data tables, step sequence, forms, topics, next story */
+.post-head .answer{color:var(--cream)}.answer-k{color:var(--amber)}
+.routes{margin:14px 0 0;font-weight:600;font-size:.95rem}.routes a{color:var(--amber)}.routes a:hover{color:var(--cream)}
+.post-head .meta a{color:inherit}
+.audio-note{color:var(--muted);margin:8px 0 0}
+.dtable{margin:28px 0;overflow-x:auto}
+.dtable table{border-collapse:collapse;width:100%;font-size:.95rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+.dtable caption{text-align:left;font-weight:800;color:var(--navy);padding:0 0 10px}
+.dtable th,.dtable td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+.dtable thead th{background:var(--navy);color:var(--cream);font-size:.85rem;letter-spacing:.02em}
+.dtable tbody th{color:var(--navy)}
+.dtable tbody tr:last-child>*{border-bottom:0}
+.dtable figcaption{color:var(--muted);margin-top:8px}
+.steps{margin:28px 0;padding:22px 24px;background:var(--cream);border:1px solid var(--line);border-radius:var(--radius)}
+.steps figcaption{font-weight:800;color:var(--navy);margin-bottom:12px}
+.steps ol{list-style:none;margin:0;padding:0;counter-reset:st}
+.steps li{position:relative;padding:0 0 16px 48px;margin:0}
+.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--amber);font-weight:800;display:flex;align-items:center;justify-content:center}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:15px;top:36px;bottom:4px;width:2px;background:var(--amber)}
+.steps li strong{display:block;color:var(--navy)}
+.src-detail{color:var(--muted);font-size:.9rem}
+.sources ol{padding-left:1.4em}.sources ol li{margin:.45em 0}
+.corrections{margin-top:18px;padding:14px 16px;border-left:4px solid var(--amber);background:var(--cream);border-radius:8px}
+.corrections h3{margin:0 0 6px;font-size:1rem}.corrections ul{margin:0;padding-left:1.1em}
+.report{margin-top:14px}
+.transcript-note{color:var(--muted);margin-top:28px}
+.field-label{display:block;font-weight:700;color:var(--navy);margin:10px 0 6px;font-size:.92rem}
+.field-label .req,.field-label .opt{font-weight:500;color:var(--muted)}
+.field-err{color:#a3341b;font-weight:600;margin:6px 0 0}
+.ask-form [aria-invalid=true]{border-color:#a3341b}
+.ask-status:focus{outline:none}
+.chip .n{margin-left:6px}
+.hero-chips .chip-line{border-style:dashed}
+.more-topics{margin-top:18px;color:var(--muted)}
+.coming-topics{margin:28px 0 8px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:14px 18px}
+.coming-topics summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.next-story{background:#fff;border:1px solid var(--line);border-left:6px solid var(--amber);border-radius:var(--radius);padding:20px 24px;margin-bottom:34px}
+.next-story h2{margin:.2em 0 .3em;font-size:1.35rem}.next-story h2 a{color:var(--navy);text-decoration:none}.next-story h2 a:hover{text-decoration:underline}
+.next-story p:last-child{margin-bottom:0;color:var(--muted)}
+.watch-k{font-weight:700;color:var(--navy)}
+@media (min-width:901px){.hero-grid{grid-template-areas:"copy feature" "tools feature";align-items:start}.hero-copy{grid-area:copy;align-self:end}.hero-feature{grid-area:feature;align-self:center}.hero-tools{grid-area:tools;align-self:start}.hero-grid{row-gap:0}}
+:target{scroll-margin-top:84px}</style>
 <link rel="icon" href="../../favicon.ico" sizes="48x48">
 <link rel="icon" href="../../img/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
@@ -333,17 +376,19 @@ html,body{overflow-x:clip}
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://thequietworkshq.com/es/blog/">
 <meta property="og:title" content="El blog de The Quiet Works">
-<meta property="og:description" content="Todas las explicaciones de The Quiet Works en un solo lugar, de la más nueva a la más antigua. Filtra por tema, busca por palabra clave y lee la historia completa detrás de cada vídeo.">
+<meta property="og:description" content="Todas las explicaciones de The Quiet Works en un solo lugar, de la más nueva a la más antigua.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://thequietworkshq.com/img/og-default.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Quiet Works: cómo funciona el mundo en silencio"><meta name="twitter:card" content="summary_large_image">
 <meta name="msvalidate.01" content="29D60944ABF781EA3B60078EF2284173">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ELV1NXREQ1"></script>
-<script>/* GA4: page type + language on every hit; ?qw_internal=1 marks this browser as internal traffic (filtered out), ?qw_internal=0 undoes it; ?qw_debug=1 shows hits in GA DebugView */
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ELV1NXREQ1"></script><script>/* GA4: page type + language on every hit; ?qw_internal=1 marks this browser as internal traffic (filtered out), ?qw_internal=0 undoes it; ?qw_debug=1 shows hits in GA DebugView.
+Privacy: page_location and page_referrer are sent without query strings (search terms or anything typed), keeping only campaign tags. */
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-(function(){var c={content_group:"Blog index",content_language:"es"},s,a;try{s=new URLSearchParams(location.search);if(s.get("qw_internal")==="1")localStorage.setItem("qwInternal","1");if(s.get("qw_internal")==="0")localStorage.removeItem("qwInternal");if(localStorage.getItem("qwInternal"))c.traffic_type="internal";if(s.get("qw_debug")==="1")c.debug_mode=true;a=sessionStorage.getItem("qwAutoFrom");if(a)sessionStorage.removeItem("qwAutoFrom");}catch(e){}
+(function(){var c={content_group:"Blog index",content_language:"es"},s,a;
+function clean(u,camp){try{var x=new URL(u,location.href),q=new URLSearchParams();if(camp)x.searchParams.forEach(function(v,n){if(/^(utm_(source|medium|campaign|term|content|id)|gclid|gbraid|wbraid|dclid)$/i.test(n))q.set(n,v);});return x.origin+x.pathname+(q.toString()?"?"+q.toString():"");}catch(e){return "";}}
+c.page_location=clean(location.href,1);if(document.referrer)c.page_referrer=clean(document.referrer,0);try{s=new URLSearchParams(location.search);if(s.get("qw_internal")==="1")localStorage.setItem("qwInternal","1");if(s.get("qw_internal")==="0")localStorage.removeItem("qwInternal");if(localStorage.getItem("qwInternal"))c.traffic_type="internal";if(s.get("qw_debug")==="1")c.debug_mode=true;a=sessionStorage.getItem("qwAutoFrom");if(a)sessionStorage.removeItem("qwAutoFrom");}catch(e){}
 window.QW_GA=c;gtag("js",new Date());gtag("config","G-ELV1NXREQ1",c);
 if(a)gtag("event","language_switch",{language_from:a,language_to:"es",method:"auto"});})();</script>
 </head>
@@ -359,12 +404,12 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"es",method:"au
       <a href="../../es/ask/">Haz una pregunta</a>
     </nav>
     <details class="lang-menu">
-      <summary aria-label="Idioma"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>ES</span></summary>
+      <summary aria-label="Idioma: ES"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>ES</span></summary>
       <ul>
 <li><a href="../../blog/" hreflang="en" lang="en" data-set-lang="en">English</a></li><li><a href="../../es/blog/" hreflang="es" lang="es" data-set-lang="es" aria-current="true">Español</a></li><li><a href="../../pt/blog/" hreflang="pt" lang="pt" data-set-lang="pt">Português</a></li><li><a href="../../fr/blog/" hreflang="fr" lang="fr" data-set-lang="fr">Français</a></li><li><a href="../../de/blog/" hreflang="de" lang="de" data-set-lang="de">Deutsch</a></li><li><a href="../../id/blog/" hreflang="id" lang="id" data-set-lang="id">Bahasa Indonesia</a></li><li><a href="../../ja/blog/" hreflang="ja" lang="ja" data-set-lang="ja">日本語</a></li>      </ul>
     </details>
     <button class="search-btn" type="button" data-open-search aria-label="Buscar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Buscar</span></button>
-    <a class="btn btn-amber sub-btn" href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank">Suscríbete</a>
+    <a class="btn btn-amber sub-btn" href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank" aria-label="Suscríbete en YouTube">Suscríbete</a>
     <button class="menu-btn" type="button" aria-label="Menú" aria-expanded="false" data-menu><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -381,11 +426,11 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"es",method:"au
 <main id="main">
 <div class="page-head">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol>
+    <nav class="crumbs" aria-label="Ruta de navegación"><ol>
 <li><a href="../../es/">Inicio</a></li><li><span aria-current="page">Blog</span></li></ol></nav>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://thequietworkshq.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://thequietworkshq.com/es/blog/"}]}</script>
     <h1>El blog</h1>
-    <p class="lead">La historia completa detrás de cada vídeo, con datos clave y fuentes. Lo más nuevo primero.</p>
+    <p class="lead">La historia completa detrás de cada vídeo, con datos clave y fuentes. Lo más nuevo primero. <a href="../../es/videos/">¿Prefieres verlo? Mira todos los vídeos.</a></p>
   </div>
 </div>
 <div class="wrap browse" data-browse>
@@ -396,60 +441,55 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"es",method:"au
     </div>
     <ul class="chips" data-cat-chips aria-label="Filtrar por tema">
       <li><button class="chip" type="button" data-cat="" aria-pressed="true">Todo</button></li>
-<li><button class="chip" type="button" data-cat="science" aria-pressed="false">Ciencia <span class="n">0</span></button></li><li><button class="chip" type="button" data-cat="technology" aria-pressed="false">Tecnología <span class="n">1</span></button></li><li><button class="chip" type="button" data-cat="human-body-and-health" aria-pressed="false">Cuerpo humano y salud <span class="n">0</span></button></li><li><button class="chip" type="button" data-cat="money-and-business" aria-pressed="false">Dinero y negocios <span class="n">1</span></button></li><li><button class="chip" type="button" data-cat="everyday-life" aria-pressed="false">Vida cotidiana <span class="n">0</span></button></li><li><button class="chip" type="button" data-cat="travel-and-transport" aria-pressed="false">Viajes y transporte <span class="n">2</span></button></li><li><button class="chip" type="button" data-cat="food-and-drink" aria-pressed="false">Comida y bebida <span class="n">0</span></button></li><li><button class="chip" type="button" data-cat="engineering" aria-pressed="false">Ingeniería <span class="n">0</span></button></li><li><button class="chip" type="button" data-cat="society-and-government" aria-pressed="false">Sociedad y gobierno <span class="n">0</span></button></li><li><button class="chip" type="button" data-cat="culture-and-entertainment" aria-pressed="false">Cultura y entretenimiento <span class="n">0</span></button></li><li><button class="chip" type="button" data-cat="history" aria-pressed="false">Historia <span class="n">0</span></button></li><li><button class="chip" type="button" data-cat="true-stories" aria-pressed="false">Historias reales <span class="n">0</span></button></li>    </ul>
+<li><button class="chip" type="button" data-cat="travel-and-transport" aria-pressed="false">Viajes y transporte <span class="n">2</span></button></li><li><button class="chip" type="button" data-cat="technology" aria-pressed="false">Tecnología <span class="n">1</span></button></li><li><button class="chip" type="button" data-cat="money-and-business" aria-pressed="false">Dinero y negocios <span class="n">1</span></button></li>    </ul>
     <div class="filter-row">
       <p class="count" data-count aria-live="polite">4 historias</p>
-      <label class="sort">Ordenar <select data-sort><option value="new">Más nuevos primero</option><option value="old">Más antiguos primero</option><option value="quick">Lecturas más rápidas</option></select></label>
-    </div>
+<label class="sort">Ordenar <select data-sort><option value="new">Más nuevos primero</option><option value="old">Más antiguos primero</option><option value="quick">Lecturas más rápidas</option></select></label>    </div>
   </div>
   <h2 class="vh">Todas las historias</h2>
   <div class="grid" data-list>
-<div class="cell" data-date="2026-12-14T13:00:00-05:00" data-min="4" data-text="¿adónde van las fotos borradas? lo que de verdad pasa cuando borras una foto borrar una foto no la elimina. sigue una imagen por la papelera de 30 días, la memoria flash, el cifrado y la nube para ver cuándo desaparece de verdad. adónde van las fotos borradas qué pasa cuando borras una foto álbum eliminado recientemente se pueden recuperar fotos borradas cómo borra datos la memoria flash trim y recolección de basura borrar fotos de icloud papelera de google fotos tecnología "><article class="card" data-cat="technology" data-sub="">
-  <a class="card-link" href="../../es/blog/where-your-deleted-photos-actually-go/">
+<div class="cell" data-date="2026-12-14T13:00:00-05:00" data-min="6" data-text="¿adónde van las fotos borradas en iphone y google fotos? descubre qué pasa cuando borras una foto de fotos de icloud o de google fotos, cuánto dura la recuperación y cuándo queda una copia de seguridad. adónde van las fotos borradas qué pasa cuando borras una foto álbum eliminado recientemente se pueden recuperar fotos borradas cómo borra datos la memoria flash trim y recolección de basura borrar fotos de icloud papelera de google fotos tecnología "><article class="card" data-cat="technology" data-sub="">
+  <a class="card-link" href="../../es/blog/where-your-deleted-photos-actually-go/" data-dest="where-your-deleted-photos-actually-go">
     <div class="thumb">
       <img src="../../img/v/where-your-deleted-photos-actually-go-eeaa388e-640.webp" srcset="../../img/v/where-your-deleted-photos-actually-go-eeaa388e-640.webp 640w, ../../img/v/where-your-deleted-photos-actually-go-eeaa388e-960.webp 960w, ../../img/v/where-your-deleted-photos-actually-go-eeaa388e-1280.webp 1280w" sizes="(min-width: 981px) 380px, (min-width: 621px) calc(50vw - 35px), calc(100vw - 44px)" width="640" height="360" alt="" fetchpriority="high">
 <span class="dur"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M7 4l14 8-14 8z"/></svg>3:42</span>    </div>
     <div class="card-body">
       <p class="eyebrow">Tecnología</p>
-      <h3>¿Adónde van las fotos borradas? Lo que de verdad pasa cuando borras una foto</h3>
-      <p class="meta"><time datetime="2026-12-14T13:00:00-05:00">14 de diciembre de 2026</time> · 4 min de lectura · Vídeo</p>
-    </div>
+      <h3>¿Adónde van las fotos borradas en iPhone y Google Fotos?</h3>
+<p class="meta"><time datetime="2026-12-14T13:00:00-05:00">14 de diciembre de 2026</time> · 6 min de lectura · Vídeo</p>    </div>
   </a>
 </article>
-</div><div class="cell" data-date="2026-12-13T12:00:00-05:00" data-min="4" data-text="cómo los casinos rastrean cada ficha: hojas de reposición, cámaras y rfid las fichas de casino no son dinero, pero cada noche se mueven millones en fichas. así es como los casinos rastrean cada una, de la caja a la mesa y de vuelta al cajero, y dónde entra el rfid. cómo rastrean los casinos las fichas fichas de casino con rfid seguridad de las fichas de casino ojo en el cielo casino caja del casino las fichas de casino son dinero fichas de casino falsas dinero y negocios "><article class="card" data-cat="money-and-business" data-sub="">
-  <a class="card-link" href="../../es/blog/how-do-casinos-track-chips-rfid-casino-chips-explained/">
+</div><div class="cell" data-date="2026-12-13T12:00:00-05:00" data-min="6" data-text="cómo controlan los casinos sus fichas y cuándo usan rfid sigue una ficha de casino desde la caja hasta la mesa y descubre en qué se diferencian los registros de inventario del rastreo individual por rfid. cómo rastrean los casinos las fichas fichas de casino con rfid seguridad de las fichas de casino ojo en el cielo casino caja del casino las fichas de casino son dinero fichas de casino falsas dinero y negocios "><article class="card" data-cat="money-and-business" data-sub="">
+  <a class="card-link" href="../../es/blog/how-do-casinos-track-chips-rfid-casino-chips-explained/" data-dest="how-do-casinos-track-chips-rfid-casino-chips-explained">
     <div class="thumb">
       <img src="../../img/v/how-do-casinos-track-chips-rfid-casino-chips-explained-dabe6fc9-640.webp" srcset="../../img/v/how-do-casinos-track-chips-rfid-casino-chips-explained-dabe6fc9-640.webp 640w, ../../img/v/how-do-casinos-track-chips-rfid-casino-chips-explained-dabe6fc9-960.webp 960w, ../../img/v/how-do-casinos-track-chips-rfid-casino-chips-explained-dabe6fc9-1280.webp 1280w" sizes="(min-width: 981px) 380px, (min-width: 621px) calc(50vw - 35px), calc(100vw - 44px)" width="640" height="360" alt="" fetchpriority="high">
 <span class="dur"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M7 4l14 8-14 8z"/></svg>6:03</span>    </div>
     <div class="card-body">
       <p class="eyebrow">Dinero y negocios</p>
-      <h3>Cómo los casinos rastrean cada ficha: hojas de reposición, cámaras y RFID</h3>
-      <p class="meta"><time datetime="2026-12-13T12:00:00-05:00">13 de diciembre de 2026</time> · 4 min de lectura · Vídeo</p>
-    </div>
+      <h3>Cómo controlan los casinos sus fichas y cuándo usan RFID</h3>
+<p class="meta"><time datetime="2026-12-13T12:00:00-05:00">13 de diciembre de 2026</time> · 6 min de lectura · Vídeo</p>    </div>
   </a>
 </article>
-</div><div class="cell" data-date="2026-12-12T12:00:00-05:00" data-min="4" data-text="¿adónde van los desechos del baño de un avión? así funcionan de verdad los inodoros de avión a 10.000 metros no hay alcantarillado. sigue una descarga desde el inodoro de un avión hasta el tanque sellado, el camión de servicio y el triturador, y descubre la verdad sobre el hielo azul. adónde van los desechos del baño del avión cómo funcionan los inodoros de avión por qué el inodoro del avión es tan ruidoso los aviones tiran los desechos hielo azul inodoro de vacío camión de servicio de baños triturador viajes y transporte "><article class="card" data-cat="travel-and-transport" data-sub="">
-  <a class="card-link" href="../../es/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/">
+</div><div class="cell" data-date="2026-12-12T12:00:00-05:00" data-min="5" data-text="¿adónde van los desechos del baño de un avión? sigue una descarga desde la cabina hasta un depósito sellado y el camión de servicio del aeropuerto, y descubre qué causa el hielo azul. adónde van los desechos del baño del avión cómo funcionan los inodoros de avión por qué el inodoro del avión es tan ruidoso los aviones tiran los desechos hielo azul inodoro de vacío camión de servicio de baños triturador viajes y transporte "><article class="card" data-cat="travel-and-transport" data-sub="">
+  <a class="card-link" href="../../es/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/" data-dest="where-does-airplane-toilet-waste-go-how-plane-toilets-work">
     <div class="thumb">
       <img src="../../img/v/where-does-airplane-toilet-waste-go-how-plane-toilets-work-e5627a7f-640.webp" srcset="../../img/v/where-does-airplane-toilet-waste-go-how-plane-toilets-work-e5627a7f-640.webp 640w, ../../img/v/where-does-airplane-toilet-waste-go-how-plane-toilets-work-e5627a7f-960.webp 960w, ../../img/v/where-does-airplane-toilet-waste-go-how-plane-toilets-work-e5627a7f-1280.webp 1280w" sizes="(min-width: 981px) 380px, (min-width: 621px) calc(50vw - 35px), calc(100vw - 44px)" width="640" height="360" alt="" fetchpriority="high">
 <span class="dur"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M7 4l14 8-14 8z"/></svg>5:54</span>    </div>
     <div class="card-body">
       <p class="eyebrow">Viajes y transporte</p>
-      <h3>¿Adónde van los desechos del baño de un avión? Así funcionan de verdad los inodoros de avión</h3>
-      <p class="meta"><time datetime="2026-12-12T12:00:00-05:00">12 de diciembre de 2026</time> · 4 min de lectura · Vídeo</p>
-    </div>
+      <h3>¿Adónde van los desechos del baño de un avión?</h3>
+<p class="meta"><time datetime="2026-12-12T12:00:00-05:00">12 de diciembre de 2026</time> · 5 min de lectura · Vídeo</p>    </div>
   </a>
 </article>
-</div><div class="cell" data-date="2026-12-12T07:15:00+00:00" data-min="4" data-text="por qué tu maleta perdió el vuelo (y tú no): así funciona el equipaje en los aeropuertos llegaste a tu conexión, pero tu maleta no. sigue una maleta facturada desde el mostrador hasta la cinta y descubre el traspaso donde se quedan atrás. por qué mi maleta no llegó cómo funciona el equipaje en el aeropuerto recorrido de una maleta facturada rastreo de equipaje equipaje retrasado volver a facturar en conexiones internacionales viajes y transporte "><article class="card" data-cat="travel-and-transport" data-sub="">
-  <a class="card-link" href="../../es/blog/why-your-bag-missed-the-flight-airport-baggage-handling-explained/">
+</div><div class="cell" data-date="2026-12-12T07:15:00+00:00" data-min="5" data-text="por qué tu maleta puede perder un vuelo que tú sí tomaste llegaste a la conexión, pero tu maleta no. sigue una maleta facturada desde el mostrador hasta la cinta, mira qué te dice de verdad cada escaneo y qué hacer si no aparece. por qué mi maleta no llegó cómo funciona el equipaje en el aeropuerto recorrido de una maleta facturada rastreo de equipaje equipaje retrasado volver a facturar en conexiones internacionales viajes y transporte "><article class="card" data-cat="travel-and-transport" data-sub="">
+  <a class="card-link" href="../../es/blog/why-your-bag-missed-the-flight-airport-baggage-handling-explained/" data-dest="why-your-bag-missed-the-flight-airport-baggage-handling-explained">
     <div class="thumb">
       <img src="../../img/v/why-your-bag-missed-the-flight-airport-baggage-handling-explained-bbe27b96-640.webp" srcset="../../img/v/why-your-bag-missed-the-flight-airport-baggage-handling-explained-bbe27b96-640.webp 640w, ../../img/v/why-your-bag-missed-the-flight-airport-baggage-handling-explained-bbe27b96-960.webp 960w, ../../img/v/why-your-bag-missed-the-flight-airport-baggage-handling-explained-bbe27b96-1280.webp 1280w" sizes="(min-width: 981px) 380px, (min-width: 621px) calc(50vw - 35px), calc(100vw - 44px)" width="640" height="360" alt="" loading="lazy" decoding="async">
 <span class="dur"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M7 4l14 8-14 8z"/></svg>5:21</span>    </div>
     <div class="card-body">
       <p class="eyebrow">Viajes y transporte</p>
-      <h3>Por qué tu maleta perdió el vuelo (y tú no): así funciona el equipaje en los aeropuertos</h3>
-      <p class="meta"><time datetime="2026-12-12T07:15:00+00:00">12 de diciembre de 2026</time> · 4 min de lectura · Vídeo</p>
-    </div>
+      <h3>Por qué tu maleta puede perder un vuelo que tú sí tomaste</h3>
+<p class="meta"><time datetime="2026-12-12T07:15:00+00:00">12 de diciembre de 2026</time> · 5 min de lectura · Vídeo</p>    </div>
   </a>
 </article>
 </div>  </div>
@@ -475,7 +515,8 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"es",method:"au
       <ul>
         <li><a href="../../es/blog/">Últimos artículos</a></li>
         <li><a href="../../es/videos/">Todos los vídeos</a></li>
-<li><a href="../../es/topics/science/">Ciencia</a></li><li><a href="../../es/topics/technology/">Tecnología</a></li><li><a href="../../es/topics/human-body-and-health/">Cuerpo humano y salud</a></li><li><a href="../../es/topics/money-and-business/">Dinero y negocios</a></li><li><a href="../../es/topics/everyday-life/">Vida cotidiana</a></li><li><a href="../../es/topics/travel-and-transport/">Viajes y transporte</a></li><li><a href="../../es/topics/food-and-drink/">Comida y bebida</a></li><li><a href="../../es/topics/engineering/">Ingeniería</a></li><li><a href="../../es/topics/society-and-government/">Sociedad y gobierno</a></li><li><a href="../../es/topics/culture-and-entertainment/">Cultura y entretenimiento</a></li><li><a href="../../es/topics/history/">Historia</a></li><li><a href="../../es/topics/true-stories/">Historias reales</a></li>      </ul>
+<li><a href="../../es/topics/travel-and-transport/">Viajes y transporte</a></li><li><a href="../../es/topics/technology/">Tecnología</a></li><li><a href="../../es/topics/money-and-business/">Dinero y negocios</a></li>        <li><a href="../../es/topics/">Todos los temas</a></li>
+      </ul>
     </div>
     <div class="foot-col">
       <h2>El canal</h2>
@@ -484,17 +525,19 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"es",method:"au
         <li><a href="../../es/ask/">Haz una pregunta</a></li>
         <li><a href="mailto:contact@thequietworkshq.com">Contacto</a></li>
         <li><a href="https://thequietworkshq.com/feed.xml">Feed RSS</a></li>
-        <li><a href="../../privacy/">Privacidad</a></li>
+        <li><a href="../../privacy/" hreflang="en">Privacidad (en inglés)</a></li>
       </ul>
     </div>
     <div class="foot-col news">
-      <h2>El correo semanal</h2>
+      <h2 id="news-h">Recibe el correo semanal</h2>
       <p>Un correo breve a la semana con nuestros vídeos más nuevos y los datos sorprendentes que hay detrás. Gratis, sin spam, puedes darte de baja cuando quieras. (en inglés)</p>
-      <form class="news-form" data-news-form action="https://app.kit.com/forms/10325728/subscriptions" method="post">
-        <input type="email" name="email_address" placeholder="you@example.com" aria-label="Correo electrónico" required autocomplete="email">
-        <button class="btn btn-amber" type="submit">Suscríbete</button>
+      <form class="news-form" data-news-form action="https://app.kit.com/forms/10325728/subscriptions" method="post" aria-labelledby="news-h">
+        <label class="sr" for="news-email">Correo electrónico</label>
+        <input id="news-email" type="email" name="email_address" placeholder="you@example.com" required autocomplete="email">
+        <button class="btn btn-amber" type="submit">Suscribirme</button>
       </form>
       <p class="news-status small" role="status" aria-live="polite" hidden></p>
+      <p class="small">Kit te enviará primero un correo de confirmación. <a href="../../privacy/#email">Cómo usamos tu correo</a>.</p>
       <p class="small">¿Prefieres vídeo? <a href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank">Suscríbete en YouTube</a> para ver un vídeo nuevo cada día.</p>
     </div>
   </div>
@@ -504,6 +547,6 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"es",method:"au
 </footer>
 <script>window.QW_T={"Newest": "Lo más nuevo", "No matches for “{q}”.": "No hay resultados para “{q}”.", "Ask us to explain it": "Pídenos que lo expliquemos", "{n} result for “{q}”": "{n} resultado para “{q}”", "{n} results for “{q}”": "{n} resultados para “{q}”", "Everything, newest first": "Todo, lo más nuevo primero", "{m} min read": "{m} min de lectura", "{d} video": "vídeo de {d}", "Nothing yet.": "Todavía nada.", "and it could be our next video.": "y podría ser nuestro próximo vídeo.", "{n} story": "{n} historia", "{n} stories": "{n} historias", "Sending...": "Enviando...", "Thanks! Your question is in. The best ones become videos.": "¡Gracias! Hemos recibido tu pregunta. Las mejores se convierten en vídeos.", "Sorry, that didn't go through. You can email it to {to} instead.": "Lo sentimos, no se pudo enviar. Puedes enviarla por correo a {to}.", "Open email": "Abrir correo", "Send my question": "Enviar mi pregunta", "Almost done! Check your inbox and click the confirm link.": "¡Casi listo! Revisa tu bandeja de entrada y haz clic en el enlace de confirmación.", "That didn't work. Please try again.": "No funcionó. Inténtalo de nuevo.", "Subscribe": "Suscríbete", "Link copied": "Enlace copiado", "Copy this link:": "Copia este enlace:"};</script>
 <script src="../../js/site.js" defer data-root="../../" data-lang-pre="es/" data-preview=""></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "El blog de The Quiet Works", "inLanguage": "es", "url": "https://thequietworkshq.com/es/blog/", "publisher": {"@type": "Organization", "name": "The Quiet Works", "logo": {"@type": "ImageObject", "url": "https://thequietworkshq.com/img/logo-512.png"}}, "blogPost": [{"@type": "BlogPosting", "headline": "¿Adónde van las fotos borradas? Lo que de verdad pasa cuando borras una foto", "url": "https://thequietworkshq.com/es/blog/where-your-deleted-photos-actually-go/", "datePublished": "2026-12-14T13:00:00-05:00"}, {"@type": "BlogPosting", "headline": "Cómo los casinos rastrean cada ficha: hojas de reposición, cámaras y RFID", "url": "https://thequietworkshq.com/es/blog/how-do-casinos-track-chips-rfid-casino-chips-explained/", "datePublished": "2026-12-13T12:00:00-05:00"}, {"@type": "BlogPosting", "headline": "¿Adónde van los desechos del baño de un avión? Así funcionan de verdad los inodoros de avión", "url": "https://thequietworkshq.com/es/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/", "datePublished": "2026-12-12T12:00:00-05:00"}, {"@type": "BlogPosting", "headline": "Por qué tu maleta perdió el vuelo (y tú no): así funciona el equipaje en los aeropuertos", "url": "https://thequietworkshq.com/es/blog/why-your-bag-missed-the-flight-airport-baggage-handling-explained/", "datePublished": "2026-12-12T07:15:00+00:00"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "El blog de The Quiet Works", "inLanguage": "es", "url": "https://thequietworkshq.com/es/blog/", "publisher": {"@type": "Organization", "name": "The Quiet Works", "logo": {"@type": "ImageObject", "url": "https://thequietworkshq.com/img/logo-512.png"}}, "blogPost": [{"@type": "BlogPosting", "headline": "¿Adónde van las fotos borradas en iPhone y Google Fotos?", "url": "https://thequietworkshq.com/es/blog/where-your-deleted-photos-actually-go/", "datePublished": "2026-12-14T13:00:00-05:00"}, {"@type": "BlogPosting", "headline": "Cómo controlan los casinos sus fichas y cuándo usan RFID", "url": "https://thequietworkshq.com/es/blog/how-do-casinos-track-chips-rfid-casino-chips-explained/", "datePublished": "2026-12-13T12:00:00-05:00"}, {"@type": "BlogPosting", "headline": "¿Adónde van los desechos del baño de un avión?", "url": "https://thequietworkshq.com/es/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/", "datePublished": "2026-12-12T12:00:00-05:00"}, {"@type": "BlogPosting", "headline": "Por qué tu maleta puede perder un vuelo que tú sí tomaste", "url": "https://thequietworkshq.com/es/blog/why-your-bag-missed-the-flight-airport-baggage-handling-explained/", "datePublished": "2026-12-12T07:15:00+00:00"}]}</script>
 </body>
 </html>

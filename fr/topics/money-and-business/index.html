@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Argent et entreprises expliqué : articles et vidéos</title>
-<meta name="description" content="Banques, paiements, achats, investissements, impôts, casinos et comment les entreprises gagnent vraiment de l&#39;argent. 1 explication avec vidéo, faits clés…"><link rel="canonical" href="https://thequietworkshq.com/fr/topics/money-and-business/">
+<meta name="description" content="Banques, paiements, achats, investissements, impôts, casinos et comment les entreprises gagnent vraiment de l&amp;#39;argent."><link rel="canonical" href="https://thequietworkshq.com/fr/topics/money-and-business/">
 <link rel="alternate" hreflang="en" href="https://thequietworkshq.com/topics/money-and-business/">
 <link rel="alternate" hreflang="es" href="https://thequietworkshq.com/es/topics/money-and-business/">
 <link rel="alternate" hreflang="pt" href="https://thequietworkshq.com/pt/topics/money-and-business/">
@@ -236,6 +236,7 @@ html,body{overflow-x:clip}
 .prose ul,.prose ol{padding-left:1.3em}
 .prose li{margin:.4em 0}
 .prose strong{color:var(--navy)}
+.dc-sp{font-size:0}
 .prose p:first-child::first-letter{font-size:3.1em;float:left;line-height:.9;margin:.06em .1em 0 0;font-weight:800;color:var(--amber-d)}
 .faq,.sources,.shorts-sec{margin-top:48px}
 .faq details{border:1px solid var(--line);background:#fff;border-radius:12px;margin:10px 0;padding:0 18px}
@@ -323,7 +324,49 @@ html,body{overflow-x:clip}
 .topic-ph{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#0b3a4a,#001929);color:var(--amber,#FFB122);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
 .topic-row-img .topic-ph{border-radius:10px}
 .empty-topic{color:var(--muted);padding:24px 0}
-.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}</style>
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* audit repair (Dec 2026): answer + routes, data tables, step sequence, forms, topics, next story */
+.post-head .answer{color:var(--cream)}.answer-k{color:var(--amber)}
+.routes{margin:14px 0 0;font-weight:600;font-size:.95rem}.routes a{color:var(--amber)}.routes a:hover{color:var(--cream)}
+.post-head .meta a{color:inherit}
+.audio-note{color:var(--muted);margin:8px 0 0}
+.dtable{margin:28px 0;overflow-x:auto}
+.dtable table{border-collapse:collapse;width:100%;font-size:.95rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+.dtable caption{text-align:left;font-weight:800;color:var(--navy);padding:0 0 10px}
+.dtable th,.dtable td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+.dtable thead th{background:var(--navy);color:var(--cream);font-size:.85rem;letter-spacing:.02em}
+.dtable tbody th{color:var(--navy)}
+.dtable tbody tr:last-child>*{border-bottom:0}
+.dtable figcaption{color:var(--muted);margin-top:8px}
+.steps{margin:28px 0;padding:22px 24px;background:var(--cream);border:1px solid var(--line);border-radius:var(--radius)}
+.steps figcaption{font-weight:800;color:var(--navy);margin-bottom:12px}
+.steps ol{list-style:none;margin:0;padding:0;counter-reset:st}
+.steps li{position:relative;padding:0 0 16px 48px;margin:0}
+.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--amber);font-weight:800;display:flex;align-items:center;justify-content:center}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:15px;top:36px;bottom:4px;width:2px;background:var(--amber)}
+.steps li strong{display:block;color:var(--navy)}
+.src-detail{color:var(--muted);font-size:.9rem}
+.sources ol{padding-left:1.4em}.sources ol li{margin:.45em 0}
+.corrections{margin-top:18px;padding:14px 16px;border-left:4px solid var(--amber);background:var(--cream);border-radius:8px}
+.corrections h3{margin:0 0 6px;font-size:1rem}.corrections ul{margin:0;padding-left:1.1em}
+.report{margin-top:14px}
+.transcript-note{color:var(--muted);margin-top:28px}
+.field-label{display:block;font-weight:700;color:var(--navy);margin:10px 0 6px;font-size:.92rem}
+.field-label .req,.field-label .opt{font-weight:500;color:var(--muted)}
+.field-err{color:#a3341b;font-weight:600;margin:6px 0 0}
+.ask-form [aria-invalid=true]{border-color:#a3341b}
+.ask-status:focus{outline:none}
+.chip .n{margin-left:6px}
+.hero-chips .chip-line{border-style:dashed}
+.more-topics{margin-top:18px;color:var(--muted)}
+.coming-topics{margin:28px 0 8px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:14px 18px}
+.coming-topics summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.next-story{background:#fff;border:1px solid var(--line);border-left:6px solid var(--amber);border-radius:var(--radius);padding:20px 24px;margin-bottom:34px}
+.next-story h2{margin:.2em 0 .3em;font-size:1.35rem}.next-story h2 a{color:var(--navy);text-decoration:none}.next-story h2 a:hover{text-decoration:underline}
+.next-story p:last-child{margin-bottom:0;color:var(--muted)}
+.watch-k{font-weight:700;color:var(--navy)}
+@media (min-width:901px){.hero-grid{grid-template-areas:"copy feature" "tools feature";align-items:start}.hero-copy{grid-area:copy;align-self:end}.hero-feature{grid-area:feature;align-self:center}.hero-tools{grid-area:tools;align-self:start}.hero-grid{row-gap:0}}
+:target{scroll-margin-top:84px}</style>
 <link rel="icon" href="../../../favicon.ico" sizes="48x48">
 <link rel="icon" href="../../../img/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../../img/apple-touch-icon.png">
@@ -333,15 +376,17 @@ html,body{overflow-x:clip}
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://thequietworkshq.com/fr/topics/money-and-business/">
 <meta property="og:title" content="Argent et entreprises | The Quiet Works">
-<meta property="og:description" content="Banques, paiements, achats, investissements, impôts, casinos et comment les entreprises gagnent vraiment de l&#39;argent. 1 explication avec vidéo, faits clés et sources.">
+<meta property="og:description" content="Banques, paiements, achats, investissements, impôts, casinos et comment les entreprises gagnent vraiment de l&amp;#39;argent.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://thequietworkshq.com/img/v/how-do-casinos-track-chips-rfid-casino-chips-explained-dabe6fc9-1280.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="msvalidate.01" content="29D60944ABF781EA3B60078EF2284173">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ELV1NXREQ1"></script>
-<script>/* GA4: page type + language on every hit; ?qw_internal=1 marks this browser as internal traffic (filtered out), ?qw_internal=0 undoes it; ?qw_debug=1 shows hits in GA DebugView */
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ELV1NXREQ1"></script><script>/* GA4: page type + language on every hit; ?qw_internal=1 marks this browser as internal traffic (filtered out), ?qw_internal=0 undoes it; ?qw_debug=1 shows hits in GA DebugView.
+Privacy: page_location and page_referrer are sent without query strings (search terms or anything typed), keeping only campaign tags. */
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-(function(){var c={content_group:"Topic page",content_language:"fr"},s,a;try{s=new URLSearchParams(location.search);if(s.get("qw_internal")==="1")localStorage.setItem("qwInternal","1");if(s.get("qw_internal")==="0")localStorage.removeItem("qwInternal");if(localStorage.getItem("qwInternal"))c.traffic_type="internal";if(s.get("qw_debug")==="1")c.debug_mode=true;a=sessionStorage.getItem("qwAutoFrom");if(a)sessionStorage.removeItem("qwAutoFrom");}catch(e){}
+(function(){var c={content_group:"Topic page",content_language:"fr"},s,a;
+function clean(u,camp){try{var x=new URL(u,location.href),q=new URLSearchParams();if(camp)x.searchParams.forEach(function(v,n){if(/^(utm_(source|medium|campaign|term|content|id)|gclid|gbraid|wbraid|dclid)$/i.test(n))q.set(n,v);});return x.origin+x.pathname+(q.toString()?"?"+q.toString():"");}catch(e){return "";}}
+c.page_location=clean(location.href,1);if(document.referrer)c.page_referrer=clean(document.referrer,0);try{s=new URLSearchParams(location.search);if(s.get("qw_internal")==="1")localStorage.setItem("qwInternal","1");if(s.get("qw_internal")==="0")localStorage.removeItem("qwInternal");if(localStorage.getItem("qwInternal"))c.traffic_type="internal";if(s.get("qw_debug")==="1")c.debug_mode=true;a=sessionStorage.getItem("qwAutoFrom");if(a)sessionStorage.removeItem("qwAutoFrom");}catch(e){}
 window.QW_GA=c;gtag("js",new Date());gtag("config","G-ELV1NXREQ1",c);
 if(a)gtag("event","language_switch",{language_from:a,language_to:"fr",method:"auto"});})();</script>
 </head>
@@ -357,12 +402,12 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"fr",method:"au
       <a href="../../../fr/ask/">Poser une question</a>
     </nav>
     <details class="lang-menu">
-      <summary aria-label="Langue"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>FR</span></summary>
+      <summary aria-label="Langue: FR"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>FR</span></summary>
       <ul>
 <li><a href="../../../topics/money-and-business/" hreflang="en" lang="en" data-set-lang="en">English</a></li><li><a href="../../../es/topics/money-and-business/" hreflang="es" lang="es" data-set-lang="es">Español</a></li><li><a href="../../../pt/topics/money-and-business/" hreflang="pt" lang="pt" data-set-lang="pt">Português</a></li><li><a href="../../../fr/topics/money-and-business/" hreflang="fr" lang="fr" data-set-lang="fr" aria-current="true">Français</a></li><li><a href="../../../de/topics/money-and-business/" hreflang="de" lang="de" data-set-lang="de">Deutsch</a></li><li><a href="../../../id/topics/money-and-business/" hreflang="id" lang="id" data-set-lang="id">Bahasa Indonesia</a></li><li><a href="../../../ja/topics/money-and-business/" hreflang="ja" lang="ja" data-set-lang="ja">日本語</a></li>      </ul>
     </details>
     <button class="search-btn" type="button" data-open-search aria-label="Rechercher"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Rechercher</span></button>
-    <a class="btn btn-amber sub-btn" href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank">S&#39;abonner</a>
+    <a class="btn btn-amber sub-btn" href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank" aria-label="S&#39;abonner sur YouTube">S&#39;abonner</a>
     <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" data-menu><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -379,7 +424,7 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"fr",method:"au
 <main id="main">
 <div class="page-head">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol>
+    <nav class="crumbs" aria-label="Fil d&#39;Ariane"><ol>
 <li><a href="../../../fr/">Accueil</a></li><li><a href="../../../fr/topics/">Thèmes</a></li><li><span aria-current="page">Argent et entreprises</span></li></ol></nav>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://thequietworkshq.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Thèmes", "item": "https://thequietworkshq.com/fr/topics/"}, {"@type": "ListItem", "position": 3, "name": "Argent et entreprises", "item": "https://thequietworkshq.com/fr/topics/money-and-business/"}]}</script>
     <h1>Argent et entreprises</h1>
@@ -388,20 +433,18 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"fr",method:"au
 </div>
 <div class="wrap section-tight">
 <h2 class="vh">Toutes les histoires</h2><div class="grid"><article class="card card-big" data-cat="money-and-business" data-sub="">
-  <a class="card-link" href="../../../fr/blog/how-do-casinos-track-chips-rfid-casino-chips-explained/">
+  <a class="card-link" href="../../../fr/blog/how-do-casinos-track-chips-rfid-casino-chips-explained/" data-dest="how-do-casinos-track-chips-rfid-casino-chips-explained">
     <div class="thumb">
       <img src="../../../img/v/how-do-casinos-track-chips-rfid-casino-chips-explained-dabe6fc9-640.webp" srcset="../../../img/v/how-do-casinos-track-chips-rfid-casino-chips-explained-dabe6fc9-640.webp 640w, ../../../img/v/how-do-casinos-track-chips-rfid-casino-chips-explained-dabe6fc9-960.webp 960w, ../../../img/v/how-do-casinos-track-chips-rfid-casino-chips-explained-dabe6fc9-1280.webp 1280w" sizes="(min-width: 621px) 640px, calc(100vw - 44px)" width="640" height="360" alt="" fetchpriority="high">
 <span class="dur"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M7 4l14 8-14 8z"/></svg>6:03</span>    </div>
     <div class="card-body">
       <p class="eyebrow">Argent et entreprises</p>
-      <h3>Comment les casinos suivent chaque jeton : bons de remplissage, caméras et RFID</h3>
-<p class="card-desc">Les jetons de casino ne sont pas de l&#39;argent, et pourtant des millions en jetons circulent chaque nuit. Voici comment les casinos suivent chacun d&#39;eux, de la caisse à la table puis au guichet, et quelle place tient la RFID.</p>      <p class="meta"><time datetime="2026-12-13T12:00:00-05:00">13 décembre 2026</time> · 4 min de lecture · Vidéo</p>
-    </div>
+      <h3>Comment les casinos suivent leurs jetons, et quand ils utilisent la RFID</h3>
+<p class="card-desc">Suivez un jeton de casino de la caisse à la table et voyez ce qui distingue les registres d&#39;inventaire du suivi individuel par RFID.</p><p class="meta"><time datetime="2026-12-13T12:00:00-05:00">13 décembre 2026</time> · 6 min de lecture · Vidéo</p>    </div>
   </a>
 </article>
 </div>
-  <p class="other-topics">Autres thèmes : <a href="../../../fr/topics/science/">Sciences</a> · <a href="../../../fr/topics/technology/">Technologie</a> · <a href="../../../fr/topics/human-body-and-health/">Corps humain et santé</a> · <a href="../../../fr/topics/everyday-life/">Vie quotidienne</a> · <a href="../../../fr/topics/travel-and-transport/">Voyages et transports</a> · <a href="../../../fr/topics/food-and-drink/">Alimentation et boissons</a> · <a href="../../../fr/topics/engineering/">Ingénierie</a> · <a href="../../../fr/topics/society-and-government/">Société et gouvernement</a> · <a href="../../../fr/topics/culture-and-entertainment/">Culture et divertissement</a> · <a href="../../../fr/topics/history/">Histoire</a> · <a href="../../../fr/topics/true-stories/">Histoires vraies</a></p>
-</div>
+<p class="other-topics">Autres thèmes : <a href="../../../fr/topics/travel-and-transport/">Voyages et transports</a> · <a href="../../../fr/topics/technology/">Technologie</a> · <a href="../../../fr/topics/">Tous les thèmes</a></p></div>
 </main>
 <footer class="site-footer">
   <div class="wrap foot">
@@ -422,7 +465,8 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"fr",method:"au
       <ul>
         <li><a href="../../../fr/blog/">Derniers articles</a></li>
         <li><a href="../../../fr/videos/">Toutes les vidéos</a></li>
-<li><a href="../../../fr/topics/science/">Sciences</a></li><li><a href="../../../fr/topics/technology/">Technologie</a></li><li><a href="../../../fr/topics/human-body-and-health/">Corps humain et santé</a></li><li><a href="../../../fr/topics/money-and-business/">Argent et entreprises</a></li><li><a href="../../../fr/topics/everyday-life/">Vie quotidienne</a></li><li><a href="../../../fr/topics/travel-and-transport/">Voyages et transports</a></li><li><a href="../../../fr/topics/food-and-drink/">Alimentation et boissons</a></li><li><a href="../../../fr/topics/engineering/">Ingénierie</a></li><li><a href="../../../fr/topics/society-and-government/">Société et gouvernement</a></li><li><a href="../../../fr/topics/culture-and-entertainment/">Culture et divertissement</a></li><li><a href="../../../fr/topics/history/">Histoire</a></li><li><a href="../../../fr/topics/true-stories/">Histoires vraies</a></li>      </ul>
+<li><a href="../../../fr/topics/travel-and-transport/">Voyages et transports</a></li><li><a href="../../../fr/topics/technology/">Technologie</a></li><li><a href="../../../fr/topics/money-and-business/">Argent et entreprises</a></li>        <li><a href="../../../fr/topics/">Tous les thèmes</a></li>
+      </ul>
     </div>
     <div class="foot-col">
       <h2>La chaîne</h2>
@@ -431,17 +475,19 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"fr",method:"au
         <li><a href="../../../fr/ask/">Poser une question</a></li>
         <li><a href="mailto:contact@thequietworkshq.com">Nous contacter</a></li>
         <li><a href="https://thequietworkshq.com/feed.xml">Flux RSS</a></li>
-        <li><a href="../../../privacy/">Confidentialité</a></li>
+        <li><a href="../../../privacy/" hreflang="en">Confidentialité (en anglais)</a></li>
       </ul>
     </div>
     <div class="foot-col news">
-      <h2>L&#39;e-mail hebdomadaire</h2>
+      <h2 id="news-h">Recevoir l&#39;e-mail hebdomadaire</h2>
       <p>Un court e-mail par semaine avec nos nouvelles vidéos et les faits surprenants qui se cachent derrière. Gratuit, sans spam, désinscription à tout moment. (en anglais)</p>
-      <form class="news-form" data-news-form action="https://app.kit.com/forms/10325728/subscriptions" method="post">
-        <input type="email" name="email_address" placeholder="you@example.com" aria-label="Adresse e-mail" required autocomplete="email">
-        <button class="btn btn-amber" type="submit">S&#39;abonner</button>
+      <form class="news-form" data-news-form action="https://app.kit.com/forms/10325728/subscriptions" method="post" aria-labelledby="news-h">
+        <label class="sr" for="news-email">Adresse e-mail</label>
+        <input id="news-email" type="email" name="email_address" placeholder="you@example.com" required autocomplete="email">
+        <button class="btn btn-amber" type="submit">S&#39;inscrire</button>
       </form>
       <p class="news-status small" role="status" aria-live="polite" hidden></p>
+      <p class="small">Kit vous envoie d'abord un e-mail de confirmation. <a href="../../../privacy/#email">Comment nous utilisons votre adresse</a>.</p>
       <p class="small">Vous préférez la vidéo ? <a href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank">Abonnez-vous sur YouTube</a> pour une nouvelle vidéo chaque jour.</p>
     </div>
   </div>
@@ -451,6 +497,6 @@ if(a)gtag("event","language_switch",{language_from:a,language_to:"fr",method:"au
 </footer>
 <script>window.QW_T={"Newest": "Les plus récents", "No matches for “{q}”.": "Aucun résultat pour « {q} ».", "Ask us to explain it": "Demandez-nous de l'expliquer", "{n} result for “{q}”": "{n} résultat pour « {q} »", "{n} results for “{q}”": "{n} résultats pour « {q} »", "Everything, newest first": "Tout, du plus récent au plus ancien", "{m} min read": "{m} min de lecture", "{d} video": "vidéo de {d}", "Nothing yet.": "Rien pour l'instant.", "and it could be our next video.": "et ce sera peut-être notre prochaine vidéo.", "{n} story": "{n} histoire", "{n} stories": "{n} histoires", "Sending...": "Envoi...", "Thanks! Your question is in. The best ones become videos.": "Merci ! Votre question est bien arrivée. Les meilleures deviennent des vidéos.", "Sorry, that didn't go through. You can email it to {to} instead.": "Désolé, l'envoi a échoué. Vous pouvez l'envoyer par e-mail à {to}.", "Open email": "Ouvrir l'e-mail", "Send my question": "Envoyer ma question", "Almost done! Check your inbox and click the confirm link.": "Presque fini ! Vérifiez votre boîte mail et cliquez sur le lien de confirmation.", "That didn't work. Please try again.": "Cela n'a pas fonctionné. Veuillez réessayer.", "Subscribe": "S'abonner", "Link copied": "Lien copié", "Copy this link:": "Copiez ce lien :"};</script>
 <script src="../../../js/site.js" defer data-root="../../../" data-lang-pre="fr/" data-preview=""></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Argent et entreprises", "url": "https://thequietworkshq.com/fr/topics/money-and-business/", "description": "Banques, paiements, achats, investissements, impôts, casinos et comment les entreprises gagnent vraiment de l'argent.", "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "BlogPosting", "headline": "Comment les casinos suivent chaque jeton : bons de remplissage, caméras et RFID", "url": "https://thequietworkshq.com/fr/blog/how-do-casinos-track-chips-rfid-casino-chips-explained/", "datePublished": "2026-12-13T12:00:00-05:00"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Argent et entreprises", "url": "https://thequietworkshq.com/fr/topics/money-and-business/", "description": "Banques, paiements, achats, investissements, impôts, casinos et comment les entreprises gagnent vraiment de l'argent.", "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "BlogPosting", "headline": "Comment les casinos suivent leurs jetons, et quand ils utilisent la RFID", "url": "https://thequietworkshq.com/fr/blog/how-do-casinos-track-chips-rfid-casino-chips-explained/", "datePublished": "2026-12-13T12:00:00-05:00"}]}}</script>
 </body>
 </html>

@@ -6,15 +6,15 @@
 - [Ask a question](https://thequietworkshq.com/ask/): send a question; the best ones become videos
 - [RSS feed](https://thequietworkshq.com/feed.xml)
 
+## Travel & Transport
+
+- [Where Does Airplane Toilet Waste Go?](https://thequietworkshq.com/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/): Follow one flush from the cabin to a sealed tank and the airport service truck, and find out what causes blue ice.
+- [Why Your Bag Can Miss a Flight You Made](https://thequietworkshq.com/blog/why-your-bag-missed-the-flight-airport-baggage-handling-explained/): You made the connection, but your suitcase didn't. Follow a checked bag from the counter to the carousel, see what each tracking scan really tells you, and what to do if it doesn't show up.
+
 ## Technology
 
-- [Where Do Deleted Photos Go? What Really Happens When You Delete a Photo](https://thequietworkshq.com/blog/where-your-deleted-photos-actually-go/): Tapping delete doesn't erase a photo. Follow one picture through the 30-day trash, your phone's flash memory, encryption and the cloud to see when it's really gone.
+- [Where Do Deleted Photos Go on iPhone and Google Photos?](https://thequietworkshq.com/blog/where-your-deleted-photos-actually-go/): See what happens when you delete a photo from iCloud Photos or Google Photos, how long recovery lasts and when a backup remains.
 
 ## Money & Business
 
-- [How Casinos Track Every Single Chip: Fill Slips, Cameras and RFID](https://thequietworkshq.com/blog/how-do-casinos-track-chips-rfid-casino-chips-explained/): Casino chips aren't money, yet millions in chips move every night. See how casinos track each one, from the cage to the table to the cashier, and where RFID fits in.
-
-## Travel & Transport
-
-- [Where Does Airplane Toilet Waste Go? How Plane Toilets Really Work](https://thequietworkshq.com/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/): There's no sewer at 35,000 feet. Follow one flush from an airplane toilet to the sealed tank, the lavatory truck and the triturator, plus the truth about blue ice.
-- [Why Your Bag Missed the Flight (But You Didn't): How Airport Baggage Handling Works](https://thequietworkshq.com/blog/why-your-bag-missed-the-flight-airport-baggage-handling-explained/): You made your connection but your suitcase didn't. Follow a checked bag from the counter to the carousel and see the one handoff where bags get left behind.
+- [How Casinos Keep Track of Chips and When They Use RFID](https://thequietworkshq.com/blog/how-do-casinos-track-chips-rfid-casino-chips-explained/): Follow a casino chip from the cashier to the table and see how inventory records differ from individual RFID tracking.
