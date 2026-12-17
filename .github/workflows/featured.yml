@@ -1,0 +1,71 @@
+name: Latest full explainer
+on:
+  schedule:
+    - cron: '10,40 * * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: homepage-full-explainer
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  feature:
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Select the latest public episode
+        id: pick
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --only-binary=:all: --disable-pip-version-check --quiet Pillow==12.1.1
+          python -B .github/scripts/featured.py
+          files=(index.html de/index.html es/index.html fr/index.html id/index.html ja/index.html pt/index.html img/v/featured.webp)
+          git add -- "${files[@]}"
+          if ! git diff --cached --quiet; then
+            git diff --cached --stat
+            echo "changed=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Publish only a changed homepage feature
+        if: steps.pick.outputs.changed == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update homepage to latest full YouTube explainer'
+          # A normal push will fail safely if another website change landed in the meantime.
+          git push origin HEAD:refs/heads/main
+          # Token-authored pushes do not automatically trigger a branch Pages build.
+          gh api --silent --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Recover an interrupted Pages build
+        if: steps.pick.outputs.changed != 'yes' && github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$(git log -1 --format=%s)" == 'Update homepage to latest full YouTube explainer' ]]; then
+            head=$(git rev-parse HEAD)
+            built=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq 'select(.status == "built") | .commit')
+            if [[ "$built" != "$head" && "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" == "$head" ]]; then
+              gh api --silent --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+            fi
+          fi
