@@ -69,6 +69,14 @@ main .hero {background:linear-gradient(90deg,#18172cf5 3%,#18172cdd 44%,#18172c7
 main .page-head:not(.center){
   background:linear-gradient(90deg,#18172c 7%,#18172cfa 36%,#18172cfa 58%,#18172cbf 71%,#18172c00 81%),url(stars.svg) right 62%/100% auto var(--navy);
 }
+main .page-head .lead > a[href$="/videos/"] {
+  display:block;
+  width:fit-content;
+  max-width:100%;
+  margin-top:8px;
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+}
 main .post-head,main .page-head.center{
   background:radial-gradient(ellipse 46% 160% at 50% 50%,#18172c 48%,#18172cef 72%,#18172c42 100%),url(stars.svg) center 62%/cover var(--navy);
 }
