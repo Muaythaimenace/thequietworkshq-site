@@ -166,3 +166,87 @@ main .quiet .hero-chips .chip:is(:hover,:focus-visible) {
     .orbit-sky .orbit-glint{width:9px;height:11px}
   }
 }
+/* Shared discovery controls. Preserve the native layout and keyboard order. */
+.site-header .nav a svg,.site-header button svg,.site-header .sub-btn svg,.btn svg,.chip .topic-symbol{transition:transform .19s ease-out}
+.site-header :is(.nav a,button,.sub-btn):is(:hover,:focus-visible) svg,.btn:is(:hover,:focus-visible) svg{transform:translateY(-1px) rotate(-7deg)}
+.site-header .nav a{transition:background .2s,color .2s}
+.btn:active,.chip:active{transform:scale(.985)}
+.qw-progress{position:absolute;inset:auto 0 -1px;height:3px;background:linear-gradient(90deg,#9874ff,#36e4c3 58%,#ffb122);transform:scaleX(0);transform-origin:left;pointer-events:none;z-index:3}
+main :is(.card .thumb,.topic-row-img,.topic-home,.yt:not(:has(iframe))){overflow:hidden;isolation:isolate}
+main :is(.thumb,.topic-row-img,.topic-home,.yt) img,img:is(.topic-row-img,.topic-home),.topic-feature img{transition:transform .32s ease-out,filter .32s}
+main :is(.card-link,.topic-row,.topic-card,.yt):is(:hover,:focus-within) :is(.thumb img,.topic-row-img img,img.topic-row-img,.topic-home img,img.topic-home,.yt>img),main .topic-feature a:is(:hover,:focus-visible) img{transform:scale(1.035);filter:saturate(1.08)}
+main a.card-link:focus-visible,main a.topic-card:focus-visible{outline:3px solid #6753bd;outline-offset:3px}
+main .yt:has(iframe){transform:none!important}
+main .hero-tools .chip .topic-symbol,[data-browse] .chip svg.topic-symbol{flex:none;width:17px;height:17px;overflow:visible;margin:0 3px 0 0}
+main .hero-tools .chip .topic-symbol{color:#54ead3}
+main .hero-tools .chip[data-qw-icon="money-and-business"] svg{color:#ffcc49}
+main .hero-tools .chip[data-qw-icon="technology"] svg{color:#ff9e95}
+main :is(.hero-tools,[data-browse]) .chip{max-width:100%;white-space:normal;min-height:42px;gap:5px;line-height:1.25;align-items:center}
+.chip[data-qw-icon]:is(:hover,:focus-visible,:active) .topic-symbol{transform:rotate(-12deg) scale(1.12)}
+.chip[data-qw-icon="money-and-business"]:is(:hover,:focus-visible,:active) .topic-symbol{animation:qwCoin .8s ease}
+.chip[data-qw-icon="travel-and-transport"]:is(:hover,:focus-visible,:active) .topic-symbol{transform:translate(2px,-2px)}
+@keyframes qwCoin{to{transform:perspective(60px) rotateY(360deg)}}
+main :is(.hero-tools,.page-head) .shuffle{font:700 14px/1.22 Inter,sans-serif;background:#36e4c3;color:#18172c;border:1px solid #75efd7;border-radius:28px;padding:9px 16px;min-height:44px;display:inline-flex;justify-content:center;align-items:center;gap:8px;box-shadow:0 3px 0 #10796f;cursor:pointer;transition:background .15s,transform .15s}
+main :is(.hero-tools,.page-head) .shuffle svg{flex:none;width:20px;height:20px;transform:rotate(-13deg);transition:transform .45s}
+main :is(.hero-tools,.page-head) .shuffle:is(:hover,:focus-visible){background:#8cfbe3;transform:translateY(-2px)}
+main :is(.hero-tools,.page-head) .shuffle:is(:hover,:focus-visible) svg{transform:rotate(167deg)}
+main .shuffle:focus-visible{outline:3px solid #fffadb;outline-offset:4px}
+main .shuffle[disabled]{cursor:wait}
+main .page-head .wrap{position:relative}
+main .page-head .qw-draw{position:absolute;right:22px;top:-9px;max-width:55%}
+main:has([data-browse],.topics-list,.section-tight>.sec-h+.grid) .page-head:not(.topic-head) .crumbs ol{padding-right:185px;min-height:35px;margin-bottom:14px}
+@media(max-width:550px){
+ main .page-head .qw-draw{font-size:13px;max-width:51%;gap:5px;right:16px;padding:7px 10px}
+ main .page-head .qw-draw svg{width:17px;height:17px}
+ main:has([data-browse],.topics-list,.section-tight>.sec-h+.grid) .page-head:not(.topic-head) .crumbs ol{padding-right:52%;min-height:48px}
+}
+main .hero .searchGroup{margin:26px 0 18px;position:relative;z-index:5;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+main .hero .searchGroup .hero-search{flex:1 1 365px;margin:0;max-width:100%;min-width:0}
+main .hero .searchGroup input{font-size:16px;width:100%;text-overflow:ellipsis}
+main .hero .searchGroup .hero-search>svg,main .hero .searchGroup .hero-search button{flex:none}
+main .hero .hero-tools{min-width:0}
+main .hero .hero-chips{display:flex;flex-wrap:wrap;gap:9px}
+main .hero .hero-chips li{max-width:100%}
+main .hero .hero-chips .n{flex:none}
+main .hero .hero-chips .chip-line::after{content:none}
+main .hero .hero-grid{position:relative;z-index:1}
+main .hero:has(.hero-tools){position:relative;isolation:isolate;padding-top:clamp(70px,8.5vw,112px);background:linear-gradient(100deg,#18172cf0,#18172cc9 58%,#18172c70),url(stars.svg) center/195% auto no-repeat #18172c}
+main .hero:has(.hero-tools):before,main .hero:has(.hero-tools):after{content:"";position:absolute;pointer-events:none;top:9px;width:clamp(48px,6.4vw,88px);aspect-ratio:1;background:center/contain no-repeat url(rocket.svg);left:max(4%,calc(50% - 590px));animation:qwLift 6s ease-in-out infinite}
+main .hero:has(.hero-tools):after{background-image:url(planet.svg);left:auto;right:max(4%,calc(50% - 590px));animation:qwFloat 9s ease-in-out infinite}
+@keyframes qwLift{50%{transform:translate(8%,-8%) rotate(4deg)}}
+@keyframes qwFloat{50%{transform:translateY(6%) rotate(-6deg)}}
+@media(max-width:540px){
+ main .hero .searchGroup{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+ main .hero .searchGroup .hero-search{width:100%;gap:5px;padding-left:11px}
+ main .hero .searchGroup .hero-search>svg{display:none}
+ main .hero .searchGroup .hero-search button{font-size:14px;padding-inline:12px}
+ main .hero .searchGroup input::placeholder{font-size:13px}
+ main .hero .searchGroup .shuffle{justify-self:center}
+ main .hero .hero-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ main .hero .hero-chips .chip{width:100%;height:100%;min-height:50px;text-align:center;justify-content:center;padding:5px 7px;font-size:clamp(12px,3.35vw,14px);gap:4px;overflow-wrap:anywhere}
+ main .hero .hero-chips .chip .topic-symbol{width:15px;height:15px;margin:0}
+ main .hero .hero-chips .chip .n{font-size:11px;padding-inline:4px}
+}
+main .hero #suggest{position:absolute;z-index:7;top:65px;inset-inline:0;background:#fffefa;color:#18172c;border-radius:18px;box-shadow:0 10px 34px #100b3d52;padding:7px;overflow:auto;max-height:min(440px,55vh);overscroll-behavior:contain}
+main .hero #suggest .intro{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#604c97;font:650 13px/1.35 Inter,sans-serif;padding:5px 10px}
+main .hero .dismissHits{border:0;border-radius:50%;background:#eee9fc;font:600 22px/1 Inter,sans-serif;color:#18172c;width:34px;height:34px;flex:none;cursor:pointer}
+main #suggest .intro span{display:block;overflow-wrap:anywhere;margin-left:0;text-align:left;color:#56478a;font-weight:650;font-size:12px}
+main #suggest .dismissHits{flex:none;margin-left:auto}
+.qw-options mark,[data-page-results] mark{color:inherit;background:#ffecaf;border-radius:2px}
+:is(#suggest,.search-box) .sr-item{align-items:center;gap:12px;min-width:0;line-height:1.28;text-decoration:none}
+:is(#suggest,.search-box) .sr-item div,.search-form input{min-width:0;overflow-wrap:anywhere}
+:is(#suggest,.search-box) .sr-item img{width:clamp(68px,16vw,105px);height:auto;aspect-ratio:16/9;object-fit:cover;flex:none}
+:is(#suggest,.search-box) .sr-item strong{color:#18172c;font-size:15px}
+:is(#suggest,.search-box) .sr-item span{color:#61528a;font-size:12px}
+:is(#suggest,.search-box) .sr-item:is(:hover,:focus-visible,[aria-selected=true]){background:#eee9ff}
+.qw-empty{display:block;color:#56459b;padding:12px;text-align:left;font-weight:650}
+@media(max-width:550px){
+ :is(#suggest,.search-box) .sr-item{padding:8px;gap:8px}
+ :is(#suggest,.search-box) .sr-item strong{font-size:14px}
+ .search-box .search-form{padding-inline:10px;gap:8px}
+ .search-box .search-form input{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ :is(main,.site-header,.site-footer) :is(.chip,.card,.topic-card,.btn,.shuffle,.play,.yt,.sr-item,img,svg,.nav a),main .hero:before,main .hero:after{animation:none!important;transition:none!important}
+ :is(main,.site-header,.site-footer) :is(.card,.topic-card,.chip,.shuffle,.play,.btn,.yt,.thumb img,.topic-home img,.topic-row-img img,.sr-item img,button svg,.nav a svg,.chip svg,.btn svg){transform:none!important}
+}
