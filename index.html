@@ -648,7 +648,88 @@ if(a){a={language_from:a,language_to:"en",method:"auto",content_group:c.content_
  .subjects .topic-card:is(:hover,:focus-visible) .topic-visual img{transform:scale(1.045)}
 }</style><style>html:root .site-header{--ivory-height:77px}@media(max-width:980px){html:root .site-header{--ivory-height:69px}}html:root .site-header .progress{height:1px;bottom:0;background:linear-gradient(90deg,#cb8726,#ffbd46)}html:root .site-header .progress:after{display:none}html:root .site-header.grouped{background:#fffaf0;box-shadow:0 3px 18px #000f1a15;border-color:#e0dfcf;backdrop-filter:none}html:root .site-header .hdr .brand{position:relative;isolation:isolate}html:root .site-header .hdr .brand:before{content:'';position:absolute;top:calc((52px - var(--ivory-height))/2);right:-40px;width:100vw;height:var(--ivory-height);background:linear-gradient(110deg,#051820 72%,#06292f);clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%);z-index:-1}html:root .site-header .hdr .brand:after{content:'';position:absolute;top:calc((52px - var(--ivory-height))/2);width:4px;height:var(--ivory-height);right:-30px;transform:skewX(-15.95deg);background:#ffb122}@media(max-width:980px){html:root .site-header .hdr .brand:after{transform:skewX(-17.7deg)}}@media(max-width:420px){html:root .site-header .hdr .brand:after{right:-18px;transform:skewX(-11.45deg);width:3px}}html:root .site-header .hdr :is(.lang-menu summary,.search-btn,.menu-btn){background:#fffdf8;border-color:#b6c9c2;color:#052433}html:root .site-header .hdr :is(.lang-menu summary,.search-btn) svg{color:#07685e}html:root .site-header .hdr :is(.lang-menu summary,.search-btn,.menu-btn):is(:hover,:focus-visible){background:#e0eee7;border-color:#07685e;color:#055a52}html:root .site-header .hdr :is(.sub-btn,.mobile-sub):is(:hover,:focus-visible){background:#0a3037;color:#fff6e2;border-color:#0a3037}html:root .site-header .hdr :focus-visible{outline-color:#087c73}html:root .site-header .hdr .nav a:focus-visible,html:root .site-header .lang-menu a:focus-visible{outline-color:var(--amber)}@media(min-width:981px){html:root .site-header.grouped .nav{background:transparent;border-color:transparent}html:root .site-header.grouped .nav a{color:#082235}html:root .site-header.grouped .nav a svg{color:#07685e}html:root .site-header.grouped .nav a+a:before{background:#becdc3}html:root .site-header.grouped .nav a:is([aria-current],:hover,:focus-visible){background:#e0eee7;color:#064842}}@media(max-width:1220px) and (min-width:981px){html:root .site-header .hdr .brand{width:161px;margin-right:22px}html:root .site-header.grouped .nav a{padding-inline:8px}}@media(max-width:730px) and (min-width:651px){html:root .site-header .hdr .brand{width:155px}}@media(max-width:420px){html:root .site-header .hdr .brand{width:min(44vw,100% - 171px)}html:root .site-header .hdr .brand:before{right:-24px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}}</style><link rel="stylesheet" data-orbit="1" href="orbit/orbit.css">
 <script defer src="orbit/twinkle.js"></script>
-<style>main .quiet .brand-intro{font-weight:600;color:#fffadb;margin:14px 0 1.2em;font-size:clamp(16px,1.7vw,21px);line-height:1.32}html[lang="en"] main .quiet h1{font-family:Inter,"Segoe UI",sans-serif;font-size:clamp(50px,6vw,84px);line-height:1.04;letter-spacing:-.042em;font-weight:900;margin-block:12px 16px}main .quiet .signal{letter-spacing:.075em;line-height:1.4}main .quiet .hero-search{margin-top:0}@media(max-width:560px){html[lang="en"] main .quiet h1{font-size:clamp(37px,12vw,60px)}}#latest-story{scroll-margin-top:100px}</style><style>.brand-actions{display:flex;gap:6px 20px;flex-wrap:wrap;margin:14px 0 19px}.quiet .brand-actions{justify-content:center}.quiet .brand-actions a{background:#18172c99;border-radius:8px;padding:2px 7px}.brand-actions a{color:#fffadb;text-underline-offset:4px;font-weight:650;font-size:15px}.brand-actions a:hover{color:#ffcd32}#ask-h,#latest-story{scroll-margin-top:92px}@media(max-width:740px){.brand-actions{justify-content:center}}</style></head>
+<style>main .quiet .brand-intro{font-weight:600;color:#fffadb;margin:14px 0 1.2em;font-size:clamp(16px,1.7vw,21px);line-height:1.32}html[lang="en"] main .quiet h1{font-family:Inter,"Segoe UI",sans-serif;font-size:clamp(50px,6vw,84px);line-height:1.04;letter-spacing:-.042em;font-weight:900;margin-block:12px 16px}main .quiet .signal{letter-spacing:.075em;line-height:1.4}main .quiet .hero-search{margin-top:0}@media(max-width:560px){html[lang="en"] main .quiet h1{font-size:clamp(37px,12vw,60px)}}#latest-story{scroll-margin-top:100px}</style><style>.brand-actions{display:flex;gap:6px 20px;flex-wrap:wrap;margin:14px 0 19px}.quiet .brand-actions{justify-content:center}.quiet .brand-actions a{background:#18172c99;border-radius:8px;padding:2px 7px}.brand-actions a{color:#fffadb;text-underline-offset:4px;font-weight:650;font-size:15px}.brand-actions a:hover{color:#ffcd32}#ask-h,#latest-story{scroll-margin-top:92px}@media(max-width:740px){.brand-actions{justify-content:center}}</style><style>
+main .quiet {
+  position:relative;isolation:isolate;overflow:clip;background:#18172c;
+  --wing:min(18vw,calc(50% - 312px),270px);--inset:max(1.5%,calc(50% - 735px));
+  padding-block:clamp(34px,4vw,68px) clamp(26px,3.15vw,56px);
+}
+main .quiet .orbit-backdrop {
+  position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-4;
+}
+main .quiet .orbit-backdrop::before {
+  content:"";position:absolute;inset:0;background:url(orbit/stars.svg) center/cover no-repeat;
+  transform:scale(1.82);
+}
+main .quiet .orbit-backdrop::after {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to right,#18172c00 0%,#18172c38 9%,#18172ce8 24%,#18172c 39%,#18172c 61%,#18172ce8 76%,#18172c38 91%,#18172c00);
+}
+main .quiet .orbit-wing {
+  position:absolute;pointer-events:none;z-index:-2;width:var(--wing);aspect-ratio:1;
+  top:50%;transform:translateY(-50%);background:url(orbit/rocket.svg) center/contain no-repeat;
+}
+main .quiet .launch-art{left:var(--inset)}
+main .quiet .ring-art{right:var(--inset);background-image:url(orbit/planet.svg)}
+main .quiet .flight{z-index:-3;opacity:.45;mask-image:linear-gradient(to right,black,transparent 23%,transparent 77%,black)}
+main .quiet>.wrap{position:relative}
+html[lang="en"] main .quiet h1.everyday {
+  font:820 clamp(27px,3.45vw,53px)/1.12 Inter,system-ui,sans-serif;letter-spacing:-.045em;
+  transform:none;white-space:normal;text-wrap:balance;color:#fffadb;max-width:min(100%,max(61vw,570px),946px);
+  block-size:auto;width:auto;padding:0;margin:0 auto clamp(20px,2.4vw,30px);
+  text-shadow:0 2px 3px #120f29;font-kerning:auto;-webkit-text-stroke:0;
+}
+html[lang="en"] main .quiet h1.everyday em{
+  display:block;font:inherit;letter-spacing:inherit;line-height:inherit;white-space:normal;text-shadow:inherit;
+  color:var(--amber);-webkit-text-stroke:0
+}
+main .quiet .hero-search{width:100%;max-width:555px;margin:0 auto 22px}
+main .quiet .hero-search input{min-width:0}
+main .quiet .hero-chips{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:10px;margin:0 auto}
+main .quiet .hero-chips li{display:flex;min-width:0}
+main .quiet .hero-chips .chip{box-sizing:border-box;min-height:42px;line-height:1.25;gap:7px;text-align:center;align-items:center}
+main .quiet .signal.daily{
+  display:block;margin:19px auto 0;min-height:0;line-height:1.45;font-size:clamp(11px,1.1vw,13px);
+  font-weight:750;letter-spacing:.085em;color:#ffe28b;text-align:center;text-shadow:0 1px 4px #18172c;
+}
+@media(max-width:1100px){
+  main .quiet .orbit-backdrop::after{background:linear-gradient(90deg,#18172c1f,#18172cee 20%,#18172c 38%,#18172c 62%,#18172cee 80%,#18172c1f)}
+}
+@media(max-width:800px){
+  main .quiet .hero-chips{gap:8px}
+  main .quiet .hero-chips .chip{min-height:44px;gap:6px}
+  main .quiet .signal.daily{margin-top:16px}
+  #about-page .page-head .lead{max-width:100%}
+}
+@media(max-width:740px){
+  main .quiet{--wing:10%;--inset:1%;padding-block:32px 26px}
+  main .quiet .orbit-wing{top:63px}
+  main .quiet .orbit-backdrop::after{background:linear-gradient(to bottom,transparent 5%,#18172ce6 66%,#18172c 97%),linear-gradient(to right,#18172c20,#18172cfa 16%,#18172cfa 84%,#18172c20)}
+  html[lang="en"] main .quiet h1.everyday{font-size:clamp(25px,3.9vw,27px);max-width:74vw}
+  main .quiet .hero-search{margin-bottom:18px}
+}
+@media(max-width:620px){
+  main .quiet{--wing:14%;--inset:1%;padding-top:26px}
+  main .quiet .orbit-wing{top:calc(26px + clamp(35px,10.15vw,52px))}
+  html[lang="en"] main .quiet h1.everyday{font-size:clamp(20px,6vw,31px);max-width:min(11.55em,68vw);line-height:1.14}
+  main .quiet .hero-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:400px}
+  main .quiet .hero-chips .chip{width:100%;padding-inline:4px;white-space:normal;font-size:clamp(12px,3.52vw,14px);gap:5px}
+  main .quiet .hero-chips .topic-symbol{width:15px;height:15px}
+  main .quiet .signal.daily{font-size:clamp(10px,2.85vw,12px);letter-spacing:.065em}
+}
+@media(max-width:365px){
+  main .quiet .hero-chips .chip{font-size:12px;letter-spacing:-.025em;gap:3px;padding-inline:3px}
+  main .quiet .hero-chips .topic-symbol{width:14px;height:14px}
+  main .quiet .hero-search{gap:4px;padding-left:5px}
+  main .quiet .hero-search input::placeholder{font-size:12px}
+}
+@media(max-width:319px){main .quiet .hero-chips{grid-template-columns:1fr}main .quiet .orbit-wing{display:none}}
+
+main .quiet .hero-search input{min-width:0}
+@media(max-width:760px){main .quiet .hero-search input{font-size:16px}}
+@media(max-width:445px){main .quiet .hero-search>svg{display:none}main .quiet .hero-search input{padding-left:9px}main .quiet .hero-search input::placeholder{font-size:13px}}
+@media(max-width:365px){main .quiet .hero-search input::placeholder{font-size:12px}}
+</style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header grouped">
@@ -682,28 +763,27 @@ if(a){a={language_from:a,language_to:"en",method:"auto",content_group:c.content_
   </div>
 </div>
 <main id="main">
-<section class="quiet"><svg class="flight wide" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+<section class="quiet"><div class="orbit-backdrop" aria-hidden="true"></div><div class="orbit-wing launch-art" aria-hidden="true"></div><div class="orbit-wing ring-art" aria-hidden="true"></div><svg class="flight wide" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
     <defs><path id="ray" pathLength="1000" d="M107 235 C143 243 226 340 280 301 C321 269 245 251 257 304 S366 369 500 370 S703 394 828 356 Q895 333 932 285"/></defs>
     <use href="#ray" class="tail"/><use href="#ray" class="beads"/>
     <use href="#ray" class="aura"/><use href="#ray" class="heart"/></svg><svg class="flight slim" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true">
     <defs><path id="ray-small" pathLength="1000" d="M35 143 C26 162 6 166 10 253 S4 385 42 380 Q126 366 200 383 T361 379 C403 377 384 291 390 238 Q394 163 340 141"/></defs>
     <use href="#ray-small" class="tail"/><use href="#ray-small" class="beads"/>
     <use href="#ray-small" class="aura"/><use href="#ray-small" class="heart"/></svg><div class="wrap">
-   <p class="signal">One new animated story every day.</p>
-   <h1>Watch the<br><em>world work.</em></h1><p class="brand-intro" style="max-width:49ch;margin-inline:auto;text-wrap:balance">We animate the part you never see. Explore entertaining, fact-checked stories that turn everyday curiosity into understanding.</p>
+   <h1 class="everyday">What’s something you see every day <em>but can’t quite explain?</em></h1>
    <form class="hero-search" action="search/" method="get" data-hero-search>
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-        <input type="search" name="q" placeholder="Search explainers…" aria-label="Search articles and videos">
+        <input type="search" name="q" placeholder="Search questions or topics…" aria-label="Search articles and videos">
         <button class="btn btn-amber" type="submit">Search</button>
-      </form><div class="brand-actions"><a href="#latest-story">Watch the latest story</a><a href="#ask-h">Ask a question</a></div>
+      </form>
       <ul class="chips hero-chips" aria-label="Browse topics">
 <li><a class="chip" href="topics/science/"><svg aria-hidden="true" class="topic-symbol" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="11" ry="4.4" transform="rotate(-38 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.4" transform="rotate(38 12 12)"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>Science</a></li><li><a class="chip" href="topics/technology/"><svg aria-hidden="true" class="topic-symbol" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9h6v6H9zM9 2v3m6-3v3m-6 14v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg>Technology</a></li><li><a class="chip" href="topics/money-and-business/"><svg aria-hidden="true" class="topic-symbol" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.4"/><path d="M15.4 8.4c-1.6-1.5-6.6-1.4-6.6 1.5 0 3.1 6.5 1.2 6.5 4.3 0 2.6-4.6 3.1-6.9 1.2M12 5.7v12.6"/></svg>Money &amp; Business</a></li>        <li><a class="chip chip-line" href="topics/"><svg aria-hidden="true" class="topic-symbol" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6.5" height="6.5" rx="1.6"/><rect x="14.5" y="3" width="6.5" height="6.5" rx="1.6"/><rect x="3" y="14.5" width="6.5" height="6.5" rx="1.6"/><rect x="14.5" y="14.5" width="6.5" height="6.5" rx="1.6"/></svg>All topics</a></li>
-      </ul></div></section>
+      </ul><p class="signal daily">One new animated story every day.</p></div></section>
    <section id="latest-story" class="wrap spotlight"><div class="yt" data-yt="NuhCqtbRfnc" data-published="2026-12-17T16:15:04+00:00">
         <img src="img/v/featured.webp?v=6a3eda3fe9473756" width="640" height="360" alt="How Do They Build a Bridge Out at Sea?" fetchpriority="high">
         <button class="play" type="button" aria-label="Play: How Do They Build a Bridge Out at Sea?"><svg viewBox="0 0 68 48" width="68" height="48" aria-hidden="true"><rect width="68" height="48" rx="12" fill="#FFB122"/><path d="M27 15l18 9-18 9z" fill="#001929"/></svg></button>
       </div>
-      <div><p class="label">Featured explainer</p><h2 class="feature-title"><a href="https://www.youtube.com/watch?v=NuhCqtbRfnc" rel="noopener" target="_blank">How Do They Build a Bridge Out at Sea?</a></h2>
+      <div><p class="label">Latest story</p><h2 class="feature-title"><a href="https://www.youtube.com/watch?v=NuhCqtbRfnc" rel="noopener" target="_blank">How Do They Build a Bridge Out at Sea?</a></h2>
       <p class="summary">How do you lower a 4,000-tonne bridge base onto uneven rock beneath the sea? On Canada&#x27;s Confederation Bridge, crews deliberately left a gap.</p>
       <div class="btn-row">
         <a class="btn btn-cream" href="https://www.youtube.com/watch?v=NuhCqtbRfnc" rel="noopener" target="_blank">Watch on YouTube</a>
@@ -795,7 +875,7 @@ if(a){a={language_from:a,language_to:"en",method:"auto",content_group:c.content_
     <h2>Who makes The Quiet Works?</h2>
     <p>The Quiet Works is an educational brand that makes learning easy. We turn complex topics in science, technology and everyday life into short, clear explainers, each one researched and fact-checked against reputable public sources and paired with a written article here on the site.</p>
     <p><strong>A new video comes out every day</strong> on YouTube, with short clips on Instagram, TikTok, Facebook, Pinterest and X. Business or press questions: <a href="mailto:contact@thequietworkshq.com">contact@thequietworkshq.com</a>.</p>
-    <p><a class="more" href="about/">Our mission and editorial standards →</a></p>
+    <p><a class="more" href="about/">About us and the channel trailer →</a></p>
   </div>
 </section>
 <section class="band">
