@@ -14,7 +14,7 @@ CHANNEL = 'UCCTc6ta3UVeWoTQDXHB31Iw'
 PLAYLIST = 'UULF' + CHANNEL[2:]  # YouTube's full video uploads
 FEED = 'https://www.youtube.com/feeds/videos.xml?playlist_id=' + PLAYLIST
 WATCH = 'https://www.youtube.com/watch?v='
-EXCLUDED = {'J-2c-6FlxLw', 'dOh0qc24eOo'}  # channel trailers
+EXCLUDED = {'J-2c-6FlxLw', 'dOh0qc24eOo'}  # Legacy trailers without labels
 YT = '{http://www.youtube.com/xml/schemas/2015}'
 ATOM = '{http://www.w3.org/2005/Atom}'
 MEDIA = '{http://search.yahoo.com/mrss/}'
@@ -53,12 +53,29 @@ def get(url, cap):
                 raise
             time.sleep(3 * (attempt + 1))
 
-def select(raw, now, shorts):
+# Use a channel label or disclosure, never just the word "trailer", runtime
+# or a general AI credit. Check the entire description before shortening it.
+LABEL = re.compile(
+    r'(?:^|[|:·•–—\[(]|\s-\s)\s*(?:official\s+)?channel\s+trailer'
+    r'(?:\s+(?:\d{4}|v\d+))?\s*(?:$|[|:·•–—\])!.]|-\s)', re.I)
+DISCLOSURE = re.compile(
+    r'(?:^|[.!?]\s+)this\s+(?:channel\s+)?trailer\s+uses\s+'
+    r'ai(?:[\s‐‑–-]+generated)?\s+narration\b', re.I)
+HASHTAG = re.compile(r'(?<!\S)#channeltrailer\b', re.I)
+
+def is_channel_trailer(title, description):
+    for line in [title, *description.splitlines()]:
+        if LABEL.search(line) or HASHTAG.search(line) or DISCLOSURE.search(line.strip()):
+            return True
+    return False
+
+def select(raw, now, shorts, *, previous=None):
     require(b'<!DOCTYPE' not in raw.upper() and b'<!ENTITY' not in raw.upper(), 'Unexpected feed declaration')
     feed = ET.fromstring(raw)
     require(feed.tag == ATOM+'feed' and feed.findtext(YT+'channelId') == CHANNEL
             and feed.findtext(YT+'playlistId') == PLAYLIST, 'Unexpected channel or playlist')
     rows = []
+    trailers = set(EXCLUDED)
     for e in feed.findall(ATOM+'entry'):
         vid = e.findtext(YT+'videoId', '')
         link = e.find(ATOM+'link[@rel="alternate"]')
@@ -75,12 +92,22 @@ def select(raw, now, shorts):
         if published > now or re.search(r'(?i)(?:^|\s)#shorts?\b',title):
             continue
         desc = e.findtext(MEDIA+'group/'+MEDIA+'description','').strip()
+        if is_channel_trailer(title, desc):
+            trailers.add(vid)
+            continue
         intro = desc.splitlines()[0].strip() if desc else ''
         if len(intro) > 220 or len(intro) < 20 or re.search(r'https?:|www\.|#|\d+:\d+',intro,re.I):
             intro = ''
         rows.append((published, vid, title, intro))
     require(rows, 'No eligible full episode. Keeping the current feature.')
-    return max(rows, key=lambda r:r[0])
+    item = max(rows, key=lambda r:r[0])
+    if previous:
+        old_id, old_date = previous
+        # A trailer can be newer than the episode it displaced. Only allow
+        # that specific rollback when the old feature is a confirmed trailer.
+        require(item[0] >= old_date or old_id in trailers,
+                'Feed is older than the last known full episode')
+    return item
 
 def cover_bytes(vid):
     from PIL import Image, ImageStat
@@ -137,18 +164,18 @@ def render(page, lang, item, digest):
 
 def refresh(raw, now, acquire=cover_bytes):
     short_ids={r['id'] for r in json.loads(Path('thumbs.json').read_bytes()) if r['kind']=='short'}
-    item=select(raw,now,short_ids)
-    date, video, _, _=item
     paths={lang:Path('index.html') if lang=='en' else Path(lang)/'index.html' for lang in PAGES}
     pages={k:p.read_bytes().decode('utf8') for k,p in paths.items()}
     for p in [*paths.values(),COVER]:
         require(p.resolve()==Path.cwd()/p, 'Indirect output path')
     existing=CARD.search(pages['en'])
     require(existing,'Missing English spotlight')
-    previous=re.search(r'data-published="([^"]+)"',existing[0])
-    if previous:
-        require(date>=datetime.fromisoformat(previous[1]),'Feed is older than the last known full episode')
-    same=f'data-yt="{video}"' in existing[0]
+    current_id = re.search(r'data-yt="([\w-]{11})"', existing[0])[1]
+    stamp = re.search(r'data-published="([^"]+)"', existing[0])
+    previous = (current_id, datetime.fromisoformat(stamp[1])) if stamp else None
+    item = select(raw, now, short_ids, previous=previous)
+    video = item[1]
+    same = current_id == video
     # Keep the verified image between checks. A generator rebuild can replace the card.
     data=COVER.read_bytes() if COVER.exists() and same and previous else b''
     if not data or ('featured.webp?v='+sha256(data).hexdigest()[:16]) not in existing[0]:
