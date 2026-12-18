@@ -792,7 +792,7 @@ main .quiet .ring-art::before{content:"";position:absolute;inset:13%;border-radi
 main .quiet .chip{position:relative;touch-action:manipulation}
 main .quiet .chip .topic-symbol{overflow:visible;transition:color .2s}
 main .quiet .chip:is(:hover,:focus-visible,.pulse){border-color:var(--symbol,#36e4c3);background:#392d72;color:white}
-main .quiet .chip .topic-symbol *{transform-box:fill-box;transform-origin:center}
+main .quiet .chip .topic-symbol :not(ellipse){transform-box:fill-box;transform-origin:center}
 .hero-chips li:nth-child(1) .chip:is(:hover,:focus-visible,.pulse) svg{animation:atomSpin 1.65s ease-in-out infinite}
 .hero-chips li:nth-child(1) .chip:is(:hover,:focus-visible,.pulse) circle{animation:nucleus .76s ease-in-out infinite alternate}
 .hero-chips li:nth-child(2) .chip:is(:hover,:focus-visible,.pulse) svg path{animation:chipLight 1.25s ease-in-out infinite}
