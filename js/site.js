@@ -444,7 +444,11 @@
   const directory=$('main [data-browse],main .topics-list,main .section-tight>.sec-h+.grid');
   const heading=$('main .page-head:not(.topic-head)>.wrap');
   if(directory&&heading&&!$('.post')&&!hs&&!results){
-    const roll=shuffleControl();roll.classList.add('qw-draw');heading.append(roll);
+    const roll=shuffleControl();
+    roll.classList.add('qw-draw');
+    const sortRow=$('.filters > .filter-row',directory);
+    if(sortRow&&$('[data-sort]',sortRow))sortRow.before(roll);
+    else heading.append(roll);
   }
 
   /* A thin, non-interactive marker follows the written story, excluding the footer. */

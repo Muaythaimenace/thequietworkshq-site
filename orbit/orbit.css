@@ -194,19 +194,30 @@ main :is(.hero-tools,[data-browse]) .chip{max-width:100%;white-space:normal;min-
 .chip[data-qw-icon="money-and-business"]:is(:hover,:focus-visible,:active) .topic-symbol{animation:qwCoin .8s ease}
 .chip[data-qw-icon="travel-and-transport"]:is(:hover,:focus-visible,:active) .topic-symbol{transform:translate(2px,-2px)}
 @keyframes qwCoin{to{transform:perspective(60px) rotateY(360deg)}}
-main :is(.hero-tools,.page-head) .shuffle{font:700 14px/1.22 Inter,sans-serif;background:#36e4c3;color:#18172c;border:1px solid #75efd7;border-radius:28px;padding:9px 16px;min-height:44px;display:inline-flex;justify-content:center;align-items:center;gap:8px;box-shadow:0 3px 0 #10796f;cursor:pointer;transition:background .15s,transform .15s}
-main :is(.hero-tools,.page-head) .shuffle svg{flex:none;width:20px;height:20px;transform:rotate(-13deg);transition:transform .45s}
-main :is(.hero-tools,.page-head) .shuffle:is(:hover,:focus-visible){background:#8cfbe3;transform:translateY(-2px)}
-main :is(.hero-tools,.page-head) .shuffle:is(:hover,:focus-visible) svg{transform:rotate(167deg)}
+main :is(.hero-tools,.page-head,.filters) .shuffle{font:700 14px/1.22 Inter,sans-serif;background:#36e4c3;color:#18172c;border:1px solid #75efd7;border-radius:28px;padding:9px 16px;min-height:44px;display:inline-flex;justify-content:center;align-items:center;gap:8px;box-shadow:0 3px 0 #10796f;cursor:pointer;transition:background .15s,transform .15s}
+main :is(.hero-tools,.page-head,.filters) .shuffle svg{flex:none;width:20px;height:20px;transform:rotate(-13deg);transition:transform .45s}
+main :is(.hero-tools,.page-head,.filters) .shuffle:is(:hover,:focus-visible){background:#8cfbe3;transform:translateY(-2px)}
+main :is(.hero-tools,.page-head,.filters) .shuffle:is(:hover,:focus-visible) svg{transform:rotate(167deg)}
 main .shuffle:focus-visible{outline:3px solid #fffadb;outline-offset:4px}
 main .shuffle[disabled]{cursor:wait}
+/* On the blog, keep the random story button directly above Sort. */
+main .filters > .qw-draw{justify-self:end;align-self:end;max-width:100%}
+main .filters > .qw-draw:focus-visible{outline-color:var(--orbit-violet)}
+main .filters:has(> .qw-draw){grid-template-columns:minmax(0,1fr) auto}
+main .filters:has(> .qw-draw) > :is(.filter-search,.filter-row){grid-column:1/-1}
+@media(max-width:700px){
+  main .filters:has(> .qw-draw) > .chips{grid-column:1/-1}
+  main .filters > .qw-draw + .filter-row{display:contents}
+  main .filters > .qw-draw + .filter-row .count{grid-area:3/1;align-self:center;overflow-wrap:anywhere}
+  main .filters > .qw-draw + .filter-row .sort{grid-column:1/-1;justify-self:end;max-width:100%}
+}
 main .page-head .wrap{position:relative}
 main .page-head .qw-draw{position:absolute;right:22px;top:-9px;max-width:55%}
-main:has([data-browse],.topics-list,.section-tight>.sec-h+.grid) .page-head:not(.topic-head) .crumbs ol{padding-right:185px;min-height:35px;margin-bottom:14px}
+main .page-head:has(.qw-draw) .crumbs ol{padding-right:185px;min-height:35px;margin-bottom:14px}
 @media(max-width:550px){
  main .page-head .qw-draw{font-size:13px;max-width:51%;gap:5px;right:16px;padding:7px 10px}
  main .page-head .qw-draw svg{width:17px;height:17px}
- main:has([data-browse],.topics-list,.section-tight>.sec-h+.grid) .page-head:not(.topic-head) .crumbs ol{padding-right:52%;min-height:48px}
+ main .page-head:has(.qw-draw) .crumbs ol{padding-right:52%;min-height:48px}
 }
 main .hero .searchGroup{margin:26px 0 18px;position:relative;z-index:5;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 main .hero .searchGroup .hero-search{flex:1 1 365px;margin:0;max-width:100%;min-width:0}
