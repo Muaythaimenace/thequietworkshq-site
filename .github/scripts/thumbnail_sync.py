@@ -1,5 +1,9 @@
-"""Keep the existing website image sizes in sync with public YouTube artwork."""
+"""Keep the video, article and featured posters in sync with public YouTube artwork."""
+from datetime import datetime, timezone
+from concurrent.futures import ThreadPoolExecutor
+from xml.etree import ElementTree as ET
 from hashlib import sha256
+import featured as home
 from io import BytesIO
 import json
 from pathlib import Path
@@ -24,7 +28,7 @@ def get(url):
                                     'Cache-Control': 'no-cache'})
     for attempt in range(3):
         try:
-            with build_opener(NoRedirect).open(request, timeout=16) as response:
+            with build_opener(NoRedirect).open(request, timeout=12) as response:
                 data = response.read(MAX_BYTES + 1)
                 if response.status != 200 or not data or len(data) > MAX_BYTES:
                     raise ValueError('invalid response')
@@ -35,35 +39,152 @@ def get(url):
             time.sleep(2 ** attempt)
 
 
+INDEX = 'thumbs.json'
+EXCLUDED = home.EXCLUDED | {'VwMjJgLD05A'}  # Custom illustrated About trailer
+TYPES = {'long': 'UULF', 'short': 'UUSH'}
+CARD_ID = re.compile(r'<div class="yt" data-yt="([\w-]{11})"[^>]*>\s*<img [^>]*src="(?:\.\./)?img/v/featured\.webp\?v=([a-f0-9]{16})"')
+OUTPUTS = {'long': ('640.webp', '960.webp', '1280.webp', '1280.jpg'),
+           'short': ('270.webp', '540.webp')}
+
+
+def local(name):
+    path = Path(name)
+    if path.is_absolute() or '..' in path.parts or path.resolve() != Path.cwd() / path:
+        raise ValueError('Unsafe destination: '+name)
+    if path.exists() and (not path.is_file() or path.stat().st_nlink != 1):
+        raise ValueError('Indirect file: '+name)
+    return path
+
+
+def destinations(name, kind):
+    result = {}
+    for suffix in OUTPUTS[kind]:
+        width = int(suffix.split('.')[0])
+        height = width * 16 // 9 if kind == 'short' else width * 9 // 16
+        result[name[:-8] + suffix] = (width, height)
+    return result
+
+
+def register(video, kind):
+    digest = sha256(video.encode('ascii')).hexdigest()[:8]
+    stem = 'short' if kind == 'short' else 'youtube'
+    suffix = OUTPUTS[kind][-1]
+    return dict(id=video, kind=kind, img=f'img/v/{stem}-{video}-{digest}-{suffix}')
+
+
 def variants(row):
     video, kind, name = row['id'], row['kind'], row['img']
-    if not re.fullmatch(r'[\w-]{11}', video, re.ASCII):
-        raise ValueError('invalid video ID')
-    if kind == 'short' and re.fullmatch(r'img/v/short-' + re.escape(video) + r'-[a-f0-9]{8}-540\.webp', name):
-        return {name[:-8] + f'{w}.webp': (w, w * 16 // 9) for w in (270, 540)}
-    if kind == 'long' and re.fullmatch(r'img/v/[a-z0-9-]+-[a-f0-9]{8}-1280\.jpg', name):
-        images = {name[:-8] + f'{w}.webp': (w, w * 9 // 16) for w in (640, 960, 1280)}
-        images[name] = (1280, 720)
-        return images
-    raise ValueError('unrecognized thumbnail path')
+    if not home.ID.fullmatch(video) or kind not in TYPES or video in EXCLUDED:
+        raise ValueError('Invalid video identity')
+    if kind == 'short':
+        ok = re.fullmatch(r'img/v/short-' + re.escape(video) + r'-[a-f0-9]{8}-540\.webp', name)
+    else:
+        ok = (name == register(video, kind)['img'] or
+              re.fullmatch(r'img/v/(?!article-|youtube-)[a-z0-9-]+-[a-f0-9]{8}-1280\.jpg', name))
+    if not ok:
+        raise ValueError('Unrecognized thumbnail path')
+    return destinations(name, kind)
 
 
-def inventory():
-    rows = json.loads(Path('thumbs.json').read_bytes())
-    seen, allowed = set(), set()
+def parse_feed(raw, kind, now):
+    if len(raw) > 2_000_000 or b'<!DOCTYPE' in raw.upper() or b'<!ENTITY' in raw.upper():
+        raise ValueError('Invalid feed')
+    feed = ET.fromstring(raw)
+    playlist = TYPES[kind] + home.CHANNEL[2:]
+    if (feed.tag != home.ATOM+'feed' or feed.findtext(home.YT+'channelId') != home.CHANNEL
+            or feed.findtext(home.YT+'playlistId') != playlist):
+        raise ValueError('Unexpected YouTube playlist')
+    videos = []
+    for entry in feed.findall(home.ATOM+'entry'):
+        video = entry.findtext(home.YT+'videoId', '')
+        link = entry.find(home.ATOM+'link[@rel="alternate"]')
+        allowed = {home.WATCH+video}
+        if kind == 'short':
+            allowed.add('https://www.youtube.com/shorts/'+video)
+        if (not home.ID.fullmatch(video) or entry.findtext(home.YT+'channelId') != home.CHANNEL
+                or link is None or link.get('href') not in allowed):
+            raise ValueError('Video identity mismatch')
+        title = entry.findtext(home.ATOM+'title', '').strip()
+        description = entry.findtext(home.MEDIA+'group/'+home.MEDIA+'description', '')
+        published = datetime.fromisoformat(entry.findtext(home.ATOM+'published','').replace('Z','+00:00'))
+        if (video in EXCLUDED or not title or published > now or home.is_channel_trailer(title, description)
+                or (kind == 'long' and re.search(r'(?i)(?:^|\s)#shorts?\b', title))):
+            continue
+        videos.append(video)
+    if not videos:
+        raise ValueError('Empty eligible playlist')
+    return videos
+
+
+def load_rows():
+    rows = json.loads(local(INDEX).read_bytes())
+    if not rows or len(rows) != len({r['id'] for r in rows}):
+        raise ValueError('Empty or duplicate thumbnail catalog')
     for row in rows:
+        variants(row)
+    return rows
+
+
+def homepages():
+    pages, ids = {}, set()
+    for lang in home.PAGES:
+        name = 'index.html' if lang == 'en' else lang+'/index.html'
+        data = local(name).read_bytes().decode('utf8')
+        found = CARD_ID.findall(data)
+        if len(found) != 1 or not home.ID.fullmatch(found[0][0]):
+            raise ValueError('Unrecognized feature in '+name)
+        ids.add(found[0][0])
+        pages[name] = (data, found[0][1])
+    if len(ids) != 1 or ids & EXCLUDED:
+        raise ValueError('Homepage video identities disagree')
+    return ids.pop(), pages
+
+
+def article_paths():
+    """Identify ownership by the embedded video, never by translated titles or ordering."""
+    links = {}
+    for lang in home.PAGES:
+        prefix = '' if lang == 'en' else lang+'/'
+        for item in json.loads(local(prefix+'search-index.json').read_bytes()):
+            url = item['u']
+            if not url.startswith(prefix+'blog/'):
+                continue
+            if not re.fullmatch(prefix+r'blog/[a-z0-9-]+/', url):
+                raise ValueError('Invalid article URL')
+            head = local(url+'index.html').read_text('utf8').split('</head>',1)[0]
+            ids = re.findall(r'<meta property="og:video" content="https://www.youtube.com/embed/([A-Za-z0-9_-]{11})"', head)
+            if not ids:
+                continue  # Text-only story.
+            if len(ids) != 1:
+                raise ValueError('Ambiguous video in '+url)
+            video = ids[0]
+            for path in [item.get('i',''), *re.findall(r'img/v/article-[a-z0-9-]+-[a-f0-9]{8}-1280\.jpg', head)]:
+                if not path.startswith('img/v/article-'):
+                    continue
+                if not re.fullmatch(r'img/v/article-[a-z0-9-]+-[a-f0-9]{8}-(?:640\.webp|1280\.jpg)', path):
+                    raise ValueError('Unknown article poster format')
+                for name, size in destinations(path, 'long').items():
+                    if links.setdefault(name, (video, size))[0] != video:
+                        raise ValueError('Two videos claim '+name)
+    return links
+
+
+def inventory(rows, aliases, feature):
+    by_id, used = {}, set()
+    for row in rows:
+        video = row['id']
         files = variants(row)
-        if row['id'] in seen or allowed.intersection(files):
-            raise ValueError('duplicate manifest entry')
-        for filename in files:
-            p = Path(filename)
-            if not p.is_file() or p.resolve() != Path.cwd() / p:
-                raise ValueError('missing or indirect image file')
-        allowed.update(files)
-        seen.add(row['id'])
-    if not rows:
-        raise ValueError('empty manifest')
-    return rows, sorted(allowed)
+        if row['kind'] == 'long':
+            files.update({k: v[1] for k,v in aliases.items() if v[0] == video})
+            if video == feature:
+                files[home.COVER.as_posix()] = (1280, 720)
+        if used.intersection(files) or video in by_id:
+            raise ValueError('Conflicting image ownership')
+        for name in files:
+            local(name)
+        used.update(files)
+        by_id[video] = files
+    return by_id
 
 
 def read_image(raw, fmt, size=None):
@@ -112,69 +233,163 @@ def source(row):
     return main
 
 
-def changes(row, image):
-    todo = {}
-    for path, size in variants(row).items():
-        fmt = 'JPEG' if path.endswith('.jpg') else 'WEBP'
-        current = read_image(Path(path).read_bytes(), fmt, size)
+def changes(row, paths):
+    image = source(row)
+    todo, encoded = {}, {}
+    for name, size in paths.items():
+        fmt = 'JPEG' if name.endswith('.jpg') else 'WEBP'
+        path = local(name)
+        old = path.read_bytes() if path.exists() else b''
         scaled = image.resize(size, Image.Resampling.LANCZOS)
-        if difference(current, scaled) < 1.5:
-            continue
-        out = BytesIO()
-        scaled.save(out, format=fmt, quality=90, **({'optimize': True} if fmt == 'JPEG' else {'method': 5}))
-        data = out.getvalue()
-        if len(data) > 900_000 or difference(read_image(data, fmt, size), scaled) > 3:
-            raise ValueError('encoded cover failed quality check')
-        todo[path] = data
+        if old:
+            try:
+                current = read_image(old, fmt, size)
+                if difference(current, scaled) < 1.5:
+                    continue
+            except (OSError, ValueError, Image.DecompressionBombError):
+                pass  # Repair damaged or incorrectly sized local images.
+        key = (size, fmt)
+        if key not in encoded:
+            out = BytesIO()
+            scaled.save(out, format=fmt, quality=90,
+                        **({'optimize': True} if fmt == 'JPEG' else {'method': 5}))
+            data = out.getvalue()
+            if len(data) > 900_000 or difference(read_image(data, fmt, size), scaled) > 3:
+                raise ValueError('Encoded cover failed quality check')
+            encoded[key] = data
+        if encoded[key] != old:
+            todo[name] = encoded[key]
     return todo
 
 
-def sync(rows):
-    changed, failed = [], []
-    for row in rows:
-        video = row['id']
+def page_changes(pages, poster):
+    digest = sha256(poster).hexdigest()[:16]
+    output = {}
+    for name, (html, old) in pages.items():
+        if old != digest:
+            new = CARD_ID.sub(lambda m: m[0].replace('?v='+old, '?v='+digest), html, count=1)
+            if new == html:
+                raise ValueError('Missing featured poster URL in '+name)
+            output[name] = new.encode('utf8')
+    return output
+
+
+def sync():
+    rows = load_rows()
+    aliases = article_paths()
+    feature, pages = homepages()
+    known = {r['id']: r['kind'] for r in rows}
+    failed, candidates = [], {}
+    now = datetime.now(timezone.utc)
+    for kind, prefix in TYPES.items():
         try:
-            data = changes(row, source(row))
-        except (OSError, ValueError, Image.DecompressionBombError) as exc:
-            print(f'::warning title=Thumbnail retained::{video}: {type(exc).__name__} - {str(exc)[:120]}')
-            failed.append(video)
+            feed = get('https://www.youtube.com/feeds/videos.xml?playlist_id='+prefix+home.CHANNEL[2:])
+            ids = parse_feed(feed, kind, now)
+        except (OSError, ValueError, ET.ParseError, TypeError) as exc:
+            failed.append(kind+' feed')
+            print(f'::warning::Unable to check {kind} playlist ({type(exc).__name__}). Retaining existing registrations.')
             continue
-        for path, raw in data.items():
-            Path(path).write_bytes(raw)
-        changed.extend(data)
-        print(video, 'updated' if data else 'matched', len(data))
-    return changed, failed
+        for video in ids:
+            if known.get(video, kind) != kind or candidates.get(video, kind) != kind:
+                raise ValueError('Conflicting orientation for '+video)
+            if video not in known:
+                candidates[video] = kind
+    for video in {feature} | {v[0] for v in aliases.values()}:
+        if known.get(video, candidates.get(video)) != 'long':
+            raise ValueError('Unregistered or conflicting site video: '+video)
+    additions = [register(k, v) for k, v in sorted(candidates.items())]
+    all_rows = rows + additions
+    files = inventory(all_rows, aliases, feature)
 
-
-def verify(paths):
-    bad = []
-    for name in paths:
-        data = Path(name).read_bytes()
+    def prepare(row):
         try:
-            live = get(SITE + name + '?check=' + sha256(data).hexdigest()[:16])
-            if data == live:
+            return changes(row, files[row['id']])
+        except (OSError, ValueError, Image.DecompressionBombError) as exc:
+            print(f"::warning::Retained {row['id']} ({type(exc).__name__}: {str(exc)[:100]}). Will retry.")
+            return None
+
+    updated, new = [], []
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for row, todo in zip(all_rows, pool.map(prepare, all_rows)):
+            video = row['id']
+            if todo is None:
+                failed.append(video)
                 continue
+            if video == feature:
+                poster = todo.get(home.COVER.as_posix()) or home.COVER.read_bytes()
+                todo.update(page_changes(pages, poster))
+            if video not in known:
+                new.append(row)
+            for name, data in todo.items():
+                local(name).write_bytes(data)
+            updated.extend(todo)
+            print(video, 'changed' if todo else 'matched', len(todo))
+    if new:
+        local(INDEX).write_bytes(json.dumps(rows+new, indent=1).encode('utf8'))
+        updated.append(INDEX)
+    print(f'{len(new)} registrations, {len(updated)} changed files, {len(failed)} failures')
+    return updated, failed
+
+
+def targets(feature_only=False):
+    feature, pages = homepages()
+    poster = home.COVER.as_posix()
+    data = local(poster).read_bytes()
+    digest = sha256(data).hexdigest()[:16]
+    if any(old != digest for _, old in pages.values()):
+        raise ValueError('Stale local homepage version')
+    expected = {poster: data, poster+'?v='+digest: data}
+    for name in pages:
+        expected[name[:-len('index.html')]] = local(name).read_bytes()
+    if not feature_only:
+        rows = load_rows()
+        aliases = article_paths()
+        owners = inventory(rows, aliases, feature)
+        paths = {name for items in owners.values() for name in items}
+        if poster not in paths or not set(aliases).issubset(paths):
+            raise ValueError('Incomplete thumbnail registration')
+        for name in paths:
+            expected[name] = local(name).read_bytes()
+        expected[INDEX] = local(INDEX).read_bytes()
+    return expected
+
+
+def verify(feature_only=False):
+    """Check the URLs users see, including bare paths that may still be cached."""
+    expected = targets(feature_only)
+    pending = list(expected)
+
+    def matches(path):
+        try:
+            return get(SITE+path) == expected[path]
         except (OSError, ValueError):
-            pass
-        bad.append(name)
-    print('Public images:', len(paths) - len(bad), 'of', len(paths), 'matched')
-    return not bad
+            return False
+
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        for delay in [0, 20, 40, 70, 120, 180, 210]:
+            if delay:
+                time.sleep(delay)
+            pending = [k for k, good in zip(pending, pool.map(matches, pending)) if not good]
+            print('Public checks:', len(expected)-len(pending), 'of', len(expected), 'matched', flush=True)
+            if not pending:
+                return True
+    for path in pending:
+        print('::error::Stale or unavailable: '+SITE+path)
+    return False
 
 
 def main():
-    rows, allowed = inventory()
-    if sys.argv[1:] == ['--verify']:
-        return 0 if verify(allowed) else 1
+    if sys.argv[1:] in (['--verify'], ['--verify-feature']):
+        return 0 if verify(sys.argv[1] == '--verify-feature') else 1
     if sys.argv[1:] != ['--sync']:
-        raise SystemExit('Use --sync or --verify')
-    changed, failed = sync(rows)
-    if not set(changed).issubset(allowed):
-        raise ValueError('unexpected write')
-    print(len(changed), 'changed sizes;', len(failed), 'unverified videos')
-    # Publish valid replacements independently. Report any retained images at the end.
-    if failed:
-        return 3
-    return 0
+        raise SystemExit('Use --sync, --verify or --verify-feature')
+    updated, failed = sync()
+    # The workflow stages only these exact, validated destinations.
+    import os
+    if os.environ.get('RUNNER_TEMP'):
+        report = Path(os.environ['RUNNER_TEMP']) / 'thumbnail-paths'
+        report.write_bytes(b''.join(path.encode('ascii')+b'\0' for path in sorted(updated)))
+    return 3 if failed else 0
 
 
 if __name__ == '__main__':

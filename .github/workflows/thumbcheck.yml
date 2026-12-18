@@ -3,26 +3,27 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "10 4,16 * * *"
+    - cron: "23 * * * *"
   workflow_dispatch:
 
 concurrency:
-  group: thumbnail-sync
+  group: website-cover-publisher
   cancel-in-progress: false
 
 permissions: {}
 
 jobs:
   sync:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == false
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 27
     permissions:
       contents: write
       pages: write
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -30,7 +31,9 @@ jobs:
       - name: Install image encoder
         run: |
           python -m pip install --only-binary=:all: --disable-pip-version-check --quiet Pillow==12.1.1
-      - name: Compare and encode verified YouTube covers
+      - name: Test thumbnail and feature rules offline
+        run: python -B -m unittest discover -s .github/scripts -p 'test_*py'
+      - name: Discover uploads and compare every registered image
         id: compare
         shell: bash
         run: |
@@ -39,16 +42,22 @@ jobs:
           python -B .github/scripts/thumbnail_sync.py --sync || rc=$?
           if [[ "$rc" != 0 && "$rc" != 3 ]]; then exit "$rc"; fi
           echo "status=$rc" >> "$GITHUB_OUTPUT"
-          git add --update -- img/v
-          if ! git diff --cached --quiet; then
-            python -B - <<'PY'
+          paths="$RUNNER_TEMP/thumbnail-paths"
+          if [[ -s "$paths" ]]; then
+            git --literal-pathspecs add --pathspec-from-file="$paths" --pathspec-file-nul
+            python -B - "$paths" <<'PY'
           import subprocess, sys
+          from pathlib import Path
           sys.path.insert(0, '.github/scripts')
-          from thumbnail_sync import inventory
-          allowed = set(inventory()[1])
-          staged = subprocess.check_output(['git', 'diff', '--cached', '--name-status']).decode().splitlines()
-          if not staged or any(row.split('\t')[0] != 'M' or row.split('\t')[-1] not in allowed for row in staged):
-              raise SystemExit('Only existing, registered thumbnail sizes can be published')
+          import thumbnail_sync as t
+          feature, pages = t.homepages()
+          images = t.inventory(t.load_rows(), t.article_paths(), feature)
+          allowed = {t.INDEX, *pages, *(name for paths in images.values() for name in paths)}
+          expected = set(Path(sys.argv[1]).read_bytes().decode().rstrip(chr(0)).split(chr(0)))
+          staged = subprocess.check_output(['git', 'diff', '--cached', '--name-status', '--no-renames']).decode().splitlines()
+          if (not expected <= allowed or {s.split('\t')[-1] for s in staged} != expected
+                  or any(s.split('\t')[0] not in ('M', 'A') for s in staged)):
+              raise SystemExit('Unplanned website changes')
           PY
             git diff --cached --stat
             echo "changed=yes" >> "$GITHUB_OUTPUT"
@@ -67,31 +76,23 @@ jobs:
           git push origin HEAD:refs/heads/main
           # A token-authored push alone does not start a branch Pages build.
           gh api --silent --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
-      - name: Check for an interrupted earlier deployment
+      - name: Recover an interrupted thumbnail deployment
         if: steps.compare.outputs.changed != 'yes' && github.event_name != 'push'
-        id: recovery
-        run: |
-          if ! python -B .github/scripts/thumbnail_sync.py --verify; then
-            echo "stale=yes" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Retry an interrupted thumbnail build
-        if: steps.recovery.outputs.stale == 'yes'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test "$(git log -1 --format=%s)" = 'Refresh verified YouTube thumbnails'
-          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$(git rev-parse HEAD)"
-          gh api --silent --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
-      - name: Verify the public image bytes
-        if: steps.compare.outputs.changed == 'yes' || steps.recovery.outputs.stale == 'yes'
+          set -euo pipefail
+          if [[ "$(git log -1 --format=%s)" == 'Refresh verified YouTube thumbnails' ]]; then
+            head=$(git rev-parse HEAD)
+            built=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq 'select(.status == "built") | .commit')
+            if [[ "$built" != "$head" && "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" == "$head" ]]; then
+              gh api --silent --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+            fi
+          fi
+      - name: Check published posters and homepage versions, including unchanged runs
+        run: python -B .github/scripts/thumbnail_sync.py --verify
+      - name: Report retained covers or unavailable feeds
+        if: always() && steps.compare.outputs.status == '3'
         run: |
-          for delay in 25 30 45 60 90; do
-            sleep "$delay"
-            if python -B .github/scripts/thumbnail_sync.py --verify; then exit 0; fi
-          done
-          exit 1
-      - name: Report covers needing a retry
-        if: steps.compare.outputs.status == '3'
-        run: |
-          echo '::error::Unverified covers were retained. See comparison warnings. The next run will retry.'
+          echo '::error::At least one feed or image was not verified. Existing images were retained. The next run will retry.'
           exit 1

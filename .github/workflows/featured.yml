@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: homepage-full-explainer
+  group: website-cover-publisher
   cancel-in-progress: false
 
 permissions: {}
@@ -16,13 +16,14 @@ jobs:
   feature:
     if: github.ref == 'refs/heads/main' && github.event.repository.private == false
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 27
     permissions:
       contents: write
       pages: write
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -69,3 +70,6 @@ jobs:
               gh api --silent --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
             fi
           fi
+      - name: Check the public poster and all seven homepage versions
+        if: steps.pick.outputs.changed == 'yes'
+        run: python -B .github/scripts/thumbnail_sync.py --verify-feature
