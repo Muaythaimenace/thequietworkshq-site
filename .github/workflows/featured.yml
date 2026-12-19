@@ -1,7 +1,9 @@
 name: Latest full explainer
 on:
   schedule:
-    - cron: '10,40 * * * *'
+    # The minute is identical in UTC, EST and EDT. The release window is
+    # calculated in Toronto local time, starting at 12:05 p.m.
+    - cron: '5 * * * *'
   push:
     branches: [main]
   workflow_dispatch:
@@ -13,8 +15,39 @@ concurrency:
 permissions: {}
 
 jobs:
+  timer:
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: read
+    outputs:
+      day: ${{ steps.window.outputs.day }}
+      done: ${{ steps.receipt.outputs.cache-hit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: /.github/scripts/release_check.py
+          sparse-checkout-cone-mode: false
+      - name: Identify the most recent Toronto release window
+        id: window
+        run: |
+          day=$(python3 -B .github/scripts/release_check.py window)
+          echo "day=$day" >> "$GITHUB_OUTPUT"
+      - name: Look up this day's completed check without downloading anything
+        id: receipt
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .github/.release-verified
+          key: tqw-noon-v1-${{ steps.window.outputs.day }}
+          lookup-only: true
+
   feature:
-    if: github.ref == 'refs/heads/main' && github.event.repository.private == false
+    needs: timer
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' && github.event.repository.private == false &&
+      (github.event_name != 'schedule' || (needs.timer.result == 'success' && needs.timer.outputs.done != 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 27
     permissions:
@@ -118,3 +151,15 @@ jobs:
         run: |
           echo '::error::YouTube sync has failed at least three times over an hour. See the run summary. Alerts resume after recovery.'
           exit 1
+      - name: Confirm the public film and matching article before pausing
+        if: github.event_name == 'schedule' && steps.pick.outputs.deferred != 'yes'
+        id: live
+        env:
+          DAY: ${{ needs.timer.outputs.day }}
+        run: python -B .github/scripts/release_check.py "$DAY"
+      - name: Save only the verified Toronto date
+        if: steps.live.outputs.verified == 'yes'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .github/.release-verified
+          key: tqw-noon-v1-${{ needs.timer.outputs.day }}
