@@ -34,7 +34,13 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install --only-binary=:all: --disable-pip-version-check --quiet Pillow==12.1.1
-          python -B .github/scripts/featured.py
+          rc=0
+          python -B .github/scripts/featured.py || rc=$?
+          if [[ "$rc" == 3 && "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            echo "deferred=yes" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [[ "$rc" != 0 ]]; then exit "$rc"; fi
           files=(index.html de/index.html es/index.html fr/index.html id/index.html ja/index.html pt/index.html img/v/featured.webp)
           git add -- "${files[@]}"
           if ! git diff --cached --quiet; then
@@ -57,7 +63,7 @@ jobs:
           # Token-authored pushes do not automatically trigger a branch Pages build.
           gh api --silent --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
       - name: Recover an interrupted Pages build
-        if: steps.pick.outputs.changed != 'yes' && github.event_name != 'push'
+        if: steps.pick.outputs.deferred != 'yes' && steps.pick.outputs.changed != 'yes' && github.event_name != 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash

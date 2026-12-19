@@ -5,7 +5,9 @@ import os
 import tempfile
 import unittest
 from xml.etree import ElementTree as ET
-from unittest.mock import patch
+from io import BytesIO
+from unittest.mock import MagicMock, patch
+from urllib.error import HTTPError
 
 import featured as f
 
@@ -34,6 +36,87 @@ def feed(*entries):
     ET.SubElement(root, f.YT + 'playlistId').text = f.PLAYLIST
     root.extend(entries)
     return ET.tostring(root)
+
+
+class FeedOutage(unittest.TestCase):
+    def setUp(self):
+        self.urlopen = self._patch(f, 'urlopen')
+        self._patch(f.time, 'sleep')
+        env = patch.dict(os.environ, GITHUB_EVENT_NAME='workflow_dispatch')
+        env.start()
+        self.addCleanup(env.stop)
+
+    def _patch(self, obj, name):
+        patcher = patch.object(obj, name)
+        self.addCleanup(patcher.stop)
+        return patcher.start()
+
+    def errors(self, *codes, url=f.FEED):
+        self.urlopen.side_effect = [HTTPError(url, code, 'Unavailable', {}, BytesIO()) for code in codes]
+
+    def test_defer_only_with_matching_saved_feature(self):
+        with tempfile.TemporaryDirectory() as folder:
+            original = Path.cwd()
+            try:
+                os.chdir(folder)
+                f.COVER.parent.mkdir(parents=True)
+                poster = b'RIFF0000WEBPtest'
+                f.COVER.write_bytes(poster)
+                digest = f.sha256(poster).hexdigest()[:16]
+                for lang in f.PAGES:
+                    path = Path('index.html') if lang == 'en' else Path(lang)/'index.html'
+                    path.parent.mkdir(exist_ok=True)
+                    path.write_text(f'<div class="yt" data-yt="{EPISODE}">'
+                                    f'<img src="img/v/featured.webp?v={digest}"></div>', encoding='utf8')
+
+                self.errors(503, 503, 503)
+                with patch.object(f, 'refresh') as refresh, patch('builtins.print') as log:
+                    self.assertEqual(f.main(), 3)
+                    self.assertEqual(self.urlopen.call_count, 3)
+                    refresh.assert_not_called()
+                    self.assertIn('::warning::', log.call_args.args[0])
+
+                f.COVER.write_bytes(b'changed')
+                self.errors(503, 503, 503)
+                with self.assertRaisesRegex(ValueError, 'Stale local'):
+                    f.main()
+                f.COVER.write_bytes(poster)
+                page = Path('de/index.html')
+                page.write_text(page.read_text('utf8').replace(EPISODE, 'episode0002'), encoding='utf8')
+                self.errors(503, 503, 503)
+                with self.assertRaisesRegex(ValueError, 'identities disagree'):
+                    f.main()
+            finally:
+                os.chdir(original)
+
+    def test_non_dispatch_events_and_other_errors_still_fail(self):
+        for event in ('schedule', 'push', ''):
+            with self.subTest(event=event), patch.dict(os.environ, GITHUB_EVENT_NAME=event):
+                self.errors(503, 503, 503)
+                with self.assertRaises(HTTPError):
+                    f.main()
+        for codes in [(403, 503, 503), (503, 500, 503), (503, 503, 404)]:
+            with self.subTest(codes=codes), self.assertRaises(HTTPError):
+                self.errors(*codes)
+                f.main()
+        self.errors(503, 503, 503, url='https://example.org/redirect')
+        with self.assertRaises(HTTPError):
+            f.main()
+
+    def test_recovery_keeps_refresh_and_cover_failures_visible(self):
+        response = MagicMock()
+        response.__enter__.return_value = response
+        response.url, response.status = f.FEED, 200
+        response.read.return_value = b'feed'
+        self.urlopen.side_effect = [HTTPError(f.FEED, 503, 'Unavailable', {}, BytesIO()), response]
+        with patch.object(f, 'refresh') as refresh:
+            self.assertEqual(f.main(), 0)
+            self.assertEqual(refresh.call_args.args[0], b'feed')
+
+        self.urlopen.side_effect = [response]
+        with patch.object(f, 'refresh', side_effect=HTTPError('cover', 503, '', {}, BytesIO())):
+            with self.assertRaises(HTTPError):
+                f.main()
 
 
 class HomepageSelection(unittest.TestCase):
