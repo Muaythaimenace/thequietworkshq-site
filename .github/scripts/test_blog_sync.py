@@ -2,6 +2,7 @@
 import json
 from datetime import datetime, timedelta, timezone
 import os
+import re
 from pathlib import Path
 import shutil
 import tempfile
@@ -115,6 +116,53 @@ class EpisodeNotes(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Duplicate'):
             self.run_feed(feed(self.first,self.first))
         self.assertFalse(home.COVER.exists())
+
+    def test_approved_article_replaces_notes_without_losing_its_url(self):
+        self.run_feed(self.raw)
+        rows = json.loads(Path('search-index.json').read_bytes())
+        url = next(r['u'] for r in rows if 'A different film.' in r['k'])
+        page = Path(url+'index.html')
+        self.assertIn('id="episode-notes"', page.read_text('utf8'))
+        doc = dict(id='newstory002', answer='A clear answer.', facts=['One thing.'],
+                   sections=[['how', 'How?', 'Read the evidence. [1]']],
+                   faq=[['Question?', 'Answer.']], credit='Test only',
+                   updated='2099-01-01T00:00:00+00:00', sources=[['Study', 'https://example.org/']])
+        source = Path('.github/articles/newstory002.json')
+        source.parent.mkdir(parents=True)
+        source.write_text(json.dumps(doc), encoding='utf8')
+        self.run_feed(self.raw)
+        html = page.read_text('utf8')
+        self.assertIn('id="source-1"', html)
+        self.assertIn('href="#how"', html)
+        self.assertNotIn('id="episode-notes"', html)
+        self.assertEqual(self.run_feed(self.raw), [])
+        source.rename(source.with_suffix('.withdrawn'))
+        with self.assertRaisesRegex(ValueError, 'Missing reviewed text'):
+            self.run_feed(self.raw)
+        self.assertEqual(html, page.read_text('utf8'))
+
+    def test_all_article_menus_match_their_sections(self):
+        root = Path(__file__).resolve().parents[2]
+        for entry in (root/'.github/articles').glob('*.json'):
+            doc = json.loads(entry.read_bytes())
+            self.assertEqual(entry.stem, doc['id'])
+            for lang in home.PAGES:
+                folder = root if lang == 'en' else root/lang
+                matches = [p.read_text('utf8') for p in (folder/'blog').glob('*/index.html')
+                           if blog.VIDEO.findall(p.read_text('utf8')) == [doc['id']]]
+                self.assertEqual(len(matches), 1)
+                html = matches[0]
+                desktop = html.split('<aside class="toc"',1)[1].split('</aside>',1)[0]
+                mobile = html.split('<details class="jump-small"',1)[1].split('</details>',1)[0]
+                self.assertEqual(re.findall('href="#([^"]+)"', desktop),
+                                 re.findall('href="#([^"]+)"', mobile))
+                for section in doc['sections']:
+                    self.assertIn('href="#'+section[0]+'"',desktop)
+                for anchor in re.findall('href="#([^"]+)"', desktop):
+                    self.assertEqual(html.count('id="'+anchor+'"'),1)
+                self.assertIn('id="faq"',html)
+                self.assertIn('id="sources"',html)
+                self.assertIn('id="in-short"',html)
 
 
 if __name__ == '__main__':
