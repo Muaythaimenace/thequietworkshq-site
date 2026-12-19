@@ -28,12 +28,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Select the latest public episode
+      - name: Prepare public episodes and their homepage links
         id: pick
         shell: bash
         run: |
           set -euo pipefail
           python -m pip install --only-binary=:all: --disable-pip-version-check --quiet Pillow==12.1.1
+          python -B -m unittest discover -s .github/scripts -p 'test_*py'
           rc=0
           python -B .github/scripts/featured.py || rc=$?
           if [[ "$rc" == 3 ]]; then
@@ -41,13 +42,25 @@ jobs:
             exit 0
           fi
           if [[ "$rc" != 0 ]]; then exit "$rc"; fi
-          files=(index.html de/index.html es/index.html fr/index.html id/index.html ja/index.html pt/index.html img/v/featured.webp)
-          git add -- "${files[@]}"
+          paths="$RUNNER_TEMP/episode-paths"
+          if [[ -s "$paths" ]]; then
+            git --literal-pathspecs add --pathspec-from-file="$paths" --pathspec-file-nul
+            python -B - "$paths" <<'PY'
+          import re, subprocess, sys
+          from pathlib import Path
+          expected = set(Path(sys.argv[1]).read_bytes().decode('ascii').rstrip(chr(0)).split(chr(0)))
+          staged = subprocess.check_output(['git', 'diff', '--cached', '--name-status', '--no-renames']).decode().splitlines()
+          allowed = re.compile(r'(?:img/v/featured\.webp|feed\.xml|sitemap\.xml|(?:(?:de|es|fr|id|ja|pt)/)?(?:search-index\.json|(?:blog/(?:[a-z0-9-]+/)?)?index\.html))')
+          if ({s.split('\t')[-1] for s in staged} != expected or any(not allowed.fullmatch(p) for p in expected)
+                  or any(s.split('\t')[0] not in ('M','A') for s in staged)):
+              raise SystemExit('Unplanned website changes')
+          PY
+          fi
           if ! git diff --cached --quiet; then
             git diff --cached --stat
             echo "changed=yes" >> "$GITHUB_OUTPUT"
           fi
-      - name: Publish only a changed homepage feature
+      - name: Publish the feature and blog together
         if: steps.pick.outputs.changed == 'yes'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -57,7 +70,7 @@ jobs:
           gh auth setup-git
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Update homepage to latest full YouTube explainer'
+          git commit -m 'Sync YouTube episodes and homepage links'
           # A normal push will fail safely if another website change landed in the meantime.
           git push origin HEAD:refs/heads/main
           # Token-authored pushes do not automatically trigger a branch Pages build.
@@ -69,16 +82,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ "$(git log -1 --format=%s)" == 'Update homepage to latest full YouTube explainer' ]]; then
+          if [[ "$(git log -1 --format=%s)" == 'Sync YouTube episodes and homepage links' ]]; then
             head=$(git rev-parse HEAD)
             built=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq 'select(.status == "built") | .commit')
             if [[ "$built" != "$head" && "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" == "$head" ]]; then
               gh api --silent --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
             fi
           fi
-      - name: Check the public poster and all seven homepage versions
+      - name: Check the public poster, all seven homepages and changed blog routes
         if: steps.pick.outputs.changed == 'yes'
-        run: python -B .github/scripts/thumbnail_sync.py --verify-feature
+        run: python -B .github/scripts/blog_sync.py "$RUNNER_TEMP/episode-paths"
       # Both jobs share the website-cover-publisher concurrency group and
       # restore the same incident clock. Never put site content in this cache.
       - name: Restore YouTube sync incident

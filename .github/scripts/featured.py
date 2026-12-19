@@ -1,4 +1,4 @@
-"""Refresh only the homepage video cards. All external reads happen during the build."""
+"""Publish homepage cards and their blog posts from one validated playlist."""
 from datetime import datetime, timezone
 from hashlib import sha256
 from html import escape
@@ -6,6 +6,8 @@ from io import BytesIO
 from pathlib import Path
 from urllib.request import Request, urlopen
 import json
+import os
+import blog_sync
 import sync_health
 import re
 import time
@@ -15,7 +17,7 @@ CHANNEL = 'UCCTc6ta3UVeWoTQDXHB31Iw'
 PLAYLIST = 'UULF' + CHANNEL[2:]  # YouTube's full video uploads
 FEED = 'https://www.youtube.com/feeds/videos.xml?playlist_id=' + PLAYLIST
 WATCH = 'https://www.youtube.com/watch?v='
-EXCLUDED = {'J-2c-6FlxLw', 'dOh0qc24eOo'}  # Legacy trailers without labels
+EXCLUDED = {'J-2c-6FlxLw', 'dOh0qc24eOo', 'VwMjJgLD05A'}  # Channel trailers
 YT = '{http://www.youtube.com/xml/schemas/2015}'
 ATOM = '{http://www.w3.org/2005/Atom}'
 MEDIA = '{http://search.yahoo.com/mrss/}'
@@ -70,7 +72,7 @@ def is_channel_trailer(title, description):
             return True
     return False
 
-def select(raw, now, shorts, *, previous=None):
+def episodes(raw, now, shorts, *, previous=None):
     require(b'<!DOCTYPE' not in raw.upper() and b'<!ENTITY' not in raw.upper(), 'Unexpected feed declaration')
     feed = ET.fromstring(raw)
     require(feed.tag == ATOM+'feed' and feed.findtext(YT+'channelId') == CHANNEL
@@ -99,16 +101,21 @@ def select(raw, now, shorts, *, previous=None):
         intro = desc.splitlines()[0].strip() if desc else ''
         if len(intro) > 220 or len(intro) < 20 or re.search(r'https?:|www\.|#|\d+:\d+',intro,re.I):
             intro = ''
-        rows.append((published, vid, title, intro))
+        rows.append((published, vid, title, intro, desc))
     require(rows, 'No eligible full episode. Keeping the current feature.')
-    item = max(rows, key=lambda r:r[0])
+    require(len({r[1] for r in rows}) == len(rows), 'Duplicate playlist entry')
+    rows.sort(key=lambda r:r[0], reverse=True)
+    item = rows[0]
     if previous:
         old_id, old_date = previous
         # A trailer can be newer than the episode it displaced. Only allow
         # that specific rollback when the old feature is a confirmed trailer.
         require(item[0] >= old_date or old_id in trailers,
                 'Feed is older than the last known full episode')
-    return item
+    return rows
+
+def select(raw, now, shorts, *, previous=None):
+    return episodes(raw, now, shorts, previous=previous)[0][:4]
 
 def cover_bytes(vid):
     from PIL import Image, ImageStat
@@ -136,14 +143,15 @@ def story(lang, video):
             return slug
     return ''
 
-def render(page, lang, item, digest):
+def render(page, lang, item, digest, *, slug=None):
     date, video, title, intro = item
     play, watch, more, read = PAGES[lang]
     require(page.count('class="feature-title"') == 1, 'Unexpected feature count')
     matches=list(CARD.finditer(page))
     require(len(matches)==1 and bool(matches[0]['label'])==(lang=='en'), 'Homepage layout changed: '+lang)
     m=matches[0]
-    slug=story(lang,video)
+    if slug is None:
+        slug=story(lang,video)
     dest='blog/'+slug+'/' if slug else 'videos/'
     root='' if lang=='en' else '../'
     local='' if lang=='en' else '../'+lang+'/'
@@ -157,7 +165,8 @@ def render(page, lang, item, digest):
              '      </div>\n      ')
     stamp=f'<time datetime="{published}">{date.date().isoformat()}</time>'
     info='<p class="summary">'+(escape(intro) if intro else stamp)+'</p>' if lang=='en' else '<p class="feature-meta">YouTube · '+stamp+'</p>'
-    card=(picture+(m['label'] or '')+f'<h2 class="feature-title"><a href="{url}" rel="noopener" target="_blank">{title}</a></h2>\n'
+    heading = f'<a href="{local}{dest}">{title}</a>' if slug else title
+    card=(picture+(m['label'] or '')+f'<h2 class="feature-title">{heading}</h2>\n'
           f'      {info}\n      <div class="btn-row">\n'
           f'        <a class="btn btn-cream" href="{url}" rel="noopener" target="_blank">{watch}</a>\n'
           f'        <a class="btn btn-ghost" href="{local}{dest}">{read if slug else more}</a>      </div>')
@@ -177,8 +186,9 @@ def acquire_poster(video):
         raise PosterUnavailable from exc
 
 
-def refresh(raw, now, acquire=acquire_poster):
-    short_ids={r['id'] for r in json.loads(Path('thumbs.json').read_bytes()) if r['kind']=='short'}
+def refresh(raw, now, acquire=acquire_poster, *, sync_blog=False):
+    catalog=json.loads(Path('thumbs.json').read_bytes())
+    short_ids={r['id'] for r in catalog if r['kind']=='short'}
     paths={lang:Path('index.html') if lang=='en' else Path(lang)/'index.html' for lang in PAGES}
     pages={k:p.read_bytes().decode('utf8') for k,p in paths.items()}
     for p in [*paths.values(),COVER]:
@@ -188,7 +198,8 @@ def refresh(raw, now, acquire=acquire_poster):
     current_id = re.search(r'data-yt="([\w-]{11})"', existing[0])[1]
     stamp = re.search(r'data-published="([^"]+)"', existing[0])
     previous = (current_id, datetime.fromisoformat(stamp[1])) if stamp else None
-    item = select(raw, now, short_ids, previous=previous)
+    rows = episodes(raw, now, short_ids, previous=previous)
+    item = rows[0][:4]
     video = item[1]
     same = current_id == video
     # Keep the verified image between checks. A generator rebuild can replace the card.
@@ -197,8 +208,13 @@ def refresh(raw, now, acquire=acquire_poster):
         data=acquire(video)
     require(data[:4]==b'RIFF' and data[8:12]==b'WEBP','Invalid cover bytes')
     digest=sha256(data).hexdigest()[:16]
-    updates={paths[k]:render(v,k,item,digest).encode('utf8') for k,v in pages.items()}
+    updates, slugs = blog_sync.prepare(rows, PAGES, catalog) if sync_blog else ({}, {})
+    for lang, page in pages.items():
+        slug = slugs[lang] if sync_blog else None
+        updates[paths[lang]]=render(page,lang,item,digest,slug=slug).encode('utf8')
     updates[COVER]=data
+    if sync_blog:
+        blog_sync.validate(updates, paths, slugs, video)
     changed=[]
     for dest, contents in updates.items():
         if not dest.is_file() or dest.read_bytes()!=contents:
@@ -214,7 +230,10 @@ def main():
         results = {'long': False}
     else:
         try:
-            refresh(raw, datetime.now(timezone.utc))
+            changed = refresh(raw, datetime.now(timezone.utc), sync_blog=True)
+            if os.getenv('RUNNER_TEMP'):
+                report = Path(os.environ['RUNNER_TEMP']) / 'episode-paths'
+                report.write_bytes(b''.join(name.encode('ascii')+b'\0' for name in changed))
         except PosterUnavailable:
             results = {'long': True, 'poster': False}
         else:
