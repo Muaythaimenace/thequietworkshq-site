@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from xml.etree import ElementTree as ET
 from hashlib import sha256
 import featured as home
+import sync_health
 from io import BytesIO
 import json
 from pathlib import Path
@@ -282,13 +283,14 @@ def sync():
     failed, candidates = [], {}
     now = datetime.now(timezone.utc)
     for kind, prefix in TYPES.items():
-        try:
-            feed = get('https://www.youtube.com/feeds/videos.xml?playlist_id='+prefix+home.CHANNEL[2:])
-            ids = parse_feed(feed, kind, now)
-        except (OSError, ValueError, ET.ParseError, TypeError) as exc:
+        feed = sync_health.playlist('https://www.youtube.com/feeds/videos.xml?playlist_id='
+                                    + prefix + home.CHANNEL[2:])
+        if feed is None:
             failed.append(kind+' feed')
-            print(f'::warning::Unable to check {kind} playlist ({type(exc).__name__}). Retaining existing registrations.')
+            print(f'::warning::Unable to check {kind} playlist. Retaining existing registrations.')
             continue
+        # A malformed feed or identity mismatch is an integrity error, not an outage.
+        ids = parse_feed(feed, kind, now)
         for video in ids:
             if known.get(video, kind) != kind or candidates.get(video, kind) != kind:
                 raise ValueError('Conflicting orientation for '+video)
@@ -389,6 +391,9 @@ def main():
     if os.environ.get('RUNNER_TEMP'):
         report = Path(os.environ['RUNNER_TEMP']) / 'thumbnail-paths'
         report.write_bytes(b''.join(path.encode('ascii')+b'\0' for path in sorted(updated)))
+    feed_errors = {kind+' feed' for kind in TYPES}
+    sync_health.observe({'long': 'long feed' not in failed, 'short': 'short feed' not in failed,
+                         'covers': not (set(failed) - feed_errors)})
     return 3 if failed else 0
 
 

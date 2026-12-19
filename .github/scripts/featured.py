@@ -6,6 +6,7 @@ from io import BytesIO
 from pathlib import Path
 from urllib.request import Request, urlopen
 import json
+import sync_health
 import re
 import time
 import xml.etree.ElementTree as ET
@@ -162,7 +163,21 @@ def render(page, lang, item, digest):
           f'        <a class="btn btn-ghost" href="{local}{dest}">{read if slug else more}</a>      </div>')
     return page[:m.start()]+card+page[m.end():]
 
-def refresh(raw, now, acquire=cover_bytes):
+class PosterUnavailable(Exception):
+    pass
+
+
+def acquire_poster(video):
+    try:
+        return cover_bytes(video)
+    except OSError as exc:
+        url = 'https://i.ytimg.com/vi/' + video + '/mqdefault.jpg'
+        if not sync_health.temporary(exc, url):
+            raise
+        raise PosterUnavailable from exc
+
+
+def refresh(raw, now, acquire=acquire_poster):
     short_ids={r['id'] for r in json.loads(Path('thumbs.json').read_bytes()) if r['kind']=='short'}
     paths={lang:Path('index.html') if lang=='en' else Path(lang)/'index.html' for lang in PAGES}
     pages={k:p.read_bytes().decode('utf8') for k,p in paths.items()}
@@ -193,5 +208,26 @@ def refresh(raw, now, acquire=cover_bytes):
     print('Full episode',video,'·',len(changed),'file(s) changed.')
     return changed
 
-if __name__=='__main__':
-    refresh(get(FEED,2_000_000),datetime.now(timezone.utc))
+def main():
+    raw = sync_health.playlist(FEED)
+    if raw is None:
+        results = {'long': False}
+    else:
+        try:
+            refresh(raw, datetime.now(timezone.utc))
+        except PosterUnavailable:
+            results = {'long': True, 'poster': False}
+        else:
+            sync_health.observe({'long': True, 'poster': True})
+            return 0
+    # A deferral is only safe if all seven homepages have the same feature
+    # and each references the actual digest of the saved poster.
+    from thumbnail_sync import targets
+    targets(feature_only=True)
+    sync_health.observe(results)
+    print('::warning::YouTube unavailable. Kept the verified feature. No publish attempted.')
+    return 3
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

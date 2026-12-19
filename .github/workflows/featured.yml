@@ -34,7 +34,13 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install --only-binary=:all: --disable-pip-version-check --quiet Pillow==12.1.1
-          python -B .github/scripts/featured.py
+          rc=0
+          python -B .github/scripts/featured.py || rc=$?
+          if [[ "$rc" == 3 ]]; then
+            echo "deferred=yes" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [[ "$rc" != 0 ]]; then exit "$rc"; fi
           files=(index.html de/index.html es/index.html fr/index.html id/index.html ja/index.html pt/index.html img/v/featured.webp)
           git add -- "${files[@]}"
           if ! git diff --cached --quiet; then
@@ -57,7 +63,7 @@ jobs:
           # Token-authored pushes do not automatically trigger a branch Pages build.
           gh api --silent --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
       - name: Recover an interrupted Pages build
-        if: steps.pick.outputs.changed != 'yes' && github.event_name != 'push'
+        if: steps.pick.outputs.deferred != 'yes' && steps.pick.outputs.changed != 'yes' && github.event_name != 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -73,3 +79,29 @@ jobs:
       - name: Check the public poster and all seven homepage versions
         if: steps.pick.outputs.changed == 'yes'
         run: python -B .github/scripts/thumbnail_sync.py --verify-feature
+      # Both jobs share the website-cover-publisher concurrency group and
+      # restore the same incident clock. Never put site content in this cache.
+      - name: Restore YouTube sync incident
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .github/.youtube-sync-health.json
+          key: tqw-sync-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            tqw-sync-v1-
+      - name: Check outage duration
+        id: health
+        env:
+          SYNC_KIND: feature
+          SYNC_OBSERVED: ${{ steps.pick.outputs.observed }}
+        run: python -B .github/scripts/sync_health.py
+      - name: Save incident before raising an alert
+        if: steps.health.outputs.changed == 'yes'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .github/.youtube-sync-health.json
+          key: tqw-sync-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Report persistent YouTube sync outage once
+        if: steps.health.outputs.notify == 'yes'
+        run: |
+          echo '::error::YouTube sync has failed at least three times over an hour. See the run summary. Alerts resume after recovery.'
+          exit 1
