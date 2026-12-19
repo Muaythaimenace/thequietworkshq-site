@@ -4,8 +4,10 @@ from hashlib import sha256
 from html import escape
 from io import BytesIO
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 import json
+import os
 import re
 import time
 import xml.etree.ElementTree as ET
@@ -40,7 +42,8 @@ def require(ok, reason):
     if not ok:
         raise ValueError(reason)
 
-def get(url, cap):
+def get(url, cap, *, defer_feed_503=False):
+    feed_503s = 0
     for attempt in range(3):
         try:
             with urlopen(Request(url, headers={'User-Agent': 'Mozilla/5.0 (compatible; TheQuietWorks/1.0; +https://thequietworkshq.com/)'}), timeout=15) as f:
@@ -48,8 +51,13 @@ def get(url, cap):
                 raw = f.read(cap + 1)
                 require(0 < len(raw) <= cap, 'Unexpected response size')
                 return raw
-        except (ValueError, OSError):
+        except (ValueError, OSError) as exc:
+            if (url == FEED and isinstance(exc, HTTPError)
+                    and exc.url == FEED and exc.code == 503):
+                feed_503s += 1
             if attempt == 2:
+                if defer_feed_503 and feed_503s == 3:
+                    return None
                 raise
             time.sleep(3 * (attempt + 1))
 
@@ -193,5 +201,19 @@ def refresh(raw, now, acquire=cover_bytes):
     print('Full episode',video,'·',len(changed),'file(s) changed.')
     return changed
 
-if __name__=='__main__':
-    refresh(get(FEED,2_000_000),datetime.now(timezone.utc))
+def main():
+    dispatched = os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch'
+    raw = get(FEED, 2_000_000, defer_feed_503=dispatched)
+    if raw is None:
+        # Reuse the poster digest and seven-page identity checks without a live request.
+        from thumbnail_sync import targets
+        targets(feature_only=True)
+        print('::warning::YouTube feed returned HTTP 503 three times. '
+              'Keeping the current feature. The latest episode could not be verified.')
+        return 3  # Tell the workflow to skip staging, publishing and build recovery.
+    refresh(raw, datetime.now(timezone.utc))
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
