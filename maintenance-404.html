@@ -1,0 +1,80 @@
+---
+layout: null
+permalink: /404.html
+sitemap: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Under construction | The Quiet Works</title>
+  <meta name="description" content="The Quiet Works website is under construction. Please check back soon.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/maintenance/icon.png">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #0b0b0c; color: #f7f5ef; }
+    main {
+      position: relative; isolation: isolate; overflow: hidden;
+      min-height: 100vh; min-height: 100svh;
+      display: grid; align-items: end; justify-items: center;
+      padding: 0 5vw max(8vh, calc(1.4rem + env(safe-area-inset-bottom)));
+    }
+    picture, .lake, main::before { position: absolute; inset: 0; width: 100%; height: 100%; }
+    picture { z-index: -3; }
+    .lake { display: block; object-fit: cover; object-position: center 48%; }
+    main::before {
+      content: ""; z-index: -2;
+      background: linear-gradient(180deg, transparent 61%, rgba(8,8,9,.2) 70%, rgba(8,8,9,.86) 90%, #080809 100%);
+    }
+    .name { display: none; }
+    .notice { text-align: center; }
+    h1 {
+      font: 400 clamp(1.8rem, 3.1vw, 3.5rem)/1.15 Georgia, "Times New Roman", serif;
+      letter-spacing: -.022em; margin: 0; text-wrap: balance;
+    }
+    p {
+      display: flex; align-items: center; justify-content: center;
+      gap: 1.25em; margin: 1.25rem 0 0; color: #d6d4cd;
+      font: 500 clamp(.625rem, .8vw, .78rem)/1.5 system-ui, sans-serif;
+      text-transform: uppercase; letter-spacing: .23em;
+    }
+    p::before, p::after {
+      content: ""; width: clamp(1.4rem, 3.6vw, 4.5rem); height: 1px; background: #8e8c85;
+    }
+    @media (max-aspect-ratio: 11/10) {
+      .name {
+        display: block; position: absolute; z-index: -1;
+        width: min(90vw, 80vh); height: auto; top: 35%; left: 50%;
+        transform: translate(-50%, -50%);
+      }
+      main::before {
+        background: radial-gradient(ellipse 72% 23% at 50% 35%, rgba(244,243,239,.57), transparent),
+                    linear-gradient(180deg, transparent 62%, rgba(8,8,9,.87) 89%, #080809);
+      }
+      .lake { object-position: center 51%; }
+    }
+    @media (max-height: 510px) {
+      main { padding-bottom: max(4vh, env(safe-area-inset-bottom)); }
+      h1 { font-size: clamp(1.3rem, 6.4vh, 1.9rem); }
+      p { margin-top: .45rem; }
+    }
+    @media (max-height: 310px) { p { display: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <picture>
+      <source media="(max-aspect-ratio: 11/10)" srcset="/maintenance/portrait.webp">
+      <img class="lake" src="/maintenance/lake.webp" alt="" fetchpriority="high">
+    </picture>
+    <img class="name" src="/maintenance/name.png" width="2560" height="832" alt="">
+    <div class="notice">
+      <h1 aria-label="The Quiet Works — Under construction">Under construction</h1>
+      <p>Please check back soon</p>
+    </div>
+  </main>
+</body>
+</html>
