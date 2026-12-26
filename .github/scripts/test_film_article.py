@@ -1,12 +1,14 @@
 """Full-film companion regressions. All feeds, posters and releases are offline fixtures."""
 import json
+from datetime import timedelta
 from pathlib import Path
 import re
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 from xml.etree import ElementTree as ET
 
 import blog_sync as blog
+import approved_articles as hold
 import episode_seo as seo
 import featured as home
 import film_article as films
@@ -141,6 +143,87 @@ class FullFilmRelease(unittest.TestCase):
                 self.sync(data)
             self.assertEqual(self.snapshot(),before)
         self.poster.assert_not_called()
+
+    def test_private_copy_enters_git_only_with_all_seven_public_article_paths(self):
+        self.path.unlink()
+        raw = json.dumps(fixture()).encode()
+        unreleased = fixture('future00001')
+        unreleased['editions']['en']['title'] = 'Private future title'
+        pending = json.dumps(unreleased).encode()
+        approved = hold.unpack(hold.pack([(NOW,raw),(NOW,pending)]))
+        data = feed(self.item, self.trailer, video('future00001','Future',DESC,age=-1))
+        changed = home.refresh(data, NOW, self.poster, sync_blog=True, approved=approved)
+        self.assertIn(self.path.as_posix(), changed)
+        self.assertEqual(self.path.read_bytes(), raw)
+        for path in changed:
+            body=Path(path).read_bytes()
+            self.assertNotIn(b'future00001',body)
+            self.assertNotIn(b'Private future title',body)
+        record = self.path.as_posix()
+        staged = ['A\t'+p for p in changed]
+        hold.check_staged({record}, staged)
+        with self.assertRaisesRegex(ValueError,'matching sourced'):
+            hold.check_staged({record}, [s for s in staged if not s.startswith('A\tja/blog/')])
+        with self.assertRaisesRegex(ValueError,'editorial file'):
+            hold.check_staged({record}, ['M\t'+record])
+        self.assertEqual(home.refresh(data,NOW,self.poster,sync_blog=True,approved=approved), [])
+        self.assertEqual(self.sync(data), [])
+
+    def test_private_package_needs_a_public_film_even_after_scheduled_time(self):
+        self.path.unlink()
+        before = self.snapshot()
+        past = NOW - timedelta(hours=3)
+        ids = [ID, 'future00001', 'short000001', 'channel0001']
+        approved = hold.unpack(hold.pack([(past,json.dumps(fixture(v)).encode()) for v in ids]))
+        data = feed(video('future00001','Future',DESC,age=-1),self.trailer,
+                    video('short000001','Short',DESC,short=True))
+        self.assertEqual(home.refresh(data,NOW,self.poster,sync_blog=True,approved=approved), [])
+        self.assertFalse(list(self.path.parent.glob('*.json')))
+        self.assertEqual(self.snapshot(),before)
+        self.poster.assert_not_called()
+
+    def test_early_or_changed_or_mismatched_copy_never_reaches_disk(self):
+        self.path.unlink()
+        before = self.snapshot()
+        raw = json.dumps(fixture()).encode()
+        approved = hold.unpack(hold.pack([(NOW,raw)]))
+        early = hold.unpack(hold.pack([(NOW+timedelta(seconds=1),raw)]))
+        bad = hold.unpack(hold.pack([(NOW,raw)]))
+        next(iter(bad.values()))[1] = '0'*64
+        for data,package,reason in [
+                (self.payload,early,'Prepare the companion'),
+                (self.payload,bad,'approved copy'),
+                (feed(video(ID,'Title',DESC+'\nNew note.'),self.trailer),approved,'description changed')]:
+            with self.assertRaisesRegex(ValueError,reason):
+                home.refresh(data,NOW,self.poster,sync_blog=True,approved=package)
+            self.assertFalse(self.path.exists())
+            self.assertEqual(self.snapshot(),before)
+        self.poster.assert_not_called()
+        with patch.object(blog,'validate',side_effect=ValueError('page check failed')):
+            with self.assertRaisesRegex(ValueError,'page check failed'):
+                home.refresh(self.payload,NOW,self.poster,sync_blog=True,approved=approved)
+        self.assertFalse(self.path.exists())
+        self.assertEqual(self.snapshot(),before)
+
+    def test_queue_cannot_revert_a_published_correction(self):
+        first = fixture()
+        first['editions']['en']['title']='Earlier title'
+        queue=hold.unpack(hold.pack([(NOW,json.dumps(first).encode())]))
+        previous = self.path.read_bytes()
+        home.refresh(self.payload,NOW,self.poster,sync_blog=True,approved=queue)
+        self.assertEqual(self.path.read_bytes(),previous)
+        self.assertNotIn('Earlier title',self.homes['en'].read_text('utf8'))
+        self.assertEqual(self.sync(self.payload),[])
+
+    def test_invalid_packages_do_not_echo_sensitive_input(self):
+        self.assertEqual(hold.unpack(''),{})
+        with self.assertRaisesRegex(ValueError,'^Invalid private article package$'):
+            hold.unpack('private! untrusted content')
+        raw=json.dumps(fixture()).encode()
+        with self.assertRaisesRegex(ValueError,'duplicate films'):
+            hold.pack([(NOW,raw),(NOW,raw)])
+        with self.assertRaisesRegex(ValueError,'release times'):
+            hold.pack([(NOW.replace(tzinfo=None),raw)])
 
     def test_shorts_trailers_and_future_uploads_cannot_create_posts_even_with_copy(self):
         self.put(fixture('future00001'))

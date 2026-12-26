@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 import json
 import os
+import approved_articles
 import blog_sync
 import film_article
 import episode_seo as seo
@@ -297,7 +298,7 @@ def acquire_poster(video):
         raise PosterUnavailable from exc
 
 
-def refresh(raw, now, acquire=acquire_poster, *, sync_blog=False, require_articles=True):
+def refresh(raw, now, acquire=acquire_poster, *, sync_blog=False, require_articles=True, approved=None):
     catalog=json.loads(Path('thumbs.json').read_bytes())
     short_ids={r['id'] for r in catalog if r['kind']=='short'}
     paths={lang:Path('index.html') if lang=='en' else Path(lang)/'index.html' for lang in PAGES}
@@ -320,7 +321,24 @@ def refresh(raw, now, acquire=acquire_poster, *, sync_blog=False, require_articl
         print('No new eligible public episode. Kept the existing website.')
         return []
     docs = blog_sync.companions(rows) if sync_blog else {}
+    released = {}
     if sync_blog and require_articles:
+        # Follow only verified public rows. Never let the private package add
+        # IDs to the feed or replace a published correction or translation.
+        if approved:
+            for row in rows:
+                vid = row[1]
+                if vid in docs:
+                    continue
+                candidate = approved_articles.for_public_film(approved, row, now)
+                if candidate is None:
+                    continue
+                dest = blog_sync.local('.github/episode-details/'+vid+'.json')
+                require(not dest.exists(), 'Existing editorial record needs review')
+                doc = json.loads(candidate)
+                film_article.validate(doc, row, seo.chapter_list(row[4], blog_sync.CHAPTER))
+                docs[vid] = doc
+                released[dest] = candidate
         pending=[r[1] for r in rows if r[1] not in docs]
         if pending:
             print('::warning::Missing full film articles and chapter sources: '+', '.join(pending))
@@ -357,6 +375,9 @@ def refresh(raw, now, acquire=acquire_poster, *, sync_blog=False, require_articl
     updates[COVER]=data
     if sync_blog:
         blog_sync.validate(updates, paths, slugs, video)
+        # Stage the matching source record in the same commit as the completed
+        # article and only after every page and the homepage have been built.
+        updates.update(released)
         sitemap = blog_sync.local('sitemap.xml')
         changed_pages = [file.as_posix() for file, value in updates.items()
                          if file.name == 'index.html' and (not file.is_file() or file.read_bytes() != value)]
@@ -373,6 +394,9 @@ def refresh(raw, now, acquire=acquire_poster, *, sync_blog=False, require_articl
     return changed
 
 def main():
+    approved = approved_articles.unpack(os.environ.pop('TQW_APPROVED_FILM_ARTICLES_V1', ''))
+    if approved:
+        print('Private article package loaded. Only matching public full films are eligible.')
     waiting = WAITING in Path('index.html').read_text('utf8')
     raw = playlist_if_started(FEED, empty=waiting)
     if raw == b'':
@@ -384,7 +408,7 @@ def main():
         results = {'long': False}
     else:
         try:
-            changed = refresh(raw, datetime.now(timezone.utc), sync_blog=True)
+            changed = refresh(raw, datetime.now(timezone.utc), sync_blog=True, approved=approved)
             if os.getenv('RUNNER_TEMP'):
                 report = Path(os.environ['RUNNER_TEMP']) / 'episode-paths'
                 report.write_bytes(b''.join(name.encode('ascii')+b'\0' for name in changed))

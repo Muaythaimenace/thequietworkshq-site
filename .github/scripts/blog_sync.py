@@ -615,6 +615,10 @@ def verify_live(report):
     from thumbnail_sync import get, targets
     expected = targets(feature_only=True)
     for name in Path(report).read_bytes().decode('ascii').split('\0'):
+        # The source record is committed with the released article. It has no
+        # Pages route. The seven rendered versions are checked below instead.
+        if re.fullmatch(r'\.github/episode-details/[A-Za-z0-9_-]{11}\.json', name):
+            continue
         if name:
             expected[name.removesuffix('index.html')] = local(name).read_bytes()
     def matches(path):
