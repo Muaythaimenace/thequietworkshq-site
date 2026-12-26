@@ -1,0 +1,190 @@
+/* After Hours — step inside. The street and the workshop share one pinned stage.
+   Without scripts or with reduced motion they are two ordinary sections. */
+html, body { overflow-x: clip }
+/* The same page ground the storefront homepage used. */
+body:has(.step) { color: var(--fog); background: var(--night) }
+:root body:has(.step) #main > .section { background: var(--paper); color: var(--ink) }
+:root body:has(.step) #main > .section.alt { background: #ebf4ef }
+:root body:has(.step) #main > .section:has(.ask) { padding-top: 0 }
+:root body:has(.step) #main > .archive[hidden] + .section:has(.ask) { padding-top: clamp(40px, 5vw, 76px) }
+:root body:has(.step) #main > .archive { padding: clamp(40px, 5vw, 76px) 0 }
+.step { --stage: calc(100svh - var(--header)); position: relative; z-index: 6; background: #03100f; color: var(--fog) }
+.step-pin { display: grid; grid-template-columns: minmax(0, 1fr); overflow: clip }
+.street, .front, .rain { grid-area: 1 / 1; height: var(--stage); min-width: 0 }
+.street, .inside { position: relative; overflow: clip; container-type: size }
+.inside { grid-area: 2 / 1; height: max(var(--stage), 640px); background: #051312 }
+.street { background: #04171b }
+
+/* Every layer uses the same frame, so the cut edges stay registered at any size. */
+.frame {
+  --w: max(100cqw, 177.684cqh); --h: calc(var(--w) * .562799);
+  position: absolute; width: var(--w); height: var(--h); pointer-events: none;
+  left: calc((100cqw - var(--w)) / 2); top: calc((100cqh - var(--h)) * var(--anchor, .7));
+}
+.inside .frame { --h: calc(var(--w) * .562727); --anchor: .62 }
+.lay { position: absolute; inset: 0; transform-origin: 0 0; pointer-events: none }
+.lay img { position: absolute; display: block; max-width: none; width: 100%; height: 100% }
+.lay.behind img { left: 38.278%; top: 53.666%; width: 14.354%; height: 26.249% }
+.lay.scope img { left: 39.175%; top: 63.549%; width: 12.560%; height: 14.028% }
+.lay.glass img { left: 29.904%; top: 45.909%; width: 31.100%; height: 38.257% }
+.lay.sign-off img { left: 17.943%; top: 31.031%; width: 64.115%; height: 24.230% }
+.lay.bough img { width: 29%; height: auto; left: -2.2%; top: -5% }
+.lay.bough-2 img { width: 25%; height: auto; left: 82.5%; top: -2%; transform: scaleX(-1) rotate(9deg) }
+.lay.glass, .lay.sign-off { display: none }
+.lay.wires svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible }
+.street::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: var(--front, 1);
+  background: linear-gradient(180deg, #02131799, transparent 15%), linear-gradient(0deg, #020d0ff2, #03130fd9 14%, #03121299 24%, transparent 40%);
+}
+.warmth { display: none; position: absolute; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: screen; background: radial-gradient(ellipse 58% 60% at 50% 40%, #ffb552 0, #b8621bb0 30%, #55260560 60%, transparent 84%) }
+.rain { width: 100%; pointer-events: none; display: none }
+
+/* Street-level controls */
+.front {
+  position: relative; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  text-align: center; padding: 0 20px clamp(12px, 2.4svh, 26px); box-sizing: border-box; pointer-events: none;
+}
+.front > * { pointer-events: auto }
+.front .tall-brand { display: none }
+.front .searchGroup, .front > .hero-search { width: min(100%, 684px); display: flex; gap: 12px; position: relative; align-items: stretch; justify-content: center; margin: 0 auto }
+:root .front .hero-search { flex: 1 1 auto; min-width: 0; margin: 0; min-height: 54px }
+:root .front #suggest { top: auto; bottom: calc(100% + 10px) }
+.front-row { display: flex; align-items: center; justify-content: space-between; width: min(100%, 684px); gap: 22px; margin-top: 12px; min-height: 44px }
+:root .front .opening { background: none; padding: 0; min-width: 0 }
+:root .front .opening .wrap { padding: 0; margin: 0; max-width: none; width: auto }
+:root .front .opening-note { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; gap: 18px; margin: 0; max-width: none; flex-direction: row; align-items: center; justify-content: flex-start; text-align: left }
+:root .front .opening-note .opening-time { gap: 11px }
+:root .front .opening-note .ring-art svg { width: 34px; height: 34px; display: block }
+:root .front .opening-note .air-label { display: block; font-size: 11px; letter-spacing: .12em }
+:root .front .opening-note time { font-size: 15px; letter-spacing: -.012em; margin-top: 2px; font-weight: 680 }
+:root .front .opening-note a.channel-visit { min-height: 44px; width: auto; padding: 0; border: 0; background: none; font-size: 14px; gap: 7px; color: #d8ede9; white-space: nowrap }
+:root .front .opening-note a.channel-visit:hover { color: var(--mint); background: none; text-decoration: underline; text-underline-offset: 4px }
+/* After the first release the publisher fills the same slot with the newest episode. */
+.front-latest { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 44px; text-align: left; color: #fff; text-decoration: none; font: 680 15px/1.28 Inter, system-ui, sans-serif; letter-spacing: -.012em; text-shadow: 0 1px 3px #000c }
+.front-latest i { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--mint); background: #04181ccc }
+.front-latest i::before { content: ""; width: 10px; height: 12px; margin-left: 2px; background: var(--mint); clip-path: polygon(0 0, 100% 50%, 0 100%) }
+.front-latest span { min-width: 0 }
+.front-latest b { display: block; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--mint) }
+.front-latest strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-weight: inherit; overflow-wrap: anywhere }
+.front-latest:is(:hover, :focus-visible) strong { color: var(--mint); text-decoration: underline; text-underline-offset: 3px }
+.step-cue { display: none; flex: none; align-items: center; gap: 10px; min-height: 44px; padding: 0 6px 0 18px; border: 1px solid #ff82aa8c; border-radius: 999px; background: #2a0f1ab8; color: #ffe6ee; text-decoration: none; font: 660 14px/1.2 Inter, system-ui, sans-serif; letter-spacing: -.01em; transition: background .2s, border-color .2s, color .2s }
+.step-cue:is(:hover, :focus-visible) { background: #54182c; border-color: #ffb0c8; color: #fff }
+.step-cue i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #ff82aa; color: #2a0613 }
+.step-cue svg { width: 17px; height: 17px; display: block }
+
+/* Topics as lit signs on the workshop wall */
+/* The side margins follow the picture, so the signs stay between the shelf posts when it is cropped. */
+.wall { --side: max(5cqw, 50cqw - max(100cqw, 177.684cqh) * .328); position: absolute; left: var(--side); right: var(--side); top: 22.6%; bottom: 29%; display: flex; flex-direction: column; justify-content: center; gap: clamp(10px, 1.9cqh, 18px); transform-origin: 50% 50% }
+.wall-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px }
+.wall-head h2 { font: 770 clamp(24px, 2.4cqw, 38px)/1.1 Inter, system-ui, sans-serif; letter-spacing: -.041em; color: #fff; margin: 0; text-shadow: 0 2px 14px #001b16, 0 0 2px #001b16 }
+.wall-head a { font: 650 15px/1.4 Inter, system-ui, sans-serif; color: #8affdb; text-decoration: none; white-space: nowrap; min-height: 32px; display: inline-flex; align-items: center; text-shadow: 0 1px 8px #001b16 }
+.wall-head a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px }
+.signs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: clamp(9px, 1.05cqw, 17px); min-height: 0 }
+.sign {
+  --lit: 1; --offset: 0; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: center; text-align: center;
+  min-height: clamp(104px, 16.4cqh, 168px); border-radius: 13px; color: var(--fog); text-decoration: none; isolation: isolate;
+  background: linear-gradient(180deg, #03171ae8, #021012e0); border: 1px solid #a7fff024; box-shadow: 0 12px 26px #000b0a8f, inset 0 1px 0 #e0fff61a; transition: border-color .2s, background .2s;
+}
+.sign::before { content: ""; position: absolute; inset: -22% -12%; z-index: -1; pointer-events: none; opacity: calc(var(--lit) * .5); background: radial-gradient(closest-side, var(--hue), transparent); mix-blend-mode: screen }
+.sign svg { width: min(56%, 11.4cqh); height: auto; aspect-ratio: 1; display: block; overflow: visible; padding: 3px; box-sizing: border-box; opacity: calc(.17 + var(--lit) * .83); stroke-dasharray: 1 1; stroke-dashoffset: var(--offset); filter: drop-shadow(0 0 2px var(--hue)) drop-shadow(0 0 9px var(--hue)) }
+.sign svg .off { opacity: .22; stroke-dasharray: none }
+.sign span { display: block; padding: 2px 12px 8px; min-width: 0; max-width: 100%; box-sizing: border-box }
+.sign h3 { font: 730 clamp(15px, 1.5cqw, 25px)/1.18 Inter, system-ui, sans-serif; letter-spacing: -.025em; margin: 0; color: #fff; overflow-wrap: break-word; hyphens: auto }
+.sign:is(:hover, :focus-visible) { border-color: #8affdbb5; background: linear-gradient(180deg, #08302ff0, #04201fe8) }
+.sign:focus-visible, .step :focus-visible { outline-color: var(--mint) }
+.inside::after { content: ""; position: absolute; inset: auto 0 0; height: 13%; background: linear-gradient(0deg, #061719, transparent); pointer-events: none }
+:root body:has(.step) #main > .section.subjects.rest { color: var(--fog); background: linear-gradient(180deg, #061719, #0b2325 130px); border-top: 0; padding-block: clamp(20px, 2.6vw, 38px) clamp(34px, 4vw, 58px) }
+.subjects.rest .other-topics { margin-top: 0 }
+/* Holds the publisher's large episode card on the same dark ground as the topics above. Empty until the first release. */
+.latest-band { background: linear-gradient(180deg, #0b2325, #0c2a2c) }
+:root .latest-band .wrap.spotlight { padding-block: clamp(26px, 3vw, 48px) clamp(44px, 5vw, 76px) }
+
+/* Phones and upright tablets use the portrait painting. */
+@media (max-aspect-ratio: 4/5) {
+  .frame { --w: max(100cqw, 56.280cqh); --h: calc(var(--w) * 1.776833); --anchor: .74 }
+  .inside .frame { --w: max(100cqw, 56.25cqh); --h: calc(var(--w) * 1.777778); --anchor: .5 }
+  .lay.far, .lay.sign-off, .lay.wires { display: none !important }
+  .lay.behind img { left: 38.470%; top: 63.756%; width: 12.115%; height: 15.550% }
+  .lay.scope img { left: 39.320%; top: 69.976%; width: 10.627%; height: 8.732% }
+  .lay.glass img { left: 31.881%; top: 60.407%; width: 25.505%; height: 22.129% }
+  .lay.bough img { width: 66%; left: -15%; top: -8% }
+  .lay.bough-2 img { width: 60%; left: 66%; top: -9%; transform: scaleX(-1) rotate(4deg) }
+  .street::after { background: linear-gradient(180deg, #02131766, transparent 12%), radial-gradient(ellipse 88% 25% at 50% 33%, #020f12b8, transparent), linear-gradient(0deg, #020d0ff2, #03130fcc 13%, transparent 27%) }
+  .front { justify-content: flex-start; padding: clamp(66px, 12.5svh, 132px) 18px clamp(12px, 2svh, 24px) }
+  .front .tall-brand { display: flex; flex-direction: column; align-items: center; width: 100%; margin-bottom: clamp(16px, 2.6svh, 32px) }
+  .front .tall-brand .gear { width: clamp(74px, 12.5svh, 150px); height: auto; filter: drop-shadow(0 0 13px #36ffc452) }
+  .front .tall-brand picture { display: flex; justify-content: center; width: 100% }
+  .front .tall-brand .name { width: min(100%, 620px); height: auto; margin: clamp(-14px, -1.2svh, -4px) 0 clamp(-22px, -1.8svh, -8px) }
+  :root .front .searchGroup { flex-direction: row; gap: 8px; max-width: 560px }
+  :root .front .hero-search { min-height: 52px; padding: 4px 4px 4px 13px; gap: 7px }
+  :root .front .hero-search button.btn { font-size: 14px; min-height: 42px; padding-inline: 13px }
+  :root main .front .shuffle { width: 52px; padding: 0; margin: 0; min-height: 52px; font-size: 0; gap: 0; border: 1px solid #63817e; border-radius: 12px; background: #0c272ad9 }
+  :root main .front .shuffle svg { width: 23px; height: 23px }
+  :root .front #suggest { bottom: auto; top: calc(100% + 8px); max-height: min(46svh, 376px) }
+  .front-row { margin-top: auto; flex-direction: column-reverse; gap: 4px; width: 100% }
+  :root .front .opening-note { gap: 16px }
+  :root .front .opening-note a.channel-visit { font-size: 0; gap: 0; width: 44px; border: 1px solid #63817e; border-radius: 50%; justify-content: center }
+  /* Anchored just above the desk lamp. A two-line heading grows upward. */
+  .wall { left: 15.6%; right: 15.6%; top: 10%; bottom: 30.4%; gap: 10px; justify-content: flex-end }
+  .wall-head { flex-wrap: wrap; gap: 0 12px }
+  .wall-head h2 { font-size: clamp(21px, 6.1cqw, 40px) }
+  .wall-head a { font-size: 13.5px }
+  .signs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; flex: none }
+  .sign { min-height: clamp(74px, 16cqh, 230px) }
+  .sign svg { width: min(66%, 11.4cqh); padding: 4% }
+  .sign span { padding: 0 7px 9px }
+  .sign h3 { font-size: clamp(13px, 3.6cqw, 23px) }
+}
+@media (max-aspect-ratio: 4/5) and (min-width: 700px) {
+  .sign svg { width: min(60%, 10.6cqh); padding: 2% }
+  .sign h3 { font-size: clamp(19px, 2.9cqw, 26px) }
+  .front-row { flex-direction: row; width: min(100%, 620px) }
+  :root .front .opening-note a.channel-visit { font-size: 14px; width: auto; border: 0; gap: 7px }
+}
+@media (max-aspect-ratio: 4/5) and (max-height: 640px) {
+  .wall { top: 6%; gap: 6px }
+  .signs { gap: 7px }
+  .sign svg { width: min(48%, 7.6cqh); padding: 2% }
+  .sign span { padding: 0 5px 5px }
+  .wall-head a { min-height: 26px }
+}
+/* Landscape phones and short windows */
+@media (min-aspect-ratio: 4/5) and (max-height: 640px) {
+  .front-row { margin-top: 6px }
+  .wall { top: 12%; bottom: 20% }
+  .sign { min-height: 0; grid-template-columns: 34% minmax(0, 1fr); align-items: center; text-align: left }
+  .sign svg { width: min(100%, 17cqh) }
+  .sign span { justify-self: stretch; padding: 4px 10px 4px 4px }
+  .signs { flex: 1 1 auto }
+}
+@media (min-aspect-ratio: 4/5) and (max-height: 470px) {
+  .front-row :is(.opening, .front-latest) { display: none }
+  .sign { grid-template-columns: 27% minmax(0, 1fr) }
+  .sign h3 { font-size: 14px }
+  .wall-head h2 { font-size: 21px }
+  .front-row { justify-content: center }
+}
+@media (min-aspect-ratio: 4/5) and (max-width: 1080px) {
+  :root .front .opening-note a.channel-visit { display: none }
+}
+
+/* ---- Live stage. The script adds this only when motion is welcome. ---- */
+.step.live { height: calc(var(--stage) + 330svh) }
+.live .step-pin { position: sticky; top: var(--header); height: var(--stage) }
+.live .street, .live .front, .live .rain, .live .inside { grid-area: 1 / 1; height: var(--stage) }
+.live .street { background: none; z-index: 2; pointer-events: none }
+.live .rain { display: block; z-index: 3 }
+.live .inside { z-index: 1 }
+.live .lay { will-change: transform }
+.live .wall { will-change: transform, opacity }
+.live .lay.glass, .live .warmth { display: block }
+.live .lay.sign-off { display: block }
+.live .step-cue { display: inline-flex }
+.live .front { transition: none }
+.live .sign-off { animation: strike 2s linear .5s both }
+.live .tall-brand { animation: strike-brand 2s linear .5s both }
+@keyframes strike { 0%, 9% { opacity: 1 } 10%, 13% { opacity: .22 } 15%, 27% { opacity: .92 } 29%, 34% { opacity: .12 } 37%, 52% { opacity: .7 } 55%, 100% { opacity: 0 } }
+@keyframes strike-brand { 0%, 9% { opacity: .34 } 10%, 13% { opacity: .85 } 15%, 27% { opacity: .4 } 29%, 34% { opacity: .92 } 37%, 52% { opacity: .5 } 55%, 100% { opacity: 1 } }
+@media (max-aspect-ratio: 4/5) { .step.live { height: calc(var(--stage) + 250svh) } }
+@media (prefers-reduced-motion: reduce) { .sign, .step-cue { transition: none } }
+@media print { .step.live { height: auto } }

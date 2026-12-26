@@ -1,0 +1,131 @@
+/* After Hours — discovery controls */
+html { background: #061719 }
+.quick-topics {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  align-items: center; gap: 0 clamp(12px, 2vw, 26px);
+  margin: 10px auto 0; line-height: 1.25;
+}
+.quick-topics a {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
+  color: #d8ede9; text-decoration: none; font-size: 14px;
+  font-weight: 560; text-shadow: 0 1px 4px #001012;
+}
+.shortcut-icon { width: 21px; height: 21px; flex: none }
+.quick-topics a:is(:hover,:focus-visible) { color: var(--mint); text-decoration: underline; text-underline-offset: 4px }
+.storefront .shop-center { padding-bottom: clamp(12px, 1.4vw, 27px) }
+.storefront { height: clamp(473px, calc(36vw + 34px), 664px) }
+@media (min-width:641px) and (max-width:950px) {
+  .storefront { height: 433px }
+}
+@media (max-width:640px) {
+  .storefront { height: clamp(451px, calc(111vw + 48px), 638px) }
+  .quick-topics { gap: 0 16px; margin-top: 0 }
+  .quick-topics a { gap: 5px; font-size: 13px }
+  .quick-topics .shortcut-icon { width: 18px; height: 18px }
+}
+@media (max-width:399px) {
+  .quick-topics { gap: 0 12px }
+  .quick-topics a { font-size: 12px }
+  html[lang="de"] .quick-topics a:last-child { display: none }
+}
+@media (max-width:359px) {
+  .quick-topics a:last-child { display: none }
+  .quick-topics { gap: 0 22px }
+}
+.other-topics { margin-top: 28px }
+.other-topics summary {
+  display: flex; gap: 18px; align-items: center; cursor: pointer;
+  list-style: none; user-select: none;
+}
+.other-topics summary::-webkit-details-marker { display: none }
+.other-topics summary::before, .other-topics summary::after {
+  content: ""; flex: 1; height: 1px; background: #265053;
+}
+.other-topics summary span {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 46px;
+  color: var(--mint); font-size: 15px; font-weight: 630;
+}
+.other-topics summary svg { width: 19px; height: 19px }
+.other-topics[open] summary svg { transform: rotate(180deg) }
+.other-topics summary:is(:hover,:focus-visible) span { color: white }
+.other-topics[open] .topic-grid { margin-top: 24px }
+.topic-tools {
+  display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between;
+  align-items: center; margin-bottom: 26px;
+}
+.topic-field {
+  background: white; border: 1px solid #91b9b3; border-radius: 13px;
+  display: flex; align-items: center; gap: 10px;
+  width: min(100%, 550px); padding-inline: 16px 4px; min-height: 52px;
+  color: #366661;
+}
+.topic-field:focus-within { border-color: #006250; box-shadow: 0 0 0 3px #00836738 }
+.topic-field > svg, .topic-field button svg { width: 20px; height: 20px; flex: none }
+.topic-field input {
+  min-width: 0; flex: 1; height: 48px; text-overflow: ellipsis;
+  border: none; outline: none; background: transparent;
+  color: #062d2d; font: 520 16px/1.3 Inter, sans-serif; padding: 0;
+}
+.topic-field input::placeholder { color: #496b69; opacity: 1 }
+.topic-field input::-webkit-search-cancel-button { display: none }
+.topic-field button {
+  border: none; width: 44px; height: 44px; border-radius: 9px; cursor: pointer;
+  color: #15584d; display: grid; place-items: center; background: none;
+}
+.topic-field button:is(:hover,:focus-visible) { background: #d6f5ec; outline-color: #095548 }
+.topic-tools [role=status] { font-size: 15px; font-weight: 530; color: #315856; font-variant-numeric: tabular-nums }
+.topic-empty { padding: 30px 0 54px; text-align: center }
+.topic-empty p { font-weight: 700; margin-bottom: 7px }
+.topic-empty a { font-weight: 650; color: #075849 }
+@media (max-width:720px) {
+  .topic-field { width: 100% }
+  .topic-tools { margin-bottom: 14px; gap: 9px }
+  .topic-tools [role=status] { font-size: 13px }
+}
+@media (forced-colors:active) { .topic-field input:focus { outline: 2px solid Highlight } }
+
+/* The original artwork is always available, including without JavaScript. */
+.tube-trace {
+  display: none; position: absolute; inset: 0;
+  width: 100%; height: 100%; pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .topic-visual.is-tracing .tube-trace {
+    display: block; stroke-dasharray: 1 1; stroke-dashoffset: var(--offset);
+    opacity: var(--glow); filter: drop-shadow(0 0 4px #8bfff950);
+  }
+  :root .subjects .topic-card .topic-visual.is-tracing img.topic-diagram {
+    opacity: var(--power); transform: none;
+  }
+  .other-topics summary svg { transition: transform .32s cubic-bezier(.16,1,.3,1) }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root main .shuffle svg, .subjects .topic-card, .subjects .topic-card img { transition: none }
+  :root main .shuffle:hover svg { transform: rotate(-13deg) }
+}
+
+/* Keep every neon tube inside the frame, even on deep cards in narrow translations. */
+@media (max-width:810px) {
+  :root .subjects .topic-grid { grid-template-columns: minmax(0,1fr) }
+  :root .subjects .topic-grid .topic-card {
+    display:grid; grid-template-columns: min(30%,124px) minmax(0,1fr);
+    align-items:center; padding-left:clamp(10px,2vw,15px);
+  }
+  :root .subjects .topic-grid .topic-card span.topic-visual {
+    aspect-ratio: 1; height:auto; min-height:0; border-radius:10px;
+    margin-block:10px; align-self:center;
+  }
+  :root .subjects .topic-grid .topic-card img.topic-diagram { position:absolute; inset:0; object-fit:cover }
+  :root .subjects .topic-grid .topic-card div.topic-body { padding:17px 14px; border:0 }
+  :root .subjects .topic-card:hover img.topic-diagram { transform:none }
+}
+@media (min-width:811px) {
+  :root .subjects .topic-grid:not(:has([hidden])) > .topic-card:last-child:nth-child(6n+1) {
+    grid-column:1/-1; display:grid; grid-template-columns:min(34%,355px) 1fr; align-items:center;
+  }
+  :root .subjects .topic-grid:not(:has([hidden])) > .topic-card:last-child:nth-child(6n+1) .topic-body { border:0 }
+}
+@media (max-width:380px) {
+  .topic-field { padding-inline-start:11px; gap:7px }
+  .topic-field input::placeholder { font-size:14px }
+}

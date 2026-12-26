@@ -85,6 +85,10 @@ RETIRED = frozenset((
 ))
 WAITING = '<!-- opening:awaiting-first-episode -->'
 END_WAITING = '<!-- opening:end -->'
+# The small note beside the Step inside button. A page without it is left alone.
+FRONT = re.compile(r'<!-- front:episode -->.*?<!-- front:end -->', re.S)
+LATEST = {'en': 'Latest episode', 'de': 'Neueste Folge', 'es': 'Último episodio', 'fr': 'Dernier épisode',
+          'id': 'Episode terbaru', 'ja': '最新エピソード', 'pt': 'Episódio mais recente'}
 
 
 def permitted(video, published):
@@ -260,7 +264,11 @@ def render(page, lang, item, digest, *, slug=None):
           f'      {info}\n      <div class="btn-row">\n'
           f'        <a class="btn btn-cream" href="{url}" rel="noopener" target="_blank">{watch}</a>\n'
           f'        <a class="btn btn-ghost" href="{local}{dest}">{read if slug else more}</a>      </div>')
-    return page[:m.start()]+card+page[m.end():]
+    page = page[:m.start()]+card+page[m.end():]
+    require(len(FRONT.findall(page)) <= 1, 'Repeated front note: '+lang)
+    note = (f'<!-- front:episode --><a class="front-latest" href="{local}{dest}"><i aria-hidden="true"></i>'
+            f'<span><b>{LATEST[lang]}</b><strong lang="en">{title}</strong></span></a><!-- front:end -->')
+    return FRONT.sub(lambda _: note, page)
 
 class PosterUnavailable(Exception):
     pass

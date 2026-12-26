@@ -127,6 +127,15 @@ class HomepageSelection(unittest.TestCase):
                     self.assertIn('data-yt="' + EPISODE + '"', card)
                     self.assertNotIn(TRAILER, card)
                     self.assertIn(f.WATCH + EPISODE, card)
+                for lang, dest in zip(f.PAGES, paths):
+                    page = dest.read_text(encoding='utf8')
+                    note, = f.FRONT.findall(page)
+                    self.assertIn('How do bridges work?', note)
+                    self.assertIn(f.LATEST[lang], note)
+                    self.assertNotIn('data-opening', page)
+                    # The large card stays out of the pinned shopfront.
+                    self.assertLess(page.index('id="workshop"'), page.index('class="feature-title"'))
+                    self.assertEqual(page.count('id="latest-story"'), 1)
             finally:
                 os.chdir(original)
 
