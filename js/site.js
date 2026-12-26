@@ -40,7 +40,7 @@
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href]");
     if (!a) return;
-    /* remember a language the visitor picks, so the automatic switch never overrides it */
+    /* Remember a language the visitor picks. */
     if (a.hasAttribute("data-set-lang")) {
       var to = a.getAttribute("data-set-lang");
       try { localStorage.setItem("qwLang", to); } catch (x) {}
@@ -49,8 +49,11 @@
     }
     if (a.hasAttribute("data-seek") || a.closest("[data-share]")) return; /* tracked by their own handlers */
     /* evidence: a source in the list, or a cited link inside the story text */
-    if (a.closest("#sources") && (a.hasAttribute("data-source") || a.protocol === "https:")) {
-      var li = a.closest("li"), pos = li ? Array.prototype.indexOf.call(li.parentNode.children, li) + 1 : 0;
+    // Citation numbers span several lists. Local footnote and return links stay on the article.
+    if (a.closest("#sources") && !a.getAttribute("href").startsWith("#") &&
+        (a.hasAttribute("data-source") || (a.protocol === "https:" && a.hostname !== location.hostname))) {
+      var li = a.closest("li");
+      var pos = !li ? 0 : (li.value > 0 ? li.value : Array.prototype.indexOf.call(li.parentNode.children, li) + 1);
       track("source_click", { source_id: a.getAttribute("data-source") || a.hostname.replace(/^www\./, ""), source_position: pos, link_location: "sources" });
       return;
     }
@@ -133,7 +136,8 @@
   /* in-page jumps (contents, "Check the sources"...): move keyboard focus to the target so the next Tab continues there */
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]');
-    if (!a || a.getAttribute("href").length < 2) return;
+    if (!a || a.getAttribute("href").length < 2 || e.defaultPrevented || e.button !== 0 ||
+        e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var t = document.getElementById(a.getAttribute("href").slice(1));
     if (!t) return;
     setTimeout(function () { if (!t.hasAttribute("tabindex") && !/^(A|BUTTON|INPUT|TEXTAREA|SELECT|IFRAME)$/.test(t.tagName)) t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); }, 0);
@@ -251,19 +255,20 @@
   }
   /* site search analytics: whether a search found anything (0 / 1 / 2+ results) and which story was picked.
      The words searched are never sent. One event per settled search (1.5 s after typing stops), deduplicated. */
-  var lastQ = "", lastBand = "", qTimer = null;
+  var lastQ = "", qTimer = null;
   function trackSearch(q, n, loc) {
     clearTimeout(qTimer);
     qTimer = setTimeout(function () {
       var k = norm(q).trim();
       if (k.length < 2 || k === lastQ) return;
-      lastQ = k; lastBand = band(n);
-      track("search_results_seen", { results_band: lastBand, search_location: loc });
+      lastQ = k;
+      track("search_results_seen", { results_band: band(n), search_location: loc });
     }, 1500);
   }
   document.addEventListener("click", function (e) {
     var r = e.target.closest && e.target.closest(".sr-item, [data-page-results] .card-link");
-    if (r) track("search_result_click", { dest_story_id: r.getAttribute("data-dest") || "", results_band: lastBand, search_location: r.closest("[data-page-results]") ? "page" : "overlay" });
+    // Use the clicked list's count even before the search debounce timer fires.
+    if (r) track("search_result_click", { dest_story_id: r.getAttribute("data-dest") || "", results_band: r.dataset.resultBand, search_location: r.closest("[data-page-results]") ? "page" : "overlay" });
   });
   function picture(it){
     if(!it.i)return null;
@@ -280,9 +285,9 @@
     text.split(pattern).forEach((s,i)=>node.append(i%2?el('mark','',s):document.createTextNode(s)));
     return node;
   }
-  function result(it,full,q){
+  function result(it,full,q,total){
     const link=el('a',full?'card-link':'sr-item');
-    link.href=destination(it);link.dataset.dest=it.id||'';
+    link.href=destination(it);link.dataset.dest=it.id||'';link.dataset.resultBand=band(total);
     const img=picture(it),body=el('div',full?'card-body':'');
     if(full){
       const card=el('article','card');
@@ -296,7 +301,7 @@
       link.append(body);card.append(link);return card;
     }
     if(img)link.append(img);
-    body.append(matched('strong','',it.t,q),el('span','',[it.c,it.s,it.dd,it.v?T('{d} video',{d:it.vd}):''].filter(Boolean).join(' · ')));
+    body.append(matched('strong','',it.t,q),el('span','',[it.c,it.s,it.dd,it.v&&it.vd?T('{d} video',{d:it.vd}):''].filter(Boolean).join(' · ')));
     link.append(body);return link;
   }
   var ov=$('[data-search-overlay]'),sin=$('[data-search-input]'),sres=$('[data-search-results]'),hs=$('[data-hero-search]');
@@ -352,7 +357,7 @@
       if(q&&!isHome)trackSearch(q,items.length,'overlay');
       label.textContent=!items.length?strings[5]:q?T(items.length===1?'{n} result for “{q}”':'{n} results for “{q}”',{n:items.length,q}):strings[2];
       links=items.slice(0,isHome?5:8).map((it,i)=>{
-        const a=result(it,false,q);a.id=list.id+'-'+i;a.tabIndex=-1;
+        const a=result(it,false,q,items.length);a.id=list.id+'-'+i;a.tabIndex=-1;
         a.setAttribute('role','option');a.setAttribute('aria-selected','false');
         a.addEventListener('click',()=>{if(isHome)dismiss();else closeSearch()});
         return a;
@@ -443,7 +448,7 @@
         if(n!==request)return;
         if(q)trackSearch(q,items.length,'page');
         count.textContent=q?T(items.length===1?'{n} result for “{q}”':'{n} results for “{q}”',{n:items.length,q}):strings[2];
-        results.replaceChildren(...items.map(it=>result(it,true,q)));
+        results.replaceChildren(...items.map(it=>result(it,true,q,items.length)));
         if(!items.length){
           const ask=el('a','qw-empty',T('Ask us to explain it'));ask.href=href(LPRE+'ask/');results.append(ask);
         }

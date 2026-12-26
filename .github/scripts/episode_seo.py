@@ -1,6 +1,6 @@
 """Episode-level metadata for the static export. No external APIs or new jobs."""
 from hashlib import sha256
-from html import escape
+from html import escape, unescape
 import json
 import re
 
@@ -287,6 +287,28 @@ def gallery_card(post, root):
             f'<time class="meta" datetime="{post["dt"]}">{post["dt"]}</time></div></a></article>')
 
 
+def topic_preview(markup, key, items):
+    """Use a real local episode in a topic preview. Retain the editor's copy as the fallback."""
+    fallback = re.search(r' data-topic-summary="([^"]+)"', markup)
+    if not fallback:
+        return markup, None
+    description = unescape(fallback[1])
+    lead = re.search(r'<p class="lead">([^<]+)</p>', markup)
+    heading = re.search(r'<h2 class="sec-h">([^<]+)</h2>', markup)
+    # The gallery is in date order. A search keyword or an English-only fallback isn't a local edition.
+    episode = next((p for p in items if key in p.get('assigned', ()) and p.get('film')
+                    and p.get('translated') and p['canonical'] == ORIGIN + p['u']), None)
+    if episode and lead and heading:
+        suggestion = f'{unescape(lead[1])} {unescape(heading[1])} · {episode["t"]}'
+        if len(suggestion) <= 160:
+            description = suggestion
+    pattern = r'(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*(">)'
+    markup, count = re.subn(pattern, lambda m: m[1]+escape(description)+m[2], markup)
+    if count != 3:
+        raise ValueError('Review topic preview fields: '+key)
+    return markup, description
+
+
 def galleries(updates, local, prefix, posts):
     """Expose the same published episodes to readers with or without JavaScript."""
     for key in ('videos', *TOPICS):
@@ -313,10 +335,15 @@ def galleries(updates, local, prefix, posts):
             raise ValueError('Missing or repeated episode grid in '+folder)
         if videos and items:
             html = re.sub(r'  <div data-previews>.*?(?=  <section data-long-list>)','',html,flags=re.S)
+        summary = None
+        if not videos:
+            html, summary = topic_preview(html, key, items)
         def collection(match):
             data = json.loads(match[1])
             if data.get('@type') != 'CollectionPage':
                 return match[0]
+            if summary is not None:
+                data['description'] = summary
             if items:
                 data['mainEntity'] = {'@type':'ItemList','numberOfItems':len(items),
                     'itemListElement':[{'@type':'ListItem','position':n,'name':p['t'],'url':p['canonical']}

@@ -59,6 +59,45 @@ class SourceChecks(unittest.TestCase):
         self.assertIn('<th scope="row">B</th>',html)
         self.assertNotIn('[1]',films.plain_body(item))
 
+    def test_search_contains_late_headings_and_source_labels_without_destinations(self):
+        doc=fixture()
+        doc['editions']['en']['sections'][-1][0]='Last section & end notes'
+        ed=films.edition(doc,'en',PARTS)
+        _,body=films.reading(ed)
+        terms=blog.film_search_terms(body)
+        self.assertIn('Last section & end notes',terms)
+        self.assertIn('A & B',terms)
+        self.assertIn('Test <study>',terms)
+        self.assertIn('Test image',terms)
+        self.assertNotIn('https://',terms)
+        self.assertNotIn('href=',terms)
+        self.assertNotIn('A reading from',terms)
+
+    def test_topic_preview_requires_a_local_sourced_film_and_restores_original_copy(self):
+        page=('<meta name="description" content="Original &amp; details">'
+              '<meta property="og:description" content="Original &amp; details">'
+              '<meta name="twitter:description" content="Original &amp; details">'
+              '<div data-topic-summary="Original &amp; details">'
+              '<p class="lead">Consider A &amp; B.</p><h2 class="sec-h">Featured</h2></div>')
+        ep=dict(assigned=['technology'],translated=True,film={'@type':'VideoObject'},u='de/blog/new/',
+                canonical=seo.ORIGIN+'de/blog/new/',t='A & B <test>')
+        updated,desc=seo.topic_preview(page,'technology',[ep])
+        self.assertEqual(desc,'Consider A & B. Featured · A & B <test>')
+        self.assertEqual(updated.count('Featured · A &amp; B &lt;test&gt;'),3)
+        self.assertEqual(seo.topic_preview(updated,'technology',[ep]),(updated,desc))
+        for items in [[],[dict(ep,translated=False)],[dict(ep,film=None)],[dict(ep,t='x'*200)],
+                      [dict(ep,assigned=[])],[dict(ep,canonical=seo.ORIGIN+'blog/new/')]]:
+            with self.subTest(items=items):
+                self.assertEqual(seo.topic_preview(updated,'technology',items),(page,'Original & details'))
+        self.assertEqual(seo.topic_preview('<p>Other copy</p>','technology',[ep]),('<p>Other copy</p>',None))
+
+    def test_search_video_clock(self):
+        for duration,expected in [('PT5M22S','5:22'),('PT2S','0:02'),('PT61M8S','1:01:08'),
+                                  ('PT2H','2:00:00'),('PT0M0S',''),('invalid','')]:
+            self.assertEqual(blog.video_clock({'duration':duration}),expected)
+        self.assertEqual(blog.video_clock(None),'')
+        self.assertEqual(blog.video_clock({}),'')
+
     def test_no_partial_invalid_stale_or_mismatched_editions(self):
         bad=[
             lambda d:d.update(id='notthisfilm'),

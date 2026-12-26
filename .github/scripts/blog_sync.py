@@ -505,6 +505,29 @@ def companions(rows):
     return docs
 
 
+def film_search_terms(markup):
+    """Index visible labels on both new and archived companions without copying their whole text."""
+    headings = re.findall(r'<section id="part-\d+"><a [^>]+>[^<]*</a><h2>([^<]+)</h2>', markup)
+    sources = re.findall(r'<span class="origin">([^<]+)</span><a [^>]*>([^<]+)</a>', markup)
+    labels = [*headings, *(text for pair in sources for text in pair)]
+    return ' '.join(dict.fromkeys(' '.join(unescape(text).split()) for text in labels))
+
+
+def video_clock(video):
+    """Format the publisher's ISO 8601 runtime separately from the article's reading time."""
+    value = (video or {}).get('duration') or ''
+    match = re.fullmatch(r'PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?', value)
+    if not match:
+        return ''
+    hours, minutes, seconds = (int(t or 0) for t in match.groups())
+    total = (hours * 60 + minutes) * 60 + seconds
+    if not total:
+        return ''
+    hours, rest = divmod(total, 3600)
+    minutes, seconds = divmod(rest, 60)
+    return f'{hours}:{minutes:02d}:{seconds:02d}' if hours else f'{minutes}:{seconds:02d}'
+
+
 def prepare(rows, languages, catalog, *, companions_by_id=None):
     """Plan every output before writing anything. Catch up the entire feed window."""
     updates, slugs, by_lang = {}, {}, {}
@@ -564,7 +587,7 @@ def prepare(rows, languages, catalog, *, companions_by_id=None):
             minutes = len(text)/500 if language == 'ja' else len(text.split())/200
             source_count = len(info.get('citation',[])) if 'data-film-article=' in html else 0
             if source_count:
-                keywords += ' ' + info['articleSection']
+                keywords += ' ' + info['articleSection'] + ' ' + film_search_terms(html)
             posts.append(dict(id=slug, video=video, t=info['headline'], d=info['description'], u=url,
                               **({'sources':source_count} if source_count else {}),
                               lang=language, canonical=canonical, film=info.get('video'),
@@ -572,7 +595,7 @@ def prepare(rows, languages, catalog, *, companions_by_id=None):
                               topics=topics, assigned=assigned,
                               c=info.get('articleSection', LABELS[lang][0]), s='', k=keywords,
                               updated=info.get('dateModified',''), dt=date[:10], dd=date[:10],
-                              i=image, v=1, m=max(1, round(minutes)), vd='', date=date))
+                              i=image, v=1, m=max(1, round(minutes)), vd=video_clock(info.get('video')), date=date))
         posts.sort(key=lambda p:p['date'], reverse=True)
         by_lang[lang] = posts
         blog = local(folder+'index.html')
