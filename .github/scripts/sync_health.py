@@ -87,10 +87,14 @@ def update(state, observed, now):
 def main():
     workflow = os.environ['SYNC_KIND']
     observed = json.loads(os.environ['SYNC_OBSERVED'])
+    # Before the first episode the playlist can be checked but no cover exists.
+    # Only the explicit waiting page permits the successful feed-only result.
+    opening = (workflow == 'feature' and observed == {'long': True}
+               and '<!-- opening:awaiting-first-episode -->' in Path('index.html').read_text('utf8'))
     if (not isinstance(observed, dict) or not observed
             or any(type(v) is not bool for v in observed.values())
             or (set(observed) != CHECKS[workflow]
-                and not (workflow == 'feature' and observed == {'long': False}))):
+                and not opening and not (workflow == 'feature' and observed == {'long': False}))):
         raise ValueError('Missing or invalid website sync result')
     if STATE.is_symlink() or STATE.resolve() != Path.cwd() / STATE:
         raise ValueError('Unsafe incident path')

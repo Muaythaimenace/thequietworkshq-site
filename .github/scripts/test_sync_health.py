@@ -17,6 +17,27 @@ from test_thumbnail_sync import feed
 
 
 class IncidentTests(unittest.TestCase):
+    def test_opening_feed_only_does_not_clear_a_cover_incident(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            state = root/'clock'
+            previous = {'active': {'poster': [1, 1], 'long': [1, 1]}, 'alerted': False}
+            state.write_text(json.dumps(previous))
+            old = Path.cwd()
+            os.chdir(root)
+            try:
+                with patch.dict(os.environ, SYNC_KIND='feature', SYNC_OBSERVED='{"long":true}',
+                                GITHUB_OUTPUT=str(root/'out'), GITHUB_STEP_SUMMARY=str(root/'summary')), \
+                        patch.object(health, 'STATE', state), redirect_stdout(StringIO()):
+                    Path('index.html').write_text(home.WAITING, encoding='utf8')
+                    health.main()
+                    self.assertEqual(json.loads(state.read_text())['active'], {'poster': [1, 1]})
+                    Path('index.html').write_text('<main>Published</main>', encoding='utf8')
+                    with self.assertRaisesRegex(ValueError, 'invalid website sync result'):
+                        health.main()
+            finally:
+                os.chdir(old)
+
     def test_requires_count_and_elapsed_time(self):
         state, alert = health.update({}, {'long': False}, 100)
         self.assertFalse(alert)
