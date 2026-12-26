@@ -50,13 +50,14 @@
   ['culture-and-entertainment',/\b(movies?|theat(re|er)|cinema|sports?|concerts?|musicians?|games?|stadium|entertainment|culture|television)\b/i]
  ];
  const belongs=(it,category)=>{
+   if(Array.isArray(it.topics)&&it.topics.length)return it.topics.includes(category);
    const selected=cats.filter(([_,re])=>re.test(it.t+' '+it.d)).map(([k])=>k);
    return selected.includes(category)||(!selected.length&&category==='everyday-life');
  };
  function card(row,thumbs){
    const link=attr('a','card-link');link.href=base+row.u;link.dataset.dest=row.id;
    const box=attr('div','thumb'),body=attr('div','card-body'),name=attr('h3','',row.t);
-   name.lang='en';
+   name.lang=row.lang===language?language:'en';
    let src=typeof row.i==='string'&&/^img\/v\/youtube-[\w-]+-640\.webp$/.test(row.i)?row.i:null;
    const art=thumbs.find(r=>r.kind==='long'&&r.id===row.video&&typeof r.img==='string'&&/^img\/v\/youtube-[\w-]+-1280\.jpg$/.test(r.img));
    if(!src&&art)src=art.img.replace('1280.jpg','640.webp');
@@ -80,7 +81,15 @@
    if(live.length)live[0].latest=true;
    const videos=view==='topic'? live.filter(r=>belongs(r,gallery.dataset.kind)):view==='home'?live.slice(1,4):live;
    if(videos.length){
-     const bucket=gallery.querySelector('[data-full]');bucket.replaceChildren(...videos.map(r=>card(r,thumbs)));
+     const bucket=gallery.querySelector('[data-full]');
+     const original=[...bucket.querySelectorAll('a[data-dest]')];
+     const matches=original.length===videos.length&&videos.every((r,i)=>{
+       const a=original[i];
+       return a.dataset.dest===r.id&&a.querySelector('h3')?.textContent===r.t&&
+         a.querySelector('time')?.dateTime===r.dt&&r.i&&a.querySelector('img')?.getAttribute('src')===base+r.i;
+     });
+     if(!matches)bucket.replaceChildren(...videos.map(r=>card(r,thumbs)));
+     else original.forEach((link,i)=>{link.querySelector('time').textContent=dateText.format(new Date(videos[i].dt+'T12:00:00Z'));});
      if(view==='home')gallery.hidden=false;else gallery.querySelector('[data-long-list]').hidden=false;
      const standby=gallery.querySelector('[data-previews]');if(standby)standby.hidden=true;
    }

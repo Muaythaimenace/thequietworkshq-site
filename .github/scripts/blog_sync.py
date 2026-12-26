@@ -8,6 +8,7 @@ from email.utils import format_datetime, parsedate_to_datetime
 from hashlib import sha256
 from html import escape, unescape
 import json
+import episode_seo as seo
 from pathlib import Path
 import re
 import unicodedata
@@ -121,6 +122,10 @@ READING_STYLE = """<style>
 .post .reader-note{padding:14px 18px;border-left:4px solid var(--amber);background:var(--cream);
 color:var(--navy);border-radius:6px;line-height:1.55;font-size:1rem}
 .post .reader-note a{color:inherit}.post .reader-credit{margin-top:2rem}
+.post .worked-example{margin:24px 0;padding:18px 22px;border-left:4px solid #12695f;background:#e4f3ed;border-radius:6px;color:#112e30}
+.post .worked-example h3{margin:0 0 .55em;color:inherit;line-height:1.35}
+.post .worked-example p{margin:0 0 .6em;font-size:1em;line-height:1.6;color:inherit}
+.post .worked-example p:last-child{margin-bottom:0}
 .post .ref{font-size:.8em;font-weight:700;white-space:nowrap}
 .post :is(h2,section,li,details,div)[id]{scroll-margin-top:105px}
 .post .sources li:target{background:var(--cream)}
@@ -149,10 +154,11 @@ def editorial(video):
     return doc
 
 
-def reader(doc, prose, with_chapters):
-    links = [('watch', 'Watch the video')]
+def reader(doc, prose, with_chapters, *, lang='en', details=None):
+    label, watch, chapter, contents, sources = seo.UI[lang][:5]
+    links = [('watch', watch)]
     if with_chapters:
-        links.append(('chapters', 'Video chapters'))
+        links.append(('chapters', chapter))
     alert = ''
     if doc:
         def cited(value):
@@ -183,13 +189,16 @@ def reader(doc, prose, with_chapters):
         parts.append('</ol></section><p class="small reader-credit">'+escape(doc['credit'])+'</p>')
         content = '\n'.join(parts)
     else:
-        links.append(('episode-notes', 'Episode notes'))
-        content = '<div class="prose"><h2 id="episode-notes">Episode notes</h2>'+prose+'</div>'
+        links.append(('episode-notes', label))
+        content = '<div class="prose"><h2 id="episode-notes">'+label+'</h2>'+prose+'</div>'
+        if details:
+            links.append(('sources', sources))
+            content += seo.chapter_sources(details, lang)
     nav = '<ol>'+''.join(f'<li><a href="#{slug}">{escape(name)}</a></li>' for slug,name in links)+'</ol>'
-    grid = f"""<div class="wrap post-grid" lang="en">
-    <aside class="toc" aria-label="On this page"><p class="toc-h">On this page</p>{nav}</aside>
+    grid = f"""<div class="wrap post-grid" lang="{lang}">
+    <aside class="toc" aria-label="{contents}"><p class="toc-h">{contents}</p>{nav}</aside>
     <div class="post-body" id="story">
-      <details class="jump-small"><summary>On this page</summary>{nav}</details>
+      <details class="jump-small"><summary>{contents}</summary>{nav}</details>
       {content}
     </div>
   </div>"""
@@ -204,9 +213,19 @@ def article(shell, lang, row, slug, image, watch):
     stamp = date.astimezone(timezone.utc).isoformat()
     day = stamp[:10]
     doc = editorial(video)
-    if doc:
-        label = STORY_LABEL[lang]
-    summary = doc['answer'] if doc else intro or title
+    chapters = seo.chapter_list(description, CHAPTER)
+    details = None if doc else seo.edition(local, row, lang, chapters)
+    text_lang = lang if details else 'en'
+    canonical = url if details else SITE+'blog/'+slug+'/'
+    duration = None
+    if details:
+        title, summary = details['title'], details['summary']
+        chapters, duration = details['chapters'], details['duration']
+        label = seo.UI[lang][0]
+    elif doc:
+        label, summary = STORY_LABEL[lang], doc['answer']
+    else:
+        summary = intro or seo.fallback(title)
     heading, short = escape(title), escape(summary)
     page = shell.replace(SHELL, slug)
     # Remove ALL of the original article, including structured data and tags.
@@ -215,33 +234,76 @@ def article(shell, lang, row, slug, image, watch):
     tail = LD.sub('', tail)
     top = replace_once(top, r'<title>.*?(?=<link rel="canonical")',
                        f'<title>{heading}</title>\n<meta name="description" content="{short}">')
-    meta = f"""<meta property="og:url" content="{url}">
+    # An English article with translated navigation is still an English article.
+    if not details:
+        top = re.sub(r'<link rel="alternate" hreflang="[^"]+" href="[^"]+">\s*', '', top)
+        top = top.replace(f'rel="canonical" href="{url}"', f'rel="canonical" href="{canonical}"')
+        top = re.sub(r'<script>/\* send visitors whose browser.*?</script>', '', top, flags=re.S)
+    width, height = (1200, 630) if image == 'img/og-default.jpg' else (1280, 720)
+    image_alt = 'The Quiet Works' if image == 'img/og-default.jpg' else heading
+    meta = f"""<meta property="og:url" content="{canonical}">
 <meta property="og:title" content="{heading}">
 <meta property="og:description" content="{short}">
 <meta property="og:type" content="article">
 <meta property="og:image" content="{SITE}{image}">
+<meta property="og:image:width" content="{width}">
+<meta property="og:image:height" content="{height}">
+<meta property="og:image:alt" content="{image_alt}">
 <meta property="og:video" content="{EMBED}{video}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{heading}">
 <meta name="twitter:description" content="{short}">
 <meta name="twitter:image" content="{SITE}{image}">
+<meta name="twitter:image:alt" content="{image_alt}">
+<meta name="twitter:site" content="@TheQuietWorksHQ">
+<meta name="twitter:creator" content="@TheQuietWorksHQ">
+<meta property="article:author" content="{SITE}about/">
 <meta property="article:published_time" content="{stamp}">
 <meta property="article:section" content="{label}">"""
     top = replace_once(top, r'<meta property="og:url".*?(?=<meta name="msvalidate\.01")', meta)
     # Keep the site's chapter cue handler for direct ?t= links.
     cue = re.search(r'<script>/\* \?t=SECONDS.*?</script>', body, re.S)
-    check(cue and f'rel="canonical" href="{url}"' in top, 'Article shell changed')
-    jump, prose = notes(description, chapter_label)
-    alert, reading = reader(doc, prose, bool(jump))
+    check(cue and f'rel="canonical" href="{canonical}"' in top, 'Article shell changed')
+    if details:
+        jump, _ = notes('\n'.join(t+' '+name for t, _, name in chapters), chapter_label)
+        paragraphs = ['<p>'+escape(line)+'</p>' for line in details['paragraphs']]
+        if details['example']:
+            paragraphs.insert(1, '<section class="worked-example"><h3>'+escape(details['exampleTitle'])+
+                              '</h3><p>'+short+'</p><p>'+escape(details['example'])+'</p></section>')
+        prose = ''.join(paragraphs)
+    else:
+        jump, prose = notes(description, chapter_label)
+    alert, reading = reader(doc, prose, bool(jump), lang=text_lang, details=details)
     jump = jump.replace('<details class="chapters"', '<details class="chapters" id="chapters"')
     intro_html = f'<p lang="en" class="lead answer">{short}</p>' if doc else ''
     routes = ('<p class="routes" lang="en"><a href="#watch">Watch the video</a> · '
               '<a href="#story">Read the story</a> · <a href="#sources">Check the sources</a></p>') if doc else ''
+    org = {'@type':'Organization','@id':SITE+'#org','name':'The Quiet Works','url':SITE}
     info = {'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': title,
-            'description': summary, 'datePublished': stamp, 'url': url, 'inLanguage': 'en',
-            'image': SITE+image, 'author': {'@type': 'Organization', 'name': 'The Quiet Works'},
-            'subjectOf': {'@type': 'VideoObject', 'name': title, 'uploadDate': stamp,
-                          'thumbnailUrl': SITE+image, 'embedUrl': EMBED+video}}
+            'description': summary, 'datePublished': stamp, 'url': canonical, 'inLanguage': text_lang,
+            '@id':canonical+'#article', 'mainEntityOfPage':canonical, 'articleSection':label,
+            'image': SITE+image, 'author':org, 'publisher':{'@id':SITE+'#org'}}
+    film = seo.video_data(video, title, summary, stamp, canonical, image, chapters, duration)
+    if film:
+        info['video'] = film
+    related = ''
+    if details:
+        info['citation'] = [u for group in details['sources'].values() for u, _ in group]
+        subjects = {r['u']:r['t'] for r in json.loads(local(prefix+'search-index.json').read_bytes())
+                    if r['u'].startswith(prefix+'topics/')}
+        links = []
+        info['about'] = []
+        for key in details['topics']:
+            dest = prefix+'topics/'+key+'/'
+            check(re.fullmatch(r'[a-z0-9-]+', key) and dest in subjects, 'Unknown topic '+key)
+            links.append(f'<a href="../../topics/{key}/">{escape(subjects[dest])}</a>')
+            info['about'].append({'@type':'Thing', 'name':subjects[dest], 'url':SITE+dest})
+        related = ' · '+' · '.join(links) if links else ''
+    crumbs = {'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[
+        {'@type':'ListItem','position':1,'name':'The Quiet Works','item':SITE+prefix},
+        {'@type':'ListItem','position':2,'name':blog,'item':SITE+prefix+'blog/'},
+        {'@type':'ListItem','position':3,'name':title,'item':canonical}]}
+    duration_attr = f' data-duration="{duration}"' if duration else ''
     if doc:
         info['dateModified'] = doc['updated']
         info['articleSection'] = label
@@ -251,15 +313,15 @@ def article(shell, lang, row, slug, image, watch):
 <article class="post">
   <header class="post-head"><div class="wrap narrow">
     <p class="crumbs"><a href="../">{blog}</a> · {label}</p>
-    <h1 lang="en">{heading}</h1>
+    <h1 lang="{text_lang}">{heading}</h1>
     {intro_html}{alert}{routes}
-    <p class="meta">The Quiet Works · <time datetime="{stamp}">{day}</time></p>
+    <p class="meta">The Quiet Works · <time datetime="{stamp}">{day}</time>{related}</p>
   </div></header>
   <div class="wrap narrow video-wrap" id="watch">
     <div class="player">
       <iframe src="{EMBED}{video}?rel=0&amp;enablejsapi=1&amp;hl={lang}" title="{heading}"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen data-player></iframe>
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen data-player{duration_attr}></iframe>
       {cue[0]}
     </div>
     <div class="under-video"><a class="btn btn-line" href="{WATCH}{video}" rel="noopener" target="_blank">{watch}</a></div>
@@ -269,8 +331,9 @@ def article(shell, lang, row, slug, image, watch):
   <div class="wrap narrow"><p class="under-video"><a class="btn btn-line" href="../">← {blog}</a></p></div>
 </article>
 {ld(info)}
+{ld(crumbs)}
 </main>"""
-    html = (top+content+tail).rstrip()+'\n'
+    html = re.sub(r'[ \t]+\n', '\n', (top+content+tail).rstrip())+'\n'
     return html+'<!-- episode-notes '+sha256(html.encode()).hexdigest()+' -->\n'
 
 
@@ -284,7 +347,7 @@ def listing(lang, base, posts, index):
     # Curated cells are preserved byte-for-byte. Only replace the notes group.
     grid = re.sub(r'<!-- notes:start -->.*?<!-- notes:end -->', '', grid, flags=re.S)
     count = grid.count('class="cell"') + len(posts)
-    before = re.sub(r'(<p class="count" data-count[^>]*>)\d+', lambda m:m[1]+str(count), before)
+    before = re.sub(r'(<p class="count" data-count[^>]*>)[^<]*', lambda m:m[1]+seo.count_label(lang,count), before)
     before = re.sub(r'<li><button [^>]*data-cat="episode-notes".*?</li>', '', before)
     chip = (f'<li><button class="chip" type="button" data-cat="episode-notes" aria-pressed="false">'
             f'{label} <span class="n">{len(posts)}</span></button></li>')
@@ -301,15 +364,19 @@ def listing(lang, base, posts, index):
 <article class="card" data-cat="episode-notes" data-sub="">
   <a class="card-link" href="{root}{p['u']}" data-dest="{slug}">
     <div class="thumb"><img src="{thumb}" width="640" height="360" alt="" loading="lazy"></div>
-    <div class="card-body"><p class="eyebrow">{escape(p['c'])}</p><h3 lang="en">{title}</h3>
-    <p class="meta"><time datetime="{date}">{p['dt']}</time> · <span lang="en">{p['m']} min read</span> · Video</p></div>
+    <div class="card-body"><p class="eyebrow">{escape(p['c'])}</p><h3 lang="{p['lang']}">{title}</h3>
+    <p class="card-desc" lang="{p['lang']}">{escape(p['d'])}</p>
+    <p class="meta"><time datetime="{date}">{p['dt']}</time> · {p['m']} {seo.UI[lang][5]}</p></div>
   </a>
 </article></div>""")
-        summaries.append({'@type':'BlogPosting', 'headline':p['t'], 'url':SITE+p['u'],
-                          'datePublished':date, 'inLanguage':'en'})
+        summaries.append({'@type':'BlogPosting', 'headline':p['t'], 'url':p['canonical'],
+                          '@id':p['canonical']+'#article', 'description':p['d'],
+                          'datePublished':date, 'inLanguage':p['lang'],
+                          'image':p['film']['thumbnailUrl'] if p['film'] else SITE+'img/og-default.jpg',
+                          'author':{'@type':'Organization','@id':SITE+'#org','name':'The Quiet Works','url':SITE}})
     html = before+start+'<!-- notes:start -->'+''.join(cards)+'<!-- notes:end -->'+grid
     html += '  </div>\n  <p class="empty"'+after
-    urls = {p['url'] for p in summaries}
+    urls = {p['url'] for p in summaries} | {SITE+p['u'] for p in posts} | {SITE+'blog/'+p['id']+'/' for p in posts}
     def update_ld(match):
         data = json.loads(match[1])
         if data.get('@type') != 'Blog':
@@ -317,7 +384,7 @@ def listing(lang, base, posts, index):
         data['blogPost'] = summaries+[s for s in data['blogPost'] if s['url'] not in urls]
         return ld(data)
     html = LD.sub(update_ld, html)
-    rows = [{k:v for k,v in p.items() if k not in ('date', 'updated')} for p in posts]
+    rows = [{k:v for k,v in p.items() if k not in ('date','updated','canonical','translated','film')} for p in posts]
     rows += [i for i in index if SITE+i['u'] not in urls]
     return html, rows
 
@@ -376,17 +443,13 @@ def feed_and_map(updates, posts, all_posts):
         updates[feed] = rss.encode()
     locations = [i.text for i in ET.fromstring(xml).findall('{*}url/{*}loc')]
     check(len(locations) == len(set(locations)), 'Duplicate sitemap entry')
-    extra = []
-    for p in all_posts:
-        url = SITE+p['u']
-        modified = max(p['dt'], p.get('updated', '')[:10])
-        if url not in locations:
-            extra.append(f'<url><loc>{url}</loc><lastmod>{modified}</lastmod></url>\n')
-        elif p.get('updated'):
-            xml = re.sub('(<loc>'+re.escape(url)+r'</loc><lastmod>)([\d-]+)',
-                         lambda m:m[1]+max(m[2], modified), xml)
-    if extra:
-        xml = replace_once(xml, '</urlset>', ''.join(extra)+'</urlset>')
+    # Rewrite only known, signed entries. Never remove an independently authored URL.
+    managed = {SITE+p['u']:seo.article_map(p) for p in all_posts}
+    def update_entry(match):
+        location = unescape(re.search(r'<loc>([^<]+)</loc>', match[0])[1])
+        return managed.pop(location, match[0])
+    xml = re.sub(r'<url>.*?</url>\s*', update_entry, xml, flags=re.S)
+    xml = replace_once(xml, '</urlset>', ''.join(managed.values())+'</urlset>')
     if posts:
         xml = re.sub(r'(<loc>https://thequietworkshq\.com/(?:[a-z]{2}/)?(?:blog/)?</loc><lastmod>)([\d-]+)',
                      lambda m:m[1]+max(m[2], posts[0]['dt'], *(p.get('updated', '')[:10] for p in posts)), xml)
@@ -421,10 +484,12 @@ def prepare(rows, languages, catalog):
         posts = []
         # Keep older notes discoverable even after they leave YouTube's feed window.
         for video, html in managed.items():
-            info, = [json.loads(v) for v in LD.findall(html)]
+            info, = [data for data in map(json.loads, LD.findall(html)) if data.get('@type') == 'BlogPosting']
             slug = paths[video]
             url = folder+slug+'/'
-            check(info['url'] == SITE+url and VIDEO.findall(html) == [video], 'Post mismatch')
+            canonical = info['url']
+            check(canonical in (SITE+url,SITE+'blog/'+slug+'/') and VIDEO.findall(html) == [video]
+                  and f'rel="canonical" href="{canonical}"' in html, 'Post mismatch')
             date = info['datePublished']
             _, image = poster(covers.get(video))
             if 'articleBody' in info:
@@ -433,10 +498,20 @@ def prepare(rows, languages, catalog):
                 body = html.split('<div class="prose"', 1)[1].split('>', 1)[1].split('</div>', 1)[0]
                 text = unescape(re.sub(r'<[^>]*>', ' ', body))
             keywords = ' '.join(text.split())[0:600]
+            topics = [s['url'].rstrip('/').split('/')[-1] for s in info.get('about',[])
+                      if s.get('url','').startswith(SITE+prefix+'topics/')]
+            language = info.get('inLanguage','en')
+            if not topics:
+                topics = seo.topics_for(info['headline'],info['description'])
+            check(set(topics) <= set(seo.TOPICS), 'Unknown topic in '+url)
+            minutes = len(text)/500 if language == 'ja' else len(text.split())/200
             posts.append(dict(id=slug, video=video, t=info['headline'], d=info['description'], u=url,
+                              lang=language, canonical=canonical, film=info.get('video'),
+                              translated=bool(info.get('citation') and 'hreflang="x-default"' in html),
+                              topics=topics,
                               c=info.get('articleSection', LABELS[lang][0]), s='', k=keywords,
                               updated=info.get('dateModified',''), dt=date[:10], dd=date[:10],
-                              i=image, v=1, m=max(1, round(len(text.split())/200)), vd='', date=date))
+                              i=image, v=1, m=max(1, round(minutes)), vd='', date=date))
         posts.sort(key=lambda p:p['date'], reverse=True)
         by_lang[lang] = posts
         blog = local(folder+'index.html')
@@ -447,6 +522,7 @@ def prepare(rows, languages, catalog):
             html, index = listing(lang, html, posts, index)
             updates[blog] = html.encode()
             updates[search] = (json.dumps(index, ensure_ascii=False, separators=(',',':'))+'\n').encode()
+            seo.galleries(updates, local, prefix, posts)
         # Never publish an unlisted feature, nor a duplicate article under a different name.
         destinations = re.findall(r'data-dest="([a-z0-9-]+)"', html)
         urls = [p['u'] for p in index]

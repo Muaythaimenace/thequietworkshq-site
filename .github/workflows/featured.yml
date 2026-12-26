@@ -83,7 +83,8 @@ jobs:
           from pathlib import Path
           expected = set(Path(sys.argv[1]).read_bytes().decode('ascii').rstrip(chr(0)).split(chr(0)))
           staged = subprocess.check_output(['git', 'diff', '--cached', '--name-status', '--no-renames']).decode().splitlines()
-          allowed = re.compile(r'(?:img/v/featured\.webp|feed\.xml|sitemap\.xml|(?:(?:de|es|fr|id|ja|pt)/)?(?:search-index\.json|(?:blog/(?:[a-z0-9-]+/)?)?index\.html))')
+          topics = 'science|technology|money-and-business|travel-and-transport|engineering|human-body-and-health|everyday-life|food-and-drink|history|culture-and-entertainment|politics|society-and-government|true-stories'
+          allowed = re.compile(r'(?:img/v/featured\.webp|feed\.xml|sitemap\.xml|(?:(?:de|es|fr|id|ja|pt)/)?(?:search-index\.json|(?:blog/(?:[a-z0-9-]+/)?|videos/|topics/(?:'+topics+r')/)?index\.html))')
           if ({s.split('\t')[-1] for s in staged} != expected or any(not allowed.fullmatch(p) for p in expected)
                   or any(s.split('\t')[0] not in ('M','A') for s in staged)):
               raise SystemExit('Unplanned website changes')

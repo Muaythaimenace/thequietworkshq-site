@@ -1,5 +1,6 @@
 """End-to-end offline regressions using the real multilingual site templates."""
 import json
+from hashlib import sha256
 from datetime import datetime, timedelta, timezone
 import os
 import re
@@ -82,8 +83,19 @@ class EpisodeNotes(unittest.TestCase):
             self.assertEqual(blog.VIDEO.findall(article), ['newstory001'])
         self.assertEqual(self.run_feed(self.raw), [])
         self.assertEqual(len(ET.parse('feed.xml').findall("./channel/item[title='A <test> & \"more\"']")), 2)
+        # These fixture videos have English notes only. The translated menus stay usable
+        # without submitting duplicate copies of the prose as translations.
+        locations = [n.text for n in ET.parse('sitemap.xml').findall('{*}url/{*}loc')]
         for p in rows[:2]:
-            self.assertEqual(Path('sitemap.xml').read_text('utf8').count('<loc>'+blog.SITE+p['u']+'</loc>'), 1)
+            primary = blog.SITE+'blog/'+p['id']+'/'
+            self.assertEqual(locations.count(primary), 1)
+            for code in home.PAGES:
+                prefix = '' if code == 'en' else code+'/'
+                url = prefix+'blog/'+p['id']+'/'
+                page = Path(url+'index.html').read_text('utf8')
+                self.assertIn('rel="canonical" href="'+primary+'"', page)
+                self.assertNotIn('rel="alternate" hreflang=',page)
+                self.assertEqual(locations.count(blog.SITE+url), int(code == 'en'))
         search.write_text(json.dumps(rows[1:]), encoding='utf8')
         self.assertEqual(self.run_feed(self.raw), [search.as_posix()])
         # A title change keeps the same path. An older episode outliving the feed stays listed.
@@ -152,6 +164,110 @@ class EpisodeNotes(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Missing reviewed text'):
             self.run_feed(self.raw)
         self.assertEqual(html, page.read_text('utf8'))
+
+    def edition_fixture(self):
+        """Populate the test checkout only. Never read a remote feed or poster."""
+        source = Path(__file__).resolve().parents[2]
+        vid, title = 'seochecks01', 'How does a reader work?'
+        description = ('A reader identifies a tag using a radio signal.\n\nA second paragraph.'
+                       '\n\nChapters\n00:00 The reader\n00:21 The tag\n\nReport\nhttps://example.org/study')
+        raw = feed(video(vid,title,description),video('channel0001','Channel Trailer'))
+        meta = dict(id=vid,sourceSHA256=sha256((title+'\n'+description).encode()).hexdigest(),
+                    duration=71,topics=['technology'],sources=[[0,'https://example.org/study']],editions={})
+        for lang, path in self.homes.items():
+            ed = dict(summary=lang+' summary',references=[lang+' report'],exampleTitle='Example',example='A < B')
+            if lang!='en':
+                ed.update(title=lang+' reader',paragraphs=[lang+' opening',lang+' detail'],chapters=['Intro','Tag'])
+            meta['editions'][lang] = ed
+            for folder in ('topics/technology','videos'):
+                target = path.parent/folder/'index.html'
+                target.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(source/target,target)
+        details = Path('.github/episode-details')/(vid+'.json')
+        details.parent.mkdir(parents=True,exist_ok=True)
+        details.write_text(json.dumps(meta),encoding='utf8')
+        stem = 'img/v/youtube-'+vid+'-1234abcd-'
+        Path('img/v').mkdir(exist_ok=True)
+        for ext in ['640.webp','960.webp','1280.webp','1280.jpg']:
+            Path(stem+ext).write_bytes(b'local fixture')
+        Path('thumbs.json').write_text(json.dumps([dict(id=vid,kind='long',img=stem+'1280.jpg')]))
+        return raw,details,meta
+
+    def test_seven_localized_editions_and_static_galleries(self):
+        raw, _, _ = self.edition_fixture()
+        self.run_feed(raw)
+        self.assertEqual(self.run_feed(raw),[])
+        sitemap = {node.findtext('{*}loc'):node for node in ET.parse('sitemap.xml').getroot()}
+        for lang, path in self.homes.items():
+            row = json.loads((path.parent/'search-index.json').read_bytes())[0]
+            self.assertEqual((row['lang'],row['video'],row['topics']),(lang,'seochecks01',['technology']))
+            url = blog.SITE+row['u']
+            html = Path(row['u']+'index.html').read_text('utf8')
+            self.assertIn('A &lt; B',html)
+            self.assertIn('content="'+lang+' summary"', html)
+            self.assertIn('rel="canonical" href="'+url+'"',html)
+            self.assertEqual(html.count('rel="alternate" hreflang='),8)
+            self.assertIn('1234abcd-960.webp 960w',path.read_text('utf8'))
+            self.assertEqual(len(sitemap[url].findall('{*}link')),8)
+            self.assertEqual(sitemap[url].findtext('{*}video/{*}duration'),'71')
+            info, = [doc for doc in map(json.loads,blog.LD.findall(html)) if doc['@type']=='BlogPosting']
+            self.assertEqual(info['citation'],['https://example.org/study'])
+            self.assertEqual(info['inLanguage'],lang)
+            self.assertEqual(info['video']['duration'],'PT1M11S')
+            clips = info['video']['hasPart']
+            self.assertEqual([(x['startOffset'],x['endOffset']) for x in clips],[(0,21),(21,71)])
+            for folder in ('videos','topics/technology'):
+                gallery = (path.parent/folder/'index.html').read_text('utf8')
+                self.assertEqual(gallery.count('data-dest="'+row['id']+'"'),1)
+                self.assertNotIn('data-previews>',gallery)
+                self.assertIn('<section data-long-list>',gallery)
+                self.assertIn('"url": "'+url+'"',gallery)
+
+    def test_changed_feed_retires_stale_translations_and_restores_them(self):
+        raw, _, _ = self.edition_fixture()
+        self.run_feed(raw)
+        before = json.loads(Path('de/search-index.json').read_bytes())[0]
+        changed = raw.replace(b'A second paragraph.',b'An updated paragraph.')
+        self.run_feed(changed)
+        self.assertEqual(self.run_feed(changed),[])
+        row = json.loads(Path('de/search-index.json').read_bytes())[0]
+        self.assertEqual((row['lang'],row['u']),('en',before['u']))
+        body = Path(row['u']+'index.html').read_text('utf8')
+        self.assertIn('An updated paragraph.',body)
+        self.assertNotIn('de opening',body)
+        self.assertNotIn('rel="alternate" hreflang=',body)
+        self.assertIn('rel="canonical" href="'+blog.SITE+row['u'][3:]+'"',body)
+        locs = [n.text for n in ET.parse('sitemap.xml').findall('{*}url/{*}loc') if row['id'] in n.text]
+        self.assertEqual(locs,[blog.SITE+row['u'][3:]])
+        self.run_feed(raw)
+        self.assertEqual(json.loads(Path('de/search-index.json').read_bytes())[0],before)
+        self.assertEqual(self.run_feed(raw),[])
+
+    def test_incomplete_metadata_blocks_partial_release(self):
+        raw, details, meta = self.edition_fixture()
+        before = {p:p.read_bytes() for p in Path('.').rglob('*.html')}
+        for key, bad in (('duration',21),('sources',[[4,'https://example.org/study']]),
+                         ('sources',[[0,'https://example.org/different']]),('topics',['nonexistent'])):
+            details.write_text(json.dumps({**meta,key:bad}),encoding='utf8')
+            with self.assertRaises(ValueError):
+                self.run_feed(raw)
+        meta['editions']['ja']['chapters'].pop()
+        details.write_text(json.dumps(meta),encoding='utf8')
+        with self.assertRaisesRegex(ValueError,'Incomplete translation'):
+            self.run_feed(raw)
+        self.assertEqual({p:p.read_bytes() for p in Path('.').rglob('*.html')},before)
+
+    def test_no_video_sitemap_for_generic_poster(self):
+        raw, _, _ = self.edition_fixture()
+        Path('thumbs.json').write_text('[]')
+        self.run_feed(raw)
+        row = json.loads(Path('search-index.json').read_bytes())[0]
+        story = Path(row['u']+'index.html').read_text('utf8')
+        self.assertNotIn('"VideoObject"',story)
+        self.assertNotIn('1234abcd-960.webp',Path('index.html').read_text('utf8'))
+        matching = [u for u in ET.parse('sitemap.xml').getroot() if row['id'] in u.findtext('{*}loc')]
+        self.assertEqual(len(matching),7)
+        self.assertTrue(all(n.find('{*}video') is None for n in matching))
 
     def test_all_article_menus_match_their_sections(self):
         root = Path(__file__).resolve().parents[2]

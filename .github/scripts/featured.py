@@ -8,6 +8,7 @@ from urllib.request import Request, urlopen
 import json
 import os
 import blog_sync
+import episode_seo as seo
 import sync_health
 import re
 import time
@@ -184,9 +185,7 @@ def episodes(raw, now, shorts, *, previous=None):
         if is_channel_trailer(title, desc):
             trailers.add(vid)
             continue
-        intro = desc.splitlines()[0].strip() if desc else ''
-        if len(intro) > 220 or len(intro) < 20 or re.search(r'https?:|www\.|#|\d+:\d+',intro,re.I):
-            intro = ''
+        intro = seo.snippet(title, desc)
         rows.append((published, vid, title, intro, desc))
     if not rows:
         raise NothingPublic('No eligible full episode. Keeping the current feature.')
@@ -230,7 +229,17 @@ def story(lang, video):
             return slug
     return ''
 
-def render(page, lang, item, digest, *, slug=None):
+def poster_sizes(cover, root):
+    """Use only the local variants owned by the matching catalog row."""
+    if not cover or not re.fullmatch(r'img/v/[\w-]+-640\.webp', cover):
+        return ''
+    variants = [(cover[:-8]+str(w)+'.webp', w) for w in (640,960,1280)]
+    if not all(blog_sync.local(name).is_file() for name, _ in variants):
+        return ''
+    sources = ', '.join(f'{root}{name} {w}w' for name,w in variants)
+    return f' srcset="{sources}" sizes="(max-width: 810px) calc(100vw - 48px), (max-width: 1200px) 46vw, 590px"'
+
+def render(page, lang, item, digest, *, slug=None, translated=False, cover='', read_label=''):
     date, video, title, intro = item
     play, watch, more, read = PAGES[lang]
     if WAITING in page:
@@ -254,20 +263,23 @@ def render(page, lang, item, digest, *, slug=None):
     published=date.astimezone(timezone.utc).isoformat()
     attrs=f' data-story="{slug}"' if slug else ''
     picture=(f'<div class="yt" data-yt="{video}" data-published="{published}"{attrs}>\n'
-             f'        <img src="{root}img/v/featured.webp?v={digest}" width="640" height="360" alt="{title}" fetchpriority="high">\n'
+             f'        <img src="{root}img/v/featured.webp?v={digest}"{poster_sizes(cover,root)} width="640" height="360" alt="{title}" loading="lazy" decoding="async" fetchpriority="low">\n'
              f'        <button class="play" type="button" aria-label="{play}: {title}">{m["svg"]}</button>\n'
              '      </div>\n      ')
     stamp=f'<time datetime="{published}">{date.date().isoformat()}</time>'
-    info='<p class="summary">'+(escape(intro) if intro else stamp)+'</p>' if lang=='en' else '<p class="feature-meta">YouTube · '+stamp+'</p>'
+    info='<p class="summary">'+(escape(intro) if intro else stamp)+'</p>' if lang=='en' or translated else '<p class="feature-meta">YouTube · '+stamp+'</p>'
     heading = f'<a href="{local}{dest}">{title}</a>' if slug else title
+    if slug and read_label:
+        read = escape(read_label)
     card=(picture+(m['label'] or '')+f'<h2 class="feature-title">{heading}</h2>\n'
           f'      {info}\n      <div class="btn-row">\n'
           f'        <a class="btn btn-cream" href="{url}" rel="noopener" target="_blank">{watch}</a>\n'
           f'        <a class="btn btn-ghost" href="{local}{dest}">{read if slug else more}</a>      </div>')
     page = page[:m.start()]+card+page[m.end():]
     require(len(FRONT.findall(page)) <= 1, 'Repeated front note: '+lang)
+    text_lang = lang if translated else 'en'
     note = (f'<!-- front:episode --><a class="front-latest" href="{local}{dest}"><i aria-hidden="true"></i>'
-            f'<span><b>{LATEST[lang]}</b><strong lang="en">{title}</strong></span></a><!-- front:end -->')
+            f'<span><b>{LATEST[lang]}</b><strong lang="{text_lang}">{title}</strong></span></a><!-- front:end -->')
     return FRONT.sub(lambda _: note, page)
 
 class PosterUnavailable(Exception):
@@ -318,7 +330,17 @@ def refresh(raw, now, acquire=acquire_poster, *, sync_blog=False):
     updates, slugs = blog_sync.prepare(rows, PAGES, catalog) if sync_blog else ({}, {})
     for lang, page in pages.items():
         slug = slugs[lang] if sync_blog else None
-        updates[paths[lang]]=render(page,lang,item,digest,slug=slug).encode('utf8')
+        display, translated, cover, read_label = item, False, '', ''
+        if sync_blog:
+            index = paths[lang].parent/'search-index.json'
+            match = next((p for p in json.loads(updates.get(index,b'[]')) if p.get('video') == video), None)
+            if match:
+                cover, read_label = match.get('i',''), match.get('c','')
+            if match and match.get('lang') == lang:
+                display = (*item[:2], match['t'], match['d'])
+                translated = lang != 'en'
+        updates[paths[lang]]=render(page,lang,display,digest,slug=slug,translated=translated,
+                                    cover=cover,read_label=read_label).encode('utf8')
     updates[COVER]=data
     if sync_blog:
         blog_sync.validate(updates, paths, slugs, video)
