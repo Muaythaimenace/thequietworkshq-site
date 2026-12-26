@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 import featured as f
 
-NOW = datetime(2026, 12, 18, 12, tzinfo=timezone.utc)
+NOW = datetime(2027, 1, 3, 12, tzinfo=timezone.utc)
 EPISODE = 'episode0001'
 TRAILER = 'channel0001'
 CREDIT = 'This trailer uses AI-generated narration.'

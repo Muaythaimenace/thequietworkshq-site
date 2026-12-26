@@ -12,10 +12,10 @@ class ReleaseClock(unittest.TestCase):
     def test_rollover_and_dst(self):
         for offset in (-5, -4):
             tz = timezone(timedelta(hours=offset))
-            for hour, minute, day in [(0,5,18),(11,5,18),(12,4,18),(12,5,19),(13,5,19),(23,5,19)]:
+            for hour, minute, day in [(0,5,18),(6,5,18),(7,4,18),(7,5,19),(12,5,19),(23,5,19)]:
                 now = datetime(2026, 12, 19, hour, minute, tzinfo=tz)
                 self.assertEqual(check.slot(now), '2026-12-'+str(day))
-            now = datetime(2026, 12, 19, 12, 5, tzinfo=tz)
+            now = datetime(2026, 12, 19, 7, 5, tzinfo=tz)
             public = now.astimezone(timezone.utc) - timedelta(minutes=5)
             self.assertTrue(check.current(public.isoformat(), now, check.slot(now)))
             self.assertFalse(check.current((public-timedelta(seconds=1)).isoformat(), now, check.slot(now)))
@@ -38,6 +38,11 @@ class ReleaseClock(unittest.TestCase):
         # Do not depend on which episode is currently featured or on today's date.
         import re
         pages = thumb.targets(feature_only=True)
+        if featured.WAITING in pages[''].decode():
+            get = Mock()
+            self.assertFalse(check.confirmed('2026-12-26',datetime.fromisoformat('2026-12-26T07:05:00-05:00'),get))
+            get.assert_not_called()
+            return
         card = featured.CARD.search(pages[''].decode())[0]
         stamp = re.search('data-published="([^"]+)"',card)[1]
         fake = datetime.fromisoformat('2026-12-19T12:05:00-05:00')

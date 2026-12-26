@@ -145,7 +145,7 @@
   function validRow(it){
     return it && typeof it.t==='string' && typeof it.u==='string' && it.u.indexOf(LPRE)===0 &&
       /^(blog|topics)\/[a-z0-9-]+\/$/.test(it.u.slice(LPRE.length)) &&
-      (!it.i || /^img\/(?:v|topics)\/[\w.-]+\.webp$/.test(it.i));
+      (!it.i || /^after-hours\/topics\/[a-z0-9-]+\.svg$/.test(it.i) || /^img\/(?:v|topics)\/[\w.-]+\.webp$/.test(it.i));
   }
   function getResource(url,asJson){
     const ac = new AbortController(), timer = setTimeout(()=>ac.abort(),asJson?5500:2500);
@@ -182,7 +182,7 @@
         if(!/^[\w-]{11}$/.test(key)||!t)return null;
         const image=$('img',poster),match=image&&image.getAttribute('src').match(/img\/v\/featured\.webp(?:\?v=[a-f0-9]+)?$/);
         return {id:'featured-'+key,u:LPRE+'#latest-story',t:t,c:strings[1],d:'',dd:'',s:'',featured:true,
-          k:key==='NuhCqtbRfnc'?strings[7]:'',i:match?match[0]:'img/v/featured.webp'};
+          k:'',i:match?match[0]:'img/v/featured.webp'};
       }).catch(()=>{featureRequest=null;return null});
     }
     return featureRequest;
@@ -408,7 +408,7 @@
     form.addEventListener('submit',e=>{e.preventDefault();history.replaceState(null,'','#q='+encodeURIComponent(form.q.value.trim()));run()});
     form.q.addEventListener('input',run);run();
   }
-  /* The draw uses actual published articles in the current language only. */
+  /* Explore topics while the first episode arrives. Then draw from the archive. */
   function shuffleControl(){
     const button=el('button','shuffle');button.type='button';
     button.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><circle cx="7.8" cy="7.8" r="1.6"/><circle cx="16.2" cy="16.2" r="1.6"/><circle cx="16.2" cy="7.8" r="1.6"/><circle cx="7.8" cy="16.2" r="1.6"/><circle cx="12" cy="12" r="1.6"/></g></svg>';button.append(document.createTextNode(strings[0]));
@@ -418,7 +418,9 @@
       if(button.disabled)return;
       button.disabled=true;button.setAttribute('aria-busy','true');
       try{
-        const pool=(await stories()).filter(article).map(it=>it.u);
+        const available=await stories();
+        const posts=available.filter(article);
+        const pool=(posts.length>1?posts:available).map(it=>it.u);
         if(!pool.length)throw Error('No articles');
         let left=pool.filter(u=>!seen.includes(u));
         if(!left.length){

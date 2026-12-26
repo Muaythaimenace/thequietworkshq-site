@@ -94,11 +94,23 @@ class EpisodeNotes(unittest.TestCase):
         self.assertEqual(updated[1]['u'], rows[1]['u'])
 
     def test_authored_article_wins_and_missing_cover_is_safe(self):
-        original = Path('blog')/blog.SHELL/'index.html'
-        before = original.read_bytes()
+        # Create an independently authored article in the temporary site.
+        self.run_feed(self.raw)
+        row = json.loads(Path('search-index.json').read_bytes())[0]
+        original = Path(row['u'])/'index.html'
+        before = blog.SIGN.sub('', original.read_text('utf8')).encode()
+        original.write_bytes(before)
+        # Move the editorial card outside the feed-owned region as on a curated page.
+        listing = Path('blog/index.html')
+        current = listing.read_text('utf8')
+        begin = current.index('<div class="cell"',current.index('<!-- notes:start -->'))
+        end = current.index('</article></div>',begin)+len('</article></div>')
+        curated = current[begin:end]
+        self.assertIn('data-dest="'+row['id']+'"',curated)
+        listing.write_bytes((current[:begin]+current[end:]).replace('<!-- notes:end -->','<!-- notes:end -->'+curated).encode())
         vid, = blog.VIDEO.findall(before.decode())
         self.run_feed(feed(video('channel0001','Channel Trailer'),video(vid, 'A different title')))
-        self.assertIn('class="feature-title"><a href="blog/'+blog.SHELL+'/"', Path('index.html').read_text('utf8'))
+        self.assertIn('class="feature-title"><a href="'+row['u']+'"', Path('index.html').read_text('utf8'))
         self.assertEqual(original.read_bytes(), before)
 
     def test_manual_edit_blocks_all_writes(self):

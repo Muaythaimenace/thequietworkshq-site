@@ -14,7 +14,7 @@ import unicodedata
 from xml.etree import ElementTree as ET
 
 SITE = 'https://thequietworkshq.com/'
-SHELL = 'where-your-deleted-photos-actually-go'
+SHELL = 'episode-entry-template'
 EMBED = 'https://www.youtube.com/embed/'
 WATCH = 'https://www.youtube.com/watch?v='
 LABELS = {
@@ -277,6 +277,8 @@ def article(shell, lang, row, slug, image, watch):
 def listing(lang, base, posts, index):
     label = FILTER[lang]
     start = '<div class="grid" data-list>'
+    base = re.sub(r'<!-- opening:blog -->.*?<!-- opening:end -->','',base,flags=re.S)
+    base = base.replace('data-browse hidden data-await', 'data-browse')
     before, grid = base.split(start)
     grid, after = grid.split('  </div>\n  <p class="empty"')
     # Curated cells are preserved byte-for-byte. Only replace the notes group.
@@ -361,7 +363,11 @@ def feed_and_map(updates, posts, all_posts):
                     f'<description>{escape(p["d"])}</description></item>')
             entries.append((date, item))
         entries.sort(key=lambda x:x[0], reverse=True)
-        rss = replace_once(rss, r'<item>.*</item>', '\n'.join(v for _,v in entries))
+        items = '\n'.join(v for _,v in entries)
+        if '<item>' in rss:
+            rss = replace_once(rss, r'<item>.*</item>', items)
+        else:
+            rss = replace_once(rss, r'</channel>', items+'\n</channel>')
         rss = replace_once(rss, r'<lastBuildDate>.*?</lastBuildDate>',
                            '<lastBuildDate>'+format_datetime(max([entries[0][0]]+[
                                datetime.fromisoformat(p['updated']) for p in posts if p.get('updated')
@@ -397,7 +403,7 @@ def prepare(rows, languages, catalog):
         prefix = '' if lang == 'en' else lang+'/'
         folder = prefix+'blog/'
         paths, managed = discover(lang, folder)
-        shell = local(folder+SHELL+'/index.html').read_text('utf8')
+        shell = (Path(__file__).resolve().parent.parent / 'templates' / (lang+'-article.html')).read_text('utf8')
         for row in rows:
             _, video, title, _, _ = row
             if video in paths and video not in managed:
@@ -427,7 +433,7 @@ def prepare(rows, languages, catalog):
                 body = html.split('<div class="prose"', 1)[1].split('>', 1)[1].split('</div>', 1)[0]
                 text = unescape(re.sub(r'<[^>]*>', ' ', body))
             keywords = ' '.join(text.split())[0:600]
-            posts.append(dict(id=slug, t=info['headline'], d=info['description'], u=url,
+            posts.append(dict(id=slug, video=video, t=info['headline'], d=info['description'], u=url,
                               c=info.get('articleSection', LABELS[lang][0]), s='', k=keywords,
                               updated=info.get('dateModified',''), dt=date[:10], dd=date[:10],
                               i=image, v=1, m=max(1, round(len(text.split())/200)), vd='', date=date))

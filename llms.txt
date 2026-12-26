@@ -1,20 +1,10 @@
 # The Quiet Works
 
-> Watch the world work. We animate the part you never see. One new animated story every day. Explore the animated stories and their sources.
+> Quietly turning curiosity into understanding. Animated explanations of the questions hiding in everyday life.
 
-- [About](https://thequietworkshq.com/about/): who makes The Quiet Works and how videos are researched
-- [Ask a question](https://thequietworkshq.com/ask/): send a question; the best ones become videos
+- [Latest episodes](https://thequietworkshq.com/videos/)
+- [Read the episode notes](https://thequietworkshq.com/blog/)
+- [Explore topics](https://thequietworkshq.com/topics/)
+- [Ask a question](https://thequietworkshq.com/ask/)
+- [About The Quiet Works](https://thequietworkshq.com/about/)
 - [RSS feed](https://thequietworkshq.com/feed.xml)
-
-## Travel & Transport
-
-- [Where Does Airplane Toilet Waste Go?](https://thequietworkshq.com/blog/where-does-airplane-toilet-waste-go-how-plane-toilets-work/): Follow one flush from the cabin to a sealed tank and the airport service truck, and find out what causes blue ice.
-- [Why Your Bag Can Miss a Flight You Made](https://thequietworkshq.com/blog/why-your-bag-missed-the-flight-airport-baggage-handling-explained/): You made the connection, but your suitcase didn't. Follow a checked bag from the counter to the carousel, see what each tracking scan really tells you, and what to do if it doesn't show up.
-
-## Technology
-
-- [Where Do Deleted Photos Go on iPhone and Google Photos?](https://thequietworkshq.com/blog/where-your-deleted-photos-actually-go/): See what happens when you delete a photo from iCloud Photos or Google Photos, how long recovery lasts and when a backup remains.
-
-## Money & Business
-
-- [How Casinos Keep Track of Chips and When They Use RFID](https://thequietworkshq.com/blog/how-do-casinos-track-chips-rfid-casino-chips-explained/): Follow a casino chip from the cashier to the table and see how inventory records differ from individual RFID tracking.

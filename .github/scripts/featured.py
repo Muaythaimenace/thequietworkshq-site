@@ -39,6 +39,88 @@ CARD = re.compile(r'<div class="yt" data-yt="[\w-]{11}"[^>]*>\s*<img [^>]+>\s*'
                   r'<h2 class="feature-title">.*?</h2>\s*<p class="(?:summary|feature-meta)">.*?</p>\s*'
                   r'<div class="btn-row">.*?</div>', re.S)
 
+# The site's new catalog opens on December 26, 2026, at 07:00 Toronto time.
+# A new timestamp must never reintroduce a retired video or trailer.
+OPENING = datetime(2026, 12, 26, 12, tzinfo=timezone.utc)
+RETIRED = frozenset((
+    '042c4bd92e5fdeb9582ec8d98a36cb9cda27b3c5c53224396c263c3f14b3bb0f',
+    '046de797cfafd7310702c368962835ea4787a2b6d5cbdc6256975b0f93520b17',
+    '07b1c10bcef3981ff17e0fecca0d74619e817263ce5eedefbfaaeba378430676',
+    '11119ad2bc85125b835d61f5e7df5ccc5e26bc215780c239f39e1f254fe946d0',
+    '19e22658d0ec351f7df628af49740c8beb8b9f39079636895eb5ea3fd7f1b9fc',
+    '1ab4e3c5dcd407728a1187adf7418d3308d2c67a67307dddad1530511de6c555',
+    '2f233bacffe5c39aca163003e8766436570686bfa2b9ac8b3c3db14e82fec852',
+    '3812601aa19cf7f59c4c0efdd31bd8b07b3243818d72367e6e0415eaba2b0301',
+    '3d75e630830f68039534dade40daf45df94a154291268e94ea85bdc084468467',
+    '3d7b1580f2fdbf3083e85bf0c2b95bf5cf8a3bc076894ed2c0060cd51b205846',
+    '3e0337030752425cba249aa03ff0d6e42c94723758125675b7a3a52f3db977ac',
+    '3e6869cb72f2eb1d47ed7a58c2ee20549bc7f0b07c40c7aabf97f98a72984de4',
+    '42908c9a5f8d4fa4c79b2a3342fe6cf6a0add4ae6fd9abd17aecc8e53d5fa461',
+    '4e2bcf1ee218e04788cd7a36422db695d34a413ca1a7e2cdece477abf5546503',
+    '5664f286a77f3d7fc54a62aea5de015c1230fe78b8d2dbebb800c50d23fec78d',
+    '57de26f735cf19b4c9d5cafaaf177c3dfb6c7df4e7dad754074d51ade42700fb',
+    '5bb8ff5ae44c4209bf80777364850972ad898d7913536f81532b65fb5c6cd043',
+    '6be7714211dd1dd4bea3ae52d4d11beece7304cac2d1ecb002a7594f2e4094cf',
+    '710a98264c711544a058c7f07b5da2d41ce58fcecb7d42c440d1d651991a7cb5',
+    '714d985bd029cbfa5a3ef51479f09d1ad51a8c101f030ea8191a9ec373f0bc52',
+    '7811cf78e9f10272fa7f4e25e8495fb8aa6e39f3acd4165a6309297930b210a8',
+    '8827d125325bdc358ffae03b2204848a52c291b722f84e75ece4c0c3404e3f7b',
+    '8e7fbc1c9cfbcb75718787d2cb84dea16c0e84032d004599e6e07bf20e5f0e4b',
+    '91badc57e52c515ef416c550d7c337f94ee558a494cc57832f2a5bc5b639bec0',
+    '9ac917d0630aaaa2b5930615c65e2a8cbb2cb0a8a48f08e3eb7bd2d60cf9cb22',
+    '9dba1e41fccec843810b3c5908d92478ed5b8c044ea2e3dae19c87e81f035f39',
+    'a22e139e59c269ae79e93d244d8ba01abb99766571eb720094a8d1a5168eab88',
+    'b3f10cf9eb62ef553cfec0792f9bdccaa4d70b917f7b133b5f03f8f8d8f3bcc9',
+    'b7228a6819021cb9f11181e5ebbfe0b1ba16243cc62929f63d880ca5192e7c33',
+    'baac6cf61fdb3c1faf469aa1dfbc70fb0980b11998c2678953485c9d2a40bfed',
+    'bd0172a2c9ed94a00485433a137302f108b90bceaa10e0a284dca145a2fe68b9',
+    'd8f2eb95bbaa8159355bf120a299856db7036429e151abf9ed768da9b0937f3e',
+    'db761a1ae2779a6035180d00165a22d5c4f88043147e6031a6188e49a99fe576',
+    'e7193c14c72dfa8cd924aad50eb18f849c11efc43f5c4edab601a10dbcda5501',
+    'edc9721ab7ceae951f6471f5bb6abff8944c78c4211c58b07aec53062f40b593',
+    'ee091a361f5c3f7c76ebe200e32c033051d9a90fc38e40aa6dd40060db055b82',
+    'f445819990842ade09f8eebafcd09a4323429ee24770102887f1ef41f69f4688',
+    'f522be12597e5c7c3661fb22253aa39fc58be557a1121f9619b5330ce9eb678c',
+    'f92ad668f7a31cac84b493cdfc9f71a2c71c1506ae799be5bb6d211943873485',
+))
+WAITING = '<!-- opening:awaiting-first-episode -->'
+END_WAITING = '<!-- opening:end -->'
+
+
+def permitted(video, published):
+    return (published.tzinfo is not None and published >= OPENING
+            and sha256(video.encode('ascii')).hexdigest() not in RETIRED)
+
+
+class NothingPublic(ValueError):
+    pass
+
+
+def playlist_if_started(url, *, empty):
+    # Until the first long video or Short, YouTube can return 404 for just
+    # that playlist. Verify the channel before accepting an empty state.
+    from urllib.error import HTTPError
+    try:
+        return sync_health.playlist(url)
+    except HTTPError as error:
+        allowed = {'https://www.youtube.com/feeds/videos.xml?playlist_id='+p+CHANNEL[2:]
+                   for p in ('UULF', 'UUSH')}
+        if not (empty and error.code == 404 and error.url == url and url in allowed):
+            raise
+        raw = sync_health.playlist('https://www.youtube.com/feeds/videos.xml?channel_id='+CHANNEL)
+        if raw is None:
+            return None
+        require(b'<!DOCTYPE' not in raw.upper() and b'<!ENTITY' not in raw.upper(), 'Unexpected channel feed')
+        feed = ET.fromstring(raw)
+        link = feed.find(ATOM+'link[@rel="alternate"]')
+        require(feed.tag == ATOM+'feed' and feed.findtext(YT+'channelId') in (CHANNEL, CHANNEL[2:])
+                and link is not None and link.get('href') == 'https://www.youtube.com/channel/'+CHANNEL,
+                'Unexpected channel')
+        # A public channel response is never a substitute for validated episode data.
+        print('Waiting for the first public entry in',url.split('=')[-1][:4])
+        return b''
+
+
 def require(ok, reason):
     if not ok:
         raise ValueError(reason)
@@ -92,7 +174,7 @@ def episodes(raw, now, shorts, *, previous=None):
         published = datetime.fromisoformat(e.findtext(ATOM+'published','').replace('Z','+00:00'))
         title = ' '.join(e.findtext(ATOM+'title','').split())
         require(title and len(title) <= 250, 'Missing title')
-        if published > now or re.search(r'(?i)(?:^|\s)#shorts?\b',title):
+        if not permitted(vid, published) or published > now or re.search(r'(?i)(?:^|\s)#shorts?\b',title):
             continue
         desc = e.findtext(MEDIA+'group/'+MEDIA+'description','').strip()
         if is_channel_trailer(title, desc):
@@ -102,7 +184,8 @@ def episodes(raw, now, shorts, *, previous=None):
         if len(intro) > 220 or len(intro) < 20 or re.search(r'https?:|www\.|#|\d+:\d+',intro,re.I):
             intro = ''
         rows.append((published, vid, title, intro, desc))
-    require(rows, 'No eligible full episode. Keeping the current feature.')
+    if not rows:
+        raise NothingPublic('No eligible full episode. Keeping the current feature.')
     require(len({r[1] for r in rows}) == len(rows), 'Duplicate playlist entry')
     rows.sort(key=lambda r:r[0], reverse=True)
     item = rows[0]
@@ -146,6 +229,13 @@ def story(lang, video):
 def render(page, lang, item, digest, *, slug=None):
     date, video, title, intro = item
     play, watch, more, read = PAGES[lang]
+    if WAITING in page:
+        require(page.count(WAITING) == page.count(END_WAITING) == 1 and not CARD.search(page),
+                'Invalid opening panel')
+        first, remainder = page.split(WAITING)
+        _, last = remainder.split(END_WAITING)
+        template = Path(__file__).resolve().parent.parent / 'templates' / (lang+'-spotlight.html')
+        page = first + template.read_text('utf8').rstrip() + last
     require(page.count('class="feature-title"') == 1, 'Unexpected feature count')
     matches=list(CARD.finditer(page))
     require(len(matches)==1 and bool(matches[0]['label'])==(lang=='en'), 'Homepage layout changed: '+lang)
@@ -194,11 +284,20 @@ def refresh(raw, now, acquire=acquire_poster, *, sync_blog=False):
     for p in [*paths.values(),COVER]:
         require(p.resolve()==Path.cwd()/p, 'Indirect output path')
     existing=CARD.search(pages['en'])
-    require(existing,'Missing English spotlight')
-    current_id = re.search(r'data-yt="([\w-]{11})"', existing[0])[1]
-    stamp = re.search(r'data-published="([^"]+)"', existing[0])
-    previous = (current_id, datetime.fromisoformat(stamp[1])) if stamp else None
-    rows = episodes(raw, now, short_ids, previous=previous)
+    if existing:
+        require(not any(WAITING in page for page in pages.values()), 'Mixed homepage states')
+        current_id = re.search(r'data-yt="([\w-]{11})"', existing[0])[1]
+        stamp = re.search(r'data-published="([^"]+)"', existing[0])
+        previous = (current_id, datetime.fromisoformat(stamp[1])) if stamp else None
+    else:
+        require(all(p.count(WAITING)==p.count(END_WAITING)==1 and not CARD.search(p)
+                    for p in pages.values()), 'Missing English spotlight')
+        current_id, previous = None, None
+    try:
+        rows = episodes(raw, now, short_ids, previous=previous)
+    except NothingPublic:
+        print('No new eligible public episode. Kept the existing website.')
+        return []
     item = rows[0][:4]
     video = item[1]
     same = current_id == video
@@ -225,7 +324,13 @@ def refresh(raw, now, acquire=acquire_poster, *, sync_blog=False):
     return changed
 
 def main():
-    raw = sync_health.playlist(FEED)
+    waiting = WAITING in Path('index.html').read_text('utf8')
+    raw = playlist_if_started(FEED, empty=waiting)
+    if raw == b'':
+        from thumbnail_sync import targets
+        targets(feature_only=True)
+        sync_health.observe({'long': True})
+        return 0
     if raw is None:
         results = {'long': False}
     else:

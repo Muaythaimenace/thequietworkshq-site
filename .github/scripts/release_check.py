@@ -1,4 +1,4 @@
-"""An hourly timer. A Toronto noon slot finishes only on a verified live post."""
+"""An hourly timer. A Toronto 7 a.m. slot finishes only on a verified live post."""
 from datetime import datetime, time, timedelta
 import json
 import os
@@ -10,14 +10,14 @@ from zoneinfo import ZoneInfo
 
 def slot(now):
     # Use wall time on the release date, even when a DST change intervenes.
-    day = now.date() if now.time() >= time(12, 5) else now.date() - timedelta(days=1)
+    day = now.date() if now.time() >= time(7, 5) else now.date() - timedelta(days=1)
     return day.isoformat()
 
 
 def current(stamp, now, day):
     published = datetime.fromisoformat(stamp).astimezone(now.tzinfo)
     return (day == slot(now) and published <= now and
-            (published.date().isoformat(), published.time()) >= (day, time(12)))
+            (published.date().isoformat(), published.time()) >= (day, time(7)))
 
 
 def confirmed(day, now, get):
@@ -29,6 +29,8 @@ def confirmed(day, now, get):
     expected = targets(feature_only=True)
     card = f.CARD.search(expected[''].decode())
     if not card:
+        if f.WAITING in expected[''].decode():
+            return False
         raise ValueError('Missing homepage feature')
     stamp = re.search(r'data-published="([^"]+)"', card[0])
     if not stamp or not current(stamp[1], now, day):

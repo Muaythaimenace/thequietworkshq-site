@@ -87,7 +87,7 @@ def variants(row):
     return destinations(name, kind)
 
 
-def parse_feed(raw, kind, now):
+def parse_feed(raw, kind, now, *, details=None):
     if len(raw) > 2_000_000 or b'<!DOCTYPE' in raw.upper() or b'<!ENTITY' in raw.upper():
         raise ValueError('Invalid feed')
     feed = ET.fromstring(raw)
@@ -108,21 +108,26 @@ def parse_feed(raw, kind, now):
         title = entry.findtext(home.ATOM+'title', '').strip()
         description = entry.findtext(home.MEDIA+'group/'+home.MEDIA+'description', '')
         published = datetime.fromisoformat(entry.findtext(home.ATOM+'published','').replace('Z','+00:00'))
-        if (video in EXCLUDED or not title or published > now or home.is_channel_trailer(title, description)
+        if (not home.permitted(video, published) or video in EXCLUDED or not title or published > now or home.is_channel_trailer(title, description)
                 or (kind == 'long' and re.search(r'(?i)(?:^|\s)#shorts?\b', title))):
             continue
+        if details is not None:
+            details[video]={'title': ' '.join(title.split())[:250],
+                            'published':published.astimezone(timezone.utc).isoformat()}
         videos.append(video)
     if not videos:
-        raise ValueError('Empty eligible playlist')
+        raise home.NothingPublic('Empty eligible playlist')
     return videos
 
 
 def load_rows():
     rows = json.loads(local(INDEX).read_bytes())
-    if not rows or len(rows) != len({r['id'] for r in rows}):
+    if not isinstance(rows,list) or len(rows) != len({r['id'] for r in rows}):
         raise ValueError('Empty or duplicate thumbnail catalog')
     for row in rows:
         variants(row)
+        if not home.permitted(row['id'], datetime.fromisoformat(row['published'])):
+            raise ValueError('Retired catalog entry')
     return rows
 
 
@@ -132,7 +137,11 @@ def homepages():
         name = 'index.html' if lang == 'en' else lang+'/index.html'
         data = local(name).read_bytes().decode('utf8')
         found = CARD_ID.findall(data)
-        if len(found) != 1 or not home.ID.fullmatch(found[0][0]):
+        if data.count(home.WAITING) == data.count(home.END_WAITING) == 1 and not found:
+            ids.add(None)
+            pages[name] = (data, None)
+            continue
+        if len(found) != 1 or home.WAITING in data or not home.ID.fullmatch(found[0][0]):
             raise ValueError('Unrecognized feature in '+name)
         ids.add(found[0][0])
         pages[name] = (data, found[0][1])
@@ -280,26 +289,31 @@ def sync():
     aliases = article_paths()
     feature, pages = homepages()
     known = {r['id']: r['kind'] for r in rows}
-    failed, candidates = [], {}
+    failed, candidates, details = [], {}, {}
     now = datetime.now(timezone.utc)
     for kind, prefix in TYPES.items():
-        feed = sync_health.playlist('https://www.youtube.com/feeds/videos.xml?playlist_id='
-                                    + prefix + home.CHANNEL[2:])
+        url = 'https://www.youtube.com/feeds/videos.xml?playlist_id='+prefix+home.CHANNEL[2:]
+        feed = home.playlist_if_started(url, empty=kind not in known.values() and (kind=='short' or feature is None))
+        if feed == b'':
+            continue
         if feed is None:
             failed.append(kind+' feed')
             print(f'::warning::Unable to check {kind} playlist. Retaining existing registrations.')
             continue
         # A malformed feed or identity mismatch is an integrity error, not an outage.
-        ids = parse_feed(feed, kind, now)
+        try:
+            ids = parse_feed(feed, kind, now, details=details)
+        except home.NothingPublic:
+            continue
         for video in ids:
             if known.get(video, kind) != kind or candidates.get(video, kind) != kind:
                 raise ValueError('Conflicting orientation for '+video)
             if video not in known:
                 candidates[video] = kind
-    for video in {feature} | {v[0] for v in aliases.values()}:
+    for video in ({feature} | {v[0] for v in aliases.values()}) - {None}:
         if known.get(video, candidates.get(video)) != 'long':
             raise ValueError('Unregistered or conflicting site video: '+video)
-    additions = [register(k, v) for k, v in sorted(candidates.items())]
+    additions = [{**register(k, v), **details[k]} for k, v in sorted(candidates.items())]
     all_rows = rows + additions
     files = inventory(all_rows, aliases, feature)
 
@@ -323,6 +337,7 @@ def sync():
             if video not in known:
                 new.append(row)
             for name, data in todo.items():
+                local(name).parent.mkdir(exist_ok=True,parents=True)
                 local(name).write_bytes(data)
             updated.extend(todo)
             print(video, 'changed' if todo else 'matched', len(todo))
@@ -336,11 +351,13 @@ def sync():
 def targets(feature_only=False):
     feature, pages = homepages()
     poster = home.COVER.as_posix()
-    data = local(poster).read_bytes()
-    digest = sha256(data).hexdigest()[:16]
-    if any(old != digest for _, old in pages.values()):
-        raise ValueError('Stale local homepage version')
-    expected = {poster: data, poster+'?v='+digest: data}
+    expected = {}
+    if feature is not None:
+        data = local(poster).read_bytes()
+        digest = sha256(data).hexdigest()[:16]
+        if any(old != digest for _, old in pages.values()):
+            raise ValueError('Stale local homepage version')
+        expected = {poster: data, poster+'?v='+digest: data}
     for name in pages:
         expected[name[:-len('index.html')]] = local(name).read_bytes()
     if not feature_only:
@@ -348,7 +365,7 @@ def targets(feature_only=False):
         aliases = article_paths()
         owners = inventory(rows, aliases, feature)
         paths = {name for items in owners.values() for name in items}
-        if poster not in paths or not set(aliases).issubset(paths):
+        if (feature is not None and poster not in paths) or not set(aliases).issubset(paths):
             raise ValueError('Incomplete thumbnail registration')
         for name in paths:
             expected[name] = local(name).read_bytes()

@@ -10,7 +10,7 @@ from PIL import Image
 import thumbnail_sync as t
 
 VID = 'episode0001'
-NOW = datetime(2026, 10, 20, tzinfo=timezone.utc)
+NOW = datetime(2027, 10, 20, tzinfo=timezone.utc)
 
 
 def feed(kind, video=VID, channel=t.home.CHANNEL, title='A full story'):
@@ -19,7 +19,7 @@ def feed(kind, video=VID, channel=t.home.CHANNEL, title='A full story'):
     return f"""<feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015">
     <yt:channelId>{channel}</yt:channelId><yt:playlistId>{playlist}</yt:playlistId>
     <entry><yt:videoId>{video}</yt:videoId><yt:channelId>{channel}</yt:channelId>
-    <link rel="alternate" href="{url}{video}"/><published>2026-10-01T10:00:00Z</published>
+    <link rel="alternate" href="{url}{video}"/><published>2027-10-01T10:00:00Z</published>
     <title>{title}</title></entry></feed>""".encode()
 
 
@@ -34,7 +34,7 @@ class ThumbnailTests(TestCase):
 
     def test_reject_foreign_trailer_future_and_unsafe_file(self):
         for raw in (feed('long',channel='someone-else'), feed('long',title='Channel Trailer'),
-                    feed('long',video='VwMjJgLD05A'),feed('long').replace(b'2026-10', b'2029-10'),
+                    feed('long',video='VwMjJgLD05A'),feed('long').replace(b'2027-10', b'2029-10'),
                     b'<!DOCTYPE feed>'+feed('long')):
             with self.assertRaises(ValueError):
                 t.parse_feed(raw,'long',NOW)

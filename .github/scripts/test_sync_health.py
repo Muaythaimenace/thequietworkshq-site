@@ -110,7 +110,7 @@ class PlaylistTests(unittest.TestCase):
         response.read.return_value = feed('long')
         build.return_value.open.side_effect = [self.err(), response]
         raw = health.playlist(home.FEED)
-        self.assertEqual(thumbs.parse_feed(raw, 'long', datetime(2026, 12, 19, tzinfo=timezone.utc)), ['episode0001'])
+        self.assertEqual(thumbs.parse_feed(raw, 'long', datetime(2027, 12, 19, tzinfo=timezone.utc)), ['episode0001'])
         response.read.return_value = b''
         build.return_value.open.side_effect = [response]
         with self.assertRaises(ValueError):
