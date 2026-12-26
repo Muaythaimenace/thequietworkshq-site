@@ -6,6 +6,8 @@ from hashlib import sha256
 import featured as home
 import sync_health
 from io import BytesIO
+from html import escape
+from episode_seo import dated_sitemap
 import json
 from pathlib import Path
 import re
@@ -284,6 +286,67 @@ def page_changes(pages, poster):
     return output
 
 
+def video_pages():
+    return [('' if lang == 'en' else lang + '/') + 'videos/index.html' for lang in home.PAGES]
+
+
+def short_list(rows, now):
+    """Use only approved registrations. Never surface a future or retired upload."""
+    chosen = []
+    for row in rows:
+        if row['kind'] != 'short':
+            continue
+        variants(row)
+        stamp = datetime.fromisoformat(row['published'].replace('Z', '+00:00'))
+        if not home.permitted(row['id'], stamp) or stamp > now:
+            continue
+        if not isinstance(row['title'], str) or not row['title'].strip():
+            raise ValueError('Short missing its public title')
+        chosen.append((stamp, row))
+    return [row for _, row in sorted(chosen, key=lambda pair: pair[0], reverse=True)]
+
+
+def render_shorts(html, name, shorts):
+    if name not in video_pages() or 'data-gallery="videos"' not in html:
+        raise ValueError('Unknown video gallery')
+    root = '../' * name.count('/')
+    items = []
+    for row in shorts:
+        variants(row)
+        if row['kind'] != 'short':
+            raise ValueError('Unrecognized Short')
+        large = root + row['img']
+        small = large.removesuffix('540.webp') + '270.webp'
+        items.append(f'<a class="clip" href="https://www.youtube.com/shorts/{row["id"]}" '
+                     f'target="_blank" rel="noopener noreferrer"><img src="{large}" '
+                     f'srcset="{small} 270w, {large} 540w" sizes="(max-width: 600px) 45vw, 240px" '
+                     f'width="540" height="960" loading="lazy" decoding="async" alt="">'
+                     f'<span lang="en">{escape(row["title"])}</span></a>')
+    pattern = (r'<section(?: hidden)? data-short-list>(<h2 class="sec-h">[^<]+</h2>)'
+               r'<div class="clips" data-clips>.*?</div></section>')
+    hidden = '' if items else ' hidden'
+    out, count = re.subn(pattern, lambda m: '<section' + hidden + ' data-short-list>' + m[1] +
+                         '<div class="clips" data-clips>' + ''.join(items) + '</div></section>',
+                         html, flags=re.S)
+    if count != 1:
+        raise ValueError('Missing or repeated Shorts list in ' + name)
+    return out
+
+
+def gallery_updates(rows, now):
+    shorts = short_list(rows, now)
+    updates = {}
+    for row in shorts:
+        if not all(local(file).is_file() for file in variants(row)):
+            raise ValueError('Missing verified Short artwork')
+    for name in video_pages():
+        before = local(name).read_text('utf8')
+        after = render_shorts(before, name, shorts)
+        if after != before:
+            updates[name] = after.encode('utf8')
+    return updates
+
+
 def sync():
     rows = load_rows()
     aliases = article_paths()
@@ -324,7 +387,7 @@ def sync():
             print(f"::warning::Retained {row['id']} ({type(exc).__name__}: {str(exc)[:100]}). Will retry.")
             return None
 
-    updated, new = [], []
+    updated, new, revised = [], [], False
     with ThreadPoolExecutor(max_workers=4) as pool:
         for row, todo in zip(all_rows, pool.map(prepare, all_rows)):
             video = row['id']
@@ -336,12 +399,26 @@ def sync():
                 todo.update(page_changes(pages, poster))
             if video not in known:
                 new.append(row)
+            elif video in details and row['kind'] == 'short' and row['title'] != details[video]['title']:
+                row['title'] = details[video]['title']
+                revised = True
             for name, data in todo.items():
                 local(name).parent.mkdir(exist_ok=True,parents=True)
                 local(name).write_bytes(data)
             updated.extend(todo)
             print(video, 'changed' if todo else 'matched', len(todo))
-    if new:
+    # Only successfully registered clips may be visible without JavaScript.
+    if pages:
+        galleries = gallery_updates(rows + new, now)
+        if galleries:
+            xml = local('sitemap.xml').read_text('utf8')
+            updated_xml = dated_sitemap(xml, xml, galleries, now.date().isoformat())
+            if updated_xml != xml:
+                galleries['sitemap.xml'] = updated_xml.encode('utf8')
+        for name, data in galleries.items():
+            local(name).write_bytes(data)
+            updated.append(name)
+    if new or revised:
         local(INDEX).write_bytes(json.dumps(rows+new, indent=1).encode('utf8'))
         updated.append(INDEX)
     print(f'{len(new)} registrations, {len(updated)} changed files, {len(failed)} failures')
@@ -370,6 +447,9 @@ def targets(feature_only=False):
         for name in paths:
             expected[name] = local(name).read_bytes()
         expected[INDEX] = local(INDEX).read_bytes()
+        expected['sitemap.xml'] = local('sitemap.xml').read_bytes()
+        for name in video_pages():
+            expected[name.removesuffix('index.html')] = local(name).read_bytes()
     return expected
 
 

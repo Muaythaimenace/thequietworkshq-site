@@ -237,6 +237,8 @@ def article(shell, lang, row, slug, image, watch):
     # An English article with translated navigation is still an English article.
     if not details:
         top = re.sub(r'<link rel="alternate" hreflang="[^"]+" href="[^"]+">\s*', '', top)
+        top = re.sub(r'<meta property="og:locale:alternate" content="[^"]+">\s*', '', top)
+        top = re.sub(r'<meta property="og:locale" content="[^"]+">', '<meta property="og:locale" content="en_US">', top)
         top = top.replace(f'rel="canonical" href="{url}"', f'rel="canonical" href="{canonical}"')
         top = re.sub(r'<script>/\* send visitors whose browser.*?</script>', '', top, flags=re.S)
     width, height = (1200, 630) if image == 'img/og-default.jpg' else (1280, 720)
@@ -319,7 +321,7 @@ def article(shell, lang, row, slug, image, watch):
   </div></header>
   <div class="wrap narrow video-wrap" id="watch">
     <div class="player">
-      <iframe src="{EMBED}{video}?rel=0&amp;enablejsapi=1&amp;hl={lang}" title="{heading}"
+      <iframe src="{EMBED}{video}?rel=0&amp;enablejsapi=1&amp;hl={lang}" loading="lazy" title="{heading}"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerpolicy="strict-origin-when-cross-origin" allowfullscreen data-player{duration_attr}></iframe>
       {cue[0]}
@@ -357,8 +359,11 @@ def listing(lang, base, posts, index):
     cards, summaries = [], []
     for p in posts:
         title, slug, date = escape(p['t']), p['id'], p['date']
-        search = unicodedata.normalize('NFKD', ' '.join([p['t'],p['k'],label]).lower())
-        search = ''.join(c for c in search if not unicodedata.combining(c))
+        # Match site.js norm(). Removing all combining marks would change Japanese voiced characters.
+        search = unicodedata.normalize('NFKC', ' '.join([p['t'],p['d'],p['k'],label])).lower()
+        search = unicodedata.normalize('NFC', re.sub(r'[\u0300-\u036f]', '', unicodedata.normalize('NFD',search)))
+        if lang in ('es','pt'):
+            search = re.sub(r'\bpoquer\b','poker',search)
         thumb = root+(p['i'] or 'img/og-default.jpg')
         cards.append(f"""<div class="cell" data-date="{date}" data-min="{p['m']}" data-text="{escape(search)}">
 <article class="card" data-cat="episode-notes" data-sub="">
@@ -384,7 +389,7 @@ def listing(lang, base, posts, index):
         data['blogPost'] = summaries+[s for s in data['blogPost'] if s['url'] not in urls]
         return ld(data)
     html = LD.sub(update_ld, html)
-    rows = [{k:v for k,v in p.items() if k not in ('date','updated','canonical','translated','film')} for p in posts]
+    rows = [{k:v for k,v in p.items() if k not in ('date','updated','canonical','translated','film','assigned')} for p in posts]
     rows += [i for i in index if SITE+i['u'] not in urls]
     return html, rows
 
@@ -445,14 +450,12 @@ def feed_and_map(updates, posts, all_posts):
     check(len(locations) == len(set(locations)), 'Duplicate sitemap entry')
     # Rewrite only known, signed entries. Never remove an independently authored URL.
     managed = {SITE+p['u']:seo.article_map(p) for p in all_posts}
+    managed.update(seo.topic_entries(updates,local,all_posts,xml))
     def update_entry(match):
         location = unescape(re.search(r'<loc>([^<]+)</loc>', match[0])[1])
         return managed.pop(location, match[0])
     xml = re.sub(r'<url>.*?</url>\s*', update_entry, xml, flags=re.S)
     xml = replace_once(xml, '</urlset>', ''.join(managed.values())+'</urlset>')
-    if posts:
-        xml = re.sub(r'(<loc>https://thequietworkshq\.com/(?:[a-z]{2}/)?(?:blog/)?</loc><lastmod>)([\d-]+)',
-                     lambda m:m[1]+max(m[2], posts[0]['dt'], *(p.get('updated', '')[:10] for p in posts)), xml)
     ET.fromstring(xml)
     updates[sitemap] = xml.encode()
 
@@ -497,10 +500,14 @@ def prepare(rows, languages, catalog):
             else:
                 body = html.split('<div class="prose"', 1)[1].split('>', 1)[1].split('</div>', 1)[0]
                 text = unescape(re.sub(r'<[^>]*>', ' ', body))
-            keywords = ' '.join(text.split())[0:600]
+            # The body excerpt is bounded. Keep later chapter names and the assigned topics searchable too.
+            chapters = (info.get('video') or {}).get('hasPart', [])
+            labels = [term['name'] for term in [*info.get('about', []), *chapters] if term.get('name')]
+            keywords = ' '.join([' '.join(text.split())[:600], *dict.fromkeys(labels)])
             topics = [s['url'].rstrip('/').split('/')[-1] for s in info.get('about',[])
                       if s.get('url','').startswith(SITE+prefix+'topics/')]
             language = info.get('inLanguage','en')
+            assigned = tuple(topics)
             if not topics:
                 topics = seo.topics_for(info['headline'],info['description'])
             check(set(topics) <= set(seo.TOPICS), 'Unknown topic in '+url)
@@ -508,7 +515,7 @@ def prepare(rows, languages, catalog):
             posts.append(dict(id=slug, video=video, t=info['headline'], d=info['description'], u=url,
                               lang=language, canonical=canonical, film=info.get('video'),
                               translated=bool(info.get('citation') and 'hreflang="x-default"' in html),
-                              topics=topics,
+                              topics=topics, assigned=assigned,
                               c=info.get('articleSection', LABELS[lang][0]), s='', k=keywords,
                               updated=info.get('dateModified',''), dt=date[:10], dd=date[:10],
                               i=image, v=1, m=max(1, round(minutes)), vd='', date=date))

@@ -344,6 +344,12 @@ def refresh(raw, now, acquire=acquire_poster, *, sync_blog=False):
     updates[COVER]=data
     if sync_blog:
         blog_sync.validate(updates, paths, slugs, video)
+        sitemap = blog_sync.local('sitemap.xml')
+        changed_pages = [file.as_posix() for file, value in updates.items()
+                         if file.name == 'index.html' and (not file.is_file() or file.read_bytes() != value)]
+        updates[sitemap] = blog_sync.seo.dated_sitemap(
+            sitemap.read_text('utf8'), updates[sitemap].decode('utf8'),
+            changed_pages, now.date().isoformat()).encode('utf8')
     changed=[]
     for dest, contents in updates.items():
         if not dest.is_file() or dest.read_bytes()!=contents:

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Buscar | The Quiet Works</title>
-<meta name="description" content="Descubre lo extraordinario detrás de lo cotidiano. Explicaciones animadas de cómo funcionan las cosas de todos los días."><link rel="canonical" href="https://thequietworkshq.com/es/search/">
+<title>Buscar episodios y temas | The Quiet Works</title>
+<meta name="description" content="Busca episodios, temas y preguntas en The Quiet Works. Encuentra una animación y consulta las fuentes que explican la historia."><link rel="canonical" href="https://thequietworkshq.com/es/search/">
 <meta name="robots" content="noindex,follow"><meta name="theme-color" content="#041719">
-<link rel="preload" as="image" href="../../after-hours/header-960.webp" media="(max-width: 640px)">
-<link rel="preload" as="image" href="../../after-hours/header-1280.webp" media="(width > 640px)">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="../../after-hours/header-960.avif" media="(max-width: 640px)">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="../../after-hours/header-1280.avif" media="(width > 640px)">
 <link rel="preload" href="../../fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:"Inter";src:url(../../fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--navy:#001929;--navy2:#062a40;--navy3:#0d3a55;--amber:#FFB122;--amber-d:#c77f00;--cream:#FFF1D4;--paper:#FFFAF0;--ink:#0b2233;--muted:#4f6474;--line:#e8dcc4;--radius:14px;--wrap:1180px}
@@ -61,7 +61,7 @@ p{margin:0 0 1em}
 .nav a{color:var(--cream);opacity:.85;text-decoration:none;font-weight:600;font-size:.95rem;padding:8px 12px;border-radius:8px}
 .nav a:hover,.nav a[aria-current]{opacity:1;background:rgba(255,241,212,.08);color:var(--cream)}
 .nav a[aria-current]{box-shadow:inset 0 -2px 0 var(--amber)}
-.search-btn{display:flex;align-items:center;gap:8px;background:rgba(255,241,212,.08);color:var(--cream);border:1px solid rgba(255,241,212,.15);border-radius:99px;padding:8px 14px;font:600 .9rem Inter,sans-serif;cursor:pointer}
+.search-btn{text-decoration:none;display:flex;align-items:center;gap:8px;background:rgba(255,241,212,.08);color:var(--cream);border:1px solid rgba(255,241,212,.15);border-radius:99px;padding:8px 14px;font:600 .9rem Inter,sans-serif;cursor:pointer}
 .search-btn:hover{background:rgba(255,241,212,.15)}
 .sub-btn{padding:.6em 1.05em}
 .menu-btn{display:none;background:none;border:0;padding:10px;cursor:pointer}
@@ -378,15 +378,15 @@ html,body{overflow-x:clip}
 <meta property="og:site_name" content="The Quiet Works">
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://thequietworkshq.com/es/search/">
-<meta property="og:title" content="The Quiet Works">
-<meta property="og:description" content="Descubre lo extraordinario detrás de lo cotidiano. Explicaciones animadas de cómo funcionan las cosas de todos los días.">
+<meta property="og:title" content="Buscar episodios y temas | The Quiet Works">
+<meta property="og:description" content="Busca episodios, temas y preguntas en The Quiet Works. Encuentra una animación y consulta las fuentes que explican la historia.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://thequietworkshq.com/after-hours/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="La fachada de The Quiet Works de noche"><meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The Quiet Works">
-<meta name="twitter:description" content="Descubre lo extraordinario detrás de lo cotidiano. Explicaciones animadas de cómo funcionan las cosas de todos los días.">
+<meta name="twitter:title" content="Buscar episodios y temas | The Quiet Works">
+<meta name="twitter:description" content="Busca episodios, temas y preguntas en The Quiet Works. Encuentra una animación y consulta las fuentes que explican la historia.">
 <meta name="twitter:image" content="https://thequietworkshq.com/after-hours/wide.jpg">
 <meta name="twitter:image:alt" content="La fachada de The Quiet Works de noche">
 <script>/* Search words live in the #fragment, never in the query string: GA4 records a page_view with the full URL whenever
@@ -404,7 +404,7 @@ function clean(u,camp){try{var x=new URL(u,location.href),q=new URLSearchParams(
 c.page_location=clean(location.href,1);if(document.referrer)c.page_referrer=clean(document.referrer,0);try{s=new URLSearchParams(location.search);if(s.get("qw_internal")==="1")localStorage.setItem("qwInternal","1");if(s.get("qw_internal")==="0")localStorage.removeItem("qwInternal");if(localStorage.getItem("qwInternal"))c.traffic_type="internal";if(s.get("qw_debug")==="1")c.debug_mode=true;a=sessionStorage.getItem("qwAutoFrom");if(a)sessionStorage.removeItem("qwAutoFrom");}catch(e){}
 window.QW_GA=c;gtag("js",new Date());gtag("set",c);gtag("config","G-ELV1NXREQ1",c);
 if(a){a={language_from:a,language_to:"es",method:"auto",content_group:c.content_group,content_language:c.content_language};if(c.debug_mode)a.debug_mode=true;gtag("event","language_switch",a);}})();</script>
-<link rel="stylesheet" href="../../after-hours/site.css?v=1bd7dee19c">
+<link rel="stylesheet" href="../../after-hours/site.css?v=99cb9af6dd">
 
 </head>
 <body>
@@ -423,7 +423,7 @@ if(a){a={language_from:a,language_to:"es",method:"auto",content_group:c.content_
       <ul>
 <li><a href="../../search/" hreflang="en" lang="en" data-set-lang="en">English</a></li><li><a href="../../es/search/" hreflang="es" lang="es" data-set-lang="es" aria-current="true">Español</a></li><li><a href="../../pt/search/" hreflang="pt" lang="pt" data-set-lang="pt">Português</a></li><li><a href="../../fr/search/" hreflang="fr" lang="fr" data-set-lang="fr">Français</a></li><li><a href="../../de/search/" hreflang="de" lang="de" data-set-lang="de">Deutsch</a></li><li><a href="../../id/search/" hreflang="id" lang="id" data-set-lang="id">Bahasa Indonesia</a></li><li><a href="../../ja/search/" hreflang="ja" lang="ja" data-set-lang="ja">日本語</a></li>      </ul>
     </details>
-    <button class="search-btn" type="button" data-open-search aria-label="Buscar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Buscar</span></button>
+    <a class="search-btn" href="../../es/search/" data-open-search aria-label="Buscar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Buscar</span></a>
     <a class="btn btn-amber sub-btn" href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank" aria-label="Suscríbete en YouTube"><svg width="20" height="16" viewBox="0 0 20 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 1C1 1 0 1 0 8s1 7 10 7 10 0 10-7-1-7-10-7ZM8 5v6l5-3Z"/></svg>Suscríbete</a>
     <button class="menu-btn" type="button" aria-label="Menú" aria-expanded="false" aria-controls="top-links" data-menu><span></span><span></span><span></span></button>
   </div>
@@ -433,7 +433,7 @@ if(a){a={language_from:a,language_to:"es",method:"auto",content_group:c.content_
     <form action="../../es/search/" method="get" class="search-form" data-search-form>
       <button type="submit" class="search-submit" aria-label="Buscar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
       <input type="search" name="q" placeholder="Buscar artículos y vídeos…" autocomplete="off" aria-label="Buscar" data-search-input>
-      <button type="button" class="close" data-close-search aria-label="Cerrar búsqueda">Esc</button>
+      <button type="button" class="close" data-close-search aria-keyshortcuts="Escape" aria-label="Esc · Cerrar búsqueda">Esc</button>
     </form>
     <div class="search-results" data-search-results></div>
   </div>
@@ -444,7 +444,7 @@ if(a){a={language_from:a,language_to:"es",method:"auto",content_group:c.content_
     <nav class="crumbs" aria-label="Ruta de navegación"><ol>
 <li><a href="../../es/">Inicio</a></li><li><span aria-current="page">Buscar</span></li></ol></nav>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://thequietworkshq.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Buscar", "item": "https://thequietworkshq.com/es/search/"}]}</script>
-    <h1>Buscar</h1>
+    <h1>Buscar episodios y temas</h1>
     <form class="hero-search light" action="./" method="get" data-page-search>
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
       <input type="search" name="q" placeholder="Buscar temas y episodios" aria-label="Buscar" autofocus>
@@ -509,6 +509,6 @@ if(a){a={language_from:a,language_to:"es",method:"auto",content_group:c.content_
   <div class="wrap copy">© 2026 The Quiet Works. Explicaciones animadas hechas con cuidado y verificadas con fuentes públicas. Contacto: <a href="mailto:contact@thequietworkshq.com">contact@thequietworkshq.com</a></div>
 </footer>
 <script>window.QW_T={"Newest": "Lo más nuevo", "No matches for “{q}”.": "No hay resultados para “{q}”.", "Ask us to explain it": "Pídenos que lo expliquemos", "{n} result for “{q}”": "{n} resultado para “{q}”", "{n} results for “{q}”": "{n} resultados para “{q}”", "Everything, newest first": "Todo, lo más nuevo primero", "{m} min read": "{m} min de lectura", "{d} video": "vídeo de {d}", "Nothing yet.": "Todavía nada.", "and it could be our next video.": "y podría ser nuestro próximo vídeo.", "{n} story": "{n} historia", "{n} stories": "{n} historias", "Sending...": "Enviando...", "Thanks! Your question is in. The best ones become videos.": "¡Gracias! Hemos recibido tu pregunta. Las mejores se convierten en vídeos.", "Sorry, that didn't go through. You can email it to {to} instead.": "Lo sentimos, no se pudo enviar. Puedes enviarla por correo a {to}.", "Open email": "Abrir correo", "Send my question": "Enviar mi pregunta", "Almost done! Check your inbox and click the confirm link.": "¡Casi listo! Revisa tu bandeja de entrada y haz clic en el enlace de confirmación.", "That didn't work. Please try again.": "No funcionó. Inténtalo de nuevo.", "Subscribe": "Suscríbete", "Quick check from our email service": "Comprobación rápida de nuestro servicio de correo", "Close": "Cerrar", "Please finish the quick check to sign up.": "Completa la comprobación rápida para suscribirte.", "Or sign up on our email page": "O suscríbete en nuestra página de correo", "Link copied": "Enlace copiado", "Copy this link:": "Copia este enlace:"};</script>
-<script src="../../js/site.js?v=fbfe0e0475" defer data-root="../../" data-lang-pre="es/" data-preview=""></script>
+<script src="../../js/site.js?v=5f1fe85637" defer data-root="../../" data-lang-pre="es/" data-preview=""></script>
 <script src="../../js/quiet-132e6e24cb.js" defer></script></body>
 </html>

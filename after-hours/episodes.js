@@ -10,7 +10,7 @@
  const attr=(a,cls,txt)=>{const e=document.createElement(a);if(cls)e.className=cls;if(txt)e.textContent=txt;return e};
  const img=(src,w,h)=>{
    const el=attr('img');el.alt='';el.width=w;el.height=h;el.loading='lazy';el.decoding='async';
-   el.onerror=()=>{el.onerror=null;el.src=base+'img/og-default.jpg'};el.src=base+src;return el;
+   el.onerror=()=>{el.onerror=null;el.removeAttribute('srcset');el.src=base+'img/og-default.jpg'};el.src=base+src;return el;
  };
  const list=async path=>{
    const res=await fetch(base+path,{mode:'same-origin',credentials:'omit',cache:'no-cache'});
@@ -70,10 +70,16 @@
  }
  function clip(r){
    const a=attr('a','clip');a.href='https://www.youtube.com/shorts/'+r.id;a.target='_blank';a.rel='noopener noreferrer';
-   const name=attr('span',null,r.title);name.lang='en';a.append(img(r.img,540,960),name);return a;
+   const name=attr('span',null,r.title);name.lang='en';
+   const poster=img(r.img,540,960);
+   poster.sizes='(max-width: 600px) 45vw, 240px';
+   poster.srcset=base+r.img.replace(/540\.webp$/,'270.webp')+' 270w, '+base+r.img+' 540w';
+   a.append(poster,name);return a;
  }
  async function show(){
-   const [stories,thumbs]=await Promise.all([list(prefix+'search-index.json'),list('thumbs.json').catch(()=>[])]);
+   // Keep verified static links when a catalog is unavailable. Only Videos needs the Shorts list.
+   const [stories,thumbs]=await Promise.all([list(prefix+'search-index.json').catch(()=>[]),
+     view==='videos'?list('thumbs.json').catch(()=>[]):[]]);
    const live=stories.filter(r=>{
      if (!r||typeof r.t!=='string'||typeof r.u!=='string'|| !id.test(r.video||'')||known.has(r.video) || typeof r.id!=='string' || !/^[a-z0-9-]+$/.test(r.id) || r.u!==prefix+'blog/'+r.id+'/' || !/^\d{4}-\d\d-\d\d$/.test(r.dt)||r.dt<'2026-12-26'||!Number.isFinite(Date.parse(r.dt)))return false;
      known.add(r.video);return true;
@@ -98,10 +104,23 @@
        /^img\/v\/short-[\w-]{11}-[0-9a-f]{8}-540\.webp$/.test(r.img)&&r.img.startsWith('img/v/short-'+r.id+'-')&&
        Date.parse(r.published)>=start&&Date.parse(r.published)<=Date.now()).sort((a,b)=>Date.parse(b.published)-Date.parse(a.published));
      if(shorts.length){
-       gallery.querySelector('[data-clips]').replaceChildren(...shorts.map(clip));
+       const bucket=gallery.querySelector('[data-clips]');
+       const original=[...bucket.querySelectorAll('a.clip')];
+       const matches=original.length===shorts.length&&shorts.every((r,i)=>
+         original[i].getAttribute('href')==='https://www.youtube.com/shorts/'+r.id&&
+         original[i].querySelector('span')?.textContent===r.title&&
+         original[i].querySelector('img')?.getAttribute('src')===base+r.img);
+       if(!matches)bucket.replaceChildren(...shorts.map(clip));
        gallery.querySelector('[data-short-list]').hidden=false;
      }
    }
  }
- show().catch(()=>{ /* The channel and topic links remain usable offline. */ });
+ const load=()=>show().catch(()=>{ /* Static listings and channel links remain available. */ });
+ const feature=view==='home'&&document.getElementById('latest-story');
+ if(feature&&'IntersectionObserver' in window){
+   const watcher=new IntersectionObserver(entries=>{
+     if(entries.some(e=>e.isIntersecting)){watcher.disconnect();load()}
+   },{rootMargin:'700px'});
+   watcher.observe(feature);
+ }else load();
 })();

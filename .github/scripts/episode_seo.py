@@ -145,6 +145,22 @@ def alternates(slug):
     return links
 
 
+def dated_sitemap(previous, generated, changed, date):
+    """Keep stable dates, including those newer than YouTube's own upload date."""
+    if not re.fullmatch(r'\d{4}-\d\d-\d\d', date):
+        raise ValueError('Expected an ISO date')
+    prior = dict(re.findall(r'<url><loc>([^<]+)</loc><lastmod>([\d-]+)</lastmod>', previous))
+    touched = {ORIGIN + name.removesuffix('index.html') for name in changed if name.endswith('index.html')}
+
+    def stamp(match):
+        prefix, loc, generated_date = match.groups()
+        candidates = [prior.get(loc, ''), generated_date or '', date if loc in touched else '']
+        value = max(candidates)
+        return prefix + ('<lastmod>' + value + '</lastmod>' if value else '')
+
+    return re.sub(r'(<url><loc>([^<]+)</loc>)(?:<lastmod>([\d-]+)</lastmod>)?', stamp, generated)
+
+
 def article_map(post):
     loc = ORIGIN+post['u']
     if post['canonical'] != loc:
@@ -156,6 +172,8 @@ def article_map(post):
             lines.append(f'<xhtml:link rel="alternate" hreflang="{code}" href="{href}"/>')
     data = post['film']
     if data and data.get('thumbnailUrl') != ORIGIN+'img/og-default.jpg':
+        # Reuse the verified poster already shown for this episode. Never list the site logo here.
+        lines.append('<image:image><image:loc>'+escape(data['thumbnailUrl'])+'</image:loc></image:image>')
         fields = [('thumbnail_loc', data['thumbnailUrl']), ('title', data['name']),
                   ('description', data.get('description',post['d'])[:2048]),
                   ('player_loc',data['embedUrl']), ('publication_date',data['uploadDate'])]
@@ -184,6 +202,76 @@ TOPIC_RULES = {
     'culture-and-entertainment':re.compile(r'\b(movies?|theat(re|er)|cinema|sports?|concerts?|musicians?|games?|stadium|entertainment|culture|television)\b', re.I),
 }
 TOPICS = (*TOPIC_RULES,'everyday-life')
+
+
+# These are the seven collections intentionally omitted until an episode covers them.
+# Independently maintained or primary pages are never opted in by keyword matching.
+SECONDARY = ('history', 'true-stories', 'food-and-drink', 'politics',
+             'society-and-government', 'culture-and-entertainment', 'everyday-life')
+LOCALES = dict(zip(LANGS, ('en_US', 'es_ES', 'pt_BR', 'fr_FR', 'de_DE', 'id_ID', 'ja_JP')))
+TOPIC_MARK = '<!-- episode-topic -->'
+DISCOVERABLE = 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'
+
+
+def topic_entries(updates, local, posts, xml):
+    """Publish reciprocal discovery links only with a sourced, explicitly assigned film in every language."""
+    subjects = {}
+    for post in posts:
+        if (post['translated'] and post['film'] and post['canonical'] == ORIGIN + post['u']
+                and post['lang'] in LANGS):
+            for topic in post['assigned']:
+                subjects.setdefault((topic, post['video']), set()).add(post['lang'])
+    ready = {key for (key, _), languages in subjects.items() if languages == set(LANGS)}
+    managed = {}
+    prior = {re.search(r'<loc>([^<]+)</loc>', block)[1]: block
+             for block in re.findall(r'<url>.*?</url>', xml, re.S)}
+    for key in SECONDARY:
+        routes = {lang: ('' if lang == 'en' else lang + '/') + 'topics/' + key + '/' for lang in LANGS}
+        pages = {}
+        for lang, route in routes.items():
+            page = local(route + 'index.html')
+            if page.is_file():
+                raw = updates[page].decode('utf8') if page in updates else page.read_text('utf8')
+                if TOPIC_MARK in raw:
+                    pages[lang] = (page, raw)
+        if not pages:
+            continue
+        if set(pages) != set(LANGS):
+            raise ValueError('Incomplete managed topic set: ' + key)
+        links = {code: ORIGIN + route for code, route in routes.items()}
+        links['x-default'] = links['en']
+        active = key in ready
+        robots = DISCOVERABLE if active else 'noindex,follow'
+        head = TOPIC_MARK + '\n<meta name="robots" content="' + robots + '">'
+        if active:
+            head += ''.join(f'\n<link rel="alternate" hreflang="{code}" href="{url}">' for code, url in links.items())
+        for lang, (page, raw) in pages.items():
+            loc = links[lang]
+            if (f'<link rel="canonical" href="{loc}">' not in raw or raw.count(TOPIC_MARK) != 1
+                    or (active and '<section data-long-list>' not in raw)):
+                raise ValueError('Inconsistent topic page: ' + loc)
+            block = (re.escape(TOPIC_MARK) + r'\n<meta name="robots" content="(?:noindex,follow|'
+                     + re.escape(DISCOVERABLE) + r')">(?:\n<link rel="alternate" hreflang="[^"]+" href="[^"]+">)*')
+            html, count = re.subn(block, lambda m: head, raw)
+            locale = '<meta property="og:locale" content="' + LOCALES[lang] + '">'
+            if count != 1 or html.count(locale) != 1 or html.count('rel="alternate" hreflang=') != (8 if active else 0):
+                raise ValueError('Review topic metadata: ' + loc)
+            html = re.sub(r'\n<meta property="og:locale:alternate" content="[^"]+">', '', html)
+            if active:
+                others = ''.join(f'\n<meta property="og:locale:alternate" content="{v}">'
+                                 for k, v in LOCALES.items() if k != lang)
+                html = html.replace(locale, locale + others)
+            if html != raw:
+                updates[page] = html.encode('utf8')
+            if loc in prior and TOPIC_MARK not in prior[loc]:
+                raise ValueError('Independently maintained topic in the sitemap: ' + loc)
+            if active:
+                siblings = ''.join(f'\n<xhtml:link rel="alternate" hreflang="{k}" href="{v}"/>'
+                                   for k, v in links.items())
+                managed[loc] = f'<url><loc>{loc}</loc>{TOPIC_MARK}{siblings}\n</url>\n'
+            elif loc in prior:
+                managed[loc] = ''
+    return managed
 
 
 def topics_for(title, description):

@@ -2,7 +2,7 @@ name: Latest full explainer
 on:
   schedule:
     # The minute is identical in UTC, EST and EDT. The release window is
-    # calculated in Toronto local time, starting at 12:05 p.m.
+    # calculated in Toronto local time, starting at 7:05 a.m.
     - cron: '5 * * * *'
   push:
     branches: [main]
@@ -164,3 +164,7 @@ jobs:
         with:
           path: .github/.release-verified
           key: tqw-noon-v1-${{ needs.timer.outputs.day }}
+      # The token-authored episode commit does not trigger the normal push notifier.
+      - name: Notify IndexNow about verified episode changes
+        if: steps.pick.outputs.changed == 'yes'
+        run: python -B .github/scripts/indexnow.py --send

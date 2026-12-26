@@ -14,8 +14,8 @@
 <link rel="alternate" hreflang="ja" href="https://thequietworkshq.com/ja/ask/">
 <link rel="alternate" hreflang="x-default" href="https://thequietworkshq.com/ask/">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="theme-color" content="#041719">
-<link rel="preload" as="image" href="../../after-hours/header-960.webp" media="(max-width: 640px)">
-<link rel="preload" as="image" href="../../after-hours/header-1280.webp" media="(width > 640px)">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="../../after-hours/header-960.avif" media="(max-width: 640px)">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="../../after-hours/header-1280.avif" media="(width > 640px)">
 <link rel="preload" href="../../fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:"Inter";src:url(../../fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--navy:#001929;--navy2:#062a40;--navy3:#0d3a55;--amber:#FFB122;--amber-d:#c77f00;--cream:#FFF1D4;--paper:#FFFAF0;--ink:#0b2233;--muted:#4f6474;--line:#e8dcc4;--radius:14px;--wrap:1180px}
@@ -69,7 +69,7 @@ p{margin:0 0 1em}
 .nav a{color:var(--cream);opacity:.85;text-decoration:none;font-weight:600;font-size:.95rem;padding:8px 12px;border-radius:8px}
 .nav a:hover,.nav a[aria-current]{opacity:1;background:rgba(255,241,212,.08);color:var(--cream)}
 .nav a[aria-current]{box-shadow:inset 0 -2px 0 var(--amber)}
-.search-btn{display:flex;align-items:center;gap:8px;background:rgba(255,241,212,.08);color:var(--cream);border:1px solid rgba(255,241,212,.15);border-radius:99px;padding:8px 14px;font:600 .9rem Inter,sans-serif;cursor:pointer}
+.search-btn{text-decoration:none;display:flex;align-items:center;gap:8px;background:rgba(255,241,212,.08);color:var(--cream);border:1px solid rgba(255,241,212,.15);border-radius:99px;padding:8px 14px;font:600 .9rem Inter,sans-serif;cursor:pointer}
 .search-btn:hover{background:rgba(255,241,212,.15)}
 .sub-btn{padding:.6em 1.05em}
 .menu-btn{display:none;background:none;border:0;padding:10px;cursor:pointer}
@@ -385,6 +385,12 @@ html,body{overflow-x:clip}
 <link rel="alternate" type="application/rss+xml" title="The Quiet Works" href="https://thequietworkshq.com/feed.xml">
 <meta property="og:site_name" content="The Quiet Works">
 <meta property="og:locale" content="id_ID">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:url" content="https://thequietworkshq.com/id/ask/">
 <meta property="og:title" content="Ajukan pertanyaan | The Quiet Works">
 <meta property="og:description" content="Apa yang selalu ingin kamu pahami? Kirim pertanyaanmu. Mungkin saja itu menjadi cerita animasi kami berikutnya.">
@@ -410,7 +416,7 @@ function clean(u,camp){try{var x=new URL(u,location.href),q=new URLSearchParams(
 c.page_location=clean(location.href,1);if(document.referrer)c.page_referrer=clean(document.referrer,0);try{s=new URLSearchParams(location.search);if(s.get("qw_internal")==="1")localStorage.setItem("qwInternal","1");if(s.get("qw_internal")==="0")localStorage.removeItem("qwInternal");if(localStorage.getItem("qwInternal"))c.traffic_type="internal";if(s.get("qw_debug")==="1")c.debug_mode=true;a=sessionStorage.getItem("qwAutoFrom");if(a)sessionStorage.removeItem("qwAutoFrom");}catch(e){}
 window.QW_GA=c;gtag("js",new Date());gtag("set",c);gtag("config","G-ELV1NXREQ1",c);
 if(a){a={language_from:a,language_to:"id",method:"auto",content_group:c.content_group,content_language:c.content_language};if(c.debug_mode)a.debug_mode=true;gtag("event","language_switch",a);}})();</script>
-<link rel="stylesheet" href="../../after-hours/site.css?v=1bd7dee19c">
+<link rel="stylesheet" href="../../after-hours/site.css?v=99cb9af6dd">
 
 </head>
 <body>
@@ -429,7 +435,7 @@ if(a){a={language_from:a,language_to:"id",method:"auto",content_group:c.content_
       <ul>
 <li><a href="../../ask/" hreflang="en" lang="en" data-set-lang="en">English</a></li><li><a href="../../es/ask/" hreflang="es" lang="es" data-set-lang="es">Español</a></li><li><a href="../../pt/ask/" hreflang="pt" lang="pt" data-set-lang="pt">Português</a></li><li><a href="../../fr/ask/" hreflang="fr" lang="fr" data-set-lang="fr">Français</a></li><li><a href="../../de/ask/" hreflang="de" lang="de" data-set-lang="de">Deutsch</a></li><li><a href="../../id/ask/" hreflang="id" lang="id" data-set-lang="id" aria-current="true">Bahasa Indonesia</a></li><li><a href="../../ja/ask/" hreflang="ja" lang="ja" data-set-lang="ja">日本語</a></li>      </ul>
     </details>
-    <button class="search-btn" type="button" data-open-search aria-label="Cari"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Cari</span></button>
+    <a class="search-btn" href="../../id/search/" data-open-search aria-label="Cari"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Cari</span></a>
     <a class="btn btn-amber sub-btn" href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank" aria-label="Berlangganan di YouTube"><svg width="20" height="16" viewBox="0 0 20 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 1C1 1 0 1 0 8s1 7 10 7 10 0 10-7-1-7-10-7ZM8 5v6l5-3Z"/></svg>Berlangganan</a>
     <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="top-links" data-menu><span></span><span></span><span></span></button>
   </div>
@@ -439,7 +445,7 @@ if(a){a={language_from:a,language_to:"id",method:"auto",content_group:c.content_
     <form action="../../id/search/" method="get" class="search-form" data-search-form>
       <button type="submit" class="search-submit" aria-label="Cari"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
       <input type="search" name="q" placeholder="Cari artikel dan video…" autocomplete="off" aria-label="Cari" data-search-input>
-      <button type="button" class="close" data-close-search aria-label="Tutup pencarian">Esc</button>
+      <button type="button" class="close" data-close-search aria-keyshortcuts="Escape" aria-label="Esc · Tutup pencarian">Esc</button>
     </form>
     <div class="search-results" data-search-results></div>
   </div>
@@ -536,6 +542,6 @@ if(a){a={language_from:a,language_to:"id",method:"auto",content_group:c.content_
   <div class="wrap copy">© 2026 The Quiet Works. Penjelasan animasi yang dibuat dengan cermat dan diperiksa dengan sumber publik. Kontak: <a href="mailto:contact@thequietworkshq.com">contact@thequietworkshq.com</a></div>
 </footer>
 <script>window.QW_T={"Newest": "Terbaru", "No matches for “{q}”.": "Tidak ada hasil untuk “{q}”.", "Ask us to explain it": "Minta kami menjelaskannya", "{n} result for “{q}”": "{n} hasil untuk “{q}”", "{n} results for “{q}”": "{n} hasil untuk “{q}”", "Everything, newest first": "Semua, terbaru lebih dulu", "{m} min read": "{m} menit baca", "{d} video": "video {d}", "Nothing yet.": "Belum ada.", "and it could be our next video.": "dan bisa jadi video kami berikutnya.", "{n} story": "{n} cerita", "{n} stories": "{n} cerita", "Sending...": "Mengirim...", "Thanks! Your question is in. The best ones become videos.": "Terima kasih! Pertanyaanmu sudah masuk. Pertanyaan terbaik akan jadi video.", "Sorry, that didn't go through. You can email it to {to} instead.": "Maaf, gagal terkirim. Kamu bisa mengirimnya lewat email ke {to}.", "Open email": "Buka email", "Send my question": "Kirim pertanyaanku", "Almost done! Check your inbox and click the confirm link.": "Hampir selesai! Cek kotak masukmu dan klik tautan konfirmasi.", "That didn't work. Please try again.": "Gagal. Silakan coba lagi.", "Subscribe": "Berlangganan", "Quick check from our email service": "Pemeriksaan singkat dari layanan email kami", "Close": "Tutup", "Please finish the quick check to sign up.": "Selesaikan pemeriksaan singkat untuk mendaftar.", "Or sign up on our email page": "Atau daftar di halaman email kami", "Link copied": "Tautan disalin", "Copy this link:": "Salin tautan ini:"};</script>
-<script src="../../js/site.js?v=fbfe0e0475" defer data-root="../../" data-lang-pre="id/" data-preview=""></script>
-<script src="../../js/quiet-132e6e24cb.js" defer></script><script id="sample-questions" type="application/json">{"science": "Mengapa langit tetap biru di atas awan?", "technology": "Bagaimana ponsel mengetahui kamu ada di lantai berapa?", "money-and-business": "Kenapa pembayaran hanya perlu hitungan detik, sedangkan pengembalian dana bisa berhari-hari?", "travel-and-transport": "Siapa yang menentukan pesawat mana yang mendarat lebih dulu?", "engineering": "Apa yang menghentikan lift ketika listrik padam?", "human-body-and-health": "Mengapa aroma yang akrab bisa membangkitkan kenangan lama?", "everyday-life": "Ke mana air mengalir saat hujan sebulan turun dalam satu hari di kota?", "food-and-drink": "Mengapa roti lebih cepat keras di kulkas?", "history": "Bagaimana kota menyepakati waktu sebelum semua orang memiliki jam?", "culture-and-entertainment": "Bagaimana suara tetap jelas sampai barisan terakhir stadion?", "politics": "Apa yang terjadi setelah surat suara masuk ke kotak suara?", "society-and-government": "Siapa yang menentukan lokasi pos pemadam kebakaran berikutnya?", "true-stories": "Bagaimana sebuah kota bisa tenggelam di danau dan muncul lagi puluhan tahun kemudian?"}</script><script src="../../after-hours/episodes.js?v=de01499690" data-assets="../../" data-lang="id" defer></script></body>
+<script src="../../js/site.js?v=5f1fe85637" defer data-root="../../" data-lang-pre="id/" data-preview=""></script>
+<script src="../../js/quiet-132e6e24cb.js" defer></script><script id="sample-questions" type="application/json">{"science": "Mengapa langit tetap biru di atas awan?", "technology": "Bagaimana ponsel mengetahui kamu ada di lantai berapa?", "money-and-business": "Kenapa pembayaran hanya perlu hitungan detik, sedangkan pengembalian dana bisa berhari-hari?", "travel-and-transport": "Siapa yang menentukan pesawat mana yang mendarat lebih dulu?", "engineering": "Apa yang menghentikan lift ketika listrik padam?", "human-body-and-health": "Mengapa aroma yang akrab bisa membangkitkan kenangan lama?", "everyday-life": "Ke mana air mengalir saat hujan sebulan turun dalam satu hari di kota?", "food-and-drink": "Mengapa roti lebih cepat keras di kulkas?", "history": "Bagaimana kota menyepakati waktu sebelum semua orang memiliki jam?", "culture-and-entertainment": "Bagaimana suara tetap jelas sampai barisan terakhir stadion?", "politics": "Apa yang terjadi setelah surat suara masuk ke kotak suara?", "society-and-government": "Siapa yang menentukan lokasi pos pemadam kebakaran berikutnya?", "true-stories": "Bagaimana sebuah kota bisa tenggelam di danau dan muncul lagi puluhan tahun kemudian?"}</script><script src="../../after-hours/episodes.js?v=9d046ded63" data-assets="../../" data-lang="id" defer></script></body>
 </html>

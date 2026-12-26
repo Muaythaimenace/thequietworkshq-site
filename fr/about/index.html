@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>À propos de The Quiet Works</title>
-<meta name="description" content="Nous animons ce qui échappe à votre regard. Retrouvez les sources de nos histoires sur notre site."><link rel="canonical" href="https://thequietworkshq.com/fr/about/">
+<title>Comment nous créons nos animations | The Quiet Works</title>
+<meta name="description" content="Comment une question du quotidien devient-elle un film d’animation ? Découvrez comment The Quiet Works vérifie les faits et partage ses sources."><link rel="canonical" href="https://thequietworkshq.com/fr/about/">
 <link rel="alternate" hreflang="en" href="https://thequietworkshq.com/about/">
 <link rel="alternate" hreflang="es" href="https://thequietworkshq.com/es/about/">
 <link rel="alternate" hreflang="pt" href="https://thequietworkshq.com/pt/about/">
@@ -14,8 +14,8 @@
 <link rel="alternate" hreflang="ja" href="https://thequietworkshq.com/ja/about/">
 <link rel="alternate" hreflang="x-default" href="https://thequietworkshq.com/about/">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="theme-color" content="#041719">
-<link rel="preload" as="image" href="../../after-hours/header-960.webp" media="(max-width: 640px)">
-<link rel="preload" as="image" href="../../after-hours/header-1280.webp" media="(width > 640px)">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="../../after-hours/header-960.avif" media="(max-width: 640px)">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="../../after-hours/header-1280.avif" media="(width > 640px)">
 <link rel="preload" href="../../fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:"Inter";src:url(../../fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--navy:#001929;--navy2:#062a40;--navy3:#0d3a55;--amber:#FFB122;--amber-d:#c77f00;--cream:#FFF1D4;--paper:#FFFAF0;--ink:#0b2233;--muted:#4f6474;--line:#e8dcc4;--radius:14px;--wrap:1180px}
@@ -69,7 +69,7 @@ p{margin:0 0 1em}
 .nav a{color:var(--cream);opacity:.85;text-decoration:none;font-weight:600;font-size:.95rem;padding:8px 12px;border-radius:8px}
 .nav a:hover,.nav a[aria-current]{opacity:1;background:rgba(255,241,212,.08);color:var(--cream)}
 .nav a[aria-current]{box-shadow:inset 0 -2px 0 var(--amber)}
-.search-btn{display:flex;align-items:center;gap:8px;background:rgba(255,241,212,.08);color:var(--cream);border:1px solid rgba(255,241,212,.15);border-radius:99px;padding:8px 14px;font:600 .9rem Inter,sans-serif;cursor:pointer}
+.search-btn{text-decoration:none;display:flex;align-items:center;gap:8px;background:rgba(255,241,212,.08);color:var(--cream);border:1px solid rgba(255,241,212,.15);border-radius:99px;padding:8px 14px;font:600 .9rem Inter,sans-serif;cursor:pointer}
 .search-btn:hover{background:rgba(255,241,212,.15)}
 .sub-btn{padding:.6em 1.05em}
 .menu-btn{display:none;background:none;border:0;padding:10px;cursor:pointer}
@@ -385,16 +385,22 @@ html,body{overflow-x:clip}
 <link rel="alternate" type="application/rss+xml" title="The Quiet Works" href="https://thequietworkshq.com/feed.xml">
 <meta property="og:site_name" content="The Quiet Works">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:url" content="https://thequietworkshq.com/fr/about/">
-<meta property="og:title" content="À propos de The Quiet Works">
-<meta property="og:description" content="Nous animons ce qui échappe à votre regard. Retrouvez les sources de nos histoires sur notre site.">
+<meta property="og:title" content="Comment nous créons nos animations | The Quiet Works">
+<meta property="og:description" content="Comment une question du quotidien devient-elle un film d’animation ? Découvrez comment The Quiet Works vérifie les faits et partage ses sources.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://thequietworkshq.com/after-hours/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="La façade de The Quiet Works la nuit"><meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="À propos de The Quiet Works">
-<meta name="twitter:description" content="Nous animons ce qui échappe à votre regard. Retrouvez les sources de nos histoires sur notre site.">
+<meta name="twitter:title" content="Comment nous créons nos animations | The Quiet Works">
+<meta name="twitter:description" content="Comment une question du quotidien devient-elle un film d’animation ? Découvrez comment The Quiet Works vérifie les faits et partage ses sources.">
 <meta name="twitter:image" content="https://thequietworkshq.com/after-hours/wide.jpg">
 <meta name="twitter:image:alt" content="La façade de The Quiet Works la nuit">
 <meta name="twitter:site" content="@TheQuietWorksHQ">
@@ -410,7 +416,7 @@ function clean(u,camp){try{var x=new URL(u,location.href),q=new URLSearchParams(
 c.page_location=clean(location.href,1);if(document.referrer)c.page_referrer=clean(document.referrer,0);try{s=new URLSearchParams(location.search);if(s.get("qw_internal")==="1")localStorage.setItem("qwInternal","1");if(s.get("qw_internal")==="0")localStorage.removeItem("qwInternal");if(localStorage.getItem("qwInternal"))c.traffic_type="internal";if(s.get("qw_debug")==="1")c.debug_mode=true;a=sessionStorage.getItem("qwAutoFrom");if(a)sessionStorage.removeItem("qwAutoFrom");}catch(e){}
 window.QW_GA=c;gtag("js",new Date());gtag("set",c);gtag("config","G-ELV1NXREQ1",c);
 if(a){a={language_from:a,language_to:"fr",method:"auto",content_group:c.content_group,content_language:c.content_language};if(c.debug_mode)a.debug_mode=true;gtag("event","language_switch",a);}})();</script>
-<link rel="stylesheet" href="../../after-hours/site.css?v=1bd7dee19c">
+<link rel="stylesheet" href="../../after-hours/site.css?v=99cb9af6dd">
 
 </head>
 <body>
@@ -429,7 +435,7 @@ if(a){a={language_from:a,language_to:"fr",method:"auto",content_group:c.content_
       <ul>
 <li><a href="../../about/" hreflang="en" lang="en" data-set-lang="en">English</a></li><li><a href="../../es/about/" hreflang="es" lang="es" data-set-lang="es">Español</a></li><li><a href="../../pt/about/" hreflang="pt" lang="pt" data-set-lang="pt">Português</a></li><li><a href="../../fr/about/" hreflang="fr" lang="fr" data-set-lang="fr" aria-current="true">Français</a></li><li><a href="../../de/about/" hreflang="de" lang="de" data-set-lang="de">Deutsch</a></li><li><a href="../../id/about/" hreflang="id" lang="id" data-set-lang="id">Bahasa Indonesia</a></li><li><a href="../../ja/about/" hreflang="ja" lang="ja" data-set-lang="ja">日本語</a></li>      </ul>
     </details>
-    <button class="search-btn" type="button" data-open-search aria-label="Rechercher"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Rechercher</span></button>
+    <a class="search-btn" href="../../fr/search/" data-open-search aria-label="Rechercher"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Rechercher</span></a>
     <a class="btn btn-amber sub-btn" href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank" aria-label="S&#39;abonner sur YouTube"><svg width="20" height="16" viewBox="0 0 20 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 1C1 1 0 1 0 8s1 7 10 7 10 0 10-7-1-7-10-7ZM8 5v6l5-3Z"/></svg>S&#39;abonner</a>
     <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="top-links" data-menu><span></span><span></span><span></span></button>
   </div>
@@ -439,7 +445,7 @@ if(a){a={language_from:a,language_to:"fr",method:"auto",content_group:c.content_
     <form action="../../fr/search/" method="get" class="search-form" data-search-form>
       <button type="submit" class="search-submit" aria-label="Rechercher"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
       <input type="search" name="q" placeholder="Rechercher des articles et des vidéos…" autocomplete="off" aria-label="Rechercher" data-search-input>
-      <button type="button" class="close" data-close-search aria-label="Fermer la recherche">Esc</button>
+      <button type="button" class="close" data-close-search aria-keyshortcuts="Escape" aria-label="Esc · Fermer la recherche">Esc</button>
     </form>
     <div class="search-results" data-search-results></div>
   </div>
@@ -454,7 +460,7 @@ if(a){a={language_from:a,language_to:"fr",method:"auto",content_group:c.content_
     <p class="lead">Tant de choses vous entourent que vous avez vues mille fois sans jamais vous poser de questions. Et si vous pouviez voir comment elles fonctionnent vraiment ?</p>
   </div>
 </div>
-<div class="wrap narrow"><picture class="about-photo"><source media="(max-width: 640px)" srcset="../../after-hours/header-960.webp"><img src="../../after-hours/header-1280.webp" alt="" width="1280" height="720"></picture></div><div class="wrap narrow section-tight prose">
+<div class="wrap narrow"><picture class="about-photo"><source type="image/avif" media="(max-width: 640px)" srcset="../../after-hours/header-960.avif"><source type="image/avif" srcset="../../after-hours/header-1280.avif"><source media="(max-width: 640px)" srcset="../../after-hours/header-960.webp"><img src="../../after-hours/header-1280.webp" alt="" width="1280" height="720"></picture></div><div class="wrap narrow section-tight prose">
   <h2>Notre mission</h2>
   <p>C’est de là que vient le nom The Quiet Works. Nous explorons ce qui se passe en coulisses, même quand la vie paraît tout à fait ordinaire.</p>
   <p>Nous partons d’une question, vérifions les faits et animons la réponse pour que vous puissiez la voir. Tentez de deviner, consultez nos sources ou posez votre propre question.</p>
@@ -538,7 +544,7 @@ if(a){a={language_from:a,language_to:"fr",method:"auto",content_group:c.content_
   <div class="wrap copy">© 2026 The Quiet Works. Des explications animées réalisées avec soin et vérifiées à partir de sources publiques. Contact : <a href="mailto:contact@thequietworkshq.com">contact@thequietworkshq.com</a></div>
 </footer>
 <script>window.QW_T={"Newest": "Les plus récents", "No matches for “{q}”.": "Aucun résultat pour « {q} ».", "Ask us to explain it": "Demandez-nous de l'expliquer", "{n} result for “{q}”": "{n} résultat pour « {q} »", "{n} results for “{q}”": "{n} résultats pour « {q} »", "Everything, newest first": "Tout, du plus récent au plus ancien", "{m} min read": "{m} min de lecture", "{d} video": "vidéo de {d}", "Nothing yet.": "Rien pour l'instant.", "and it could be our next video.": "et ce sera peut-être notre prochaine vidéo.", "{n} story": "{n} histoire", "{n} stories": "{n} histoires", "Sending...": "Envoi...", "Thanks! Your question is in. The best ones become videos.": "Merci ! Votre question est bien arrivée. Les meilleures deviennent des vidéos.", "Sorry, that didn't go through. You can email it to {to} instead.": "Désolé, l'envoi a échoué. Vous pouvez l'envoyer par e-mail à {to}.", "Open email": "Ouvrir l'e-mail", "Send my question": "Envoyer ma question", "Almost done! Check your inbox and click the confirm link.": "Presque fini ! Vérifiez votre boîte mail et cliquez sur le lien de confirmation.", "That didn't work. Please try again.": "Cela n'a pas fonctionné. Veuillez réessayer.", "Subscribe": "S'abonner", "Quick check from our email service": "Vérification rapide de notre service d’e-mail", "Close": "Fermer", "Please finish the quick check to sign up.": "Terminez la vérification rapide pour vous inscrire.", "Or sign up on our email page": "Ou inscrivez-vous sur notre page e-mail", "Link copied": "Lien copié", "Copy this link:": "Copiez ce lien :"};</script>
-<script src="../../js/site.js?v=fbfe0e0475" defer data-root="../../" data-lang-pre="fr/" data-preview=""></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "url": "https://thequietworkshq.com/fr/about/", "inLanguage": "fr", "mainEntity": {"@type": "Organization", "@id": "https://thequietworkshq.com/#org", "name": "The Quiet Works", "url": "https://thequietworkshq.com/", "logo": "https://thequietworkshq.com/img/logo-512.png", "email": "contact@thequietworkshq.com", "sameAs": ["https://www.youtube.com/@thequietworkshq", "https://www.instagram.com/thequietworkshq/", "https://www.tiktok.com/@thequietworks", "https://www.facebook.com/thequietworkshq", "https://www.pinterest.com/TheQuietWorksHQ/", "https://x.com/TheQuietWorksHQ"]}}</script>
+<script src="../../js/site.js?v=5f1fe85637" defer data-root="../../" data-lang-pre="fr/" data-preview=""></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "url": "https://thequietworkshq.com/fr/about/", "inLanguage": "fr", "mainEntity": {"@type": "Organization", "@id": "https://thequietworkshq.com/#org", "name": "The Quiet Works", "url": "https://thequietworkshq.com/", "logo": "https://thequietworkshq.com/img/logo-512.png", "email": "contact@thequietworkshq.com", "sameAs": ["https://www.youtube.com/@thequietworkshq", "https://www.instagram.com/thequietworkshq/", "https://www.tiktok.com/@thequietworks", "https://www.facebook.com/thequietworkshq", "https://www.pinterest.com/TheQuietWorksHQ/", "https://x.com/TheQuietWorksHQ"]}, "name": "À propos de The Quiet Works", "isPartOf": {"@id": "https://thequietworkshq.com/#website"}, "description": "Comment une question du quotidien devient-elle un film d’animation ? Découvrez comment The Quiet Works vérifie les faits et partage ses sources."}</script>
 <script src="../../js/quiet-132e6e24cb.js" defer></script></body>
 </html>

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>検索 | The Quiet Works</title>
-<meta name="description" content="ありふれたものの裏にある、驚きを見つけよう。身近なものの仕組みをアニメーションで解説します。"><link rel="canonical" href="https://thequietworkshq.com/ja/search/">
+<title>エピソードやテーマを検索 | The Quiet Works</title>
+<meta name="description" content="The Quiet Worksのアニメやテーマ、身近な疑問を検索できます。気になるエピソードを見つけて、解説のもとになった資料もお読みください。"><link rel="canonical" href="https://thequietworkshq.com/ja/search/">
 <meta name="robots" content="noindex,follow"><meta name="theme-color" content="#041719">
-<link rel="preload" as="image" href="../../after-hours/header-960.webp" media="(max-width: 640px)">
-<link rel="preload" as="image" href="../../after-hours/header-1280.webp" media="(width > 640px)">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="../../after-hours/header-960.avif" media="(max-width: 640px)">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="../../after-hours/header-1280.avif" media="(width > 640px)">
 <link rel="preload" href="../../fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:"Inter";src:url(../../fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--navy:#001929;--navy2:#062a40;--navy3:#0d3a55;--amber:#FFB122;--amber-d:#c77f00;--cream:#FFF1D4;--paper:#FFFAF0;--ink:#0b2233;--muted:#4f6474;--line:#e8dcc4;--radius:14px;--wrap:1180px}
@@ -61,7 +61,7 @@ p{margin:0 0 1em}
 .nav a{color:var(--cream);opacity:.85;text-decoration:none;font-weight:600;font-size:.95rem;padding:8px 12px;border-radius:8px}
 .nav a:hover,.nav a[aria-current]{opacity:1;background:rgba(255,241,212,.08);color:var(--cream)}
 .nav a[aria-current]{box-shadow:inset 0 -2px 0 var(--amber)}
-.search-btn{display:flex;align-items:center;gap:8px;background:rgba(255,241,212,.08);color:var(--cream);border:1px solid rgba(255,241,212,.15);border-radius:99px;padding:8px 14px;font:600 .9rem Inter,sans-serif;cursor:pointer}
+.search-btn{text-decoration:none;display:flex;align-items:center;gap:8px;background:rgba(255,241,212,.08);color:var(--cream);border:1px solid rgba(255,241,212,.15);border-radius:99px;padding:8px 14px;font:600 .9rem Inter,sans-serif;cursor:pointer}
 .search-btn:hover{background:rgba(255,241,212,.15)}
 .sub-btn{padding:.6em 1.05em}
 .menu-btn{display:none;background:none;border:0;padding:10px;cursor:pointer}
@@ -378,15 +378,15 @@ html,body{overflow-x:clip}
 <meta property="og:site_name" content="The Quiet Works">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:url" content="https://thequietworkshq.com/ja/search/">
-<meta property="og:title" content="The Quiet Works">
-<meta property="og:description" content="ありふれたものの裏にある、驚きを見つけよう。身近なものの仕組みをアニメーションで解説します。">
+<meta property="og:title" content="エピソードやテーマを検索 | The Quiet Works">
+<meta property="og:description" content="The Quiet Worksのアニメやテーマ、身近な疑問を検索できます。気になるエピソードを見つけて、解説のもとになった資料もお読みください。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://thequietworkshq.com/after-hours/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="夜の The Quiet Works の店先"><meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The Quiet Works">
-<meta name="twitter:description" content="ありふれたものの裏にある、驚きを見つけよう。身近なものの仕組みをアニメーションで解説します。">
+<meta name="twitter:title" content="エピソードやテーマを検索 | The Quiet Works">
+<meta name="twitter:description" content="The Quiet Worksのアニメやテーマ、身近な疑問を検索できます。気になるエピソードを見つけて、解説のもとになった資料もお読みください。">
 <meta name="twitter:image" content="https://thequietworkshq.com/after-hours/wide.jpg">
 <meta name="twitter:image:alt" content="夜の The Quiet Works の店先">
 <script>/* Search words live in the #fragment, never in the query string: GA4 records a page_view with the full URL whenever
@@ -404,7 +404,7 @@ function clean(u,camp){try{var x=new URL(u,location.href),q=new URLSearchParams(
 c.page_location=clean(location.href,1);if(document.referrer)c.page_referrer=clean(document.referrer,0);try{s=new URLSearchParams(location.search);if(s.get("qw_internal")==="1")localStorage.setItem("qwInternal","1");if(s.get("qw_internal")==="0")localStorage.removeItem("qwInternal");if(localStorage.getItem("qwInternal"))c.traffic_type="internal";if(s.get("qw_debug")==="1")c.debug_mode=true;a=sessionStorage.getItem("qwAutoFrom");if(a)sessionStorage.removeItem("qwAutoFrom");}catch(e){}
 window.QW_GA=c;gtag("js",new Date());gtag("set",c);gtag("config","G-ELV1NXREQ1",c);
 if(a){a={language_from:a,language_to:"ja",method:"auto",content_group:c.content_group,content_language:c.content_language};if(c.debug_mode)a.debug_mode=true;gtag("event","language_switch",a);}})();</script>
-<link rel="stylesheet" href="../../after-hours/site.css?v=1bd7dee19c">
+<link rel="stylesheet" href="../../after-hours/site.css?v=99cb9af6dd">
 
 </head>
 <body>
@@ -423,7 +423,7 @@ if(a){a={language_from:a,language_to:"ja",method:"auto",content_group:c.content_
       <ul>
 <li><a href="../../search/" hreflang="en" lang="en" data-set-lang="en">English</a></li><li><a href="../../es/search/" hreflang="es" lang="es" data-set-lang="es">Español</a></li><li><a href="../../pt/search/" hreflang="pt" lang="pt" data-set-lang="pt">Português</a></li><li><a href="../../fr/search/" hreflang="fr" lang="fr" data-set-lang="fr">Français</a></li><li><a href="../../de/search/" hreflang="de" lang="de" data-set-lang="de">Deutsch</a></li><li><a href="../../id/search/" hreflang="id" lang="id" data-set-lang="id">Bahasa Indonesia</a></li><li><a href="../../ja/search/" hreflang="ja" lang="ja" data-set-lang="ja" aria-current="true">日本語</a></li>      </ul>
     </details>
-    <button class="search-btn" type="button" data-open-search aria-label="検索"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>検索</span></button>
+    <a class="search-btn" href="../../ja/search/" data-open-search aria-label="検索"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>検索</span></a>
     <a class="btn btn-amber sub-btn" href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank" aria-label="YouTubeでチャンネル登録"><svg width="20" height="16" viewBox="0 0 20 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 1C1 1 0 1 0 8s1 7 10 7 10 0 10-7-1-7-10-7ZM8 5v6l5-3Z"/></svg>チャンネル登録</a>
     <button class="menu-btn" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="top-links" data-menu><span></span><span></span><span></span></button>
   </div>
@@ -433,7 +433,7 @@ if(a){a={language_from:a,language_to:"ja",method:"auto",content_group:c.content_
     <form action="../../ja/search/" method="get" class="search-form" data-search-form>
       <button type="submit" class="search-submit" aria-label="検索"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
       <input type="search" name="q" placeholder="記事と動画を検索…" autocomplete="off" aria-label="検索" data-search-input>
-      <button type="button" class="close" data-close-search aria-label="検索を閉じる">Esc</button>
+      <button type="button" class="close" data-close-search aria-keyshortcuts="Escape" aria-label="Esc · 検索を閉じる">Esc</button>
     </form>
     <div class="search-results" data-search-results></div>
   </div>
@@ -444,7 +444,7 @@ if(a){a={language_from:a,language_to:"ja",method:"auto",content_group:c.content_
     <nav class="crumbs" aria-label="パンくずリスト"><ol>
 <li><a href="../../ja/">ホーム</a></li><li><span aria-current="page">検索</span></li></ol></nav>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://thequietworkshq.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "検索", "item": "https://thequietworkshq.com/ja/search/"}]}</script>
-    <h1>検索</h1>
+    <h1>エピソードやテーマを検索</h1>
     <form class="hero-search light" action="./" method="get" data-page-search>
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
       <input type="search" name="q" placeholder="テーマやエピソードを検索" aria-label="検索" autofocus>
@@ -509,6 +509,6 @@ if(a){a={language_from:a,language_to:"ja",method:"auto",content_group:c.content_
   <div class="wrap copy">© 2026 The Quiet Works. 丁寧に作り、公開情報で事実確認したアニメーション解説。 連絡先： <a href="mailto:contact@thequietworkshq.com">contact@thequietworkshq.com</a></div>
 </footer>
 <script>window.QW_T={"Newest": "新着", "No matches for “{q}”.": "「{q}」に一致する結果はありません。", "Ask us to explain it": "解説をリクエスト", "{n} result for “{q}”": "「{q}」の検索結果 {n}件", "{n} results for “{q}”": "「{q}」の検索結果 {n}件", "Everything, newest first": "すべて（新しい順）", "{m} min read": "{m}分で読めます", "{d} video": "{d}の動画", "Nothing yet.": "まだありません。", "and it could be our next video.": "次の動画になるかもしれません。", "{n} story": "{n}件の記事", "{n} stories": "{n}件の記事", "Sending...": "送信中...", "Thanks! Your question is in. The best ones become videos.": "ありがとうございます！ 質問を受け付けました。優れた質問は動画になります。", "Sorry, that didn't go through. You can email it to {to} instead.": "送信できませんでした。代わりに {to} までメールでお送りください。", "Open email": "メールを開く", "Send my question": "質問を送信", "Almost done! Check your inbox and click the confirm link.": "あと少しです！ 受信箱を確認して、確認リンクをクリックしてください。", "That didn't work. Please try again.": "うまくいきませんでした。もう一度お試しください。", "Subscribe": "チャンネル登録", "Quick check from our email service": "メール配信サービスによる簡単な確認", "Close": "閉じる", "Please finish the quick check to sign up.": "登録するには、簡単な確認を完了してください。", "Or sign up on our email page": "メール登録ページから登録することもできます", "Link copied": "リンクをコピーしました", "Copy this link:": "このリンクをコピー："};</script>
-<script src="../../js/site.js?v=fbfe0e0475" defer data-root="../../" data-lang-pre="ja/" data-preview=""></script>
+<script src="../../js/site.js?v=5f1fe85637" defer data-root="../../" data-lang-pre="ja/" data-preview=""></script>
 <script src="../../js/quiet-132e6e24cb.js" defer></script></body>
 </html>

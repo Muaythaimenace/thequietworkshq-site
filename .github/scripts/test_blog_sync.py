@@ -207,12 +207,19 @@ class EpisodeNotes(unittest.TestCase):
             self.assertIn('content="'+lang+' summary"', html)
             self.assertIn('rel="canonical" href="'+url+'"',html)
             self.assertEqual(html.count('rel="alternate" hreflang='),8)
+            self.assertEqual(html.count('property="og:locale:alternate"'),6)
+            self.assertIn('loading="lazy" title=',html)
+            self.assertIn('data-player-loading',html)
+            self.assertLess(html.index('f.src=f.src+"&start="'),html.index('f.loading="eager"'))
             self.assertIn('1234abcd-960.webp 960w',path.read_text('utf8'))
             self.assertEqual(len(sitemap[url].findall('{*}link')),8)
             self.assertEqual(sitemap[url].findtext('{*}video/{*}duration'),'71')
             info, = [doc for doc in map(json.loads,blog.LD.findall(html)) if doc['@type']=='BlogPosting']
             self.assertEqual(info['citation'],['https://example.org/study'])
             self.assertEqual(info['inLanguage'],lang)
+            for term in [*info['about'], *info['video']['hasPart']]:
+                self.assertIn(term['name'], row['k'])
+            self.assertNotIn('assigned',row)
             self.assertEqual(info['video']['duration'],'PT1M11S')
             clips = info['video']['hasPart']
             self.assertEqual([(x['startOffset'],x['endOffset']) for x in clips],[(0,21),(21,71)])
@@ -236,6 +243,8 @@ class EpisodeNotes(unittest.TestCase):
         self.assertIn('An updated paragraph.',body)
         self.assertNotIn('de opening',body)
         self.assertNotIn('rel="alternate" hreflang=',body)
+        self.assertNotIn('property="og:locale:alternate"',body)
+        self.assertIn('property="og:locale" content="en_US"',body)
         self.assertIn('rel="canonical" href="'+blog.SITE+row['u'][3:]+'"',body)
         locs = [n.text for n in ET.parse('sitemap.xml').findall('{*}url/{*}loc') if row['id'] in n.text]
         self.assertEqual(locs,[blog.SITE+row['u'][3:]])
@@ -256,6 +265,109 @@ class EpisodeNotes(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Incomplete translation'):
             self.run_feed(raw)
         self.assertEqual({p:p.read_bytes() for p in Path('.').rglob('*.html')},before)
+
+    def test_delayed_poster_reaches_search_articles_sitemap_and_galleries(self):
+        raw, _, _ = self.edition_fixture()
+        registered = Path('thumbs.json').read_bytes()
+        Path('thumbs.json').write_bytes(b'[]')
+        self.run_feed(raw)
+        for lang, home_page in self.homes.items():
+            record = json.loads((home_page.parent/'search-index.json').read_bytes())[0]
+            self.assertFalse(record['i'])
+        self.assertNotIn('1234abcd',Path('sitemap.xml').read_text('utf8'))
+        Path('thumbs.json').write_bytes(registered)
+        self.assertTrue(self.run_feed(raw))
+        sitemap = {node.findtext('{*}loc'):node for node in ET.parse('sitemap.xml').getroot()}
+        for lang, home_page in self.homes.items():
+            record = json.loads((home_page.parent/'search-index.json').read_bytes())[0]
+            self.assertIn('1234abcd',record['i'])
+            self.assertIn('"VideoObject"',Path(record['u']+'index.html').read_text('utf8'))
+            node = sitemap[blog.SITE+record['u']]
+            poster = node.findtext('{*}image/{*}loc')
+            self.assertEqual(poster,blog.SITE+'img/v/youtube-seochecks01-1234abcd-1280.jpg')
+            self.assertEqual(poster,node.findtext('{*}video/{*}thumbnail_loc'))
+            for folder in ('videos','topics/technology','blog'):
+                self.assertIn('1234abcd',(home_page.parent/folder/'index.html').read_text('utf8'))
+        self.assertEqual(self.run_feed(raw),[])
+
+    def test_only_changed_sitemap_pages_get_new_dates(self):
+        raw, _, _ = self.edition_fixture()
+        def dates():
+            return {n.findtext('{*}loc'):n.findtext('{*}lastmod') for n in ET.parse('sitemap.xml').getroot()}
+        unaffected = blog.SITE+'topics/science/'
+        old = dates()[unaffected]
+        self.run_feed(raw)
+        after = dates()
+        self.assertEqual(after[unaffected],old)
+        for lang, path in self.homes.items():
+            prefix = '' if lang == 'en' else lang+'/'
+            for route in ['', 'videos/', 'topics/technology/', 'blog/']:
+                self.assertEqual(after[blog.SITE+prefix+route],NOW.date().isoformat())
+        self.assertEqual(home.refresh(raw,NOW+timedelta(days=1),lambda _:self.fail('download'),sync_blog=True),[])
+        self.assertEqual(dates(),after)
+
+    def topic_fixture(self):
+        raw, details, meta = self.edition_fixture()
+        meta['topics'] = ['history']
+        details.write_text(json.dumps(meta),encoding='utf8')
+        source = Path(__file__).resolve().parents[2]
+        pages = [path.parent/'topics/history/index.html' for path in self.homes.values()]
+        for page in pages:
+            page.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(source/page,page)
+        # This test also works after the real History collection has its own series.
+        xml = Path('sitemap.xml').read_text('utf8')
+        xml = re.sub(r'<url><loc>[^<]*/topics/history/</loc>.*?</url>\s*','',xml,flags=re.S)
+        Path('sitemap.xml').write_bytes(xml.encode())
+        return raw,pages
+
+    def test_secondary_topic_is_indexable_only_with_complete_sourced_editions(self):
+        raw,pages = self.topic_fixture()
+        links = {blog.SITE+page.parent.as_posix()+'/' for page in pages}
+        def sitemap():
+            return {node.findtext('{*}loc'):node for node in ET.parse('sitemap.xml').getroot()}
+        self.run_feed(raw)
+        for page in pages:
+            html = page.read_text('utf8')
+            self.assertIn('<meta name="robots" content="index,follow,',html)
+            self.assertEqual(html.count('rel="alternate" hreflang='),8)
+            self.assertEqual(html.count('property="og:locale:alternate"'),6)
+            self.assertIn('data-dest=',html)
+            node = sitemap()[blog.SITE+page.parent.as_posix()+'/']
+            self.assertEqual({link.get('href') for link in node.findall('{*}link')},links)
+            self.assertEqual(node.findtext('{*}lastmod'),NOW.date().isoformat())
+        self.assertEqual(self.run_feed(raw),[])
+        # A feed change invalidates the translations. A keyword match on its own is insufficient.
+        stale = raw.replace(b'A second paragraph.',b'The history of this reader.')
+        self.run_feed(stale)
+        self.assertFalse(links.intersection(sitemap()))
+        for page in pages:
+            html = page.read_text('utf8')
+            self.assertIn('content="noindex,follow"',html)
+            self.assertNotIn('rel="alternate" hreflang=',html)
+            self.assertNotIn('property="og:locale:alternate"',html)
+        self.assertEqual(self.run_feed(stale),[])
+        self.run_feed(raw)
+        self.assertTrue(links.issubset(sitemap()))
+        self.assertEqual(self.run_feed(raw),[])
+
+    def test_partial_topic_set_cannot_publish(self):
+        raw,pages = self.topic_fixture()
+        before = Path('sitemap.xml').read_bytes()
+        pages[-1].unlink()
+        with self.assertRaisesRegex(ValueError,'Incomplete managed topic'):
+            self.run_feed(raw)
+        self.assertEqual(before,Path('sitemap.xml').read_bytes())
+
+    def test_secondary_topic_respects_manual_sitemap_entries(self):
+        raw,pages = self.topic_fixture()
+        old = Path('sitemap.xml').read_text('utf8')
+        manual = '<url><loc>'+blog.SITE+'topics/history/</loc></url>\n'
+        before = old.replace('</urlset>',manual+'</urlset>').encode()
+        Path('sitemap.xml').write_bytes(before)
+        with self.assertRaisesRegex(ValueError,'Independently maintained topic'):
+            self.run_feed(raw)
+        self.assertEqual(before,Path('sitemap.xml').read_bytes())
 
     def test_no_video_sitemap_for_generic_poster(self):
         raw, _, _ = self.edition_fixture()

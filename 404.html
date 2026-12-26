@@ -6,8 +6,8 @@
 <title>Page not found | The Quiet Works</title>
 <meta name="description" content="This page could not be found. Explore the topics, watch the latest video or browse the episode notes at The Quiet Works."><link rel="canonical" href="https://thequietworkshq.com/404.html">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#041719">
-<link rel="preload" as="image" href="/after-hours/header-960.webp" media="(max-width: 640px)">
-<link rel="preload" as="image" href="/after-hours/header-1280.webp" media="(width > 640px)">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="/after-hours/header-960.avif" media="(max-width: 640px)">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="/after-hours/header-1280.avif" media="(width > 640px)">
 <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:"Inter";src:url(/fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--navy:#001929;--navy2:#062a40;--navy3:#0d3a55;--amber:#FFB122;--amber-d:#c77f00;--cream:#FFF1D4;--paper:#FFFAF0;--ink:#0b2233;--muted:#4f6474;--line:#e8dcc4;--radius:14px;--wrap:1180px}
@@ -61,7 +61,7 @@ p{margin:0 0 1em}
 .nav a{color:var(--cream);opacity:.85;text-decoration:none;font-weight:600;font-size:.95rem;padding:8px 12px;border-radius:8px}
 .nav a:hover,.nav a[aria-current]{opacity:1;background:rgba(255,241,212,.08);color:var(--cream)}
 .nav a[aria-current]{box-shadow:inset 0 -2px 0 var(--amber)}
-.search-btn{display:flex;align-items:center;gap:8px;background:rgba(255,241,212,.08);color:var(--cream);border:1px solid rgba(255,241,212,.15);border-radius:99px;padding:8px 14px;font:600 .9rem Inter,sans-serif;cursor:pointer}
+.search-btn{text-decoration:none;display:flex;align-items:center;gap:8px;background:rgba(255,241,212,.08);color:var(--cream);border:1px solid rgba(255,241,212,.15);border-radius:99px;padding:8px 14px;font:600 .9rem Inter,sans-serif;cursor:pointer}
 .search-btn:hover{background:rgba(255,241,212,.15)}
 .sub-btn{padding:.6em 1.05em}
 .menu-btn{display:none;background:none;border:0;padding:10px;cursor:pointer}
@@ -402,7 +402,7 @@ function clean(u,camp){try{var x=new URL(u,location.href),q=new URLSearchParams(
 c.page_location=clean(location.href,1);if(document.referrer)c.page_referrer=clean(document.referrer,0);try{s=new URLSearchParams(location.search);if(s.get("qw_internal")==="1")localStorage.setItem("qwInternal","1");if(s.get("qw_internal")==="0")localStorage.removeItem("qwInternal");if(localStorage.getItem("qwInternal"))c.traffic_type="internal";if(s.get("qw_debug")==="1")c.debug_mode=true;a=sessionStorage.getItem("qwAutoFrom");if(a)sessionStorage.removeItem("qwAutoFrom");}catch(e){}
 window.QW_GA=c;gtag("js",new Date());gtag("set",c);gtag("config","G-ELV1NXREQ1",c);
 if(a){a={language_from:a,language_to:"en",method:"auto",content_group:c.content_group,content_language:c.content_language};if(c.debug_mode)a.debug_mode=true;gtag("event","language_switch",a);}})();</script>
-<link rel="stylesheet" href="/after-hours/site.css?v=1bd7dee19c">
+<link rel="stylesheet" href="/after-hours/site.css?v=99cb9af6dd">
 
 </head>
 <body>
@@ -421,7 +421,7 @@ if(a){a={language_from:a,language_to:"en",method:"auto",content_group:c.content_
       <ul>
 <li><a href="/" hreflang="en" lang="en" data-set-lang="en" aria-current="true">English</a></li><li><a href="/es/" hreflang="es" lang="es" data-set-lang="es">Español</a></li><li><a href="/pt/" hreflang="pt" lang="pt" data-set-lang="pt">Português</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-set-lang="fr">Français</a></li><li><a href="/de/" hreflang="de" lang="de" data-set-lang="de">Deutsch</a></li><li><a href="/id/" hreflang="id" lang="id" data-set-lang="id">Bahasa Indonesia</a></li><li><a href="/ja/" hreflang="ja" lang="ja" data-set-lang="ja">日本語</a></li>      </ul>
     </details>
-    <button class="search-btn" type="button" data-open-search aria-label="Search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Search</span></button>
+    <a class="search-btn" href="/search/" data-open-search aria-label="Search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Search</span></a>
     <a class="btn btn-amber sub-btn" href="https://www.youtube.com/@thequietworkshq?sub_confirmation=1" rel="noopener" target="_blank" aria-label="Subscribe on YouTube"><svg width="20" height="16" viewBox="0 0 20 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 1C1 1 0 1 0 8s1 7 10 7 10 0 10-7-1-7-10-7ZM8 5v6l5-3Z"/></svg>Subscribe</a>
     <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="top-links" data-menu><span></span><span></span><span></span></button>
   </div>
@@ -431,7 +431,7 @@ if(a){a={language_from:a,language_to:"en",method:"auto",content_group:c.content_
     <form action="/search/" method="get" class="search-form" data-search-form>
       <button type="submit" class="search-submit" aria-label="Search"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
       <input type="search" name="q" placeholder="Search articles and videos…" autocomplete="off" aria-label="Search" data-search-input>
-      <button type="button" class="close" data-close-search aria-label="Close search">Esc</button>
+      <button type="button" class="close" data-close-search aria-keyshortcuts="Escape" aria-label="Esc · Close search">Esc</button>
     </form>
     <div class="search-results" data-search-results></div>
   </div>
@@ -441,10 +441,24 @@ if(a){a={language_from:a,language_to:"en",method:"auto",content_group:c.content_
   <div class="wrap narrow">
     <p class="eyebrow">404</p>
     <h1>This page went somewhere quiet</h1>
-    <p class="lead">We couldn't find it. Try a search, or start with the newest stories.</p>
-    <div class="btn-row center"><button class="btn btn-amber" type="button" data-open-search>Search the site</button> <a class="btn btn-line" href="/blog/">Latest stories</a></div>
+    <p class="lead">We couldn't find this page. Search for a topic or explore the latest episodes.</p>
+    <div class="btn-row center"><a class="btn btn-amber" href="/search/">Search the site</a> <a class="btn btn-line" href="/blog/">Episode notes</a> <a class="btn btn-line" href="/videos/">Videos</a></div>
   </div>
 </div>
+<script>
+(function(){
+  var m=location.pathname.match(/^\/(es|pt|fr|de|id|ja)\//);
+  if(!m)return;
+  var code=m[1], labels={"es":["Página no encontrada","Esta página ya no está disponible. Busca un tema o explora los episodios más recientes.","Buscar","Notas de los episodios","Vídeos"],"pt":["Página não encontrada","Esta página não está disponível. Procure um assunto ou veja os episódios mais recentes.","Buscar","Notas dos episódios","Vídeos"],"fr":["Page introuvable","Cette page est indisponible. Recherchez un sujet ou consultez les derniers épisodes.","Rechercher","Notes des épisodes","Vidéos"],"de":["Seite nicht gefunden","Diese Seite ist nicht verfügbar. Suche nach einem Thema oder sieh dir die neuesten Folgen an.","Suchen","Folgenotizen","Videos"],"id":["Halaman tidak ditemukan","Halaman ini tidak tersedia. Cari topik atau lihat episode terbaru.","Cari","Catatan episode","Video"],"ja":["ページが見つかりません","このページは表示できません。テーマを検索するか、最新のエピソードをご覧ください。","検索","エピソードノート","動画"]}[code], main=document.getElementById('main');
+  main.lang=code;
+  main.querySelector('h1').textContent=labels[0];
+  main.querySelector('.lead').textContent=labels[1];
+  main.querySelectorAll('.btn-row a').forEach(function(link,i){
+    link.textContent=labels[i+2];
+    link.href='/'+code+link.getAttribute('href');
+  });
+}());
+</script>
 </main>
 <footer class="site-footer">
   <div class="wrap foot">
@@ -495,6 +509,6 @@ if(a){a={language_from:a,language_to:"en",method:"auto",content_group:c.content_
 <a href="/" hreflang="en" lang="en" data-set-lang="en" aria-current="true">English</a><a href="/es/" hreflang="es" lang="es" data-set-lang="es">Español</a><a href="/pt/" hreflang="pt" lang="pt" data-set-lang="pt">Português</a><a href="/fr/" hreflang="fr" lang="fr" data-set-lang="fr">Français</a><a href="/de/" hreflang="de" lang="de" data-set-lang="de">Deutsch</a><a href="/id/" hreflang="id" lang="id" data-set-lang="id">Bahasa Indonesia</a><a href="/ja/" hreflang="ja" lang="ja" data-set-lang="ja">日本語</a>  </nav>
   <div class="wrap copy">© 2026 The Quiet Works. Animated explainers made with care and fact-checked against public sources. Contact: <a href="mailto:contact@thequietworkshq.com">contact@thequietworkshq.com</a></div>
 </footer>
-<script src="/js/site.js?v=fbfe0e0475" defer data-root="/" data-lang-pre="" data-preview=""></script>
+<script src="/js/site.js?v=5f1fe85637" defer data-root="/" data-lang-pre="" data-preview=""></script>
 <script src="/js/quiet-132e6e24cb.js" defer></script></body>
 </html>

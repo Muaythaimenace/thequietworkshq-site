@@ -276,10 +276,10 @@ main section.section{padding-block:clamp(45px,5vw,80px)}
 /* Article and directory headers carry the palette without competing with the text. */
 :root .page-head,:root .post-head{
  background-color:var(--night);color:var(--fog);position:relative;isolation:isolate;border:0;
- background-image:linear-gradient(90deg,#061719 4%,#061719f5 33%,#061719b8 66%,#06171982 100%),url(header-1280.webp);
+ background-image:linear-gradient(90deg,#061719 4%,#061719f5 33%,#061719b8 66%,#06171982 100%),url(header-1280.webp);background-image:linear-gradient(90deg,#061719 4%,#061719f5 33%,#061719b8 66%,#06171982 100%),image-set(url(header-1280.avif) type("image/avif"),url(header-1280.webp) type("image/webp"));
  background-size:cover,cover;background-position:center,center 97%;
 }
-:root .post-head{background-image:linear-gradient(115deg,#05191bf7 10%,#05191be8 44%,#082724cf 80%,#05191bf7 99%),url(header-1280.webp);background-position:center,center 98%}
+:root .post-head{background-image:linear-gradient(115deg,#05191bf7 10%,#05191be8 44%,#082724cf 80%,#05191bf7 99%),url(header-1280.webp);background-image:linear-gradient(115deg,#05191bf7 10%,#05191be8 44%,#082724cf 80%,#05191bf7 99%),image-set(url(header-1280.avif) type("image/avif"),url(header-1280.webp) type("image/webp"));background-position:center,center 98%}
 :root .page-head{padding-block:35px 50px}
 :root .page-head .wrap{position:relative}
 :root :is(.post-head,.page-head) :is(h1,h2){color:var(--fog);font-weight:775;letter-spacing:-.045em;line-height:1.09;text-wrap:balance;margin:0 0 18px}
@@ -403,8 +403,8 @@ main section.section{padding-block:clamp(45px,5vw,80px)}
  :root .band .band-inner h2{font-size:19px}
  :root .site-header.grouped .hdr .nav .mobile-sub{gap:10px}
  :root .site-header.grouped .hdr .nav a.sub-btn.mobile-sub{background:#103e39;color:var(--mint);padding:12px 16px}
- :root .post-head{background-image:linear-gradient(100deg,#061719f2,#061719de 68%,#061719cc),url(header-960.webp)}
- :root #main .page-head:not(.topic-head){background-image:linear-gradient(100deg,#061719f2,#061719c9 65%,#061719a6),url(header-960.webp)}
+ :root .post-head{background-image:linear-gradient(100deg,#061719f2,#061719de 68%,#061719cc),url(header-960.webp);background-image:linear-gradient(100deg,#061719f2,#061719de 68%,#061719cc),image-set(url(header-960.avif) type("image/avif"),url(header-960.webp) type("image/webp"))}
+ :root #main .page-head:not(.topic-head){background-image:linear-gradient(100deg,#061719f2,#061719c9 65%,#061719a6),url(header-960.webp);background-image:linear-gradient(100deg,#061719f2,#061719c9 65%,#061719a6),image-set(url(header-960.avif) type("image/avif"),url(header-960.webp) type("image/webp"))}
 }
 .search-form .search-submit{display:grid;place-items:center;background:none;border:0;color:inherit;cursor:pointer;padding:5px;margin:-5px;flex:none}
 .search-form .search-submit:focus-visible{outline:2px solid currentColor;outline-offset:2px}
