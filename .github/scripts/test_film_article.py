@@ -115,6 +115,11 @@ class SourceChecks(unittest.TestCase):
 
 class FullFilmRelease(unittest.TestCase):
     def setUp(self):
+        # The offline fixtures deliberately produce GitHub warning commands.
+        # Capture those here so the release log only flags real missing films.
+        messages = patch.object(home, 'print', create=True)
+        self.messages = messages.start()
+        self.addCleanup(messages.stop)
         old=legacy.EpisodeNotes()
         self.addCleanup(old.doCleanups)
         old.setUp()
@@ -143,6 +148,7 @@ class FullFilmRelease(unittest.TestCase):
                 self.sync(data)
             self.assertEqual(self.snapshot(),before)
         self.poster.assert_not_called()
+        self.messages.assert_any_call('::warning::Missing full film articles and chapter sources: unready0001')
 
     def test_private_copy_enters_git_only_with_all_seven_public_article_paths(self):
         self.path.unlink()
@@ -153,6 +159,8 @@ class FullFilmRelease(unittest.TestCase):
         approved = hold.unpack(hold.pack([(NOW,raw),(NOW,pending)]))
         data = feed(self.item, self.trailer, video('future00001','Future',DESC,age=-1))
         changed = home.refresh(data, NOW, self.poster, sync_blog=True, approved=approved)
+        self.assertNotIn('future00001', str(self.messages.call_args_list))
+        self.assertNotIn('Private future title', str(self.messages.call_args_list))
         self.assertIn(self.path.as_posix(), changed)
         self.assertEqual(self.path.read_bytes(), raw)
         for path in changed:
