@@ -57,7 +57,10 @@ class EpisodeNotes(unittest.TestCase):
 
     @staticmethod
     def run_feed(data):
-        return home.refresh(data, NOW, lambda _: b'RIFF0000WEBPsample', sync_blog=True)
+        # Exercise the pre-article importer for reproducing older static exports.
+        # The live path requires a sourced companion by default (test_film_article).
+        return home.refresh(data, NOW, lambda _: b'RIFF0000WEBPsample', sync_blog=True,
+                            require_articles=False)
 
     def test_catch_up_no_duplicates_and_repair(self):
         self.run_feed(self.raw)
@@ -303,7 +306,7 @@ class EpisodeNotes(unittest.TestCase):
             prefix = '' if lang == 'en' else lang+'/'
             for route in ['', 'videos/', 'topics/technology/', 'blog/']:
                 self.assertEqual(after[blog.SITE+prefix+route],NOW.date().isoformat())
-        self.assertEqual(home.refresh(raw,NOW+timedelta(days=1),lambda _:self.fail('download'),sync_blog=True),[])
+        self.assertEqual(home.refresh(raw,NOW+timedelta(days=1),lambda _:self.fail('download'),sync_blog=True,require_articles=False),[])
         self.assertEqual(dates(),after)
 
     def topic_fixture(self):

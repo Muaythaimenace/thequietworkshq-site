@@ -1,0 +1,222 @@
+"""Full-film companion regressions. All feeds, posters and releases are offline fixtures."""
+import json
+from pathlib import Path
+import re
+import unittest
+from unittest.mock import Mock
+from xml.etree import ElementTree as ET
+
+import blog_sync as blog
+import episode_seo as seo
+import featured as home
+import film_article as films
+import test_blog_sync as legacy
+from test_blog_sync import NOW, feed, video
+
+ID = 'seochecks01'
+DESC = ('Film summary.\n\nChapters\n00:00 The reader\n00:21 The tag\n00:44 Checking\n\n'
+        'Study https://example.org/study and (https://example.org/photo?x=1&y=2).')
+PARTS = seo.chapter_list(DESC,blog.CHAPTER)
+
+
+def fixture(vid=ID,langs=('en',)):
+    doc=dict(format=films.FORMAT,id=vid,descriptionSHA256=films.description_digest(DESC),
+             duration=71,topics=['technology'],editions={},
+             bibliography=[dict(title='Test <study>',publisher='A & B',locator='p. 2',url='https://example.org/study'),
+                           dict(title='Test image',publisher='A & B',locator='Fig. 3',url='https://example.org/photo?x=1&y=2')])
+    for lang in langs:
+        doc['editions'][lang]=dict(
+            title=lang+' film article',summary=lang+' searchable summary',credit='Illustrative data only.',
+            chapters=[name for _,_,name in PARTS] if lang=='en' else [lang+' '+name for _,_,name in PARTS],
+            references=['The reading procedure.', 'The comparison image.'],
+            sections=[['First','A reading from location A. [1]'],['Second','A reading from location B. [2]'],
+                      ['Third','Comparing both results & their limits. [1] [2]']],
+            table=dict(at=21,caption='Two readings',rows=[['Label','Value'],['A','1'],['B','2']]))
+    return doc
+
+
+class SourceChecks(unittest.TestCase):
+    def check_doc(self,d,desc=DESC,parts=PARTS):
+        films.validate(d,(NOW,ID,'Example title','',desc),parts)
+
+    def test_coverage_and_html_escaping(self):
+        doc=fixture()
+        self.check_doc(doc)
+        self.assertEqual(films.description_digest(DESC),films.description_digest('\r\n'+DESC.replace('\n','  \r\n')))
+        item=films.edition(doc,'en',PARTS)
+        routes,html=films.reading(item)
+        self.assertIn('href="#sources"',routes)
+        self.assertIn('A &amp; B',html)
+        self.assertIn('Test &lt;study&gt;',html)
+        self.assertIn('photo?x=1&amp;y=2',html)
+        self.assertEqual(html.count('id="source-1"'),1)
+        self.assertEqual(html.count('id="source-2"'),1)
+        self.assertEqual(html.count('class="ref"'),4)
+        self.assertEqual(html.count('<h3 id="sources-'),3)
+        self.assertIn('href="#source-1"', html.split('id="sources-44"')[1])
+        self.assertIn('<th scope="row">B</th>',html)
+        self.assertNotIn('[1]',films.plain_body(item))
+
+    def test_no_partial_invalid_stale_or_mismatched_editions(self):
+        bad=[
+            lambda d:d.update(id='notthisfilm'),
+            lambda d:d.update(topics=['technology','technology']),
+            lambda d:d.update(duration=49),
+            lambda d:d.update(topics=['not-a-subject']),
+            lambda d:d.update(descriptionSHA256='stale'),
+            lambda d:d['bibliography'].pop(),
+            lambda d:d['bibliography'][0].update(url='https://example.org/other'),
+            lambda d:d['bibliography'].append(d['bibliography'][0]),
+            lambda d:d['bibliography'][1].update(locator=''),
+            lambda d:d['bibliography'][0].update(links=[{'label':'File','url':'file:///private'}]),
+            lambda d:d['editions']['en']['sections'].pop(),
+            lambda d:d['editions']['en']['sections'][0].__setitem__(1,'Missing credit'),
+            lambda d:d['editions']['en']['sections'][0].__setitem__(1,'Unknown [3]'),
+            lambda d:d['editions']['en']['sections'][0].__setitem__(1,'Broken [1] [xx]'),
+            lambda d:d['editions']['en']['references'].pop(),
+            lambda d:d['editions']['en']['chapters'].reverse(),
+            lambda d:d['editions']['en']['table']['rows'][1].pop(),
+            lambda d:d['editions']['fr']['sections'][0].__setitem__(1,'Different support [2]'),
+            lambda d:d['editions'].pop('pt'),
+        ]
+        for i,change in enumerate(bad):
+            with self.subTest(case=i):
+                doc=fixture(langs=seo.LANGS)
+                change(doc)
+                with self.assertRaises(ValueError):
+                    self.check_doc(doc)
+        with self.assertRaisesRegex(ValueError,'running time'):
+            self.check_doc(fixture(),parts=list(reversed(PARTS)))
+        with self.assertRaisesRegex(ValueError,'description changed'):
+            self.check_doc(fixture(),desc=DESC+'\nhttps://example.org/new')
+        doc=fixture()
+        doc['editions']['en']['sections']=[['x','A [1]'],['y','B [2]'],['z','C [2]']]
+        with self.assertRaisesRegex(ValueError,'in-depth'):
+            self.check_doc(doc)
+
+    def test_link_policy_and_complete_inventory(self):
+        self.assertEqual(films.source_links(DESC+'\n'+seo.ORIGIN+'blog/own-page/'),
+                         {'https://example.org/study','https://example.org/photo?x=1&y=2'})
+        for url in ('javascript:void(0)','http://example.org/','file:///D:/work','https://localhost/secret',
+                    'https://user:pass@example.org/doc','https://paper.local/doc','https://127.0.0.1/doc',
+                    'https://example.org/?access_token=private','https://example.org/path?%6Bey=secret'):
+            with self.subTest(url=url):
+                self.assertFalse(films.source_url(url))
+        d=fixture()
+        d['bibliography'][1].update(url='https://example.org/index',links=[
+            dict(label='Open full text',url='https://example.org/photo?x=1&y=2')])
+        self.check_doc(d)
+        self.assertIn('Open full text',films.reading(films.edition(d,'en',PARTS))[1])
+        with self.assertRaisesRegex(ValueError,'video ID'):
+            films.read(blog.local,'../anything')
+
+
+class FullFilmRelease(unittest.TestCase):
+    def setUp(self):
+        old=legacy.EpisodeNotes()
+        self.addCleanup(old.doCleanups)
+        old.setUp()
+        _,self.path,_=old.edition_fixture()
+        self.homes=old.homes
+        self.poster=Mock(return_value=b'RIFF0000WEBPsample')
+        self.item=video(ID,'Title A',DESC)
+        self.trailer=video('channel0001','Channel Trailer')
+        self.payload=feed(self.item,self.trailer)
+        self.put(fixture())
+
+    def put(self,d):
+        self.path.with_name(d['id']+'.json').write_text(json.dumps(d),encoding='utf8')
+
+    def sync(self,data):
+        return home.refresh(data,NOW,self.poster,sync_blog=True)
+
+    def snapshot(self):
+        return {p:p.read_bytes() for p in Path('.').rglob('*') if p.is_file() and '.github' not in p.parts}
+
+    def test_never_print_the_description_if_no_article_is_ready(self):
+        before=self.snapshot()
+        for data,reason in [(feed(video('unready0001','New film',DESC),self.trailer),'Prepare the companion'),
+                            (feed(video(ID,'Title',DESC+'\nNew note.'),self.trailer),'description changed')]:
+            with self.assertRaisesRegex(ValueError,reason):
+                self.sync(data)
+            self.assertEqual(self.snapshot(),before)
+        self.poster.assert_not_called()
+
+    def test_shorts_trailers_and_future_uploads_cannot_create_posts_even_with_copy(self):
+        self.put(fixture('future00001'))
+        self.put(fixture('short000001'))
+        self.put(fixture('channel0001'))
+        before=self.snapshot()
+        changed=self.sync(feed(video('future00001','Future',DESC,age=-1),
+                               video('short000001','One minute',DESC,short=True),
+                               video('channel0001','Channel Trailer',DESC)))
+        self.assertFalse(changed)
+        self.assertEqual(before,self.snapshot())
+        self.poster.assert_not_called()
+
+    def test_title_changes_keep_addresses_and_chapter_citations(self):
+        self.put(fixture(langs=seo.LANGS))
+        self.assertTrue(self.sync(self.payload))
+        self.assertEqual(self.sync(self.payload),[])
+        addresses={}
+        for lang,path in self.homes.items():
+            row=json.loads((path.parent/'search-index.json').read_bytes())[0]
+            self.assertEqual((row['video'],row['lang'],row['sources']),(ID,lang,2))
+            addresses[lang]=row['u']
+            html=Path(row['u']+'index.html').read_text('utf8')
+            self.assertIn('data-film-article="film-article-v1"',html)
+            self.assertIn('chapter',html)
+            self.assertIn('href="#source-2"',html)
+            self.assertIn('data-duration="71"',html)
+            self.assertEqual(html.count('rel="alternate" hreflang='),8)
+            self.assertIn(films.UI[lang][0],path.read_text('utf8'))
+            listing=(path.parent/'blog/index.html').read_text('utf8')
+            self.assertIn(row['u']+'#sources',listing)
+            self.assertIn('searchable summary',re.search(r'data-text="([^"]+)',listing)[1])
+            self.assertEqual(listing.count('data-dest="'+row['id']+'"'),1)
+        self.sync(feed(video(ID,'Title B',DESC)))
+        for lang,path in self.homes.items():
+            row=json.loads((path.parent/'search-index.json').read_bytes())[0]
+            self.assertEqual(row['u'],addresses[lang])
+        self.assertEqual(len(ET.parse('feed.xml').findall("./channel/item[title='en film article']")),1)
+        before=self.snapshot()
+        self.path.unlink()
+        with self.assertRaisesRegex(ValueError,'Prepare the companion'):
+            self.sync(self.payload)
+        self.assertEqual(before,self.snapshot())
+
+    def test_english_only_article_has_english_canonical_and_no_false_translations(self):
+        self.sync(self.payload)
+        for lang,path in self.homes.items():
+            row=json.loads((path.parent/'search-index.json').read_bytes())[0]
+            html=Path(row['u']+'index.html').read_text('utf8')
+            self.assertEqual(row['lang'],'en')
+            self.assertIn('rel="canonical" href="'+blog.SITE+'blog/'+row['id']+'/"',html)
+            self.assertIn('lang="en" data-film-article=',html)
+            # Language links in the site navigation remain available. The
+            # metadata must not advertise a translated edition of this text.
+            self.assertNotIn('rel="alternate" hreflang=',html.split('</head>',1)[0])
+            if lang!='en':
+                self.assertIn(blog.STORY_LABEL[lang],html)
+
+    def test_catch_up_preserves_complete_older_stories(self):
+        earlier=video('backfill001','Older title',DESC,age=4)
+        both=feed(earlier,self.item,self.trailer)
+        self.sync(both)
+        before=json.loads(Path('search-index.json').read_bytes())
+        self.assertNotIn('backfill001',[item.get('video') for item in before])
+        other=fixture('backfill001')
+        other['editions']['en']['title']='Another film'
+        self.put(other)
+        self.sync(both)
+        after=json.loads(Path('search-index.json').read_bytes())
+        self.assertEqual([r['video'] for r in after[:2]],[ID,'backfill001'])
+        self.assertEqual(before[0]['u'],after[0]['u'])
+        self.assertEqual(self.sync(both),[])
+        self.sync(self.payload)
+        latest=json.loads(Path('search-index.json').read_bytes())
+        self.assertEqual(after,latest)
+
+
+if __name__=='__main__':
+    unittest.main()

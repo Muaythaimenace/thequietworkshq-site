@@ -23,6 +23,7 @@ def current(stamp, now, day):
 def confirmed(day, now, get):
     import featured as f
     import blog_sync as blog
+    import film_article as films
     from thumbnail_sync import targets
 
     # The poster and all homepages must agree locally before any live comparison.
@@ -38,6 +39,12 @@ def confirmed(day, now, get):
     video = re.search(r'data-yt="([\w-]{11})"', card[0])[1]
     if video in f.EXCLUDED:
         return False
+    article=films.read(blog.local,video)
+    if not article or not article.get('bibliography') or article.get('id')!=video:
+        return False
+    refs=[r['url'] for r in article['bibliography']]
+    links=refs+[link['url'] for ref in article['bibliography'] for link in ref.get('links',[])]
+    editions=article.get('editions',{})
     for lang in f.PAGES:
         prefix = '' if lang == 'en' else lang+'/'
         page = f.CARD.search(expected[prefix].decode())[0]
@@ -52,6 +59,19 @@ def confirmed(day, now, get):
             expected[name] = blog.local(name+'index.html').read_bytes()
         if (blog.VIDEO.findall(expected[url].decode()) != [video] or
                 f'data-dest="{slug[1]}"' not in expected[prefix+'blog/'].decode()):
+            return False
+        html=expected[url].decode()
+        posts=[p for p in map(json.loads,blog.LD.findall(html)) if p.get('@type')=='BlogPosting']
+        edition=editions.get(lang,editions.get('en'))
+        if (len(posts)!=1 or not edition or not edition.get('sections')
+                or posts[0].get('articleBody')!=films.plain_body(edition)
+                or posts[0].get('headline')!=edition.get('title')
+                or posts[0].get('description')!=edition.get('summary')
+                or posts[0].get('citation')!=refs
+                or f'data-film-article="{films.FORMAT}"' not in html
+                or any(f'href="{blog.escape(ref)}"' not in html for ref in links)
+                or any(blog.escape(note) not in html for note in edition.get('references',[]))
+                or 'id="sources"' not in html):
             return False
         rows = json.loads(blog.local(prefix+'search-index.json').read_bytes())
         # A new film sometimes precedes thumbnail registration. Let the next

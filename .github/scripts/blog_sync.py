@@ -1,4 +1,4 @@
-"""Build episode notes and their discovery links in the same commit as the feature.
+"""Build sourced film articles and their discovery links alongside the feature.
 
 The website is a static export. Reuse its localized article shell, never its
 editorial body or metadata. Only pages bearing our intact signature can refresh.
@@ -9,6 +9,7 @@ from hashlib import sha256
 from html import escape, unescape
 import json
 import episode_seo as seo
+import film_article as films
 from pathlib import Path
 import re
 import unicodedata
@@ -205,23 +206,28 @@ def reader(doc, prose, with_chapters, *, lang='en', details=None):
     return alert, grid
 
 
-def article(shell, lang, row, slug, image, watch):
+def article(shell, lang, row, slug, image, watch, film_doc=None):
     date, video, title, intro, description = row
     label, blog, chapter_label = LABELS[lang]
     prefix = '' if lang == 'en' else lang+'/'
     url = SITE+prefix+'blog/'+slug+'/'
     stamp = date.astimezone(timezone.utc).isoformat()
     day = stamp[:10]
-    doc = editorial(video)
+    doc = editorial(video) if not film_doc else None
     chapters = seo.chapter_list(description, CHAPTER)
-    details = None if doc else seo.edition(local, row, lang, chapters)
-    text_lang = lang if details else 'en'
-    canonical = url if details else SITE+'blog/'+slug+'/'
+    if film_doc:
+        details = films.edition(film_doc, lang, chapters)
+    else:
+        details = None if doc else seo.edition(local, row, lang, chapters)
+    text_lang = details.get('language', lang) if details else 'en'
+    localized = details and details.get('localized',True)
+    canonical = url if localized else SITE+'blog/'+slug+'/'
     duration = None
     if details:
         title, summary = details['title'], details['summary']
         chapters, duration = details['chapters'], details['duration']
-        label = seo.UI[lang][0]
+        label = ((films.UI[lang][5] if text_lang==lang else STORY_LABEL[lang])
+                 if film_doc else seo.UI[lang][0])
     elif doc:
         label, summary = STORY_LABEL[lang], doc['answer']
     else:
@@ -235,7 +241,7 @@ def article(shell, lang, row, slug, image, watch):
     top = replace_once(top, r'<title>.*?(?=<link rel="canonical")',
                        f'<title>{heading}</title>\n<meta name="description" content="{short}">')
     # An English article with translated navigation is still an English article.
-    if not details:
+    if not localized:
         top = re.sub(r'<link rel="alternate" hreflang="[^"]+" href="[^"]+">\s*', '', top)
         top = re.sub(r'<meta property="og:locale:alternate" content="[^"]+">\s*', '', top)
         top = re.sub(r'<meta property="og:locale" content="[^"]+">', '<meta property="og:locale" content="en_US">', top)
@@ -266,7 +272,9 @@ def article(shell, lang, row, slug, image, watch):
     # Keep the site's chapter cue handler for direct ?t= links.
     cue = re.search(r'<script>/\* \?t=SECONDS.*?</script>', body, re.S)
     check(cue and f'rel="canonical" href="{canonical}"' in top, 'Article shell changed')
-    if details:
+    if film_doc:
+        jump, _ = notes('\n'.join(t+' '+name for t, _, name in chapters), seo.UI[text_lang][2])
+    elif details:
         jump, _ = notes('\n'.join(t+' '+name for t, _, name in chapters), chapter_label)
         paragraphs = ['<p>'+escape(line)+'</p>' for line in details['paragraphs']]
         if details['example']:
@@ -275,11 +283,17 @@ def article(shell, lang, row, slug, image, watch):
         prose = ''.join(paragraphs)
     else:
         jump, prose = notes(description, chapter_label)
-    alert, reading = reader(doc, prose, bool(jump), lang=text_lang, details=details)
     jump = jump.replace('<details class="chapters"', '<details class="chapters" id="chapters"')
-    intro_html = f'<p lang="en" class="lead answer">{short}</p>' if doc else ''
-    routes = ('<p class="routes" lang="en"><a href="#watch">Watch the video</a> · '
-              '<a href="#story">Read the story</a> · <a href="#sources">Check the sources</a></p>') if doc else ''
+    intro_html = f'<p lang="{text_lang}" class="lead answer">{short}</p>' if doc or film_doc else ''
+    if film_doc:
+        alert = ''
+        routes, reading = films.reading(details)
+        reading += films.RETURN_LINKS
+        top = top.replace('</head>', films.STYLE+'</head>')
+    else:
+        alert, reading = reader(doc, prose, bool(jump), lang=text_lang, details=details)
+        routes = ('<p class="routes" lang="en"><a href="#watch">Watch the video</a> · '
+                  '<a href="#story">Read the story</a> · <a href="#sources">Check the sources</a></p>') if doc else ''
     org = {'@type':'Organization','@id':SITE+'#org','name':'The Quiet Works','url':SITE}
     info = {'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': title,
             'description': summary, 'datePublished': stamp, 'url': canonical, 'inLanguage': text_lang,
@@ -290,7 +304,13 @@ def article(shell, lang, row, slug, image, watch):
         info['video'] = film
     related = ''
     if details:
-        info['citation'] = [u for group in details['sources'].values() for u, _ in group]
+        if film_doc:
+            info['citation'] = [ref['url'] for ref in details['bibliography']]
+            info['articleBody'] = films.plain_body(details)
+            if details['updated']:
+                info['dateModified'] = details['updated']
+        else:
+            info['citation'] = [u for group in details['sources'].values() for u, _ in group]
         subjects = {r['u']:r['t'] for r in json.loads(local(prefix+'search-index.json').read_bytes())
                     if r['u'].startswith(prefix+'topics/')}
         links = []
@@ -356,6 +376,13 @@ def listing(lang, base, posts, index):
     before = re.sub(r'(<ul class="chips" data-cat-chips.*?)(</ul>)',
                     lambda m:m[1]+chip+m[2], before, flags=re.S)
     root = '../' if lang == 'en' else '../../'
+    if any(p.get('sources') for p in posts) and 'id="film-card-style"' not in before:
+        before=before.replace('</head>','''<style id="film-card-style">
+.card[data-sources]{display:flex;flex-direction:column}
+.card[data-sources] .card-link{flex:1;height:auto}
+.card[data-sources] .card-body{padding-bottom:.65rem}
+.card-sources{margin:0 18px;padding:.75rem 0 1rem;border-top:1px solid var(--line);font-size:.94rem;font-weight:700}
+</style></head>''')
     cards, summaries = [], []
     for p in posts:
         title, slug, date = escape(p['t']), p['id'], p['date']
@@ -365,14 +392,20 @@ def listing(lang, base, posts, index):
         if lang in ('es','pt'):
             search = re.sub(r'\bpoquer\b','poker',search)
         thumb = root+(p['i'] or 'img/og-default.jpg')
+        if lang in ('es','pt') and re.search(r'\bpoker\b',search):
+            search += ' poquer'
+        count=p.get('sources')
+        attr=' data-sources' if count else ''
+        references=(f'<a class="card-sources" href="{root}{p["u"]}#sources">'
+                    f'{films.UI[lang][1]} ({count}) →</a>') if count else ''
         cards.append(f"""<div class="cell" data-date="{date}" data-min="{p['m']}" data-text="{escape(search)}">
-<article class="card" data-cat="episode-notes" data-sub="">
+<article class="card" data-cat="episode-notes" data-sub=""{attr}>
   <a class="card-link" href="{root}{p['u']}" data-dest="{slug}">
     <div class="thumb"><img src="{thumb}" width="640" height="360" alt="" loading="lazy"></div>
     <div class="card-body"><p class="eyebrow">{escape(p['c'])}</p><h3 lang="{p['lang']}">{title}</h3>
     <p class="card-desc" lang="{p['lang']}">{escape(p['d'])}</p>
     <p class="meta"><time datetime="{date}">{p['dt']}</time> · {p['m']} {seo.UI[lang][5]}</p></div>
-  </a>
+  </a>{references}
 </article></div>""")
         summaries.append({'@type':'BlogPosting', 'headline':p['t'], 'url':p['canonical'],
                           '@id':p['canonical']+'#article', 'description':p['d'],
@@ -460,9 +493,23 @@ def feed_and_map(updates, posts, all_posts):
     updates[sitemap] = xml.encode()
 
 
-def prepare(rows, languages, catalog):
+def companions(rows):
+    """Validate all available editions before any page or image is written."""
+    docs={}
+    for row in rows:
+        video=row[1]
+        doc=films.read(local,video)
+        if doc:
+            films.validate(doc,row,seo.chapter_list(row[4],CHAPTER))
+            docs[video]=doc
+    return docs
+
+
+def prepare(rows, languages, catalog, *, companions_by_id=None):
     """Plan every output before writing anything. Catch up the entire feed window."""
     updates, slugs, by_lang = {}, {}, {}
+    if companions_by_id is None:
+        companions_by_id=companions(rows)
     covers = {r['id']:r for r in catalog}
     check(len(covers) == len(catalog), 'Duplicate cover identity')
     for lang, buttons in languages.items():
@@ -477,10 +524,13 @@ def prepare(rows, languages, catalog):
             slug = paths.setdefault(video, slug_for(title, video))
             path = local(folder+slug+'/index.html')
             check(not path.exists() or video in managed, 'Occupied blog URL: '+slug)
-            if video in managed and '"articleBody":' in managed[video]:
+            film_doc = companions_by_id.get(video)
+            if video in managed and 'data-film-article=' in managed[video]:
+                check(film_doc, 'Missing complete companion for '+video)
+            elif video in managed and '"articleBody":' in managed[video]:
                 check(editorial(video), 'Missing reviewed text for '+video)
             large, _ = poster(covers.get(video))
-            html = article(shell, lang, row, slug, large, buttons[1])
+            html = article(shell, lang, row, slug, large, buttons[1], film_doc)
             managed[video] = html
             updates[path] = html.encode()
         slugs[lang] = paths[rows[0][1]]
@@ -512,7 +562,11 @@ def prepare(rows, languages, catalog):
                 topics = seo.topics_for(info['headline'],info['description'])
             check(set(topics) <= set(seo.TOPICS), 'Unknown topic in '+url)
             minutes = len(text)/500 if language == 'ja' else len(text.split())/200
+            source_count = len(info.get('citation',[])) if 'data-film-article=' in html else 0
+            if source_count:
+                keywords += ' ' + info['articleSection']
             posts.append(dict(id=slug, video=video, t=info['headline'], d=info['description'], u=url,
+                              **({'sources':source_count} if source_count else {}),
                               lang=language, canonical=canonical, film=info.get('video'),
                               translated=bool(info.get('citation') and 'hreflang="x-default"' in html),
                               topics=topics, assigned=assigned,

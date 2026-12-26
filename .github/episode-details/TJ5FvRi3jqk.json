@@ -1,72 +1,178 @@
 {
+  "format": "film-article-v1",
   "id": "TJ5FvRi3jqk",
-  "sourceSHA256": "face7884a397d3430362ece4694149d195051e48a7c05d0285781592519a86e3",
+  "descriptionSHA256": "b7c100d9726fa435f3b93ee4a667af32a5ae2bbbe39cb55e99e33fedcc5cf36d",
   "duration": 322,
   "topics": [
     "money-and-business",
     "technology"
   ],
-  "sources": [
-    [
-      0,
-      "https://tables-win.com/wp-content/uploads/2023/02/18_RFIDSystem21062022.pdf"
-    ],
-    [
-      22,
-      "https://www.pacodeandbulletin.gov/secure/pacode/data/058/chapter637a/s637a.8.html"
-    ],
-    [
-      22,
-      "https://www.pokertda.com/view-poker-tda-rules/"
-    ],
-    [
-      90,
-      "https://www.ti.com/document-viewer/lit/html/SSZTCT7/GUID-956584C2-772D-4CBA-B5F0-8D661F90763F"
-    ],
-    [
-      90,
-      "https://www.trendmicro.com/vinfo/us/security/news/security-technology/next-gen-payment-processing-tech-rfid-credit-cards"
-    ],
-    [
-      162,
-      "https://www.rfidjournal.com/news/macau-casinos-use-rfid-to-authenticate-chips/80142/"
-    ],
-    [
-      224,
-      "https://macaupostdaily.com/news/20452"
-    ],
-    [
-      224,
-      "https://www.ggrasia.com/tampered-chips-lead-to-us207k-loss-for-cotai-casino"
-    ]
+  "bibliography": [
+    {
+      "publisher": "TablesWin",
+      "title": "RFID Poker Solution",
+      "locator": "PDF pp. 4–7",
+      "url": "https://tables-win.com/wp-content/uploads/2023/02/18_RFIDSystem21062022.pdf"
+    },
+    {
+      "publisher": "Pennsylvania Code",
+      "title": "58 Pa. Code § 637a.8. Placement of bets; minimum and maximum bets.",
+      "locator": "§ 637a.8(c), (i)",
+      "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/058/chapter637a/s637a.8.html"
+    },
+    {
+      "publisher": "Poker Tournament Directors Association",
+      "title": "Poker TDA Rules, Procedures & Addendum",
+      "locator": "2024 · § 46",
+      "url": "https://www.pokertda.com/view-poker-tda-rules/"
+    },
+    {
+      "publisher": "Texas Instruments",
+      "title": "NFC/RFID for Access Control: Sniffing for Cards",
+      "locator": "2015 · SSZTCT7",
+      "url": "https://www.ti.com/document-viewer/lit/html/SSZTCT7/GUID-956584C2-772D-4CBA-B5F0-8D661F90763F"
+    },
+    {
+      "publisher": "Trend Micro",
+      "title": "Next-Gen Payment Processing Tech: Contactless RFID Credit Cards",
+      "locator": "2015-08-01",
+      "url": "https://www.trendmicro.com/vinfo/us/security/news/security-technology/next-gen-payment-processing-tech-rfid-credit-cards"
+    },
+    {
+      "publisher": "Secure Technology Alliance",
+      "title": "Smart Cards FAQ",
+      "locator": "RFID",
+      "url": "https://www.securetechalliance.org/smart-cards-faq/"
+    },
+    {
+      "publisher": "Claire Swedberg, RFID Journal",
+      "title": "Macau Casinos Use RFID to Authenticate Chips",
+      "locator": "2006-12-07",
+      "url": "https://www.rfidjournal.com/news/macau-casinos-use-rfid-to-authenticate-chips/80142/"
+    },
+    {
+      "publisher": "William Chan, The Macau Post Daily",
+      "title": "5 mainlanders cheat casino out of HK$1.6 million in bogus chips scam",
+      "locator": "2024-01-24",
+      "url": "https://macaupostdaily.com/news/20452"
+    },
+    {
+      "publisher": "Macau Times · 澳門時報",
+      "title": "百元籌碼改萬元 呃賭場八人被捕",
+      "locator": "2024-01-24",
+      "url": "https://www.macautimes.mo/xirenews-cd.asp?id=69448",
+      "lang": "zh-Hant",
+      "also": "GGRAsia · 2024-01-23 · ‘Tampered’ chips lead to US$207k loss for Cotai casino"
+    }
   ],
   "editions": {
     "en": {
-      "summary": "Some poker tables read RFID tags through an antenna under the felt. The casino looks up each chip’s value by serial number and counts it once.",
-      "exampleTitle": "How six chips become five",
-      "example": "The pot starts with six $25 chips worth $150. One player bets $25. The next calls with a $100 chip and gets three $25 chips back. That leaves four $25 chips and one $100 chip in the pot. Five chips now add up to $200.",
+      "title": "How a Casino Counts a Poker Pot Without Looking at It",
+      "summary": "A $150 pot grows to $200 and loses a chip. Follow the change under the felt to see how RFID counts the money and what a perfect count still misses.",
+      "credit": "The hand, the shortened chip IDs and the reading area are illustrations. The figures are before fees. The case in Macau is a reconstruction based on reporting about a police briefing.",
+      "chapters": [
+        "The Pot",
+        "One Big Chip",
+        "Three Chips Left Out",
+        "No Battery",
+        "The Chip's Answer",
+        "Five Chips at Once",
+        "The Macau Case",
+        "Before It Lands"
+      ],
+      "sections": [
+        [
+          "The number that went backwards",
+          "Cover the dollar amount on the dealer’s screen for a moment. All you can see is the chip count. It drops from six to five. Did somebody just take money out of the pot?",
+          "Somebody did. The dealer took out $75. Yet the players now have $50 more to play for than they did a few seconds ago.",
+          "On one commercial poker table, those two numbers sit side by side on a screen. The manufacturer lists a count of the chips and a separate total for the pot. Our hand is an example of why a dealer might want both. [1]"
+        ],
+        [
+          "Where the $75 went",
+          "Suppose six $25 chips are already in the middle. Someone bets another $25. You put out one $100 chip without saying anything. In this example you’ve called, which means you’ve matched the $25 bet. Here the dealer takes the $75 in change straight out of the pot. House rules vary. [2] [3]",
+          "Add the two incoming chips first, then subtract the change. That’s the order of the arithmetic in the table. The eight-chip line is a subtotal. The five chips left in the pot are four $25 chips and the single $100 chip.",
+          "There’s a second way to check the ending without tracking any chips. Two players each added $25 to the original $150. The total has to be $200. If you’d paid with a single $25 chip, the pot would still be worth $200, but it would contain eight chips. That’s three more than the dealer sees now."
+        ],
+        [
+          "What counts as the middle?",
+          "The dealer only has to slide the change a short distance. All eight chips are still on the table. The three in front of you even have the same markings as four of the five in the pot.",
+          "The useful detail in the table maker’s parts list is what the antenna is for. It scans the pot. The reader is connected to that antenna, and software turns the readings into a count. In our illustration the change has gone outside the area being read. The line we draw around that area makes the idea visible. It isn’t a measured boundary for every table. [1]"
+        ],
+        [
+          "Where the power comes from",
+          "Inside the $100 chip in the film there’s a small coil. A second, larger coil sits beneath the cloth. Current in the larger coil changes direction, and the changing magnetic field induces a voltage in the smaller one. Close enough to the reader, the tag has the power it needs to reply. That’s the idea behind a passive radio-frequency identification tag, or RFID tag. [4] [6]",
+          "You can recognise the arrangement in a different setting. When you hold a contactless bank card near a payment terminal, the terminal supplies energy to the card. Lift it away and that source of power goes with it. The comparison ends there. A payment card and a poker chip have different jobs. [5]"
+        ],
+        [
+          "What the table actually hears",
+          "The little circuit can vary how much power it draws. The reader detects the effect on its own side of the pair of coils. Make those changes in a pattern and the tag can send information back. Engineers call this load modulation. [4]",
+          "Imagine the reader gets the replies A, B, C, D, H, H. In our example the casino’s records put $25 next to each of the first four IDs and $100 next to H. Six replies. Five distinct chips. Add the six replies as if they were six chips and you’d get $300. Look up each ID once and you get $200. A casino system described in 2006 associated each tag’s identifying number with a value in this way. [7]"
+        ],
+        [
+          "Why a second reading helps",
+          "That 2006 report describes a system in which tags could pick from eight reply channels. Five chips and eight choices sound like plenty of room. How often would all five pick different channels on their first try? [7]",
+          "Try a simple model. Give each chip an independent, equally likely choice. The first can pick anything. The second has seven clear choices out of eight. The third has six, then five, then four. Multiply 7/8 × 6/8 × 5/8 × 4/8 and the answer is about 21%.",
+          "In roughly four tries out of five, at least two chips would choose the same channel. That’s a result of our assumptions. It tells you nothing by itself about the reader’s error rate. A device can listen repeatedly. The reported speed of up to 500 chips a second applied to one system and says little about the time needed to settle a particular hand. [7]"
+        ],
+        [
+          "What the Macau reports leave open",
+          "In January 2024, Macau police described a case involving baccarat. They said genuine HK$100 chips had been altered to look like HK$10,000 chips. A dealer spotted 25 suspect chips. The suspects denied wrongdoing. [8] [9]",
+          "The reporting gives us a useful limit. The chips reportedly contained electronic tags. The accounts describe what the dealer found, but give us no readout from a scanner at the disputed moment. We can’t tell whether a reader was used then or what it might have shown. The older report on chip readers describes separate installations. It can’t fill that gap. [7] [9]"
+        ],
+        [
+          "One thing a serial number leaves out",
+          "Put the $100 chip back in your stack. Face the same $25 bet. This time, before the chip touches the felt, say “Raise to a hundred.” Assume it’s your turn and the rules allow that raise. [2] [3]",
+          "For an instant, the two versions of the hand look identical. The same $100 chip has crossed the same patch of cloth. The reader can send the very same ID to the very same record.",
+          "In the first hand the next move belongs to the dealer, who owes you change. In the second, the other player has a decision to make. To tell those hands apart, you’d have to hear what happened before the chip landed."
+        ]
+      ],
       "references": [
-        "TablesWin • How a poker table reads the pot (PDF, page 4 onward)",
-        "Pennsylvania Code, § 637a.8(i) • How one larger chip counts in a casino poker game",
-        "Poker TDA, rule 46 • The oversized chip rule in tournaments",
-        "Texas Instruments • Where a contactless card gets power without a battery",
-        "Trend Micro • How a contactless payment card draws power from a reader",
-        "RFID Journal (2006) • Chip IDs, eight channels and the reported rate of up to 500 chips per second for one system",
-        "The Macau Post Daily (24 January 2024) • The allegations about altered chips and the suspects’ response",
-        "GGRAsia (23 January 2024) • The reported losses at the Cotai casino"
-      ]
+        "The manufacturer shows the antenna, reader and dealer display. The screen has separate fields for the chip count and the value of the pot.",
+        "A binding verbal declaration and a single oversized chip are covered separately. These rules apply to the games covered by this code.",
+        "Rule 46 covers tournament play. It distinguishes a response to a bet from the opening bet of a round.",
+        "The access card example explains inductive power and the small electrical changes a reader can detect in a reply.",
+        "A contactless bank card draws power from the payment terminal. We use that example to explain the power supply.",
+        "The FAQ explains the difference between a passive tag and its reader, including how an identifier is sent.",
+        "This report describes the specific chip system, its ID records, eight reply channels and a reported maximum of 500 chips per second.",
+        "The report attributes the discovery and the allegations to Macau police. It includes the suspects’ denial.",
+        "This Chinese-language report covers the inspection and the amounts police attributed to the two groups. The film also cites the GGRAsia report below. Its page carries casino advertising, so we’ve linked another account of the same police briefing."
+      ],
+      "table": {
+        "at": 22,
+        "caption": "One hand, before any fees",
+        "rows": [
+          [
+            "What moved",
+            "Chips in the pot",
+            "Value"
+          ],
+          [
+            "Six $25 chips",
+            "6",
+            "$150"
+          ],
+          [
+            "A $25 bet arrives",
+            "7",
+            "$175"
+          ],
+          [
+            "A $100 chip follows",
+            "8",
+            "$275"
+          ],
+          [
+            "Three $25 chips go back",
+            "5",
+            "$200"
+          ]
+        ]
+      }
     },
     "es": {
       "title": "Cómo cuenta un casino el bote de póquer sin mirarlo",
-      "summary": "En algunas mesas, una antena bajo el tapete lee etiquetas RFID. El casino busca el valor de cada ficha por su número de serie y la cuenta una vez.",
-      "exampleTitle": "Cómo se pasa de seis fichas a cinco",
-      "example": "El bote empieza con seis fichas de 25 dólares, un total de 150. Un jugador apuesta 25 dólares. El siguiente iguala con una ficha de 100 y recibe tres de 25 de cambio. Quedan cuatro fichas de 25 y una de 100 en el bote. Ahora las cinco fichas suman 200 dólares.",
-      "paragraphs": [
-        "¿Cómo cuenta un casino el bote de póquer sin mirarlo? Sigue una ficha de 100 dólares durante una mano en la que el bote crece aunque quedan menos fichas. Verás cómo algunas mesas detectan qué fichas hay en el bote, cómo responde una ficha sin pila y qué dato se le escapa a la mesa.",
-        "No todas las mesas de póquer funcionan así. Las reglas varían según el casino.",
-        "La cifra de hasta 500 fichas por segundo procede de un artículo de 2006 sobre un sistema concreto.",
-        "La mesa, las fichas y la mano son ejemplos animados. La antena, las señales y los números de identificación se han simplificado. La escena de Macao es una ilustración. Los sospechosos negaron haber cometido delito alguno."
-      ],
+      "summary": "Un bote de 150 dólares pasa a valer 200 y pierde una ficha. Sigue el cambio bajo el tapete para ver qué cuenta el lector RFID y qué se le escapa.",
+      "credit": "La mano, los identificadores abreviados y la zona de lectura son ilustrativos. Las cifras son anteriores a las comisiones. La escena de Macao se basa en crónicas de una rueda de prensa policial.",
       "chapters": [
         "El bote",
         "Una ficha de mayor valor",
@@ -77,60 +183,98 @@
         "El caso de Macao",
         "Antes de caer"
       ],
-      "references": [
-        "TablesWin • Cómo lee la mesa el valor del bote (PDF, a partir de la página 4)",
-        "Código de Pensilvania, § 637a.8(i) • Una ficha de mayor valor en el póquer de casino",
-        "Poker TDA, regla 46 • La ficha de mayor valor en torneos",
-        "Texas Instruments • Cómo se alimenta una tarjeta sin pila",
-        "Trend Micro • Cómo obtiene energía del lector una tarjeta de pago sin contacto",
-        "RFID Journal (2006) • Identificadores, ocho canales y una velocidad de hasta 500 fichas por segundo en un sistema concreto",
-        "The Macau Post Daily (24 de enero de 2024) • La acusación sobre las fichas alteradas y la respuesta de los sospechosos",
-        "GGRAsia (23 de enero de 2024) • Las pérdidas denunciadas por el casino de Cotai"
-      ]
-    },
-    "de": {
-      "title": "Wie ein Casino den Pokerpot zählt, ohne hinzusehen",
-      "summary": "Manche Pokertische lesen RFID-Tags über eine Antenne unter dem Filz. Das Casino ermittelt den Wert jedes Chips anhand der Seriennummer und zählt ihn nur einmal.",
-      "exampleTitle": "Wie aus sechs Chips fünf werden",
-      "example": "Im Pot liegen sechs Chips zu je 25 Dollar, insgesamt 150 Dollar. Ein Spieler setzt 25 Dollar. Der nächste geht mit einem 100-Dollar-Chip mit und bekommt drei 25-Dollar-Chips zurück. Im Pot liegen jetzt vier 25-Dollar-Chips und ein 100-Dollar-Chip. Die fünf Chips sind zusammen 200 Dollar wert.",
-      "paragraphs": [
-        "Wie zählt ein Casino den Pokerpot, ohne hinzusehen? Begleite einen 100-Dollar-Chip durch eine Hand, bei der der Pot wächst, obwohl die Zahl der Chips sinkt. Du siehst, wie manche Tische erkennen, welche Chips im Pot liegen, wie ein Chip ohne Batterie antwortet und was der Tisch dabei nicht erfassen kann.",
-        "Nicht jeder Pokertisch funktioniert so. Je nach Casino gelten andere Hausregeln.",
-        "Die Angabe von bis zu 500 Chips pro Sekunde stammt aus einem Bericht von 2006 über ein bestimmtes System.",
-        "Tisch, Chips und Spielverlauf sind animierte Beispiele. Antenne, Signale und Kennnummern sind vereinfacht dargestellt. Die Szene in Macau dient der Veranschaulichung. Die Verdächtigen bestritten die Vorwürfe."
+      "sections": [
+        [
+          "El número que bajó",
+          "Tapa por un momento la cantidad de dinero en la pantalla del crupier. Solo ves el número de fichas. Pasa de seis a cinco. ¿Alguien acaba de sacar dinero del bote?",
+          "Sí. El crupier sacó 75 dólares. Sin embargo, ahora hay 50 dólares más en juego. En la pantalla de una mesa comercial, el recuento de fichas aparece junto al valor del bote. Esta mano ilustra por qué resulta útil ver los dos datos. [1]"
+        ],
+        [
+          "Adónde fueron los 75 dólares",
+          "Supón que ya hay seis fichas de 25 dólares en el centro. Alguien apuesta otros 25. Tú deslizas una ficha de 100 sin decir nada. En este ejemplo has igualado los 25 dólares. El crupier te da 75 de cambio del propio bote. Las reglas varían según la sala. [2] [3]",
+          "Sumamos primero las dos fichas que entran y después restamos el cambio. Las ocho fichas de la tabla son un subtotal. Al final quedan cuatro de 25 dólares y una de 100.",
+          "Compruébalo de otra manera. Dos personas añadieron 25 dólares cada una a los 150 iniciales. El resultado tiene que ser 200. Si hubieras pagado con una ficha de 25, el bote valdría lo mismo, pero contendría ocho fichas."
+        ],
+        [
+          "Qué entra en el recuento",
+          "Las ocho fichas siguen sobre la mesa. Las tres que tienes delante llevan las mismas marcas que cuatro de las cinco que hay en el centro.",
+          "La lista de componentes del fabricante da una pista. La antena lee la zona del bote. El lector está conectado a ella y un programa interpreta los datos. En nuestra ilustración el cambio queda fuera de esa zona. El límite dibujado sirve para explicar la idea y varía según la mesa. [1]"
+        ],
+        [
+          "De dónde sale la energía",
+          "Dentro de la ficha de 100 hay una bobina pequeña. Bajo el tapete hay otra mayor. La corriente que circula por esta cambia de sentido y genera un campo magnético variable que induce una tensión en la bobina pequeña. A poca distancia, la etiqueta ya tiene energía para responder. Es una etiqueta pasiva de identificación por radiofrecuencia, o RFID. [4] [6]",
+          "Al acercar una tarjeta bancaria sin contacto al terminal, este le proporciona energía. Al alejarla, pierde esa fuente de alimentación. Hasta ahí llega la comparación con la ficha. [5]"
+        ],
+        [
+          "Qué recibe la mesa",
+          "El pequeño circuito puede variar su consumo. El lector nota el efecto en su propia bobina. Si los cambios siguen un patrón, la etiqueta puede enviar información. Es la modulación de carga. [4]",
+          "Imagina que llegan A, B, C, D, H y H. Las cuatro primeras valen 25 dólares cada una. H vale 100. Sumar las seis respuestas daría 300 dólares. Contar cada identificador una sola vez da 200. Un sistema descrito en 2006 relacionaba el número de cada ficha con su valor. [7]"
+        ],
+        [
+          "Por qué conviene leer otra vez",
+          "En aquel sistema las etiquetas podían elegir entre ocho canales. Con cinco fichas parece que sobra espacio. ¿Con qué frecuencia elegirían las cinco canales distintos a la primera? [7]",
+          "Supongamos que todas eligen de forma independiente y con igual probabilidad. La primera puede escoger cualquiera. A la segunda le quedan siete canales libres de ocho. Luego quedan seis, cinco y cuatro. Al multiplicar 7/8 × 6/8 × 5/8 × 4/8 obtenemos cerca del 21 %.",
+          "En este modelo, en unos cuatro de cada cinco intentos al menos dos fichas compartirían canal. El resultado depende de nuestros supuestos. Para conocer la tasa de error real harían falta mediciones. El lector puede repetir la lectura. La cifra de hasta 500 fichas por segundo se refiere a un sistema concreto. [7]"
+        ],
+        [
+          "La incógnita del caso de Macao",
+          "En enero de 2024, la policía de Macao describió un caso de bacará. Según su versión, se habían alterado fichas auténticas de 100 dólares de Hong Kong para que parecieran de 10 000. Un crupier detectó 25 fichas sospechosas. Los sospechosos negaron haber participado. [8] [9]",
+          "Según las crónicas, las fichas llevaban etiquetas electrónicas. Los relatos describen lo que vio el crupier. Se desconoce si se usó un lector en ese momento y qué pudo mostrar. Las instalaciones del artículo de 2006 eran otras. [7] [9]"
+        ],
+        [
+          "Lo que el número de serie deja fuera",
+          "Vuelve a poner la ficha de 100 en tu pila. Ante la misma apuesta de 25, di «Subo a cien» antes de que la ficha toque el tapete. Supongamos que te toca jugar y se permite esa subida. [2] [3]",
+          "Por un instante, ambas jugadas son idénticas. La misma ficha cruza el mismo lugar y el lector recibe el mismo identificador.",
+          "Antes, el crupier tenía que devolverte el cambio. Ahora, la otra persona debe decidir qué hacer. Para distinguir las dos jugadas habría que oír lo que pasó antes de que la ficha tocara la mesa."
+        ]
       ],
-      "chapters": [
-        "Der Pot",
-        "Ein höherwertiger Chip",
-        "Drei Chips bleiben draußen",
-        "Ohne Batterie",
-        "Die Antwort des Chips",
-        "Fünf Chips auf einmal",
-        "Der Fall in Macau",
-        "Vor der Landung"
-      ],
       "references": [
-        "TablesWin • Wie der Pokertisch den Pot erfasst (PDF, ab Seite 4)",
-        "Pennsylvania Code, § 637a.8(i) • Ein einzelner höherwertiger Chip beim Casinopoker",
-        "Poker TDA, Regel 46 • Ein höherwertiger Chip im Turnier",
-        "Texas Instruments • Wie eine kontaktlose Karte ohne Batterie Strom bekommt",
-        "Trend Micro • Wie das Lesegerät eine kontaktlose Zahlungskarte mit Energie versorgt",
-        "RFID Journal (2006) • Chipkennungen, acht Kanäle und bis zu 500 Chips pro Sekunde bei einem bestimmten System",
-        "The Macau Post Daily (24. Januar 2024) • Vorwürfe zu veränderten Chips und die Antwort der Verdächtigen",
-        "GGRAsia (23. Januar 2024) • Die gemeldeten Verluste des Casinos in Cotai"
-      ]
+        "El fabricante muestra la antena, el lector y los dos campos de la pantalla del crupier, el número de fichas y el valor del bote.",
+        "Estas disposiciones regulan las declaraciones verbales y el uso de una sola ficha de valor superior en las partidas sujetas a este código.",
+        "La regla 46 distingue entre responder a una apuesta y abrir una ronda en un torneo.",
+        "El ejemplo de una tarjeta de acceso explica la alimentación por inducción y los cambios eléctricos de la respuesta.",
+        "Una tarjeta de pago sin contacto obtiene energía del terminal. La comparación se limita a la alimentación.",
+        "Estas preguntas frecuentes explican cómo una etiqueta pasiva envía su identificador al lector.",
+        "La crónica describe un sistema concreto, el registro de identificadores, ocho canales y una velocidad de hasta 500 fichas por segundo.",
+        "El periódico atribuye los hechos a la policía de Macao y recoge la negativa de los sospechosos.",
+        "La crónica en chino describe la inspección y las cantidades que la policía atribuyó a dos grupos. La película también cita el artículo indicado debajo. Como esa página incluye publicidad de casinos, enlazamos esta otra crónica de la misma rueda de prensa."
+      ],
+      "table": {
+        "at": 22,
+        "caption": "Una mano antes de las comisiones",
+        "rows": [
+          [
+            "Movimiento",
+            "Fichas",
+            "Valor"
+          ],
+          [
+            "Seis fichas de 25 $",
+            "6",
+            "150 $"
+          ],
+          [
+            "Entra la apuesta de 25 $",
+            "7",
+            "175 $"
+          ],
+          [
+            "Entra la ficha de 100 $",
+            "8",
+            "275 $"
+          ],
+          [
+            "Salen tres fichas de 25 $",
+            "5",
+            "200 $"
+          ]
+        ]
+      }
     },
     "fr": {
       "title": "Comment un casino compte le pot au poker sans le regarder",
-      "summary": "Sous le tapis de certaines tables de poker, une antenne lit les puces RFID. Le casino retrouve la valeur de chaque jeton grâce à son numéro de série.",
-      "exampleTitle": "Comment passe-t-on de six jetons à cinq ?",
-      "example": "Le pot contient six jetons de 25 dollars, soit 150 dollars. Un joueur mise 25 dollars. Son adversaire suit avec un jeton de 100 et récupère trois jetons de 25. Il reste dans le pot quatre jetons de 25 et un de 100. Ces cinq jetons valent désormais 200 dollars.",
-      "paragraphs": [
-        "Comment un casino compte-t-il le pot sans le regarder ? Suivez un jeton de 100 dollars pendant une main où le pot grossit alors que le nombre de jetons diminue. Vous verrez comment certaines tables repèrent les jetons dans le pot, comment une puce répond sans pile et quelle information échappe à la table.",
-        "Toutes les tables de poker ne fonctionnent pas ainsi. Les règles varient selon les établissements.",
-        "Le chiffre de 500 jetons par seconde au maximum vient d’un article de 2006 sur un système précis.",
-        "La table, les jetons et la main jouée sont des exemples animés. L’antenne, les signaux et les numéros d’identification sont simplifiés. La scène à Macao est une illustration. Les suspects ont nié toute implication dans la fraude."
-      ],
+      "summary": "Un pot de 150 dollars passe à 200 et perd un jeton. Sous le tapis, on découvre ce que la RFID peut compter et ce qui échappe au lecteur.",
+      "credit": "La main, les identifiants abrégés et la zone de lecture sont des exemples. Les montants précèdent tout prélèvement. La scène de Macao est une reconstitution d’après les comptes rendus d’un point de presse de la police.",
       "chapters": [
         "Le pot",
         "Un seul gros jeton",
@@ -141,28 +285,200 @@
         "L’affaire de Macao",
         "Avant de toucher la table"
       ],
+      "sections": [
+        [
+          "Le chiffre qui baisse",
+          "Cachez un instant la somme sur l’écran du croupier. Il ne reste que le nombre de jetons. Il passe de six à cinq. Quelqu’un vient de prendre de l’argent dans le pot ?",
+          "Oui. Le croupier en a retiré 75 dollars. Pourtant, il y a maintenant 50 dollars de plus en jeu. Sur l’écran d’une table de poker commercialisée, les deux chiffres s’affichent côte à côte. Notre exemple montre l’intérêt de les distinguer. [1]"
+        ],
+        [
+          "Où sont passés les 75 dollars ?",
+          "Imaginez six jetons de 25 dollars au milieu de la table. Quelqu’un mise 25 dollars. Vous avancez un jeton de 100 sans rien dire. Dans notre exemple, vous suivez la mise de 25. Le croupier prend vos 75 dollars de monnaie dans le pot. Les règles varient selon les salles. [2] [3]",
+          "On additionne les deux jetons qui entrent avant de soustraire la monnaie. Les huit jetons du tableau sont un sous-total. À la fin, il reste quatre jetons de 25 dollars et un de 100.",
+          "On peut vérifier la somme sans suivre les jetons. Deux personnes ont ajouté chacune 25 dollars aux 150 du départ. Avec un jeton de 25 à la place du vôtre, le pot vaudrait toujours 200 dollars. Il contiendrait huit jetons."
+        ],
+        [
+          "Où s’arrête le pot ?",
+          "Les huit jetons sont encore sur la table. Les trois devant vous portent les mêmes marques que quatre des cinq jetons au milieu.",
+          "La liste des pièces du fabricant livre un indice. L’antenne est conçue pour lire la zone du pot. Un lecteur y est relié et un logiciel fait le compte. Dans notre dessin, la monnaie se trouve hors de cette zone. Le trait qui la délimite sert à illustrer le principe. Les dimensions dépendent de l’installation. [1]"
+        ],
+        [
+          "D’où vient le courant ?",
+          "Le jeton de 100 dollars du film contient une petite bobine. Une autre, plus grande, se trouve sous le tapis. Le courant y change de sens. Le champ magnétique varie et induit une tension dans la petite bobine. À proximité du lecteur, l’étiquette reçoit ainsi assez d’énergie pour répondre. C’est une étiquette passive d’identification par radiofréquence, ou RFID. [4] [6]",
+          "Une carte bancaire sans contact reçoit elle aussi de l’énergie du terminal. Quand on l’éloigne, cette alimentation disparaît. La comparaison s’arrête là. [5]"
+        ],
+        [
+          "Ce que reçoit le lecteur",
+          "Le petit circuit fait varier sa consommation. Le lecteur en perçoit l’effet dans son propre circuit. En suivant un rythme précis, l’étiquette peut transmettre des données. C’est la modulation de charge. [4]",
+          "Imaginez six réponses, A, B, C, D, H et H. Les quatre premières valent 25 dollars chacune. H en vaut 100. Additionner les six réponses donnerait 300 dollars. Compter une seule fois chaque identifiant donne 200. Un système décrit en 2006 associait ainsi le numéro de chaque jeton à sa valeur. [7]"
+        ],
+        [
+          "L’intérêt d’une deuxième lecture",
+          "Dans ce système, chaque étiquette pouvait choisir parmi huit canaux. Pour cinq jetons, ça semble largement suffisant. Quelle chance ont-ils de choisir cinq canaux différents du premier coup ? [7]",
+          "Supposons des choix indépendants et équiprobables. Le premier jeton est libre de son choix. Le deuxième a sept canaux libres sur huit. Il en reste ensuite six, puis cinq, puis quatre. Le produit 7/8 × 6/8 × 5/8 × 4/8 donne environ 21 %.",
+          "Dans ce modèle, près de quatre fois sur cinq, au moins deux jetons se retrouvent sur le même canal. Ce calcul dépend de nos hypothèses. Pour connaître le taux d’erreur réel, il faudrait tenir compte des lectures successives. Le maximum annoncé de 500 jetons par seconde concernait un système précis. [7]"
+        ],
+        [
+          "Ce qu’on ignore à Macao",
+          "En janvier 2024, la police de Macao a évoqué une affaire de baccara. Selon elle, de vrais jetons de 100 dollars de Hong Kong avaient été modifiés pour en valoir 10 000 en apparence. Un croupier a repéré 25 jetons suspects. Les personnes mises en cause ont nié toute participation. [8] [9]",
+          "D’après la presse, les jetons contenaient des puces électroniques. Les comptes rendus précisent ce que le croupier a trouvé. On ignore si un lecteur a servi à cet instant et ce qu’il aurait indiqué. Le reportage de 2006 portait sur d’autres installations. [7] [9]"
+        ],
+        [
+          "Ce que le numéro de série ne dit pas",
+          "Reprenez votre jeton de 100 dollars. Face à la même mise de 25, dites « Je relance à cent » avant que le jeton touche le tapis. Supposons que c’est à vous de jouer et que cette relance est permise. [2] [3]",
+          "Un court instant, les deux scènes sont identiques. Le même jeton passe au même endroit. Le lecteur peut transmettre le même identifiant.",
+          "La première fois, le croupier vous devait de la monnaie. Cette fois, votre adversaire doit prendre une décision. Pour distinguer les deux scènes, il fallait entendre ce qui s’est passé juste avant que le jeton se pose."
+        ]
+      ],
       "references": [
-        "TablesWin • Comment une table mesure le pot (PDF, à partir de la page 4)",
-        "Code de Pennsylvanie, § 637a.8(i) • La mise d’un seul jeton de valeur supérieure au casino",
-        "Poker TDA, règle 46 • Le jeton de valeur supérieure en tournoi",
-        "Texas Instruments • L’alimentation d’une carte sans pile",
-        "Trend Micro • L’énergie fournie par le lecteur à une carte de paiement sans contact",
-        "RFID Journal (2006) • Identifiants, huit canaux et jusqu’à 500 jetons par seconde pour un système précis",
-        "The Macau Post Daily (24 janvier 2024) • Les accusations liées aux jetons modifiés et la réponse des suspects",
-        "GGRAsia (23 janvier 2024) • Les pertes signalées par le casino de Cotai"
-      ]
+        "La documentation du fabricant montre l’antenne, le lecteur et l’écran du croupier avec le nombre de jetons et la valeur du pot.",
+        "Ces dispositions traitent de la déclaration verbale et du jeton de valeur supérieure dans les parties régies par ce code.",
+        "La règle 46 des tournois distingue la réponse à une mise de la première mise du tour.",
+        "L’exemple du badge d’accès explique l’alimentation par induction et les variations électriques de la réponse.",
+        "Le terminal fournit de l’énergie à la carte de paiement sans contact. La comparaison se limite à cette alimentation.",
+        "La FAQ décrit la transmission de l’identifiant d’une étiquette passive au lecteur.",
+        "Ce reportage décrit un système précis, les identifiants, les huit canaux et le débit annoncé de 500 jetons par seconde au maximum.",
+        "Le journal attribue la découverte et les accusations à la police de Macao et donne la réponse des suspects.",
+        "Ce récit en chinois détaille l’inspection et les montants attribués à deux groupes par la police. Le film cite aussi l’article indiqué ci-dessous. Sa page diffusant de la publicité pour des casinos, le lien renvoie à cet autre récit du même point de presse."
+      ],
+      "table": {
+        "at": 22,
+        "caption": "Une main avant les prélèvements",
+        "rows": [
+          [
+            "Mouvement",
+            "Jetons",
+            "Valeur"
+          ],
+          [
+            "Six jetons de 25 $",
+            "6",
+            "150 $"
+          ],
+          [
+            "Une mise de 25 $",
+            "7",
+            "175 $"
+          ],
+          [
+            "Un jeton de 100 $ arrive",
+            "8",
+            "275 $"
+          ],
+          [
+            "Trois jetons de 25 $ repartent",
+            "5",
+            "200 $"
+          ]
+        ]
+      }
+    },
+    "de": {
+      "title": "Wie ein Casino den Pokerpot zählt, ohne hinzusehen",
+      "summary": "Aus 150 Dollar werden 200, obwohl ein Chip verschwindet. Unter dem Filz zeigt sich, wie RFID das Geld zählt und was der Tisch dabei übersieht.",
+      "credit": "Die Pokerhand, die kurzen Kennungen und der Lesebereich sind Beispiele. Alle Beträge verstehen sich vor Gebühren. Die Szene in Macau beruht auf Berichten über eine Pressekonferenz der Polizei.",
+      "chapters": [
+        "Der Pot",
+        "Ein höherwertiger Chip",
+        "Drei Chips bleiben draußen",
+        "Ohne Batterie",
+        "Die Antwort des Chips",
+        "Fünf Chips auf einmal",
+        "Der Fall in Macau",
+        "Vor der Landung"
+      ],
+      "sections": [
+        [
+          "Die Zahl, die kleiner wurde",
+          "Verdeck kurz den Geldbetrag auf dem Bildschirm des Dealers. Du siehst nur noch die Anzahl der Chips. Sie sinkt von sechs auf fünf. Hat gerade jemand Geld aus dem Pot genommen?",
+          "Ja. Der Dealer hat 75 Dollar herausgenommen. Trotzdem geht es inzwischen um 50 Dollar mehr. Bei einem handelsüblichen Pokertisch stehen die beiden Zahlen nebeneinander. Unser Beispiel zeigt, warum das sinnvoll ist. [1]"
+        ],
+        [
+          "Wo die 75 Dollar geblieben sind",
+          "Stell dir vor, in der Mitte liegen sechs Chips zu je 25 Dollar. Jemand setzt weitere 25. Du schiebst wortlos einen Chip im Wert von 100 Dollar vor. Nach der Regel in unserem Beispiel gehst du mit, zahlst also ebenfalls 25 Dollar. Die 75 Dollar Wechselgeld nimmt der Dealer hier aus dem Pot. Die Hausregeln können abweichen. [2] [3]",
+          "Wir zählen zuerst die beiden neuen Chips dazu und ziehen dann das Wechselgeld ab. Die acht Chips in der Tabelle sind eine Zwischensumme. Übrig bleiben vier Chips zu 25 Dollar und einer zu 100 Dollar.",
+          "Zur Kontrolle genügt eine zweite Rechnung. Zu den 150 Dollar kamen zweimal 25 dazu. Hättest du einen 25-Dollar-Chip gegeben, wären es ebenfalls 200 Dollar, verteilt auf acht Chips."
+        ],
+        [
+          "Wo die Mitte aufhört",
+          "Alle acht Chips liegen noch auf dem Tisch. Die drei vor dir sehen genauso aus wie vier der fünf Chips im Pot.",
+          "In der Teileliste des Herstellers steht, wofür die Antenne bestimmt ist. Sie erfasst den Pot. Ein Lesegerät ist an die Antenne angeschlossen und die Software wertet die Signale aus. Dein Wechselgeld liegt in unserer Zeichnung außerhalb des Lesebereichs. Die eingezeichnete Grenze veranschaulicht das Prinzip. Der tatsächliche Bereich hängt vom jeweiligen Tisch ab. [1]"
+        ],
+        [
+          "Woher der Strom kommt",
+          "Im 100-Dollar-Chip liegt eine kleine Spule. Unter dem Filz ist eine größere eingebaut. Ändert der Strom in ihr seine Richtung, verändert sich das Magnetfeld und in der kleinen Spule wird eine Spannung induziert. Nahe genug am Lesegerät hat der passive RFID-Transponder damit Strom für seine Antwort. RFID steht für Identifikation per Funk. [4] [6]",
+          "Wenn du eine kontaktlose Bankkarte ans Terminal hältst, versorgt dieses die Karte mit Energie. Entfernst du die Karte, fällt diese Stromquelle weg. Hier endet der Vergleich. [5]"
+        ],
+        [
+          "Was der Tisch empfängt",
+          "Die kleine Schaltung im Chip kann ihren Stromverbrauch verändern. Das Lesegerät erkennt die Auswirkung im eigenen Stromkreis. Mit einem bestimmten Muster dieser Änderungen übermittelt der Chip Daten. Das nennt man Lastmodulation. [4]",
+          "Stell dir die Antworten A, B, C, D, H und H vor. Die ersten vier Kennungen gehören zu je 25 Dollar, H zu 100. Wer alle sechs Antworten addiert, kommt auf 300 Dollar. Wer jede Kennung einmal zählt, auf 200. Ein 2006 beschriebenes System verknüpfte so die Kennung jedes Chips mit seinem Wert. [7]"
+        ],
+        [
+          "Warum sich eine zweite Abfrage lohnt",
+          "In dem damaligen System konnten die Transponder zwischen acht Antwortkanälen wählen. Das klingt nach viel Platz für fünf Chips. Wie wahrscheinlich ist es, dass alle gleich beim ersten Versuch verschiedene Kanäle wählen? [7]",
+          "Angenommen, jeder Chip wählt unabhängig und alle Kanäle sind gleich wahrscheinlich. Der erste hat freie Wahl. Für den zweiten sind noch sieben von acht Kanälen frei. Dann bleiben sechs, fünf und vier. Das Produkt 7/8 × 6/8 × 5/8 × 4/8 ergibt rund 21 Prozent.",
+          "Bei etwa vier von fünf Versuchen würden in diesem Modell mindestens zwei Chips denselben Kanal wählen. Die tatsächliche Fehlerquote lässt sich daraus allein nicht ableiten. Ein Lesegerät kann mehrfach abfragen. Die Angabe von bis zu 500 Chips pro Sekunde galt für ein bestimmtes System. [7]"
+        ],
+        [
+          "Was im Fall Macau offenbleibt",
+          "Im Januar 2024 berichtete die Polizei in Macau von einem Fall beim Baccara. Echte Chips im Wert von 100 Hongkong-Dollar sollen so verändert worden sein, dass sie wie Chips zu 10.000 aussahen. Ein Dealer entdeckte 25 verdächtige Chips. Die Verdächtigen bestritten die Vorwürfe. [8] [9]",
+          "Laut den Berichten enthielten die Chips elektronische Kennungen. Die Zeitungen beschreiben, was der Dealer entdeckte. Ob zu diesem Zeitpunkt ein Lesegerät im Einsatz war und was es anzeigte, bleibt offen. Der Bericht von 2006 handelt von anderen Anlagen. [7] [9]"
+        ],
+        [
+          "Was die Seriennummer verschweigt",
+          "Nimm den 100-Dollar-Chip zurück. Wieder steht ein Einsatz von 25 Dollar im Raum. Diesmal sagst du vor dem Aufsetzen des Chips „Ich erhöhe auf hundert“. Angenommen, du bist am Zug und diese Erhöhung ist erlaubt. [2] [3]",
+          "Einen Augenblick lang sehen beide Szenen identisch aus. Derselbe Chip überquert dieselbe Stelle. Das Lesegerät kann genau dieselbe Kennung übermitteln.",
+          "Beim ersten Mal musste der Dealer dir Wechselgeld geben. Jetzt ist dein Gegenüber am Zug. Wer die beiden Situationen unterscheiden will, muss gehört haben, was unmittelbar vor dem Landen des Chips geschah."
+        ]
+      ],
+      "references": [
+        "Der Hersteller zeigt Antenne, Lesegerät und Anzeige. Chipzahl und Wert des Pots stehen in getrennten Feldern.",
+        "Die Vorschriften regeln bei den erfassten Spielen sowohl mündliche Ansagen als auch den einzelnen höherwertigen Chip.",
+        "Turnierregel 46 unterscheidet zwischen der Antwort auf einen Einsatz und dem ersten Einsatz der Runde.",
+        "Das Beispiel einer Zugangskarte erklärt die Stromversorgung durch Induktion und die messbare elektrische Antwort.",
+        "Das Terminal versorgt die kontaktlose Karte mit Energie. Darauf beschränkt sich der Vergleich.",
+        "Die FAQ erklären, wie ein passiver Transponder seine Kennung an das Lesegerät sendet.",
+        "Der Bericht beschreibt die Zuordnung von Werten, acht Antwortkanäle und eine Höchstleistung von 500 Chips pro Sekunde bei einem bestimmten System.",
+        "Die Zeitung gibt die Angaben der Polizei in Macau und das Dementi der Verdächtigen wieder.",
+        "Der chinesischsprachige Bericht schildert die Prüfung und die Beträge, die die Polizei zwei Gruppen zuschrieb. Der Film zitiert auch den unten genannten Beitrag. Weil dessen Seite Casinowerbung enthält, verlinken wir hier diesen Bericht über dasselbe Pressegespräch."
+      ],
+      "table": {
+        "at": 22,
+        "caption": "Eine Hand vor Abzug von Gebühren",
+        "rows": [
+          [
+            "Vorgang",
+            "Chips",
+            "Wert"
+          ],
+          [
+            "Sechs Chips zu 25 $",
+            "6",
+            "150 $"
+          ],
+          [
+            "Ein Einsatz von 25 $",
+            "7",
+            "175 $"
+          ],
+          [
+            "Ein Chip zu 100 $ kommt dazu",
+            "8",
+            "275 $"
+          ],
+          [
+            "Drei Chips zu 25 $ gehen zurück",
+            "5",
+            "200 $"
+          ]
+        ]
+      }
     },
     "pt": {
       "title": "Como um cassino conta o pote de pôquer sem olhar",
-      "summary": "Em algumas mesas de pôquer, uma antena sob o feltro lê as etiquetas RFID. O cassino consulta o valor de cada ficha pelo número de série e a conta uma única vez.",
-      "exampleTitle": "Como seis fichas viram cinco",
-      "example": "O pote começa com seis fichas de 25 dólares, num total de 150. Um jogador aposta 25 dólares. O próximo paga a aposta com uma ficha de 100 e recebe três de 25 de troco. Sobram quatro fichas de 25 e uma de 100 no pote. As cinco fichas agora somam 200 dólares.",
-      "paragraphs": [
-        "Como um cassino conta o pote de pôquer sem olhar para ele? Acompanhe uma ficha de 100 dólares em uma mão na qual o valor do pote aumenta enquanto o número de fichas diminui. Veja como algumas mesas detectam as fichas que estão no pote, como uma ficha responde sem bateria e o que a mesa não consegue saber.",
-        "Nem toda mesa de pôquer funciona assim. As regras variam de um cassino para outro.",
-        "A velocidade de até 500 fichas por segundo vem de uma reportagem de 2006 sobre um sistema específico.",
-        "A mesa, as fichas e a mão de pôquer são exemplos animados. A antena, os sinais e os números de identificação foram simplificados. A cena de Macau é ilustrativa. Os suspeitos negaram envolvimento na fraude."
-      ],
+      "summary": "Um pote de 150 dólares passa a valer 200 e perde uma ficha. Debaixo do feltro, veja como o RFID conta o dinheiro e o que uma contagem perfeita deixa escapar.",
+      "credit": "A mão, os identificadores abreviados e a área de leitura são exemplos. Os valores são anteriores às taxas. A cena de Macau é uma reconstituição baseada em relatos de uma coletiva da polícia.",
       "chapters": [
         "O pote",
         "Uma ficha de valor maior",
@@ -173,28 +489,98 @@
         "O caso de Macau",
         "Antes de cair"
       ],
+      "sections": [
+        [
+          "O número que diminuiu",
+          "Cubra por um instante o valor em dinheiro na tela do dealer. Só dá para ver a contagem de fichas. Ela cai de seis para cinco. Alguém acabou de tirar dinheiro do pote?",
+          "Sim. O dealer tirou 75 dólares. Mesmo assim, agora há mais 50 dólares em jogo. Na tela de uma mesa comercial de pôquer, os dois números aparecem lado a lado. Nossa mão mostra a utilidade de ver os dois. [1]"
+        ],
+        [
+          "Para onde foram os 75 dólares",
+          "Imagine seis fichas de 25 dólares no meio da mesa. Alguém aposta mais 25. Você desliza uma única ficha de 100 sem dizer nada. Neste exemplo, você pagou a aposta de 25. O dealer tira do próprio pote os 75 dólares de troco. As regras variam de uma sala para outra. [2] [3]",
+          "Primeiro somamos as duas fichas que entram e depois subtraímos o troco. As oito fichas na tabela são um subtotal. Sobram quatro de 25 dólares e uma de 100.",
+          "Dá para conferir o valor sem contar fichas. Duas pessoas acrescentaram 25 dólares cada aos 150 iniciais. Se você tivesse usado uma ficha de 25, o pote ainda valeria 200 dólares, mas teria oito fichas."
+        ],
+        [
+          "Onde acaba o pote?",
+          "As oito fichas continuam na mesa. As três à sua frente têm as mesmas marcas que quatro das cinco que estão no centro.",
+          "A lista de componentes do fabricante dá uma pista. A antena é feita para ler o pote. O leitor fica ligado à antena e o programa interpreta as respostas. Na nossa ilustração, o troco está fora da área de leitura. A linha desenhada serve para visualizar a ideia. Os limites reais dependem da instalação. [1]"
+        ],
+        [
+          "De onde vem a eletricidade",
+          "Dentro da ficha de 100 dólares há uma bobina pequena. Sob o feltro há outra maior. A corrente na bobina grande muda de direção. O campo magnético variável induz uma tensão na bobina menor. Perto do leitor, a etiqueta já tem energia para responder. É uma etiqueta passiva de identificação por radiofrequência, ou RFID. [4] [6]",
+          "Quando você aproxima um cartão bancário da maquininha, é ela que fornece energia ao cartão. Ao afastá-lo, aquela fonte de energia desaparece. É aí que termina a comparação. [5]"
+        ],
+        [
+          "O que chega ao leitor",
+          "O circuito da ficha pode variar o consumo de energia. O leitor percebe o efeito no próprio circuito. Se essas mudanças seguirem um padrão, a etiqueta consegue transmitir dados. É a modulação de carga. [4]",
+          "Imagine que chegam as respostas A, B, C, D, H e H. Cada uma das quatro primeiras vale 25 dólares. H vale 100. Somar as seis respostas daria 300. Contar cada identificador uma única vez dá 200. Um sistema descrito em 2006 associava o número de cada ficha ao seu valor dessa forma. [7]"
+        ],
+        [
+          "Por que vale a pena ler de novo",
+          "Nesse sistema, as etiquetas podiam escolher entre oito canais. Parece bastante espaço para cinco fichas. Qual a chance de todas escolherem canais diferentes de primeira? [7]",
+          "Suponha que as escolhas sejam independentes e todos os canais tenham a mesma probabilidade. A primeira ficha pode escolher qualquer um. Para a segunda, sete dos oito estão livres. Depois sobram seis, cinco e quatro. O produto 7/8 × 6/8 × 5/8 × 4/8 dá cerca de 21%.",
+          "Nesse modelo, em quase quatro de cada cinco tentativas pelo menos duas fichas dividiriam um canal. A taxa de erro real exige outra medição. O leitor pode repetir a leitura. A velocidade divulgada de até 500 fichas por segundo se referia a um sistema específico. [7]"
+        ],
+        [
+          "O que ficou em aberto em Macau",
+          "Em janeiro de 2024, a polícia de Macau descreveu um caso em mesas de bacará. Segundo a polícia, fichas autênticas de 100 dólares de Hong Kong teriam sido alteradas para parecerem valer 10 mil. Um dealer encontrou 25 fichas suspeitas. Os suspeitos negaram participação. [8] [9]",
+          "As reportagens mencionam etiquetas eletrônicas nas fichas e descrevem o que o dealer encontrou. Continua em aberto se houve leitura naquele momento e o que a tela teria mostrado. A reportagem de 2006 descreve outras instalações. [7] [9]"
+        ],
+        [
+          "O que o número de série deixa de fora",
+          "Pegue de volta a ficha de 100. Diante da mesma aposta de 25, diga “Aumento para cem” antes que a ficha toque o feltro. Suponha que seja a sua vez e a regra permita esse aumento. [2] [3]",
+          "Por um instante as duas jogadas parecem idênticas. A mesma ficha cruza o mesmo pedaço de feltro. O leitor recebe o mesmo identificador.",
+          "Na primeira, o dealer precisava dar o troco. Na segunda, o outro jogador tem uma decisão a tomar. Para distinguir as duas mãos, seria preciso ouvir o que aconteceu antes de a ficha pousar."
+        ]
+      ],
       "references": [
-        "TablesWin • Como a mesa lê o valor do pote (PDF, a partir da página 4)",
-        "Código da Pensilvânia, § 637a.8(i) • A aposta com uma única ficha de valor maior no cassino",
-        "Poker TDA, regra 46 • A ficha de valor maior em torneios",
-        "Texas Instruments • Como um cartão funciona sem bateria",
-        "Trend Micro • Como o leitor fornece energia a um cartão de pagamento por aproximação",
-        "RFID Journal (2006) • Identificadores, oito canais e até 500 fichas por segundo em um sistema específico",
-        "The Macau Post Daily (24 de janeiro de 2024) • As acusações sobre as fichas adulteradas e a resposta dos suspeitos",
-        "GGRAsia (23 de janeiro de 2024) • As perdas relatadas pelo cassino de Cotai"
-      ]
+        "O fabricante mostra a antena, o leitor e os campos de quantidade de fichas e valor do pote na tela do dealer.",
+        "As regras tratam da declaração verbal e da ficha única de valor superior nas partidas abrangidas pelo código.",
+        "A regra 46 dos torneios distingue uma resposta a uma aposta da primeira aposta da rodada.",
+        "O exemplo do cartão de acesso explica a alimentação por indução e as mudanças elétricas de uma resposta.",
+        "A maquininha fornece energia ao cartão por aproximação. A comparação se limita à alimentação.",
+        "As perguntas frequentes mostram como uma etiqueta passiva envia o identificador ao leitor.",
+        "A reportagem descreve o registro de identificadores, os oito canais e a velocidade divulgada de até 500 fichas por segundo em um sistema específico.",
+        "O jornal atribui as informações à polícia de Macau e registra a negativa dos suspeitos.",
+        "A reportagem em chinês relata a inspeção e os valores atribuídos pela polícia a dois grupos. O filme também cita o artigo indicado abaixo. Como a página traz anúncios de cassino, o link leva a este outro relato da mesma coletiva."
+      ],
+      "table": {
+        "at": 22,
+        "caption": "Uma mão antes das taxas",
+        "rows": [
+          [
+            "Movimento",
+            "Fichas",
+            "Valor"
+          ],
+          [
+            "Seis fichas de $ 25",
+            "6",
+            "$ 150"
+          ],
+          [
+            "Entra uma aposta de $ 25",
+            "7",
+            "$ 175"
+          ],
+          [
+            "Entra uma ficha de $ 100",
+            "8",
+            "$ 275"
+          ],
+          [
+            "Saem três fichas de $ 25",
+            "5",
+            "$ 200"
+          ]
+        ]
+      }
     },
     "id": {
       "title": "Cara kasino menghitung pot poker tanpa melihatnya",
-      "summary": "Di sebagian meja poker, antena di bawah kain meja membaca tag RFID. Kasino memeriksa nilai setiap chip lewat nomor serinya dan menghitungnya sekali saja.",
-      "exampleTitle": "Dari enam chip menjadi lima",
-      "example": "Awalnya ada enam chip senilai 25 dolar per keping di dalam pot, dengan total 150 dolar. Seorang pemain memasang taruhan 25 dolar. Pemain berikutnya menyamai taruhan itu dengan satu chip 100 dolar dan menerima tiga chip 25 dolar sebagai kembalian. Kini pot berisi empat chip 25 dolar dan satu chip 100 dolar. Nilai kelima chip itu mencapai 200 dolar.",
-      "paragraphs": [
-        "Bagaimana kasino menghitung nilai pot poker tanpa melihatnya? Ikuti perjalanan satu chip senilai 100 dolar dalam satu putaran ketika nilai pot bertambah meski jumlah chip berkurang. Kamu akan melihat cara beberapa meja mengenali chip di dalam pot, cara chip merespons tanpa baterai, dan satu hal yang tidak bisa diketahui meja itu.",
-        "Tidak semua meja poker bekerja seperti ini. Aturannya bisa berbeda di setiap kasino.",
-        "Angka hingga 500 chip per detik berasal dari laporan tahun 2006 tentang satu sistem tertentu.",
-        "Meja, chip, dan permainan poker di sini adalah contoh dalam bentuk animasi. Antena, sinyal, dan nomor identifikasi disederhanakan. Adegan di Makau merupakan ilustrasi. Para tersangka membantah terlibat dalam penipuan tersebut."
-      ],
+      "summary": "Nilai pot naik dari 150 menjadi 200 dolar meski jumlah chip berkurang. Lihat apa yang bisa dihitung RFID di bawah kain meja dan apa yang luput.",
+      "credit": "Permainan, kode singkat, dan area baca ini adalah ilustrasi. Nilainya sebelum potongan biaya. Adegan Makau direkonstruksi dari liputan konferensi pers kepolisian.",
       "chapters": [
         "Pot poker",
         "Satu chip bernilai besar",
@@ -205,28 +591,98 @@
         "Kasus di Makau",
         "Sebelum mendarat"
       ],
+      "sections": [
+        [
+          "Angka yang turun",
+          "Coba tutup angka nilai uang di layar bandar. Yang terlihat tinggal jumlah chip. Dari enam menjadi lima. Apa ada yang baru mengambil uang dari pot?",
+          "Ada. Bandar mengambil 75 dolar. Meski begitu, nilai yang diperebutkan justru naik 50 dolar. Pada salah satu meja poker yang dijual di pasaran, kedua angka tampil berdampingan. Permainan ini menunjukkan mengapa keduanya berguna. [1]"
+        ],
+        [
+          "Ke mana 75 dolar itu pergi",
+          "Bayangkan sudah ada enam chip senilai 25 dolar per keping di tengah meja. Seseorang bertaruh 25 dolar lagi. Kamu menggeser satu chip 100 dolar tanpa bicara. Dalam contoh ini, kamu menyamai taruhan 25 dolar. Bandar mengambil kembalianmu sebesar 75 dolar dari pot. Aturan tiap tempat bisa berbeda. [2] [3]",
+          "Kita tambahkan dua chip yang masuk, lalu kurangi kembaliannya. Delapan chip di tabel adalah hasil penjumlahan sementara. Sisanya empat chip 25 dolar dan satu chip 100 dolar.",
+          "Coba periksa tanpa melacak chip. Dua pemain masing-masing menambahkan 25 dolar ke 150 dolar awal. Kalau kamu membayar dengan satu chip 25 dolar, nilai pot tetap 200 dolar, tapi isinya delapan chip."
+        ],
+        [
+          "Batas bagian tengah",
+          "Delapan chip masih di atas meja. Tiga di depanmu bahkan bertanda sama dengan empat dari lima chip di tengah.",
+          "Daftar komponen dari produsen menyebut fungsi antenanya untuk memindai pot. Alat pembaca terhubung ke antena, lalu perangkat lunak mengolah hasilnya. Di ilustrasi ini kembalianmu berada di luar jangkauan baca. Garis batas yang kami gambar membantu memperjelas konsep. Jangkauan sebenarnya bergantung pada pemasangan. [1]"
+        ],
+        [
+          "Dari mana listriknya berasal",
+          "Di dalam chip 100 dolar ada kumparan kecil. Di bawah kain meja ada kumparan lebih besar. Arus pada kumparan besar berganti arah. Perubahan medan magnet menimbulkan tegangan pada kumparan kecil. Di dekat pembaca, tag itu mendapat cukup daya untuk menjawab. Inilah tag pasif untuk identifikasi dengan frekuensi radio atau RFID. [4] [6]",
+          "Saat kamu mendekatkan kartu bank nirsentuh ke terminal pembayaran, terminal memasok daya ke kartu. Jauhkan kartu dan sumber energi itu hilang. Sampai di sini saja persamaannya. [5]"
+        ],
+        [
+          "Apa yang diterima meja",
+          "Rangkaian kecil itu bisa mengubah jumlah daya yang ditariknya. Alat pembaca mendeteksi dampaknya pada rangkaiannya sendiri. Dengan pola tertentu, tag bisa mengirimkan informasi. Istilahnya modulasi beban. [4]",
+          "Misalnya, jawaban yang masuk adalah A, B, C, D, H, H. Empat ID pertama masing-masing bernilai 25 dolar. H bernilai 100 dolar. Menjumlahkan keenam jawaban menghasilkan 300 dolar. Hitung setiap ID sekali dan hasilnya 200 dolar. Sistem yang diberitakan pada 2006 memasangkan nomor unik tiap chip dengan nilainya. [7]"
+        ],
+        [
+          "Mengapa perlu membaca lagi",
+          "Dalam sistem itu, tag bisa memilih satu dari delapan kanal. Sepertinya cukup untuk lima chip. Seberapa sering kelimanya mendapat kanal berbeda pada percobaan pertama? [7]",
+          "Anggap pilihan tiap chip saling bebas dan peluang semua kanal sama. Chip pertama bebas memilih. Untuk chip kedua masih ada tujuh dari delapan kanal yang kosong. Lalu tersisa enam, lima, dan empat. Kalikan 7/8 × 6/8 × 5/8 × 4/8 dan hasilnya sekitar 21%.",
+          "Dalam model ini, hampir empat dari lima percobaan membuat setidaknya dua chip memilih kanal yang sama. Angka itu bergantung pada asumsi kita. Tingkat kesalahan nyata perlu diukur tersendiri karena pembaca bisa memindai berulang kali. Kecepatan hingga 500 chip per detik yang dilaporkan berlaku pada satu sistem tertentu. [7]"
+        ],
+        [
+          "Pertanyaan yang tersisa dari Makau",
+          "Pada Januari 2024, polisi Makau mengungkap kasus di meja bakarat. Menurut polisi, chip asli senilai 100 dolar Hong Kong diduga diubah agar tampak bernilai 10.000. Seorang bandar menemukan 25 chip mencurigakan. Para tersangka membantah terlibat. [8] [9]",
+          "Menurut pemberitaan, chip itu berisi tag elektronik. Laporan menjelaskan temuan bandar. Masih belum diketahui apakah pembaca dipakai saat itu atau apa yang muncul di layarnya. Laporan tahun 2006 membahas instalasi lain. [7] [9]"
+        ],
+        [
+          "Yang luput dari nomor seri",
+          "Ambil lagi chip 100 dolar tadi. Hadapi taruhan 25 dolar yang sama. Kali ini, sebelum chip menyentuh kain, katakan “Saya naikkan jadi seratus.” Anggap sekarang giliranmu dan kenaikan itu diperbolehkan. [2] [3]",
+          "Sesaat kedua adegan tampak sama. Chip yang sama melintasi titik yang sama. Alat pembaca bisa menerima ID yang persis sama.",
+          "Dalam permainan pertama, bandar harus memberimu kembalian. Kali ini pemain lain yang harus memutuskan langkahnya. Untuk membedakannya, kamu harus mendengar apa yang terjadi sebelum chip mendarat."
+        ]
+      ],
       "references": [
-        "TablesWin • Cara meja membaca nilai pot (PDF, mulai halaman 4)",
-        "Peraturan Pennsylvania, § 637a.8(i) • Taruhan dengan satu chip bernilai lebih besar di kasino",
-        "Poker TDA, aturan 46 • Satu chip bernilai lebih besar dalam turnamen",
-        "Texas Instruments • Sumber daya kartu tanpa baterai",
-        "Trend Micro • Cara alat pembaca memasok daya ke kartu pembayaran nirsentuh",
-        "RFID Journal (2006) • Nomor identifikasi chip, delapan kanal, dan laju hingga 500 chip per detik pada satu sistem tertentu",
-        "The Macau Post Daily (24 Januari 2024) • Dugaan perubahan chip dan tanggapan para tersangka",
-        "GGRAsia (23 Januari 2024) • Kerugian yang dilaporkan kasino di Cotai"
-      ]
+        "Produsen menunjukkan antena, alat pembaca, dan layar bandar yang menampilkan jumlah chip serta nilai pot secara terpisah.",
+        "Pasal ini mengatur pernyataan lisan dan satu chip bernilai lebih besar untuk permainan yang tunduk pada ketentuan ini.",
+        "Aturan turnamen nomor 46 membedakan tindakan menanggapi taruhan dan membuka taruhan.",
+        "Contoh kartu akses menjelaskan daya dari induksi dan perubahan listrik yang bisa dideteksi pembaca.",
+        "Terminal menyuplai energi untuk kartu pembayaran nirsentuh. Perbandingannya sebatas sumber daya.",
+        "Penjelasan tentang tag pasif dan cara mengirim identitasnya ke pembaca.",
+        "Laporan ini membahas satu sistem, catatan ID, delapan kanal, dan kecepatan yang dilaporkan hingga 500 chip per detik.",
+        "Koran ini mengutip kepolisian Makau mengenai temuan dan dugaan tersebut, serta memuat bantahan tersangka.",
+        "Laporan berbahasa Mandarin ini memuat pemeriksaan dan jumlah uang dari dua kelompok menurut polisi. Film juga mengutip artikel di bawah. Halamannya berisi iklan kasino, jadi tautan di sini mengarah ke liputan lain dari konferensi pers yang sama."
+      ],
+      "table": {
+        "at": 22,
+        "caption": "Satu putaran sebelum biaya",
+        "rows": [
+          [
+            "Perubahan",
+            "Chip",
+            "Nilai"
+          ],
+          [
+            "Enam chip senilai $25",
+            "6",
+            "$150"
+          ],
+          [
+            "Taruhan $25 masuk",
+            "7",
+            "$175"
+          ],
+          [
+            "Chip $100 masuk",
+            "8",
+            "$275"
+          ],
+          [
+            "Tiga chip $25 kembali",
+            "5",
+            "$200"
+          ]
+        ]
+      }
     },
     "ja": {
       "title": "カジノはポーカーのポットを見ずにどうやって金額を数えるのか",
-      "summary": "一部のポーカーテーブルでは、フェルトの下のアンテナでチップのRFIDタグを読み取ります。カジノは固有の番号からチップの金額を調べ、同じチップは一度だけ数えます。",
-      "exampleTitle": "チップが6枚から5枚に減る理由",
-      "example": "最初のポットには25ドルのチップが6枚、合計150ドルあります。1人が25ドルを賭け、次の人は100ドルのチップ1枚でコールして、25ドルのチップ3枚をお釣りとして受け取ります。ポットに残るのは25ドルのチップ4枚と100ドルのチップ1枚。5枚で合計200ドルになります。",
-      "paragraphs": [
-        "カジノはポーカーのポットを見ずに、どうやって金額を数えるのでしょうか。チップの枚数が減るのにポットの金額が増える一局で、100ドルのチップを追います。どのチップがポットに入ったかを識別できるテーブルの仕組みや、電池のないチップが応答できる理由、そしてテーブルにもわからないことを一つ紹介します。",
-        "すべてのポーカーテーブルがこの仕組みを使っているわけではありません。ルールもカジノによって異なります。",
-        "毎秒最大500枚という数字は、特定のシステムを取り上げた2006年の記事に基づいています。",
-        "テーブル、チップ、ゲームの流れはアニメーションによる一例です。アンテナ、信号、識別番号は簡略化しています。マカオの場面はイメージで、容疑者らは不正への関与を否定しています。"
-      ],
+      "summary": "チップは1枚減ったのに、ポットは150ドルから200ドルに。テーブルの下で働くRFIDをたどると、数えただけでは分からないことが見えてきます。",
+      "credit": "ゲームの流れ、短くした識別番号、読み取り範囲は説明用の例です。金額は手数料を引く前のものです。マカオの場面は警察の記者会見を伝えた報道をもとに再現しました。",
       "chapters": [
         "ポット",
         "高額チップ1枚",
@@ -237,16 +693,93 @@
         "マカオの事件",
         "着地する前に"
       ],
+      "sections": [
+        [
+          "減ったのはどちらの数字？",
+          "ディーラーの画面で、金額だけを隠してみてください。見えているのはチップの枚数だけ。6枚から5枚に減りました。誰かがポットからお金を取り出したのでしょうか。",
+          "実際にディーラーが75ドルを取り出しました。ところが、勝負にかかっている金額は50ドル増えています。市販のあるポーカーテーブルでは、画面に枚数と金額が並びます。この例を見ると、両方を表示する意味が分かります。[1]"
+        ],
+        [
+          "75ドルの行き先",
+          "中央に25ドルのチップが6枚あるとします。相手がさらに25ドルを賭けました。あなたは黙って100ドルのチップを1枚出します。今回のルールでは相手と同じ25ドルを出す「コール」です。ディーラーはポットから75ドルのお釣りを返します。ルールは店によって異なります。[2] [3]",
+          "まず入ってきた2枚を足し、それからおつりを引きます。表の8枚は計算途中の小計です。最後に残るのは25ドルのチップ4枚と100ドルのチップ1枚です。",
+          "枚数を追わずに検算することもできます。最初の150ドルに2人が25ドルずつ足したので合計は200ドルです。あなたが最初から25ドルのチップで払えば、同じ200ドルでもチップは8枚になります。"
+        ],
+        [
+          "中央はどこまで？",
+          "8枚すべてがまだテーブルにあります。手元に戻った3枚と、中央の5枚のうち4枚は、見た目も同じです。",
+          "メーカーの部品表に手がかりがあります。ポットを読み取る専用のアンテナがあり、そこに読み取り機をつなぎ、ソフトウェアが信号を集計します。図では返されたチップを読み取り範囲の外に置きました。境界線は説明用で、実際の範囲は設置条件によって変わります。[1]"
+        ],
+        [
+          "電気はどこから来る？",
+          "映像の100ドルチップには小さなコイルが入っています。フェルトの下には大きなコイルがあります。大きなコイルの電流の向きが変わり、磁界が変化すると、小さなコイルに電圧が生じます。近くにあれば、タグは返事をするのに必要な電力を受け取れます。これが電波で物を識別するRFIDのパッシブタグです。[4] [6]",
+          "タッチ決済のカードも端末から電力をもらいます。カードを離せば、その電源も失われます。チップと比較できるのはここまでです。[5]"
+        ],
+        [
+          "テーブルが受け取るもの",
+          "小さな回路は消費電力を変えられます。その影響が読み取り機側の回路にも表れます。変化に一定のパターンを持たせると情報を返せます。これを負荷変調と呼びます。[4]",
+          "A、B、C、D、H、Hという返事が来たとします。最初の4つは各25ドル、Hは100ドル。6回の返事を足せば300ドルです。同じ番号を1度だけ数えれば200ドルです。2006年に紹介されたシステムも、それぞれのチップの固有番号と金額を対応させていました。[7]"
+        ],
+        [
+          "もう一度読む理由",
+          "当時のシステムでは、タグは8つの通信チャンネルからひとつを選べました。5枚なら余裕がありそうです。では、最初から5枚がすべて違うチャンネルを選ぶ確率はどれくらいでしょう。[7]",
+          "各チップは独立に、どのチャンネルも同じ確率で選ぶと仮定します。1枚目はどこでも大丈夫。2枚目は8つのうち7つが空いています。次は6つ、5つ、4つ。7/8 × 6/8 × 5/8 × 4/8を計算すると約21％です。",
+          "このモデルでは、5回のうちおよそ4回は少なくとも2枚が同じチャンネルを選びます。実機は繰り返し読み取れるので、実際の誤読率はこの計算だけでは分かりません。毎秒最大500枚という報告も特定のシステムについての数字です。[7]"
+        ],
+        [
+          "マカオの報道から分からないこと",
+          "2024年1月、マカオの警察がバカラのテーブルでの事件について発表しました。正規の100香港ドルのチップが、1万香港ドルに見えるよう加工された疑いがあるといいます。ディーラーは不審なチップを25枚発見。容疑者らは関与を否認しました。[8] [9]",
+          "チップには電子タグが入っていたと報じられています。ディーラーが見つけたものは分かります。そのとき読み取り機を使ったのか、何を表示したのかは分かりません。2006年の記事は別の設備についてのものです。[7] [9]"
+        ],
+        [
+          "識別番号だけでは分からないこと",
+          "100ドルのチップを手元に戻してください。相手が同じ25ドルを賭けました。今度はチップがフェルトに触れる前に「100ドルにレイズ」と宣言します。あなたの番で、この増額が認められるルールとします。[2] [3]",
+          "一瞬、どちらの場面もまったく同じに見えます。同じチップが同じ場所を通り、読み取り機には同じ番号が届きます。",
+          "最初の場面ではディーラーがお釣りを返す番でした。今度は相手が次の行動を決める番です。違いが分かるのは、チップが着く直前の声を聞いていた人です。"
+        ]
+      ],
       "references": [
-        "TablesWin • ポットの金額を読み取るテーブルの仕組み（PDF、4ページ以降）",
-        "ペンシルベニア州規則第637a.8条(i) • カジノで高額チップ1枚を出した場合の扱い",
-        "Poker TDA 規則46 • トーナメントで高額チップ1枚を出した場合の扱い",
-        "Texas Instruments • 電池のないカードが電力を得る仕組み",
-        "Trend Micro • 非接触決済カードに読み取り機から電力が供給される仕組み",
-        "RFID Journal（2006年）• チップの識別番号、8つのチャネル、特定のシステムで毎秒最大500枚という報告",
-        "The Macau Post Daily（2024年1月24日）• チップ改ざんの疑いと容疑者らの説明",
-        "GGRAsia（2024年1月23日）• コタイのカジノが報告した被害額"
-      ]
+        "メーカーの資料でアンテナ、読み取り機、枚数と金額を別々に示すディーラー用画面を確認できます。",
+        "この規則が適用されるゲームで、口頭の宣言と高額チップ1枚をどう扱うかを定めています。",
+        "大会規則の第46条は、先に賭けがある場合と最初に賭ける場合を区別しています。",
+        "入退室用カードを例に、電磁誘導による給電と読み取り機が検出する電気的な変化を説明しています。",
+        "非接触決済カードの電力を端末が供給する仕組みです。比較したのは給電の部分です。",
+        "電池のないタグが識別番号を読み取り機に伝える仕組みを解説しています。",
+        "特定のシステムで使われた識別番号の記録、8つの通信経路、毎秒最大500枚という公表値を紹介した記事です。",
+        "マカオ警察の発表として発見の経緯や容疑を伝え、容疑者の否認も記しています。",
+        "中国語の記事で、点検の様子や警察が2組について発表した金額を確認できます。映像では下記の記事も参照しました。そちらのページにはカジノの広告があるため、同じ会見を報じたこちらの記事にリンクしています。"
+      ],
+      "table": {
+        "at": 22,
+        "caption": "手数料を引く前の例",
+        "rows": [
+          [
+            "動き",
+            "枚数",
+            "合計"
+          ],
+          [
+            "25ドルが6枚",
+            "6",
+            "150ドル"
+          ],
+          [
+            "25ドルの賭け金が入る",
+            "7",
+            "175ドル"
+          ],
+          [
+            "100ドルが1枚入る",
+            "8",
+            "275ドル"
+          ],
+          [
+            "25ドルが3枚戻る",
+            "5",
+            "200ドル"
+          ]
+        ]
+      }
     }
   }
 }

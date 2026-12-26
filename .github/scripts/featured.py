@@ -8,6 +8,7 @@ from urllib.request import Request, urlopen
 import json
 import os
 import blog_sync
+import film_article
 import episode_seo as seo
 import sync_health
 import re
@@ -296,7 +297,7 @@ def acquire_poster(video):
         raise PosterUnavailable from exc
 
 
-def refresh(raw, now, acquire=acquire_poster, *, sync_blog=False):
+def refresh(raw, now, acquire=acquire_poster, *, sync_blog=False, require_articles=True):
     catalog=json.loads(Path('thumbs.json').read_bytes())
     short_ids={r['id'] for r in catalog if r['kind']=='short'}
     paths={lang:Path('index.html') if lang=='en' else Path(lang)/'index.html' for lang in PAGES}
@@ -318,6 +319,16 @@ def refresh(raw, now, acquire=acquire_poster, *, sync_blog=False):
     except NothingPublic:
         print('No new eligible public episode. Kept the existing website.')
         return []
+    docs = blog_sync.companions(rows) if sync_blog else {}
+    if sync_blog and require_articles:
+        pending=[r[1] for r in rows if r[1] not in docs]
+        if pending:
+            print('::warning::Missing full film articles and chapter sources: '+', '.join(pending))
+        require(rows[0][1] in docs, 'Prepare the companion for '+rows[0][1]+
+                ' before updating the blog. No website files written.')
+        # Older missing editions must not replace newer, complete work or
+        # fall back to republishing a YouTube description as an article.
+        rows=[r for r in rows if r[1] in docs]
     item = rows[0][:4]
     video = item[1]
     same = current_id == video
@@ -327,7 +338,7 @@ def refresh(raw, now, acquire=acquire_poster, *, sync_blog=False):
         data=acquire(video)
     require(data[:4]==b'RIFF' and data[8:12]==b'WEBP','Invalid cover bytes')
     digest=sha256(data).hexdigest()[:16]
-    updates, slugs = blog_sync.prepare(rows, PAGES, catalog) if sync_blog else ({}, {})
+    updates, slugs = blog_sync.prepare(rows, PAGES, catalog, companions_by_id=docs) if sync_blog else ({}, {})
     for lang, page in pages.items():
         slug = slugs[lang] if sync_blog else None
         display, translated, cover, read_label = item, False, '', ''
@@ -336,6 +347,8 @@ def refresh(raw, now, acquire=acquire_poster, *, sync_blog=False):
             match = next((p for p in json.loads(updates.get(index,b'[]')) if p.get('video') == video), None)
             if match:
                 cover, read_label = match.get('i',''), match.get('c','')
+                if match.get('sources') and match.get('lang')==lang:
+                    read_label=film_article.UI[lang][0]
             if match and match.get('lang') == lang:
                 display = (*item[:2], match['t'], match['d'])
                 translated = lang != 'en'
