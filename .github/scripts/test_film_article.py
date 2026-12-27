@@ -113,6 +113,24 @@ class SourceChecks(unittest.TestCase):
         blog.add_video_titles([same], [], [], [dict(cover, title='Companion Heading')])
         self.assertEqual(same['k'], 'Chapter labels')
 
+    def test_english_heading_survives_upload_rename_in_other_menus(self):
+        source = dict(video='film0000001', t='Original article title')
+        post = dict(video=source['video'], t='Lokalisierter Titel', k='Chapter',
+                    videoTitle='Current upload name')
+        live = [(NOW, source['video'], post['videoTitle'], '', '')]
+        blog.add_video_titles([post], [], live, [])
+        original = [dict(source, video='film0000002', t='Unrelated story'), source]
+        for _ in range(2):
+            blog.add_primary_headlines([post], original)
+        self.assertEqual(post['k'], 'Chapter Current upload name Original article title')
+        self.assertEqual(post['videoTitle'], 'Current upload name')
+        self.assertEqual(post['t'], 'Lokalisierter Titel')
+        primary = dict(post, t='Original Article Title', k='Chapter')
+        blog.add_primary_headlines([primary], [source])
+        self.assertEqual(primary['k'], 'Chapter')
+        blog.add_primary_headlines([primary], [])
+        self.assertEqual(primary['k'], 'Chapter')
+
     def test_search_video_clock(self):
         for duration,expected in [('PT5M22S','5:22'),('PT2S','0:02'),('PT61M8S','1:01:08'),
                                   ('PT2H','2:00:00'),('PT0M0S',''),('invalid','')]:

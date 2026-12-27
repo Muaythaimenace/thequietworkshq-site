@@ -531,6 +531,18 @@ def add_video_titles(posts, index, rows, catalog):
             post['k'] += ' ' + title
 
 
+def add_primary_headlines(posts, originals):
+    """Keep the English article searchable after the public video is renamed."""
+    names = {post['video']: post['t'] for post in originals}
+    for post in posts:
+        name = names.get(post['video'])
+        if not name:
+            continue
+        name = ' '.join(name.split())
+        if name and name.casefold() not in (post['t'] + ' ' + post['k']).casefold():
+            post['k'] += ' ' + name
+
+
 def video_clock(video):
     """Format the publisher's ISO 8601 runtime separately from the article's reading time."""
     value = (video or {}).get('duration') or ''
@@ -553,7 +565,8 @@ def prepare(rows, languages, catalog, *, companions_by_id=None):
         companions_by_id=companions(rows)
     covers = {r['id']:r for r in catalog}
     check(len(covers) == len(catalog), 'Duplicate cover identity')
-    for lang, buttons in languages.items():
+    # Resolve the current English headlines first, even for reordered language settings.
+    for lang, buttons in sorted(languages.items(), key=lambda pair: pair[0] != 'en'):
         prefix = '' if lang == 'en' else lang+'/'
         folder = prefix+'blog/'
         paths, managed = discover(lang, folder)
@@ -622,6 +635,8 @@ def prepare(rows, languages, catalog, *, companions_by_id=None):
         index = json.loads(search.read_bytes())
         if posts:
             add_video_titles(posts, index, rows, catalog)
+            if lang != 'en':
+                add_primary_headlines(posts, by_lang.get('en', ()))
             html, index = listing(lang, html, posts, index)
             updates[blog] = html.encode()
             updates[search] = (json.dumps(index, ensure_ascii=False, separators=(',',':'))+'\n').encode()
