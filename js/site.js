@@ -181,7 +181,9 @@
     return fetch(url,{signal:ac.signal,mode:'same-origin',cache:asJson?'no-cache':'default'}).then(r=>{
       if(!r.ok)throw Error('Unavailable');
       if(!asJson)return r.text();
-      newerCatalog=Date.parse(r.headers.get('Last-Modified')||'')>Date.parse(document.lastModified);
+      // Files from one Pages build may have slightly different timestamps.
+      // Match the ten-second allowance in episodes.js before dropping the homepage feature.
+      newerCatalog=Date.parse(r.headers.get('Last-Modified')||'')-Date.parse(document.lastModified)>10000;
       return r.json();
     }).finally(()=>clearTimeout(timer));
   }

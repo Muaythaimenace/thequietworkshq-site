@@ -15,13 +15,12 @@
  const list=async path=>{
    const res=await fetch(base+path,{mode:'same-origin',credentials:'omit',cache:'no-cache'});
    if(!res.ok)throw Error('Catalog unavailable');
-   // Pages and catalogs share a deployment timestamp on this host.
-   // Keep static directories if an older response arrives from cache.
-   const modified=Date.parse(res.headers.get('Last-Modified')||'');
-   const pageTime=Date.parse(document.lastModified);
-   if(view!=='home'&&modified<pageTime)return {};
+   // GitHub Pages can stamp HTML and JSON a few seconds apart in one build.
+   // Treat close timestamps as the same release, never as proof of withdrawal.
+   const delta=Date.parse(res.headers.get('Last-Modified')||'')-Date.parse(document.lastModified);
+   if(view!=='home'&&delta < -10000)return {};
    const data=await res.json();if(!Array.isArray(data))throw Error('Unavailable');
-   return {rows:data,newer:modified>pageTime};
+   return {rows:data,newer:delta>10000};
  };
  const schedule=document.querySelector('[data-opening] time');
  if(schedule && Date.now()>=start){
@@ -68,7 +67,7 @@
    if(!src&&art)src=art.img.replace('1280.jpg','640.webp');
    if(!src&&row.latest)src='img/v/featured.webp';
    box.append(img(src||'img/og-default.jpg',640,360));
-   const time=attr('time','meta',dateText.format(new Date(row.dt+'T12:00:00Z')));time.dateTime=row.dt;
+   const time=attr('time','meta',row.dt);time.dateTime=row.dt;
    body.append(attr('p','eyebrow',row.c),name,time);
    link.append(box,body);
    const article=attr('article','card');article.append(link);return article;
@@ -104,7 +103,6 @@
          a.querySelector('time')?.dateTime===r.dt&&r.i&&a.querySelector('img')?.getAttribute('src')===base+r.i;
      });
      if(!matches)bucket.replaceChildren(...videos.map(r=>card(r,thumbs)));
-     else original.forEach((link,i)=>{link.querySelector('time').textContent=dateText.format(new Date(videos[i].dt+'T12:00:00Z'));});
      if(view==='home')gallery.hidden=false;else gallery.querySelector('[data-long-list]').hidden=false;
      const standby=gallery.querySelector('[data-previews]');if(standby)standby.hidden=true;
    }else if(view!=='home'&&catalog.newer){
@@ -116,6 +114,11 @@
        gallery.querySelector('[data-full]').replaceChildren();
        gallery.querySelector('[data-long-list]').hidden=true;
      }
+   }
+   // The static cards also need local dates when the catalog is absent or older.
+   for(const time of gallery.querySelectorAll('[data-full] time[datetime]')){
+     const day=Date.parse(time.dateTime+'T12:00:00Z');
+     if(Number.isFinite(day))time.textContent=dateText.format(day);
    }
    if(view==='videos'){
      const shorts=thumbs.filter(r=>r&&r.kind==='short'&&id.test(r.id)&&typeof r.title==='string'&&r.title&&
