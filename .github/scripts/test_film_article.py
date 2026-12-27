@@ -91,6 +91,28 @@ class SourceChecks(unittest.TestCase):
                 self.assertEqual(seo.topic_preview(updated,'technology',items),(page,'Original & details'))
         self.assertEqual(seo.topic_preview('<p>Other copy</p>','technology',[ep]),('<p>Other copy</p>',None))
 
+    def test_public_title_uses_the_film_id_and_the_latest_approved_feed(self):
+        def searchable():
+            return dict(video='film0000001', t='Companion heading', k='Chapter labels')
+        cover = dict(id='film0000001', kind='long', title='First public name')
+        post = searchable()
+        blog.add_video_titles([post], [], [], [cover])
+        self.assertEqual(post['k'], 'Chapter labels First public name')
+        live = [(NOW, cover['id'], 'Film renamed & updated', '', '')]
+        current = searchable()
+        blog.add_video_titles([current], [post], live, [cover])
+        self.assertEqual(current['k'], 'Chapter labels Film renamed & updated')
+        stored = searchable()
+        blog.add_video_titles([stored], [current], [], [cover])
+        self.assertEqual(current, stored)
+        untouched = searchable()
+        blog.add_video_titles([untouched], [dict(current, video='film0000002')], [],
+                              [dict(cover, kind='short')])
+        self.assertEqual(untouched, searchable())
+        same = searchable()
+        blog.add_video_titles([same], [], [], [dict(cover, title='Companion Heading')])
+        self.assertEqual(same['k'], 'Chapter labels')
+
     def test_search_video_clock(self):
         for duration,expected in [('PT5M22S','5:22'),('PT2S','0:02'),('PT61M8S','1:01:08'),
                                   ('PT2H','2:00:00'),('PT0M0S',''),('invalid','')]:
@@ -292,6 +314,8 @@ class FullFilmRelease(unittest.TestCase):
         for lang,path in self.homes.items():
             row=json.loads((path.parent/'search-index.json').read_bytes())[0]
             self.assertEqual((row['video'],row['lang'],row['sources']),(ID,lang,2))
+            self.assertEqual(row['videoTitle'], 'Title A')
+            self.assertIn('Title A', row['k'])
             addresses[lang]=row['u']
             html=Path(row['u']+'index.html').read_text('utf8')
             self.assertIn('data-film-article="film-article-v1"',html)
@@ -308,6 +332,12 @@ class FullFilmRelease(unittest.TestCase):
         for lang,path in self.homes.items():
             row=json.loads((path.parent/'search-index.json').read_bytes())[0]
             self.assertEqual(row['u'],addresses[lang])
+            self.assertEqual(row['videoTitle'], 'Title B')
+            self.assertIn('Title B', row['k'])
+            self.assertNotIn('Title A', row['k'])
+            listing=(path.parent/'blog/index.html').read_text('utf8')
+            self.assertIn('title b', re.search(r'data-text="([^"]+)',listing)[1])
+            self.assertNotIn('title a', re.search(r'data-text="([^"]+)',listing)[1])
         self.assertEqual(len(ET.parse('feed.xml').findall("./channel/item[title='en film article']")),1)
         before=self.snapshot()
         self.path.unlink()
@@ -346,6 +376,7 @@ class FullFilmRelease(unittest.TestCase):
         self.sync(self.payload)
         latest=json.loads(Path('search-index.json').read_bytes())
         self.assertEqual(after,latest)
+        self.assertIn('Older title', latest[1]['k'])
 
 
 if __name__=='__main__':

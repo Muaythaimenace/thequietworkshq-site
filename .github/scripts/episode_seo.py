@@ -292,6 +292,27 @@ def gallery_card(post, root):
             f'<time class="meta" datetime="{post["dt"]}">{post["dt"]}</time></div></a></article>')
 
 
+def home_archive(markup, lang, featured, posts):
+    """Show up to three other public films before the optional catalog arrives."""
+    root = '' if lang == 'en' else '../'
+    prior = [row for row in posts if row['video'] != featured][:3]
+    cards = ''.join(gallery_card(row, root) for row in prior)
+    section = re.compile(
+        r'(<section class="section archive" data-gallery="home")(?: hidden)?'
+        r'(><div class="wrap"><div class="section-head">[^<]*<h2>[^<]+</h2>'
+        r'<a class="more" [^>]+>[^<]+</a></div><div class="grid" data-full>)'
+        r'(.*?)(</div></div></section>)', re.S)
+    found = list(section.finditer(markup))
+    if len(found) != 1:
+        raise ValueError('Check the homepage archive in ' + lang)
+    match = found[0]
+    if re.sub(r'<article class="card"><a class="card-link" [^>]*data-dest="[^"]+">.*?</a></article>',
+              '', match[3], flags=re.S).strip():
+        raise ValueError('Unexpected content in the homepage archive in ' + lang)
+    hidden = '' if cards else ' hidden'
+    return markup[:match.start()] + match[1] + hidden + match[2] + cards + match[4] + markup[match.end():]
+
+
 def topic_preview(markup, key, items):
     """Use a real local episode in a topic preview. Retain the editor's copy as the fallback."""
     fallback = re.search(r' data-topic-summary="([^"]+)"', markup)

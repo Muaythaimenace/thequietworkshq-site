@@ -513,6 +513,24 @@ def film_search_terms(markup):
     return ' '.join(dict.fromkeys(' '.join(unescape(text).split()) for text in labels))
 
 
+def add_video_titles(posts, index, rows, catalog):
+    """Use the public upload title for search even when the companion has its own headline."""
+    # A cover can arrive late, and its title may predate a rename. Prefer the
+    # public feed, then the last indexed title for the same video, then the cover.
+    titles = {row['id']: row.get('title') for row in catalog if row.get('kind') == 'long'}
+    titles.update((row['video'], row['videoTitle']) for row in index
+                  if row.get('video') and row.get('videoTitle'))
+    titles.update((row[1], row[2]) for row in rows)
+    for post in posts:
+        title = titles.get(post['video'])
+        if not isinstance(title, str) or not title.strip() or len(title) > 250:
+            continue
+        title = ' '.join(title.split())
+        post['videoTitle'] = title
+        if title.lower() not in (post['t'] + ' ' + post['k']).lower():
+            post['k'] += ' ' + title
+
+
 def video_clock(video):
     """Format the publisher's ISO 8601 runtime separately from the article's reading time."""
     value = (video or {}).get('duration') or ''
@@ -603,6 +621,7 @@ def prepare(rows, languages, catalog, *, companions_by_id=None):
         html = blog.read_text('utf8')
         index = json.loads(search.read_bytes())
         if posts:
+            add_video_titles(posts, index, rows, catalog)
             html, index = listing(lang, html, posts, index)
             updates[blog] = html.encode()
             updates[search] = (json.dumps(index, ensure_ascii=False, separators=(',',':'))+'\n').encode()
@@ -615,7 +634,7 @@ def prepare(rows, languages, catalog, *, companions_by_id=None):
             check(destinations.count(slug) == 1 and urls.count(folder+slug+'/') == 1,
                   'Missing or duplicate blog entry: '+folder+slug)
     feed_and_map(updates, by_lang['en'], [p for group in by_lang.values() for p in group])
-    return updates, slugs
+    return updates, slugs, by_lang
 
 
 def validate(updates, paths, slugs, video):

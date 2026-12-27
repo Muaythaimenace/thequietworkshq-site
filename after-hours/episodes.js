@@ -37,7 +37,7 @@
    // GitHub Pages can stamp HTML and JSON a few seconds apart in one build.
    // Treat close timestamps as the same release, never as proof of withdrawal.
    const delta=Date.parse(res.headers.get('Last-Modified')||'')-Date.parse(document.lastModified);
-   if(view!=='home'&&delta < -10000)return {};
+   if(delta < -10000)return {};
    const data=await res.json();if(!Array.isArray(data))throw Error('Unavailable');
    return {rows:data,newer:delta>10000};
  };
@@ -105,7 +105,7 @@
      view==='videos'?list('thumbs.json').catch(()=>({})):{}]);
    const stories=catalog.rows||[],thumbs=media.rows||[];
    const live=stories.filter(r=>{
-     if (!r||typeof r.t!=='string'||typeof r.u!=='string'|| !id.test(r.video||'')||known.has(r.video) || typeof r.id!=='string' || !/^[a-z0-9-]+$/.test(r.id) || r.u!==prefix+'blog/'+r.id+'/' || !/^\d{4}-\d\d-\d\d$/.test(r.dt)||r.dt<'2026-12-26'||!Number.isFinite(Date.parse(r.dt)))return false;
+     if (!r||typeof r.t!=='string'||!r.t.trim()||typeof r.u!=='string'|| !id.test(r.video||'')||known.has(r.video) || typeof r.id!=='string' || !/^[a-z0-9-]+$/.test(r.id) || r.u!==prefix+'blog/'+r.id+'/' || !/^\d{4}-\d\d-\d\d$/.test(r.dt)||r.dt<'2026-12-26'||!Number.isFinite(Date.parse(r.dt)))return false;
      known.add(r.video);return true;
    });
    if(live.length)live[0].latest=true;
@@ -113,7 +113,11 @@
    const featured=feature&&feature.querySelector('[data-yt]')?.dataset.yt;
    const videos=view==='topic'?live.filter(r=>belongs(r,gallery.dataset.kind)):
      view==='home'?live.filter(r=>r.video!==featured).slice(0,3):live;
-   if(videos.length){
+   // A failed or incomplete download must not displace the links already in the HTML.
+   const topics=new Set(stories.filter(r=>r&&typeof r.u==='string').map(r=>r.u));
+   const count=stories.filter(r=>r&&(r.video||String(r.u).startsWith(prefix+'blog/'))).length;
+   const complete=count===live.length&&[...cats.map(pair=>pair[0]),'everyday-life'].every(key=>topics.has(prefix+'topics/'+key+'/'));
+   if(complete&&videos.length){
      const bucket=gallery.querySelector('[data-full]');
      const original=[...bucket.querySelectorAll('a[data-dest]')];
      const matches=original.length===videos.length&&videos.every((r,i)=>{
@@ -124,15 +128,10 @@
      if(!matches)bucket.replaceChildren(...videos.map(r=>card(r,thumbs)));
      if(view==='home')gallery.hidden=false;else gallery.querySelector('[data-long-list]').hidden=false;
      const standby=gallery.querySelector('[data-previews]');if(standby)standby.hidden=true;
-   }else if(view!=='home'&&catalog.newer){
-     // Remove a stale card only when a newer directory is complete, even after a topic change.
-     const topics=new Set(stories.filter(r=>r&&typeof r.u==='string').map(r=>r.u));
-     const complete=[...cats.map(pair=>pair[0]),'everyday-life'].every(key=>topics.has(prefix+'topics/'+key+'/'));
-     const count=stories.filter(r=>r&&(r.video||String(r.u).startsWith(prefix+'blog/'))).length;
-     if(complete&&count===live.length){
-       gallery.querySelector('[data-full]').replaceChildren();
-       gallery.querySelector('[data-long-list]').hidden=true;
-     }
+   }else if(complete&&catalog.newer){
+     // A confirmed newer directory can remove the last film from any listing.
+     gallery.querySelector('[data-full]').replaceChildren();
+     if(view==='home')gallery.hidden=true;else gallery.querySelector('[data-long-list]').hidden=true;
    }
    // The static cards also need local dates when the catalog is absent or older.
    for(const time of gallery.querySelectorAll('[data-full] time[datetime]')){

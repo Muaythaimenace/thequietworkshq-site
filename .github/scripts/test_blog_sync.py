@@ -62,6 +62,21 @@ class EpisodeNotes(unittest.TestCase):
         return home.refresh(data, NOW, lambda _: b'RIFF0000WEBPsample', sync_blog=True,
                             require_articles=False)
 
+    def test_home_archive_limits_links_and_respects_editor_changes(self):
+        page = self.homes['en'].read_text('utf8')
+        archive = blog.seo.home_archive
+        prior = [dict(video=str(i), id='entry-'+str(i), u='blog/entry-'+str(i)+'/',
+                      lang='en', c='Film', t='Item <'+str(i)+'>', i='', dt='2099-01-01') for i in range(6)]
+        shown = archive(page, 'en', '1', prior)
+        self.assertEqual(re.findall(r'data-dest="(entry-\d+)"', shown), ['entry-0','entry-2','entry-3'])
+        self.assertIn('Item &lt;2&gt;', shown)
+        self.assertEqual(shown, archive(shown, 'en', '1', prior))
+        hidden = archive(shown, 'en', '0', prior[:1])
+        self.assertIn('data-gallery="home" hidden', hidden)
+        self.assertNotIn('data-dest="entry-', hidden)
+        with self.assertRaisesRegex(ValueError, 'Unexpected content'):
+            archive(hidden.replace('data-full></div>', 'data-full><p>Keep me</p></div>'), 'en', '0', prior)
+
     def test_catch_up_no_duplicates_and_repair(self):
         self.run_feed(self.raw)
         for lang, path in self.homes.items():
@@ -75,6 +90,11 @@ class EpisodeNotes(unittest.TestCase):
             self.assertIn('class="feature-title"><a href="'+prefix+rows[0]['u']+'">', html)
             self.assertIn('class="btn btn-cream" href="'+home.WATCH+'newstory002"', html)
             self.assertIn('data-yt="newstory002"',html)
+            archive = html.split('data-gallery="home"', 1)[1].split('</section>', 1)[0]
+            self.assertFalse(archive.startswith(' hidden'))
+            self.assertEqual(re.findall(r'data-dest="([^"]+)"', archive),
+                             [row['id'] for row in rows if row.get('video') and row['video']!='newstory002'][:3])
+            self.assertIn('href="'+prefix+rows[1]['u']+'"', archive)
             for item in rows[:2]:
                 self.assertEqual(listing.read_text('utf8').count('data-dest="'+item['id']+'"'), 1)
             article = Path(rows[1]['u']+'index.html').read_text('utf8')

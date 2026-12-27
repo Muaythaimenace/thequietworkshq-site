@@ -356,7 +356,8 @@ def refresh(raw, now, acquire=acquire_poster, *, sync_blog=False, require_articl
         data=acquire(video)
     require(data[:4]==b'RIFF' and data[8:12]==b'WEBP','Invalid cover bytes')
     digest=sha256(data).hexdigest()[:16]
-    updates, slugs = blog_sync.prepare(rows, PAGES, catalog, companions_by_id=docs) if sync_blog else ({}, {})
+    updates, slugs, articles = (blog_sync.prepare(rows, PAGES, catalog, companions_by_id=docs)
+                                if sync_blog else ({}, {}, {}))
     for lang, page in pages.items():
         slug = slugs[lang] if sync_blog else None
         display, translated, cover, read_label = item, False, '', ''
@@ -370,8 +371,11 @@ def refresh(raw, now, acquire=acquire_poster, *, sync_blog=False, require_articl
             if match and match.get('lang') == lang:
                 display = (*item[:2], match['t'], match['d'])
                 translated = lang != 'en'
-        updates[paths[lang]]=render(page,lang,display,digest,slug=slug,translated=translated,
-                                    cover=cover,read_label=read_label).encode('utf8')
+        rendered = render(page, lang, display, digest, slug=slug, translated=translated,
+                          cover=cover, read_label=read_label)
+        if sync_blog:
+            rendered = seo.home_archive(rendered, lang, video, articles[lang])
+        updates[paths[lang]] = rendered.encode('utf8')
     updates[COVER]=data
     if sync_blog:
         blog_sync.validate(updates, paths, slugs, video)
