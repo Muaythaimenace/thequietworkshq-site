@@ -391,7 +391,7 @@ def listing(lang, base, posts, index):
         search = unicodedata.normalize('NFC', re.sub(r'[\u0300-\u036f]', '', unicodedata.normalize('NFD',search)))
         if lang in ('es','pt'):
             search = re.sub(r'\bpoquer\b','poker',search)
-        thumb = root+(p['i'] or 'img/og-default.jpg')
+        image = p['i'] or 'img/og-default.jpg'
         if lang in ('es','pt') and re.search(r'\bpoker\b',search):
             search += ' poquer'
         count=p.get('sources')
@@ -401,7 +401,7 @@ def listing(lang, base, posts, index):
         cards.append(f"""<div class="cell" data-date="{date}" data-min="{p['m']}" data-text="{escape(search)}">
 <article class="card" data-cat="episode-notes" data-sub=""{attr}>
   <a class="card-link" href="{root}{p['u']}" data-dest="{slug}">
-    <div class="thumb"><img src="{thumb}" width="640" height="360" alt="" loading="lazy"></div>
+    <div class="thumb"><img src="{root}{image}" {seo.card_dimensions(image)} alt="" loading="lazy"></div>
     <div class="card-body"><p class="eyebrow">{escape(p['c'])}</p><h3 lang="{p['lang']}">{title}</h3>
     <p class="card-desc" lang="{p['lang']}">{escape(p['d'])}</p>
     <p class="meta"><time datetime="{date}">{p['dt']}</time> · {p['m']} {seo.UI[lang][5]}</p></div>

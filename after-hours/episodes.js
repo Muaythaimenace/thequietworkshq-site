@@ -8,9 +8,28 @@
  const known=new Set(), id=/^[\w-]{11}$/;
  const dateText=new Intl.DateTimeFormat(language,{year:'numeric',month:'short',day:'numeric',timeZone:'America/Toronto'});
  const attr=(a,cls,txt)=>{const e=document.createElement(a);if(cls)e.className=cls;if(txt)e.textContent=txt;return e};
+ const fallback='img/og-default.jpg';
+ function imageFailed(){
+   // A late error from a previous candidate should not replace a working image.
+   if(!this.complete||this.naturalWidth)return;
+   if(this.getAttribute('src')===base+fallback){
+     this.removeEventListener('error',imageFailed);
+     this.hidden=true;this.style.display='none';return;
+   }
+   this.removeAttribute('srcset');this.removeAttribute('sizes');
+   this.width=1200;this.height=630;
+   if(this.closest('.clip'))this.style.objectFit='contain';
+   this.src=base+fallback;
+ }
+ // The static cards can finish loading before this deferred script runs.
+ for(const el of document.querySelectorAll('.card-link .thumb img, [data-clips] .clip img')){
+   el.addEventListener('error',imageFailed);
+   if(el.complete&&!el.naturalWidth)imageFailed.call(el);
+ }
  const img=(src,w,h)=>{
-   const el=attr('img');el.alt='';el.width=w;el.height=h;el.loading='lazy';el.decoding='async';
-   el.onerror=()=>{el.onerror=null;el.removeAttribute('srcset');el.src=base+'img/og-default.jpg'};el.src=base+src;return el;
+   const el=attr('img');el.alt='';el.loading='lazy';el.decoding='async';
+   el.width=src===fallback?1200:w;el.height=src===fallback?630:h;
+   el.addEventListener('error',imageFailed);el.src=base+src;return el;
  };
  const list=async path=>{
    const res=await fetch(base+path,{mode:'same-origin',credentials:'omit',cache:'no-cache'});
@@ -66,7 +85,7 @@
    const art=thumbs.find(r=>r.kind==='long'&&r.id===row.video&&typeof r.img==='string'&&/^img\/v\/youtube-[\w-]+-1280\.jpg$/.test(r.img));
    if(!src&&art)src=art.img.replace('1280.jpg','640.webp');
    if(!src&&row.latest)src='img/v/featured.webp';
-   box.append(img(src||'img/og-default.jpg',640,360));
+   box.append(img(src||fallback,640,360));
    const time=attr('time','meta',row.dt);time.dateTime=row.dt;
    body.append(attr('p','eyebrow',row.c),name,time);
    link.append(box,body);

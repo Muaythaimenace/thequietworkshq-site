@@ -278,11 +278,16 @@ def topics_for(title, description):
     return [key for key, pattern in TOPIC_RULES.items() if pattern.search(title+' '+description)] or ['everyday-life']
 
 
+def card_dimensions(src):
+    # The temporary site artwork has a different ratio from a registered video cover.
+    return 'width="1200" height="630"' if src == 'img/og-default.jpg' else 'width="640" height="360"'
+
+
 def gallery_card(post, root):
     src = post['i'] or 'img/og-default.jpg'
     title, name = escape(post['t']), escape(post['c'])
     return (f'<article class="card"><a class="card-link" href="{root}{post["u"]}" data-dest="{post["id"]}">'
-            f'<div class="thumb"><img src="{root}{src}" width="640" height="360" alt="" loading="lazy" decoding="async"></div>'
+            f'<div class="thumb"><img src="{root}{src}" {card_dimensions(src)} alt="" loading="lazy" decoding="async"></div>'
             f'<div class="card-body"><p class="eyebrow">{name}</p><h3 lang="{post["lang"]}">{title}</h3>'
             f'<time class="meta" datetime="{post["dt"]}">{post["dt"]}</time></div></a></article>')
 

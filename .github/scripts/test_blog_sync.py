@@ -277,6 +277,11 @@ class EpisodeNotes(unittest.TestCase):
         for lang, home_page in self.homes.items():
             record = json.loads((home_page.parent/'search-index.json').read_bytes())[0]
             self.assertFalse(record['i'])
+            for folder in ('videos','topics/technology','blog'):
+                page = (home_page.parent/folder/'index.html').read_text('utf8')
+                card = re.search(r'data-dest="'+re.escape(record['id'])+r'">\s*<div class="thumb"><img [^>]+>',page)
+                self.assertIsNotNone(card, (lang,folder))
+                self.assertIn('img/og-default.jpg" width="1200" height="630"',card[0])
         self.assertNotIn('1234abcd',Path('sitemap.xml').read_text('utf8'))
         Path('thumbs.json').write_bytes(registered)
         self.assertTrue(self.run_feed(raw))
@@ -290,7 +295,8 @@ class EpisodeNotes(unittest.TestCase):
             self.assertEqual(poster,blog.SITE+'img/v/youtube-seochecks01-1234abcd-1280.jpg')
             self.assertEqual(poster,node.findtext('{*}video/{*}thumbnail_loc'))
             for folder in ('videos','topics/technology','blog'):
-                self.assertIn('1234abcd',(home_page.parent/folder/'index.html').read_text('utf8'))
+                page = (home_page.parent/folder/'index.html').read_text('utf8')
+                self.assertIn('1234abcd-640.webp" width="640" height="360"',page)
         self.assertEqual(self.run_feed(raw),[])
 
     def test_only_changed_sitemap_pages_get_new_dates(self):
