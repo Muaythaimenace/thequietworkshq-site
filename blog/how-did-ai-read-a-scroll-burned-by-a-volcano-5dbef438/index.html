@@ -446,6 +446,22 @@ if(a){a={language_from:a,language_to:"en",method:"auto",content_group:c.content_
 .ledger thead th{font-size:.81rem;overflow-wrap:break-word}.ledger th:last-child,.ledger td:last-child{min-width:4.6em}
 .post .sources.by-chapter li{padding-left:2.55rem;padding-right:.15rem}.by-chapter .number{left:0}}
 </style><style>
+/* Keep the film close to its title. The routes above it still let readers skip to the article. */
+:root .post .post-head{padding:24px 0 114px}
+:root .post .post-head .crumbs{margin-bottom:14px}
+:root .post .post-head h1{margin-bottom:0}
+:root .post .post-head .routes{gap:4px 18px;margin:12px 0 0}
+.post .film-overview{margin-top:24px}
+.post .film-overview .answer{margin:0 0 12px;color:var(--ink);line-height:1.55;font-size:clamp(17px,1.4vw,20px)}
+.post .film-overview .meta{color:var(--muted);font-size:14px;line-height:1.7}
+.post .film-overview .meta a{color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:540px){
+ :root .post .post-head{padding:14px 0 110px}
+ :root .post .post-head h1{font-size:clamp(1.625rem,8.25vw,2rem)}
+ :root .post .post-head .crumbs{margin-bottom:10px}
+ :root .post .post-head .routes{margin-top:10px;column-gap:14px}
+ .post .film-overview{margin-top:18px}
+}
 .post-body{min-width:0;overflow-wrap:anywhere}.post-grid .toc{max-height:calc(100vh - 116px);overflow:auto}
 .post .jump-small{display:none}.post .jump-small a{display:block;padding:6px 0}
 .post .reader-note{padding:14px 18px;border-left:4px solid var(--amber);background:var(--cream);
@@ -497,8 +513,7 @@ color:var(--navy);border-radius:6px;line-height:1.55;font-size:1rem}
   <header class="post-head"><div class="wrap narrow">
     <p class="crumbs"><a href="../">Blog</a> · In depth</p>
     <h1 lang="en">How Did AI Read a Scroll Nobody Could Open?</h1>
-    <p lang="en" class="lead answer">Three letters on a student’s phone led to a word for purple. A curve that vanished from another line shows how hard it was to tell ink from an accident of the scan.</p><p class="routes" lang="en"><a href="#watch">Watch the video</a><a href="#story">Read the article</a><a href="#sources">All sources (11)</a></p>
-    <p class="meta">The Quiet Works · <time datetime="2026-12-27T12:00:15+00:00">2026-12-27</time> · <a href="../../topics/history/">History</a> · <a href="../../topics/science/">Science</a> · <a href="../../topics/technology/">Technology</a></p>
+    <p class="routes" lang="en"><a href="#watch">Watch the video</a><a href="#story">Read the article</a><a href="#sources">All sources (11)</a></p>
   </div></header>
   <div class="wrap narrow video-wrap" id="watch">
     <div class="player">
@@ -516,6 +531,10 @@ color:var(--navy);border-radius:6px;line-height:1.55;font-size:1rem}
   if(t>0&&(!d||t<d)){f.src=f.src+"&start="+t;f.setAttribute("data-start",t)}
   f.loading="eager";
 })();</script>
+    </div>
+    <div class="film-overview">
+      <p lang="en" class="lead answer">Three letters on a student’s phone led to a word for purple. A curve that vanished from another line shows how hard it was to tell ink from an accident of the scan.</p>
+      <p class="meta">The Quiet Works · <time datetime="2026-12-27T12:00:15+00:00">2026-12-27</time> · <a href="../../topics/history/">History</a> · <a href="../../topics/science/">Science</a> · <a href="../../topics/technology/">Technology</a></p>
     </div>
     <div class="under-video"><a class="btn btn-line" href="https://www.youtube.com/watch?v=vmbNxLrQrp4" rel="noopener" target="_blank">Watch on YouTube</a></div>
     <details class="chapters" id="chapters" open><summary>Video chapters</summary><ol><li><a href="?t=0#watch" data-seek="0"><span class="t">00:00</span> Three Greek Letters</a></li><li><a href="?t=35#watch" data-seek="35"><span class="t">00:35</span> The Buried Library</a></li><li><a href="?t=71#watch" data-seek="71"><span class="t">01:11</span> The End of the Roll</a></li><li><a href="?t=121#watch" data-seek="121"><span class="t">02:01</span> The Broken Pieces</a></li><li><a href="?t=157#watch" data-seek="157"><span class="t">02:37</span> How the AI Learns</a></li><li><a href="?t=196#watch" data-seek="196"><span class="t">03:16</span> The Eight Sections</a></li><li><a href="?t=237#watch" data-seek="237"><span class="t">03:57</span> Inside the Closed Scroll</a></li><li><a href="?t=288#watch" data-seek="288"><span class="t">04:48</span> Saturday Night in Nebraska</a></li><li><a href="?t=322#watch" data-seek="322"><span class="t">05:22</span> Checking the Word</a></li><li><a href="?t=401#watch" data-seek="401"><span class="t">06:41</span> A Finer Scan</a></li><li><a href="?t=455#watch" data-seek="455"><span class="t">07:35</span> What the Writer Says</a></li></ol></details>
@@ -599,4 +618,4 @@ document.addEventListener('click',function(event){
 
 <script src="../../js/quiet-132e6e24cb.js" defer></script></body>
 </html>
-<!-- episode-notes 9c3639e59f35f8f99154028ba4bcebab17f279c65f6ed6ea3a3bbaa4493290c3 -->
+<!-- episode-notes f27ee8df7df3eb81676f7e918610a29a0f11e642b0aa942e999012d3803ac026 -->

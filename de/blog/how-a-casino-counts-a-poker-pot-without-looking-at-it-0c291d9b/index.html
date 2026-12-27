@@ -460,6 +460,22 @@ if(a){a={language_from:a,language_to:"de",method:"auto",content_group:c.content_
 .ledger thead th{font-size:.81rem;overflow-wrap:break-word}.ledger th:last-child,.ledger td:last-child{min-width:4.6em}
 .post .sources.by-chapter li{padding-left:2.55rem;padding-right:.15rem}.by-chapter .number{left:0}}
 </style><style>
+/* Keep the film close to its title. The routes above it still let readers skip to the article. */
+:root .post .post-head{padding:24px 0 114px}
+:root .post .post-head .crumbs{margin-bottom:14px}
+:root .post .post-head h1{margin-bottom:0}
+:root .post .post-head .routes{gap:4px 18px;margin:12px 0 0}
+.post .film-overview{margin-top:24px}
+.post .film-overview .answer{margin:0 0 12px;color:var(--ink);line-height:1.55;font-size:clamp(17px,1.4vw,20px)}
+.post .film-overview .meta{color:var(--muted);font-size:14px;line-height:1.7}
+.post .film-overview .meta a{color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:540px){
+ :root .post .post-head{padding:14px 0 110px}
+ :root .post .post-head h1{font-size:clamp(1.625rem,8.25vw,2rem)}
+ :root .post .post-head .crumbs{margin-bottom:10px}
+ :root .post .post-head .routes{margin-top:10px;column-gap:14px}
+ .post .film-overview{margin-top:18px}
+}
 .post-body{min-width:0;overflow-wrap:anywhere}.post-grid .toc{max-height:calc(100vh - 116px);overflow:auto}
 .post .jump-small{display:none}.post .jump-small a{display:block;padding:6px 0}
 .post .reader-note{padding:14px 18px;border-left:4px solid var(--amber);background:var(--cream);
@@ -511,8 +527,7 @@ color:var(--navy);border-radius:6px;line-height:1.55;font-size:1rem}
   <header class="post-head"><div class="wrap narrow">
     <p class="crumbs"><a href="../">Blog</a> · Hintergrund</p>
     <h1 lang="de">Wie ein Casino den Pokerpot zählt, ohne hinzusehen</h1>
-    <p lang="de" class="lead answer">Aus 150 Dollar werden 200, obwohl ein Chip verschwindet. Unter dem Filz zeigt sich, wie RFID das Geld zählt und was der Tisch dabei übersieht.</p><p class="routes" lang="de"><a href="#watch">Video ansehen</a><a href="#story">Artikel lesen</a><a href="#sources">Alle Quellen (9)</a></p>
-    <p class="meta">The Quiet Works · <time datetime="2026-12-26T12:00:39+00:00">2026-12-26</time> · <a href="../../topics/money-and-business/">Geld und Wirtschaft</a> · <a href="../../topics/technology/">Technik</a></p>
+    <p class="routes" lang="de"><a href="#watch">Video ansehen</a><a href="#story">Artikel lesen</a><a href="#sources">Alle Quellen (9)</a></p>
   </div></header>
   <div class="wrap narrow video-wrap" id="watch">
     <div class="player">
@@ -530,6 +545,10 @@ color:var(--navy);border-radius:6px;line-height:1.55;font-size:1rem}
   if(t>0&&(!d||t<d)){f.src=f.src+"&start="+t;f.setAttribute("data-start",t)}
   f.loading="eager";
 })();</script>
+    </div>
+    <div class="film-overview">
+      <p lang="de" class="lead answer">Aus 150 Dollar werden 200, obwohl ein Chip verschwindet. Unter dem Filz zeigt sich, wie RFID das Geld zählt und was der Tisch dabei übersieht.</p>
+      <p class="meta">The Quiet Works · <time datetime="2026-12-26T12:00:39+00:00">2026-12-26</time> · <a href="../../topics/money-and-business/">Geld und Wirtschaft</a> · <a href="../../topics/technology/">Technik</a></p>
     </div>
     <div class="under-video"><a class="btn btn-line" href="https://www.youtube.com/watch?v=TJ5FvRi3jqk" rel="noopener" target="_blank">Auf YouTube ansehen</a></div>
     <details class="chapters" id="chapters" open><summary>Videokapitel</summary><ol><li><a href="?t=0#watch" data-seek="0"><span class="t">00:00</span> Der Pot</a></li><li><a href="?t=22#watch" data-seek="22"><span class="t">00:22</span> Ein höherwertiger Chip</a></li><li><a href="?t=48#watch" data-seek="48"><span class="t">00:48</span> Drei Chips bleiben draußen</a></li><li><a href="?t=90#watch" data-seek="90"><span class="t">01:30</span> Ohne Batterie</a></li><li><a href="?t=129#watch" data-seek="129"><span class="t">02:09</span> Die Antwort des Chips</a></li><li><a href="?t=162#watch" data-seek="162"><span class="t">02:42</span> Fünf Chips auf einmal</a></li><li><a href="?t=224#watch" data-seek="224"><span class="t">03:44</span> Der Fall in Macau</a></li><li><a href="?t=262#watch" data-seek="262"><span class="t">04:22</span> Vor der Landung</a></li></ol></details>
@@ -614,4 +633,4 @@ document.addEventListener('click',function(event){
 
 <script src="../../../js/quiet-132e6e24cb.js" defer></script></body>
 </html>
-<!-- episode-notes 54597ea979cd2baba6a59ebd6b4d9f9ac694bf45c9150fa523a0d09b2d438614 -->
+<!-- episode-notes 63b174928b1bfa2efa01f8ca4acfc4244e861f4234e195b7cb7579060fb7ee98 -->

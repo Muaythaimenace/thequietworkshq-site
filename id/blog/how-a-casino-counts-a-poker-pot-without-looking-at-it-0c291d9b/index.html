@@ -460,6 +460,22 @@ if(a){a={language_from:a,language_to:"id",method:"auto",content_group:c.content_
 .ledger thead th{font-size:.81rem;overflow-wrap:break-word}.ledger th:last-child,.ledger td:last-child{min-width:4.6em}
 .post .sources.by-chapter li{padding-left:2.55rem;padding-right:.15rem}.by-chapter .number{left:0}}
 </style><style>
+/* Keep the film close to its title. The routes above it still let readers skip to the article. */
+:root .post .post-head{padding:24px 0 114px}
+:root .post .post-head .crumbs{margin-bottom:14px}
+:root .post .post-head h1{margin-bottom:0}
+:root .post .post-head .routes{gap:4px 18px;margin:12px 0 0}
+.post .film-overview{margin-top:24px}
+.post .film-overview .answer{margin:0 0 12px;color:var(--ink);line-height:1.55;font-size:clamp(17px,1.4vw,20px)}
+.post .film-overview .meta{color:var(--muted);font-size:14px;line-height:1.7}
+.post .film-overview .meta a{color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:540px){
+ :root .post .post-head{padding:14px 0 110px}
+ :root .post .post-head h1{font-size:clamp(1.625rem,8.25vw,2rem)}
+ :root .post .post-head .crumbs{margin-bottom:10px}
+ :root .post .post-head .routes{margin-top:10px;column-gap:14px}
+ .post .film-overview{margin-top:18px}
+}
 .post-body{min-width:0;overflow-wrap:anywhere}.post-grid .toc{max-height:calc(100vh - 116px);overflow:auto}
 .post .jump-small{display:none}.post .jump-small a{display:block;padding:6px 0}
 .post .reader-note{padding:14px 18px;border-left:4px solid var(--amber);background:var(--cream);
@@ -511,8 +527,7 @@ color:var(--navy);border-radius:6px;line-height:1.55;font-size:1rem}
   <header class="post-head"><div class="wrap narrow">
     <p class="crumbs"><a href="../">Blog</a> · Ulasan mendalam</p>
     <h1 lang="id">Cara kasino menghitung pot poker tanpa melihatnya</h1>
-    <p lang="id" class="lead answer">Nilai pot naik dari 150 menjadi 200 dolar meski jumlah chip berkurang. Lihat apa yang bisa dihitung RFID di bawah kain meja dan apa yang luput.</p><p class="routes" lang="id"><a href="#watch">Tonton video</a><a href="#story">Baca artikel</a><a href="#sources">Semua sumber (9)</a></p>
-    <p class="meta">The Quiet Works · <time datetime="2026-12-26T12:00:39+00:00">2026-12-26</time> · <a href="../../topics/money-and-business/">Uang dan bisnis</a> · <a href="../../topics/technology/">Teknologi</a></p>
+    <p class="routes" lang="id"><a href="#watch">Tonton video</a><a href="#story">Baca artikel</a><a href="#sources">Semua sumber (9)</a></p>
   </div></header>
   <div class="wrap narrow video-wrap" id="watch">
     <div class="player">
@@ -530,6 +545,10 @@ color:var(--navy);border-radius:6px;line-height:1.55;font-size:1rem}
   if(t>0&&(!d||t<d)){f.src=f.src+"&start="+t;f.setAttribute("data-start",t)}
   f.loading="eager";
 })();</script>
+    </div>
+    <div class="film-overview">
+      <p lang="id" class="lead answer">Nilai pot naik dari 150 menjadi 200 dolar meski jumlah chip berkurang. Lihat apa yang bisa dihitung RFID di bawah kain meja dan apa yang luput.</p>
+      <p class="meta">The Quiet Works · <time datetime="2026-12-26T12:00:39+00:00">2026-12-26</time> · <a href="../../topics/money-and-business/">Uang dan bisnis</a> · <a href="../../topics/technology/">Teknologi</a></p>
     </div>
     <div class="under-video"><a class="btn btn-line" href="https://www.youtube.com/watch?v=TJ5FvRi3jqk" rel="noopener" target="_blank">Tonton di YouTube</a></div>
     <details class="chapters" id="chapters" open><summary>Bab video</summary><ol><li><a href="?t=0#watch" data-seek="0"><span class="t">00:00</span> Pot poker</a></li><li><a href="?t=22#watch" data-seek="22"><span class="t">00:22</span> Satu chip bernilai besar</a></li><li><a href="?t=48#watch" data-seek="48"><span class="t">00:48</span> Tiga chip di luar pot</a></li><li><a href="?t=90#watch" data-seek="90"><span class="t">01:30</span> Tanpa baterai</a></li><li><a href="?t=129#watch" data-seek="129"><span class="t">02:09</span> Jawaban dari chip</a></li><li><a href="?t=162#watch" data-seek="162"><span class="t">02:42</span> Lima chip sekaligus</a></li><li><a href="?t=224#watch" data-seek="224"><span class="t">03:44</span> Kasus di Makau</a></li><li><a href="?t=262#watch" data-seek="262"><span class="t">04:22</span> Sebelum mendarat</a></li></ol></details>
@@ -614,4 +633,4 @@ document.addEventListener('click',function(event){
 
 <script src="../../../js/quiet-132e6e24cb.js" defer></script></body>
 </html>
-<!-- episode-notes 66b70277b7818a9fbd78e7a6bd65ff9620c438085a2c5ae6e81a25654e7a0f70 -->
+<!-- episode-notes 57fb9c9bfb057f99ae0b08525e85c226d2ad8218a520bce5bca84e348540c5b1 -->

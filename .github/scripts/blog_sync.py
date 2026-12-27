@@ -118,6 +118,22 @@ FILTER = {
     'fr': 'Histoires en vidéo', 'id': 'Cerita video', 'ja': '動画のストーリー', 'pt': 'Histórias em vídeo',
 }
 READING_STYLE = """<style>
+/* Keep the film close to its title. The routes above it still let readers skip to the article. */
+:root .post .post-head{padding:24px 0 114px}
+:root .post .post-head .crumbs{margin-bottom:14px}
+:root .post .post-head h1{margin-bottom:0}
+:root .post .post-head .routes{gap:4px 18px;margin:12px 0 0}
+.post .film-overview{margin-top:24px}
+.post .film-overview .answer{margin:0 0 12px;color:var(--ink);line-height:1.55;font-size:clamp(17px,1.4vw,20px)}
+.post .film-overview .meta{color:var(--muted);font-size:14px;line-height:1.7}
+.post .film-overview .meta a{color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:540px){
+ :root .post .post-head{padding:14px 0 110px}
+ :root .post .post-head h1{font-size:clamp(1.625rem,8.25vw,2rem)}
+ :root .post .post-head .crumbs{margin-bottom:10px}
+ :root .post .post-head .routes{margin-top:10px;column-gap:14px}
+ .post .film-overview{margin-top:18px}
+}
 .post-body{min-width:0;overflow-wrap:anywhere}.post-grid .toc{max-height:calc(100vh - 116px);overflow:auto}
 .post .jump-small{display:none}.post .jump-small a{display:block;padding:6px 0}
 .post .reader-note{padding:14px 18px;border-left:4px solid var(--amber);background:var(--cream);
@@ -336,8 +352,7 @@ def article(shell, lang, row, slug, image, watch, film_doc=None):
   <header class="post-head"><div class="wrap narrow">
     <p class="crumbs"><a href="../">{blog}</a> · {label}</p>
     <h1 lang="{text_lang}">{heading}</h1>
-    {intro_html}{alert}{routes}
-    <p class="meta">The Quiet Works · <time datetime="{stamp}">{day}</time>{related}</p>
+    {alert}{routes}
   </div></header>
   <div class="wrap narrow video-wrap" id="watch">
     <div class="player">
@@ -345,6 +360,10 @@ def article(shell, lang, row, slug, image, watch, film_doc=None):
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerpolicy="strict-origin-when-cross-origin" allowfullscreen data-player{duration_attr}></iframe>
       {cue[0]}
+    </div>
+    <div class="film-overview">
+      {intro_html}
+      <p class="meta">The Quiet Works · <time datetime="{stamp}">{day}</time>{related}</p>
     </div>
     <div class="under-video"><a class="btn btn-line" href="{WATCH}{video}" rel="noopener" target="_blank">{watch}</a></div>
     {jump}

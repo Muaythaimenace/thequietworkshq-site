@@ -363,6 +363,22 @@ class FullFilmRelease(unittest.TestCase):
             self.sync(self.payload)
         self.assertEqual(before,self.snapshot())
 
+    def test_player_precedes_the_summary_and_preserves_reader_shortcuts(self):
+        self.sync(self.payload)
+        for lang, path in self.homes.items():
+            with self.subTest(lang=lang):
+                row = json.loads((path.parent/'search-index.json').read_bytes())[0]
+                page = Path(row['u']+'index.html').read_text('utf8').split('<main id="main">', 1)[1]
+                self.assertEqual(page.count('<iframe '), 1)
+                self.assertEqual(page.count('class="lead answer"'), 1)
+                player = page.index('<iframe ')
+                self.assertLess(page.index('<h1 '), player)
+                for target in ('watch', 'story', 'sources'):
+                    self.assertLess(page.index('href="#'+target+'"'), player)
+                self.assertLess(player, page.index('class="lead answer"'))
+                self.assertLess(player, page.index('class="meta"'))
+                self.assertLess(page.index('class="lead answer"'), page.index('id="story"'))
+
     def test_english_only_article_has_english_canonical_and_no_false_translations(self):
         self.sync(self.payload)
         for lang,path in self.homes.items():
