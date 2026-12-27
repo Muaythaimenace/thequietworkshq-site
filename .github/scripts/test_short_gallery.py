@@ -25,12 +25,41 @@ class Gallery(TestCase):
             output = t.render_shorts(GRID,name,shorts)
             self.assertNotIn('hidden',output)
             self.assertIn('Older &amp; &lt;real&gt;',output)
+            self.assertIn('id="short-'+NEW['id']+'"',output)
             self.assertLess(output.index(NEW['id']),output.index(OLD['id']))
             self.assertIn('href="https://www.youtube.com/shorts/'+OLD['id']+'"',output)
             self.assertIn('src="'+'../'*name.count('/')+NEW['img']+'"',output)
             self.assertIn('270.webp 270w',output)
             self.assertEqual(output,t.render_shorts(output,name,shorts))
             self.assertEqual(GRID,t.render_shorts(output,name,[]))
+
+    def test_short_search_follows_the_gallery_in_each_language(self):
+        for name in t.search_indexes():
+            old = [{'id':'article','u':'blog/example/'},{'id':'topic','u':'topics/example/'}]
+            raw = json.dumps(old).encode()
+            clips = t.short_list([OLD, NEW, {**NEW,'published':'2028-01-01T00:00:00Z'}], NOW)
+            changed = t.with_shorts(raw, name, clips)
+            rows = json.loads(changed)
+            self.assertEqual(rows[:-2], old)
+            self.assertEqual([row['shortId'] for row in rows[-2:]], [NEW['id'],OLD['id']])
+            for row, clip in zip(rows[-2:], clips):
+                self.assertEqual(row['u'], name.removesuffix('search-index.json')+'videos/#short-'+clip['id'])
+                self.assertEqual(row['t'],clip['title'])
+                self.assertNotIn('video',row)
+                self.assertEqual(row['i'],clip['img'])
+            self.assertEqual(changed, t.with_shorts(changed,name,clips))
+            self.assertEqual(old, json.loads(t.with_shorts(changed,name,[])))
+
+    def test_short_search_rejects_ambiguous_records(self):
+        name = t.search_indexes()[0]
+        for source, location, clips in [
+                (b'[]','bad/search-index.json',[NEW]),
+                (b'[]',name,[NEW, NEW]),
+                (b'[]',name,[t.register('episode0001','long')]),
+                (b'[{"id":"other","shortId":"shorts00001","u":"blog/other/"}]',name,[]),
+                (b'[{"id":"short-shorts00002","u":"topics/example/"}]',name,[NEW])]:
+            with self.assertRaises(ValueError):
+                t.with_shorts(source,location,clips)
 
     def test_eligibility(self):
         self.assertFalse(t.short_list([{**OLD,'published':'2025-01-01T00:00:00Z'},
@@ -67,6 +96,8 @@ class Gallery(TestCase):
                 for f in t.video_pages():
                     Path(f).parent.mkdir(parents=True,exist_ok=True)
                     Path(f).write_text(GRID,encoding='utf8')
+                for f in t.search_indexes():
+                    Path(f).write_bytes(b'[]')
                 def read(url,**kwargs):
                     return feed('short',OLD['id'],title='Title updated') if t.TYPES['short'] in url else b''
                 with patch.object(t.home,'playlist_if_started',side_effect=read), \
@@ -75,10 +106,11 @@ class Gallery(TestCase):
                      patch.object(t,'changes',return_value={}), \
                      patch.object(t,'datetime',wraps=datetime) as clock:
                     clock.now.return_value=NOW
-                    self.assertEqual(set(t.sync()[0]),{t.INDEX,'sitemap.xml',*t.video_pages()})
+                    self.assertEqual(set(t.sync()[0]),{t.INDEX,'sitemap.xml',*t.video_pages(),*t.search_indexes()})
                     self.assertIn('<lastmod>2027-11-03</lastmod>',Path('sitemap.xml').read_text('utf8'))
                     self.assertEqual(t.load_rows()[0]['title'],'Title updated')
                     self.assertIn('Title updated',Path('ja/videos/index.html').read_text('utf8'))
+                    self.assertEqual(json.loads(Path('ja/search-index.json').read_bytes())[0]['t'],'Title updated')
                     self.assertEqual(t.sync(),([],[]))
             finally:
                 os.chdir(old_cwd)

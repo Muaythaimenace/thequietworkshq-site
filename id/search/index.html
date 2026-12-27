@@ -367,7 +367,20 @@ html,body{overflow-x:clip}
 .next-story p:last-child{margin-bottom:0;color:var(--muted)}
 .watch-k{font-weight:700;color:var(--navy)}
 @media (min-width:901px){.hero-grid{grid-template-areas:"copy feature" "tools feature";align-items:start}.hero-copy{grid-area:copy;align-self:end}.hero-feature{grid-area:feature;align-self:center}.hero-tools{grid-area:tools;align-self:start}.hero-grid{row-gap:0}}
-:target{scroll-margin-top:84px}</style>
+:target{scroll-margin-top:84px}
+:root [data-page-results] .thumb img.short-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+:root [data-page-results] .card:has(.short-poster){align-self:start;height:auto}
+:root [data-page-results] .card-link:has(.short-poster){display:grid;grid-template-columns:clamp(84px,32%,124px) minmax(0,1fr);align-items:center}
+:root [data-page-results] .thumb:has(.short-poster){width:100%;aspect-ratio:9/16}
+:root [data-page-results] .card-link:has(.short-poster) .card-body{min-width:0;padding:14px 15px}
+:root [data-page-results] .card-link:has(.short-poster) .eyebrow{font-size:11px;letter-spacing:.07em}
+:root [data-page-results] .card-link:has(.short-poster) h3{font-size:1.06rem;line-height:1.28;margin:0;overflow-wrap:anywhere}
+@media(max-width:400px) and (max-height:660px){
+:root main .page-head:has([data-page-search]){padding-block:16px 22px}
+:root main .page-head:has([data-page-search]) .crumbs{margin-bottom:14px}
+:root main .section-tight:has([data-page-results]){padding-top:18px}
+}
+</style>
 <link rel="icon" href="../../favicon.ico" sizes="48x48">
 <link rel="icon" href="../../after-hours/mark-16.png" type="image/png" sizes="16x16">
 <link rel="icon" href="../../after-hours/mark-32.png" type="image/png" sizes="32x32">
@@ -404,7 +417,7 @@ function clean(u,camp){try{var x=new URL(u,location.href),q=new URLSearchParams(
 c.page_location=clean(location.href,1);if(document.referrer)c.page_referrer=clean(document.referrer,0);try{s=new URLSearchParams(location.search);if(s.get("qw_internal")==="1")localStorage.setItem("qwInternal","1");if(s.get("qw_internal")==="0")localStorage.removeItem("qwInternal");if(localStorage.getItem("qwInternal"))c.traffic_type="internal";if(s.get("qw_debug")==="1")c.debug_mode=true;a=sessionStorage.getItem("qwAutoFrom");if(a)sessionStorage.removeItem("qwAutoFrom");}catch(e){}
 window.QW_GA=c;gtag("js",new Date());gtag("set",c);gtag("config","G-ELV1NXREQ1",c);
 if(a){a={language_from:a,language_to:"id",method:"auto",content_group:c.content_group,content_language:c.content_language};if(c.debug_mode)a.debug_mode=true;gtag("event","language_switch",a);}})();</script>
-<link rel="stylesheet" href="../../after-hours/site.css?v=99cb9af6dd">
+<link rel="stylesheet" href="../../after-hours/site.css?v=d24cd1de49">
 
 </head>
 <body>
@@ -509,6 +522,6 @@ if(a){a={language_from:a,language_to:"id",method:"auto",content_group:c.content_
   <div class="wrap copy">© 2026 The Quiet Works. Cerita animasi untuk yang ingin tahu. · <a href="mailto:contact@thequietworkshq.com">contact@thequietworkshq.com</a></div>
 </footer>
 <script>window.QW_T={"Newest": "Terbaru", "No matches for “{q}”.": "Tidak ada hasil untuk “{q}”.", "Ask us to explain it": "Minta kami menjelaskannya", "{n} result for “{q}”": "{n} hasil untuk “{q}”", "{n} results for “{q}”": "{n} hasil untuk “{q}”", "Everything, newest first": "Semua, terbaru lebih dulu", "{m} min read": "{m} menit baca", "{d} video": "video {d}", "Nothing yet.": "Belum ada.", "and it could be our next video.": "dan bisa jadi video kami berikutnya.", "{n} story": "{n} cerita", "{n} stories": "{n} cerita", "Sending...": "Mengirim...", "Thanks! Your question is in. The best ones become videos.": "Terima kasih! Pertanyaanmu sudah masuk. Pertanyaan terbaik akan jadi video.", "Sorry, that didn't go through. You can email it to {to} instead.": "Maaf, gagal terkirim. Kamu bisa mengirimnya lewat email ke {to}.", "Open email": "Buka email", "Send my question": "Kirim pertanyaanku", "Almost done! Check your inbox and click the confirm link.": "Hampir selesai! Cek kotak masukmu dan klik tautan konfirmasi.", "That didn't work. Please try again.": "Gagal. Silakan coba lagi.", "Subscribe": "Berlangganan", "Quick check from our email service": "Pemeriksaan singkat dari layanan email kami", "Close": "Tutup", "Please finish the quick check to sign up.": "Selesaikan pemeriksaan singkat untuk mendaftar.", "Or sign up on our email page": "Atau daftar di halaman email kami", "Link copied": "Tautan disalin", "Copy this link:": "Salin tautan ini:"};</script>
-<script src="../../js/site.js?v=f437ed2e07" defer data-root="../../" data-lang-pre="id/" data-preview=""></script>
+<script src="../../js/site.js?v=a0ea3dacfa" defer data-root="../../" data-lang-pre="id/" data-preview=""></script>
 <script src="../../js/quiet-132e6e24cb.js" defer></script></body>
 </html>

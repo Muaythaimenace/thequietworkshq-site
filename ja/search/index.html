@@ -367,7 +367,20 @@ html,body{overflow-x:clip}
 .next-story p:last-child{margin-bottom:0;color:var(--muted)}
 .watch-k{font-weight:700;color:var(--navy)}
 @media (min-width:901px){.hero-grid{grid-template-areas:"copy feature" "tools feature";align-items:start}.hero-copy{grid-area:copy;align-self:end}.hero-feature{grid-area:feature;align-self:center}.hero-tools{grid-area:tools;align-self:start}.hero-grid{row-gap:0}}
-:target{scroll-margin-top:84px}</style>
+:target{scroll-margin-top:84px}
+:root [data-page-results] .thumb img.short-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+:root [data-page-results] .card:has(.short-poster){align-self:start;height:auto}
+:root [data-page-results] .card-link:has(.short-poster){display:grid;grid-template-columns:clamp(84px,32%,124px) minmax(0,1fr);align-items:center}
+:root [data-page-results] .thumb:has(.short-poster){width:100%;aspect-ratio:9/16}
+:root [data-page-results] .card-link:has(.short-poster) .card-body{min-width:0;padding:14px 15px}
+:root [data-page-results] .card-link:has(.short-poster) .eyebrow{font-size:11px;letter-spacing:.07em}
+:root [data-page-results] .card-link:has(.short-poster) h3{font-size:1.06rem;line-height:1.28;margin:0;overflow-wrap:anywhere}
+@media(max-width:400px) and (max-height:660px){
+:root main .page-head:has([data-page-search]){padding-block:16px 22px}
+:root main .page-head:has([data-page-search]) .crumbs{margin-bottom:14px}
+:root main .section-tight:has([data-page-results]){padding-top:18px}
+}
+</style>
 <link rel="icon" href="../../favicon.ico" sizes="48x48">
 <link rel="icon" href="../../after-hours/mark-16.png" type="image/png" sizes="16x16">
 <link rel="icon" href="../../after-hours/mark-32.png" type="image/png" sizes="32x32">
@@ -404,7 +417,7 @@ function clean(u,camp){try{var x=new URL(u,location.href),q=new URLSearchParams(
 c.page_location=clean(location.href,1);if(document.referrer)c.page_referrer=clean(document.referrer,0);try{s=new URLSearchParams(location.search);if(s.get("qw_internal")==="1")localStorage.setItem("qwInternal","1");if(s.get("qw_internal")==="0")localStorage.removeItem("qwInternal");if(localStorage.getItem("qwInternal"))c.traffic_type="internal";if(s.get("qw_debug")==="1")c.debug_mode=true;a=sessionStorage.getItem("qwAutoFrom");if(a)sessionStorage.removeItem("qwAutoFrom");}catch(e){}
 window.QW_GA=c;gtag("js",new Date());gtag("set",c);gtag("config","G-ELV1NXREQ1",c);
 if(a){a={language_from:a,language_to:"ja",method:"auto",content_group:c.content_group,content_language:c.content_language};if(c.debug_mode)a.debug_mode=true;gtag("event","language_switch",a);}})();</script>
-<link rel="stylesheet" href="../../after-hours/site.css?v=99cb9af6dd">
+<link rel="stylesheet" href="../../after-hours/site.css?v=d24cd1de49">
 
 </head>
 <body>
@@ -509,6 +522,6 @@ if(a){a={language_from:a,language_to:"ja",method:"auto",content_group:c.content_
   <div class="wrap copy">© 2026 The Quiet Works. 好奇心をくすぐるアニメーション。 · <a href="mailto:contact@thequietworkshq.com">contact@thequietworkshq.com</a></div>
 </footer>
 <script>window.QW_T={"Newest": "新着", "No matches for “{q}”.": "「{q}」に一致する結果はありません。", "Ask us to explain it": "解説をリクエスト", "{n} result for “{q}”": "「{q}」の検索結果 {n}件", "{n} results for “{q}”": "「{q}」の検索結果 {n}件", "Everything, newest first": "すべて（新しい順）", "{m} min read": "{m}分で読めます", "{d} video": "{d}の動画", "Nothing yet.": "まだありません。", "and it could be our next video.": "次の動画になるかもしれません。", "{n} story": "{n}件の記事", "{n} stories": "{n}件の記事", "Sending...": "送信中...", "Thanks! Your question is in. The best ones become videos.": "ありがとうございます！ 質問を受け付けました。優れた質問は動画になります。", "Sorry, that didn't go through. You can email it to {to} instead.": "送信できませんでした。代わりに {to} までメールでお送りください。", "Open email": "メールを開く", "Send my question": "質問を送信", "Almost done! Check your inbox and click the confirm link.": "あと少しです！ 受信箱を確認して、確認リンクをクリックしてください。", "That didn't work. Please try again.": "うまくいきませんでした。もう一度お試しください。", "Subscribe": "チャンネル登録", "Quick check from our email service": "メール配信サービスによる簡単な確認", "Close": "閉じる", "Please finish the quick check to sign up.": "登録するには、簡単な確認を完了してください。", "Or sign up on our email page": "メール登録ページから登録することもできます", "Link copied": "リンクをコピーしました", "Copy this link:": "このリンクをコピー："};</script>
-<script src="../../js/site.js?v=f437ed2e07" defer data-root="../../" data-lang-pre="ja/" data-preview=""></script>
+<script src="../../js/site.js?v=a0ea3dacfa" defer data-root="../../" data-lang-pre="ja/" data-preview=""></script>
 <script src="../../js/quiet-132e6e24cb.js" defer></script></body>
 </html>

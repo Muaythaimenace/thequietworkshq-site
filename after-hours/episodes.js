@@ -15,8 +15,13 @@
  const list=async path=>{
    const res=await fetch(base+path,{mode:'same-origin',credentials:'omit',cache:'no-cache'});
    if(!res.ok)throw Error('Catalog unavailable');
+   // Pages and catalogs share a deployment timestamp on this host.
+   // Keep static directories if an older response arrives from cache.
+   const modified=Date.parse(res.headers.get('Last-Modified')||'');
+   const pageTime=Date.parse(document.lastModified);
+   if(view!=='home'&&modified<pageTime)return {};
    const data=await res.json();if(!Array.isArray(data))throw Error('Unavailable');
-   return data;
+   return {rows:data,newer:modified>pageTime};
  };
  const schedule=document.querySelector('[data-opening] time');
  if(schedule && Date.now()>=start){
@@ -69,7 +74,7 @@
    const article=attr('article','card');article.append(link);return article;
  }
  function clip(r){
-   const a=attr('a','clip');a.href='https://www.youtube.com/shorts/'+r.id;a.target='_blank';a.rel='noopener noreferrer';
+   const a=attr('a','clip');a.id='short-'+r.id;a.href='https://www.youtube.com/shorts/'+r.id;a.target='_blank';a.rel='noopener noreferrer';
    const name=attr('span',null,r.title);name.lang='en';
    const poster=img(r.img,540,960);
    poster.sizes='(max-width: 600px) 45vw, 240px';
@@ -78,14 +83,18 @@
  }
  async function show(){
    // Keep verified static links when a catalog is unavailable. Only Videos needs the Shorts list.
-   const [stories,thumbs]=await Promise.all([list(prefix+'search-index.json').catch(()=>[]),
-     view==='videos'?list('thumbs.json').catch(()=>[]):[]]);
+   const [catalog,media]=await Promise.all([list(prefix+'search-index.json').catch(()=>({})),
+     view==='videos'?list('thumbs.json').catch(()=>({})):{}]);
+   const stories=catalog.rows||[],thumbs=media.rows||[];
    const live=stories.filter(r=>{
      if (!r||typeof r.t!=='string'||typeof r.u!=='string'|| !id.test(r.video||'')||known.has(r.video) || typeof r.id!=='string' || !/^[a-z0-9-]+$/.test(r.id) || r.u!==prefix+'blog/'+r.id+'/' || !/^\d{4}-\d\d-\d\d$/.test(r.dt)||r.dt<'2026-12-26'||!Number.isFinite(Date.parse(r.dt)))return false;
      known.add(r.video);return true;
    });
    if(live.length)live[0].latest=true;
-   const videos=view==='topic'? live.filter(r=>belongs(r,gallery.dataset.kind)):view==='home'?live.slice(1,4):live;
+   // A homepage and its catalog may have different newest films.
+   const featured=feature&&feature.querySelector('[data-yt]')?.dataset.yt;
+   const videos=view==='topic'?live.filter(r=>belongs(r,gallery.dataset.kind)):
+     view==='home'?live.filter(r=>r.video!==featured).slice(0,3):live;
    if(videos.length){
      const bucket=gallery.querySelector('[data-full]');
      const original=[...bucket.querySelectorAll('a[data-dest]')];
@@ -98,20 +107,57 @@
      else original.forEach((link,i)=>{link.querySelector('time').textContent=dateText.format(new Date(videos[i].dt+'T12:00:00Z'));});
      if(view==='home')gallery.hidden=false;else gallery.querySelector('[data-long-list]').hidden=false;
      const standby=gallery.querySelector('[data-previews]');if(standby)standby.hidden=true;
+   }else if(view!=='home'&&catalog.newer){
+     // Remove a stale card only when a newer directory is complete, even after a topic change.
+     const topics=new Set(stories.filter(r=>r&&typeof r.u==='string').map(r=>r.u));
+     const complete=[...cats.map(pair=>pair[0]),'everyday-life'].every(key=>topics.has(prefix+'topics/'+key+'/'));
+     const count=stories.filter(r=>r&&(r.video||String(r.u).startsWith(prefix+'blog/'))).length;
+     if(complete&&count===live.length){
+       gallery.querySelector('[data-full]').replaceChildren();
+       gallery.querySelector('[data-long-list]').hidden=true;
+     }
    }
    if(view==='videos'){
      const shorts=thumbs.filter(r=>r&&r.kind==='short'&&id.test(r.id)&&typeof r.title==='string'&&r.title&&
        /^img\/v\/short-[\w-]{11}-[0-9a-f]{8}-540\.webp$/.test(r.img)&&r.img.startsWith('img/v/short-'+r.id+'-')&&
        Date.parse(r.published)>=start&&Date.parse(r.published)<=Date.now()).sort((a,b)=>Date.parse(b.published)-Date.parse(a.published));
-     if(shorts.length){
+     if(media.newer&&thumbs.length&&thumbs.every(r=>r&&r.kind==='long'&&id.test(r.id))){
+       // The last Short was withdrawn. Keep the fallback on a failed or incomplete download.
+       gallery.querySelector('[data-clips]').replaceChildren();
+       gallery.querySelector('[data-short-list]').hidden=true;
+     }else if(shorts.length){
        const bucket=gallery.querySelector('[data-clips]');
        const original=[...bucket.querySelectorAll('a.clip')];
        const matches=original.length===shorts.length&&shorts.every((r,i)=>
-         original[i].getAttribute('href')==='https://www.youtube.com/shorts/'+r.id&&
+         original[i].id==='short-'+r.id&&original[i].getAttribute('href')==='https://www.youtube.com/shorts/'+r.id&&
          original[i].querySelector('span')?.textContent===r.title&&
          original[i].querySelector('img')?.getAttribute('src')===base+r.img);
+       // A cached gallery and the JSON catalog can arrive in either order.
+       const requested=()=>{
+         const key=location.hash.slice(1);
+         const el=/^short-[\w-]{11}$/.test(key)&&document.getElementById(key);
+         return el&&bucket.contains(el)?el:null;
+       };
+       const prior=requested();
+       if(prior&&!media.newer&&!shorts.some(r=>'short-'+r.id===prior.id))return;
+       const follow=document.activeElement===prior||(!window.scrollY&&document.activeElement===document.body);
        if(!matches)bucket.replaceChildren(...shorts.map(clip));
        gallery.querySelector('[data-short-list]').hidden=false;
+       if(!matches){
+         // A newly inserted anchor may have missed the browser's initial fragment navigation.
+         const mark=()=>{
+           const current=requested();
+           bucket.querySelector('[aria-current="location"]')?.removeAttribute('aria-current');
+           if(current)current.setAttribute('aria-current','location');
+           return current;
+         };
+         const active=mark();
+         window.addEventListener('hashchange',mark);
+         if(active&&follow){
+           active.focus({preventScroll:true});
+           active.scrollIntoView({block:'start'});
+         }
+       }
      }
    }
  }

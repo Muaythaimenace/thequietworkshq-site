@@ -317,7 +317,7 @@ def render_shorts(html, name, shorts):
             raise ValueError('Unrecognized Short')
         large = root + row['img']
         small = large.removesuffix('540.webp') + '270.webp'
-        items.append(f'<a class="clip" href="https://www.youtube.com/shorts/{row["id"]}" '
+        items.append(f'<a class="clip" id="short-{row["id"]}" href="https://www.youtube.com/shorts/{row["id"]}" '
                      f'target="_blank" rel="noopener noreferrer"><img src="{large}" '
                      f'srcset="{small} 270w, {large} 540w" sizes="(max-width: 600px) 45vw, 240px" '
                      f'width="540" height="960" loading="lazy" decoding="async" alt="">'
@@ -333,6 +333,38 @@ def render_shorts(html, name, shorts):
     return out
 
 
+def search_indexes():
+    return [name.removesuffix('videos/index.html') + 'search-index.json' for name in video_pages()]
+
+
+def with_shorts(raw, name, shorts):
+    """Append the approved gallery to site search. Preserve the article and topic records."""
+    if name not in search_indexes():
+        raise ValueError('Unknown search index')
+    place = name.removesuffix('search-index.json') + 'videos/#'
+    original = json.loads(raw)
+    if not isinstance(original, list):
+        raise ValueError('Expected the site search index')
+    kept = []
+    for entry in original:
+        if 'shortId' not in entry:
+            kept.append(entry)
+        elif (entry.get('id') != 'short-'+entry['shortId'] or entry.get('u') != place+entry['id']):
+            raise ValueError('Unrecognized Short search entry')
+    seen = {entry['id'] for entry in kept}
+    for row in shorts:
+        variants(row)
+        key = 'short-' + row['id']
+        if row['kind'] != 'short' or key in seen:
+            raise ValueError('Conflicting Short search entry')
+        seen.add(key)
+        kept.append({'id':key, 'shortId':row['id'], 't':row['title'], 'lang':'en',
+                     'u':place+key, 'c':'YouTube Shorts', 'i':row['img']})
+    if kept == original:
+        return raw
+    return (json.dumps(kept,ensure_ascii=False,separators=(',',':'))+'\n').encode('utf8')
+
+
 def gallery_updates(rows, now):
     shorts = short_list(rows, now)
     updates = {}
@@ -344,6 +376,11 @@ def gallery_updates(rows, now):
         after = render_shorts(before, name, shorts)
         if after != before:
             updates[name] = after.encode('utf8')
+    for name in search_indexes():
+        before = local(name).read_bytes()
+        after = with_shorts(before, name, shorts)
+        if after != before:
+            updates[name] = after
     return updates
 
 
@@ -448,6 +485,8 @@ def targets(feature_only=False):
             expected[name] = local(name).read_bytes()
         expected[INDEX] = local(INDEX).read_bytes()
         expected['sitemap.xml'] = local('sitemap.xml').read_bytes()
+        for name in search_indexes():
+            expected[name] = local(name).read_bytes()
         for name in video_pages():
             expected[name.removesuffix('index.html')] = local(name).read_bytes()
     return expected

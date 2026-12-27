@@ -51,7 +51,7 @@ jobs:
           import thumbnail_sync as t
           feature, pages = t.homepages()
           images = t.inventory(t.load_rows(), t.article_paths(), feature)
-          allowed = {t.INDEX, "sitemap.xml", *pages, *t.video_pages(), *(name for paths in images.values() for name in paths)}
+          allowed = {t.INDEX, "sitemap.xml", *pages, *t.video_pages(), *t.search_indexes(), *(name for paths in images.values() for name in paths)}
           expected = set(Path(sys.argv[1]).read_bytes().decode().rstrip(chr(0)).split(chr(0)))
           staged = subprocess.check_output(['git', 'diff', '--cached', '--name-status', '--no-renames']).decode().splitlines()
           if (not expected <= allowed or {s.split('\t')[-1] for s in staged} != expected
