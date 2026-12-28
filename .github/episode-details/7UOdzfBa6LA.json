@@ -1,0 +1,299 @@
+{
+  "format": "film-article-v1",
+  "id": "7UOdzfBa6LA",
+  "descriptionSHA256": "cb3fc8a3e3e56dfd8cf146a46e80bd9736afdd9724a5542cb2c8457d7a9174aa",
+  "duration": 553,
+  "topics": [
+    "engineering",
+    "technology",
+    "science",
+    "true-stories"
+  ],
+  "bibliography": [
+    {
+      "publisher": "Ulrich Speidel, APNIC Blog",
+      "title": "When volcanoes go bang, submarine cables do … what?",
+      "locator": "1 Mar 2022 · Repairing the cable",
+      "url": "https://blog.apnic.net/2022/03/01/when-volcanoes-go-bang-submarine-cables-do-what/"
+    },
+    {
+      "publisher": "Associated Press via PBS NewsHour",
+      "title": "Three dead in volcano eruption aftermath, but Tonga appears to avoid major destruction",
+      "locator": "18 Jan 2022 · government update",
+      "url": "https://www.pbs.org/newshour/world/three-dead-in-volcano-eruption-aftermath-but-tonga-appears-to-avoid-major-destruction"
+    },
+    {
+      "publisher": "Praveen Menon and Tom Westbrook, Reuters via Euronews",
+      "title": "Undersea cable fault could cut off Tonga from rest of the world for weeks",
+      "locator": "18 Jan 2022 · the route and the repair vessel",
+      "url": "https://www.euronews.com/next/2022/01/18/us-tonga-volcano-cable"
+    },
+    {
+      "publisher": "Tonga Cable Ltd",
+      "title": "Tonga Cable Submarine Fiber Optic Cable System",
+      "locator": "PacNOG 13 · 2013 · slide 5",
+      "url": "https://pacnog.org/pacnog13/presentations/tonga-submarine-fibre.pdf"
+    },
+    {
+      "publisher": "Matangi Tonga via SubTel Forum",
+      "title": "Volcanic Eruption Takes Out Both Tonga Cables",
+      "locator": "Jan 2022 · Tonga Cable statement",
+      "url": "https://subtelforum.com/volcanic-eruption-takes-out-both-tonga-cables/"
+    },
+    {
+      "publisher": "Sri Krishnamurthi, RNZ",
+      "title": "Repairing Tonga cable no simple process – cable company",
+      "locator": "19 Jan 2022 · interview with Samiuela Fonua",
+      "url": "https://www.rnz.co.nz/international/pacific-news/459834/repairing-tonga-cable-no-simple-process-cable-company"
+    },
+    {
+      "publisher": "TeleGeography",
+      "title": "Submarine Cable FAQs",
+      "locator": "How thick are undersea cables?",
+      "url": "https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions"
+    },
+    {
+      "publisher": "Landcare Research for Tonga Cable Ltd",
+      "title": "Fiji–Tonga Cable System: Environmental Assessment",
+      "locator": "Aug 2010 · fig. 3.4 · PDF pp. 30–31",
+      "url": "https://documents1.worldbank.org/curated/en/310821468086058885/pdf/E27940P11318400P0P1131840EA0Revised.pdf"
+    },
+    {
+      "publisher": "Olivier Plomteux, EXFO",
+      "title": "The Benefits of Remotely Operated OTDRs for Submarine Cable Deployment, Fiber Monitoring and Restoration",
+      "locator": "Application Note 252 · p. 1",
+      "url": "https://www.exfo.com/contentassets/e43c7ee0d6f74b0cbbdb03d80ca5d984/exfo_anote252_otdr-submarine-cable-deployment_en.pdf"
+    },
+    {
+      "publisher": "APNIC Blog",
+      "title": "Tonga and fragility of long-haul networks",
+      "locator": "18 Jan 2022 · optical time-domain reflectometry",
+      "url": "https://blog.apnic.net/2022/01/18/tonga-and-fragility-of-long-haul-networks/"
+    },
+    {
+      "publisher": "Michael Clare, Isobel Yeo and colleagues",
+      "title": "Fast and destructive density currents created by ocean-entering volcanic eruptions",
+      "locator": "Science 381 (2023) · accepted manuscript pp. 3–6, fig. 1 and table S1",
+      "url": "https://nora.nerc.ac.uk/id/eprint/535788/1/ClareYeoetalScienceAAM.pdf"
+    },
+    {
+      "publisher": "Doug Madory, Kentik",
+      "title": "Tonga downed by massive undersea volcanic eruption",
+      "locator": "Jan 2022 · traffic to Tonga",
+      "url": "https://www.kentik.com/blog/tonga-downed-by-massive-undersea-volcano-eruption"
+    },
+    {
+      "publisher": "João Tomé, Cloudflare",
+      "title": "Tonga’s likely lengthy Internet outage",
+      "locator": "19 Jan 2022 · routing and traffic observations",
+      "url": "https://blog.cloudflare.com/tonga-internet-outage"
+    },
+    {
+      "publisher": "Mary Lyn Fonua, Matangi Tonga via SubTel Forum",
+      "title": "80km Stretch of Tonga Cable In Pieces From Eruption",
+      "locator": "16 Feb 2022 · interview with James Panuve",
+      "url": "https://subtelforum.com/80km-stretch-of-tonga-cable-in-pieces-from-eruption/"
+    },
+    {
+      "publisher": "NOAA National Centers for Environmental Information",
+      "title": "ETOPO 2022 15 Arc-Second Global Relief Model",
+      "locator": "2022 · DOI 10.25921/fd45-gt74",
+      "url": "https://doi.org/10.25921/fd45-gt74",
+      "links": [
+        {
+          "label": "NOAA dataset record",
+          "url": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ngdc.mgg.dem%3Aetopo_2022/html"
+        }
+      ]
+    },
+    {
+      "publisher": "Christopher Amante and Barry W. Eakins, NOAA",
+      "title": "ETOPO1 1 Arc-Minute Global Relief Model: Procedures, Data Sources and Analysis",
+      "locator": "2009 · NOAA Technical Memorandum NESDIS NGDC-24",
+      "url": "https://doi.org/10.7289/V5C8276M",
+      "links": [
+        {
+          "label": "NOAA relief model archive and documentation",
+          "url": "https://www.ncei.noaa.gov/products/etopo-global-relief-model"
+        }
+      ]
+    },
+    {
+      "publisher": "Linny Folau, Matangi Tonga via SubTel Forum",
+      "title": "Additional Breaks To Tonga Cable Push Repair Date Back",
+      "locator": "9 Feb 2022 · tests towards Fiji",
+      "url": "https://subtelforum.com/additional-breaks-to-tonga-cable-push-repair-date-back/"
+    },
+    {
+      "publisher": "The Register",
+      "title": "Volcano “shredded” submarine cable, complicating fix",
+      "locator": "2 Mar 2022 · recovery technique",
+      "url": "https://www.theregister.com/2022/03/02/tonga_submarine_cable_reconnection_revealed/"
+    },
+    {
+      "publisher": "Agence France-Presse via Inquirer",
+      "title": "Volcano damage to Tonga undersea cable worse than expected",
+      "locator": "16 Feb 2022 · interview with James Panuve",
+      "url": "https://newsinfo.inquirer.net/1555401/volcano-damage-to-tonga-undersea-cable-worse-than-expected",
+      "links": [
+        {
+          "label": "Read the same AFP report at Voice of America",
+          "url": "https://www.voanews.com/a/volcano-damage-to-tonga-undersea-cable-worse-than-expected-/6443686.html"
+        }
+      ]
+    },
+    {
+      "publisher": "Pacific Islands News Association",
+      "title": "Reliance reconnecting Tonga end of cable, for Tuesday countdown to launch",
+      "locator": "22 Feb 2022 · operator interview",
+      "url": "https://pina.com.fj/2022/02/22/reliance-reconnecting-tonga-end-of-cable-for-tuesday-countdown-to-launch/"
+    },
+    {
+      "publisher": "Cloudflare",
+      "title": "Internet is back in Tonga after 38 days of outage",
+      "locator": "22 Feb 2022 · traffic before and after reconnection",
+      "url": "https://blog.cloudflare.com/internet-is-back-in-tonga-after-38-days-of-outage/"
+    }
+  ],
+  "editions": {
+    "en": {
+      "title": "A Cable Broke Under the Ocean. How Did They Find It?",
+      "summary": "A pulse of light put the break about 37 kilometres from shore. The repair ship got there and couldn’t see the cable. The clue was in what those 37 kilometres measured.",
+      "credit": "The film reconstructs the search with simplified equipment, routes and a schematic traffic graph. The height of the seabed is exaggerated. The maps are illustrations and are unsuitable for navigation. All distances are approximate.",
+      "sections": [
+        [
+          "A distance without a destination",
+          "Early in February 2022 the cable ship Reliance sent a remotely operated vehicle down into the Pacific. The crew had a good lead. A test on Tonga’s cable to Fiji had put the break roughly 37 kilometres out. On that first search the vehicle couldn’t find the cable. [1]",
+          "On 15 January the eruption of Hunga Tonga–Hunga Haʻapai and the tsunami that followed had destroyed homes and killed people in Tonga. As families tried to reach one another, the country lost its only international fibre-optic cable. The route to Fiji ran for more than 800 kilometres. Somewhere along it, the crew needed to find two ends they could join. [2] [3] [4]",
+          "Start with what the people on shore could still do. They could send light into a broken cable."
+        ],
+        [
+          "The end they already had",
+          "Tonga Cable reported that its stations had survived. On Tongatapu, one end of the glass fibre still led straight into the water. Engineers in Tonga and Fiji could test the link from their respective ends. The company’s early estimate put damage about 37 kilometres from the Tongan side. [5] [6]",
+          "The deep-water portion of a submarine cable can be about as thick as a garden hose. Much of that thickness protects what’s inside. Along different parts of a route the protection can change, especially as the cable approaches land. The light travels in glass fibres running through the middle. [7] [8]"
+        ],
+        [
+          "A round trip in less than a millisecond",
+          "Send a short pulse into a fibre. A little light scatters back along the way. A break can send a distinct reflection back to the instrument. Keep track of how long the light has been away and you can estimate the distance along the fibre. The test is called optical time-domain reflectometry. [9] [10]",
+          "Here’s the calculation in reverse. Imagine a clean reflection from a break 37 kilometres down the fibre. For a round number, let the pulse travel at 200,000 kilometres per second in the glass. It travels 37 kilometres out and 37 back. Divide 74 by 200,000 and you get 0.00037 seconds.",
+          "That’s an illustration of the scale of the measurement. We don’t have the original trace, the exact pulse speed or a record identifying which test gave the early estimate. The operator also cautioned that further damage might come to light once the ship raised the cable. [6] [11]"
+        ],
+        [
+          "Move the cable and keep the answer",
+          "Lay a piece of string along the edge of a table. Hold down one end and put a mark halfway along it. Now pull the middle sideways into a curve. Measure from your finger to the mark by following the string. You get the same answer. Look where the mark is now.",
+          "A chart lets the crew turn a length into a place to search, provided the cable still follows its recorded route. The echo supplies the length. It has no way to tell you how far the whole line has shifted sideways. [9]",
+          "There’s a second limit. Light returning from the first complete break carries no news of what happened to the disconnected stretch beyond it. A single sharp end to the trace can hide a great many broken pieces. [6] [11]"
+        ],
+        [
+          "Three clocks on the same evening",
+          "The first of two major explosions came at about 5.15 pm in Tonga. The second came six minutes later. A study published in Science puts the international cable failure more than an hour after both. In between, some videos of the waves had already made their way out. [11] [1]",
+          "The exact minute depends on what you measure. Kentik saw traffic to Tonga drop sharply around 5.30 pm and disappear around 6.40 pm. Cloudflare saw a surge in announcements withdrawing internet routes around 6.35 pm. The researchers put the loss of transmission on the international cable at 6.44 pm. Those observations come from different points in the network. [11] [12] [13]",
+          "Any one of the later times leaves a long interval after the explosions. The earlier dip in traffic alone can’t tell us what broke or why."
+        ],
+        [
+          "The cable between the islands",
+          "Tonga had a second cable linking islands within the country. It passed much closer to the volcano. The researchers put its failure at 5.30 pm local time. That gave them a second place and a second time to work with. [5] [11]",
+          "From the possible distances and the timing of the collapses above the volcano, they estimated that the front of a current could have averaged 63 to 122 kilometres per hour on the way to the domestic cable. The range applies to that first leg. Using the higher figure for the entire journey to the international cable would assume the very thing they were trying to establish. [11]"
+        ],
+        [
+          "What was left on the seabed",
+          "Later surveys revealed a valley between underwater mountains near the international route. The floor of the valley carried rows of ridges a metre or two high. Samples from the region contained layers of volcanic material. And a section of cable had been found five kilometres north of where it was laid. [11] [14]",
+          "The researchers pieced together a sequence in which part of the eruption column collapsed into the sea. Water loaded with volcanic debris rushed along the bottom. The currents had enough momentum to run uphill in places. More than one collapse could have set material moving. The evidence leaves open how many currents there were and whether the first reached both cables. [11]",
+          "You can see the broad shape of the terrain in the film. We used two NOAA relief models to draw it. The evidence about what moved across it comes from the surveys and samples. [15] [16]"
+        ],
+        [
+          "A small change of course",
+          "The Reliance had been in Port Moresby, Papua New Guinea, when the link failed. By the time the ship reached the area, it had travelled thousands of kilometres. After the unsuccessful search at the estimated distance, the crew moved just a couple of kilometres back towards Tongatapu. [3] [1]",
+          "There they hooked the line and lifted the Tonga end. The break was reported about 36 kilometres from the Sopu station. As lengths measured from shore, the first estimate and the recovered end were remarkably close. We still don’t know why the vehicle missed the cable on the first search. [1] [17]"
+        ],
+        [
+          "How to catch a line you can’t see",
+          "Towing a hook along the charted path of a cable would leave little room for error. You could spend hours travelling parallel to the very thing you wanted to catch. Instead, a cable ship can tow a grapnel across the expected route at roughly a right angle. Somewhere along the crossing the hook has a chance to pass under the line. [1] [18]",
+          "The crew was working in water about two to two and a half kilometres deep. According to Tonga Cable’s chief executive, James Panuve, one stretch had about 30 centimetres of sediment over it. Those figures describe two different obstacles. First get the gear to the bottom. Then get it under the cable. [14] [19]"
+        ],
+        [
+          "A piece of cable can have two useless ends",
+          "On 9 February the crew reported finding cable on the Fiji side. Testing towards Fiji suggested another fault about nine kilometres farther along. That is the problem with hauling up a promising length from the bottom. It might lead to Fiji. It might lead to another break. [17]",
+          "Panuve later described eight attempts to recover the Fiji end. The first brought up 1.2 kilometres of cable. The seventh brought up 9.3 kilometres. Only the eighth secured the end the crew needed. [14]",
+          "Finding an end meant being able to send a signal somewhere useful from it. The same kind of test that had directed the ship out to sea could now rule out a piece lying on its deck."
+        ],
+        [
+          "Three lengths that sound like one",
+          "The figures from the search can seem to disagree by tens of kilometres. Put a different question beside each number and the story becomes clearer. [6] [14] [20]",
+          "The first figure starts at the station on land. The next spans the gap between usable ends. The last concerns material the crew could not account for. Some of the damaged cable had already come back aboard in pieces, so the missing length could be smaller than the gap."
+        ],
+        [
+          "Where the replacement came from",
+          "Tonga Cable had 28 kilometres in reserve. Another customer with stock on the Reliance lent 59 kilometres. Together that made 87 kilometres. The crew could also use some material it had recovered. Panuve put the length assembled for the repair at around 92 kilometres. The rounded figures don’t give us an exact inventory of the recovered pieces. [20]",
+          "They also needed a repeater, a unit that boosts the signal on its journey through the fibre. The original system had six. The last one before Tonga was among the equipment still missing. The new length went in with a replacement. [14] [20]"
+        ],
+        [
+          "The line comes back",
+          "On 22 February, 38 days after the failure, internet traffic rose sharply as the international link returned to service. A small amount of traffic had got through during the outage. Some businesses had managed to use satellite connections. That distinction matters when you look at the flat line in the film. It represents traffic on the broken cable. [21]",
+          "By the time the search ended, Panuve said, around 55 kilometres of the old cable were still missing. That was the position at the end of the repair. The accounts we used don’t establish what became of it later. [20]",
+          "Once the two usable ends were back on deck, the missing cable no longer had to be found. The crew could build the stretch in between again."
+        ]
+      ],
+      "table": {
+        "at": 440,
+        "caption": "What each distance measures",
+        "rows": [
+          [
+            "Reported length",
+            "What it describes"
+          ],
+          [
+            "About 37 km",
+            "The Tonga station to the first sign of damage"
+          ],
+          [
+            "Over 80 km",
+            "The two usable ends that had to be joined"
+          ],
+          [
+            "About 55 km",
+            "Old cable still missing when the search ended"
+          ]
+        ]
+      },
+      "chapters": [
+        "The Broken Cable",
+        "Tonga's End",
+        "The Echo",
+        "What the Echo Measured",
+        "The Evening of the Eruption",
+        "The Second Cable",
+        "Back to the Eruption",
+        "The Repair Ship",
+        "Fishing for the Cable",
+        "The Other End",
+        "Measuring the Gap",
+        "Building the Repair",
+        "The New Cable"
+      ],
+      "references": [
+        "The ship’s movements, the first unsuccessful search with a vehicle and the recovery closer to Tongatapu. The account gives no reason for the initial miss.",
+        "The first official accounts of deaths and destruction on the islands. The story covers what was known at the time.",
+        "The length and role of the Fiji link, the pulse test and the ship’s location in Papua New Guinea.",
+        "An operator presentation lists the original system length and the single fibre pair. Later reports give slightly different lengths.",
+        "The company reported that its stations were intact and gave first estimates of the damage to the two links.",
+        "The estimate of 37 km, the tests from both countries and the limits of what the company knew before it lifted the cable.",
+        "The size and construction of deep-water cable in general. The comparison with a garden hose is approximate.",
+        "The proposed cable types and protective layers for different parts of the route.",
+        "An equipment maker describes the measured distance along the cable and the effect of repeaters on the reach of a test.",
+        "An early explanation of how a pulse of light helps locate a fault from the shore.",
+        "The failure times, bathymetric surveys, deposits and limits of the flow reconstruction. Table S1 separates possible routes and average speeds.",
+        "Aggregated network data show an initial drop and a later disconnection. The plot alone cannot establish the cause of the first drop.",
+        "An early view of route withdrawals and internet activity, measured from outside Tonga.",
+        "The operator’s account of the recovery attempts, the lengths of the pieces, the extent of the gap and the repeater.",
+        "One of the global elevation datasets used for the illustrated seabed. It does not establish the cable’s position.",
+        "The second relief model credited in the film and its documentation. The film exaggerates height to make the seabed easier to see.",
+        "A contemporary report of the first recovery on the Fiji side and indications of further faults.",
+        "A second explanation of the hook operation that draws on Speidel’s account. It describes the same evidence.",
+        "Another report of the search depth and missing section. Panuve also supplied the account in Matangi Tonga.",
+        "Panuve’s figures for the borrowed and spare cable, the assembled replacement, the repeater and the end of the search.",
+        "The return of traffic and the limited use of satellite services while the cable was down."
+      ]
+    }
+  }
+}
