@@ -368,7 +368,8 @@ class FullFilmRelease(unittest.TestCase):
         for lang, path in self.homes.items():
             with self.subTest(lang=lang):
                 row = json.loads((path.parent/'search-index.json').read_bytes())[0]
-                page = Path(row['u']+'index.html').read_text('utf8').split('<main id="main">', 1)[1]
+                html = Path(row['u']+'index.html').read_text('utf8')
+                page = html.split('<main id="main">', 1)[1]
                 self.assertEqual(page.count('<iframe '), 1)
                 self.assertEqual(page.count('class="lead answer"'), 1)
                 player = page.index('<iframe ')
@@ -378,6 +379,10 @@ class FullFilmRelease(unittest.TestCase):
                 self.assertLess(player, page.index('class="lead answer"'))
                 self.assertLess(player, page.index('class="meta"'))
                 self.assertLess(page.index('class="lead answer"'), page.index('id="story"'))
+                self.assertIn('if(!watch&&(!m||(d&&t>=d)||location.hash))return;', page)
+                self.assertIn('if(pending.signal.aborted)return;', page)
+                self.assertIn('f.scrollIntoView({block:"center"', page)
+                self.assertIn('100svh - var(--header)', html)
 
     def test_english_only_article_has_english_canonical_and_no_false_translations(self):
         self.sync(self.payload)

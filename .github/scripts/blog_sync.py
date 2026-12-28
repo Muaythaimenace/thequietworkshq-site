@@ -123,6 +123,15 @@ READING_STYLE = """<style>
 :root .post .post-head .crumbs{margin-bottom:14px}
 :root .post .post-head h1{margin-bottom:0}
 :root .post .post-head .routes{gap:4px 18px;margin:12px 0 0}
+/* Leave room for the sticky header and the entire frame on a short screen. */
+@media(max-height:640px){
+ :root .post #watch{scroll-margin-top:0}
+ .post #watch .player{
+  margin-inline:auto;
+  max-width:max(280px,calc((100vh - var(--header) - 32px)*16/9));
+  max-width:max(280px,calc((100svh - var(--header) - 32px)*16/9))
+ }
+}
 .post .film-overview{margin-top:24px}
 .post .film-overview .answer{margin:0 0 12px;color:var(--ink);line-height:1.55;font-size:clamp(17px,1.4vw,20px)}
 .post .film-overview .meta{color:var(--muted);font-size:14px;line-height:1.7}

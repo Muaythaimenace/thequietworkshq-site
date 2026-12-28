@@ -451,6 +451,15 @@ if(a){a={language_from:a,language_to:"es",method:"auto",content_group:c.content_
 :root .post .post-head .crumbs{margin-bottom:14px}
 :root .post .post-head h1{margin-bottom:0}
 :root .post .post-head .routes{gap:4px 18px;margin:12px 0 0}
+/* Leave room for the sticky header and the entire frame on a short screen. */
+@media(max-height:640px){
+ :root .post #watch{scroll-margin-top:0}
+ .post #watch .player{
+  margin-inline:auto;
+  max-width:max(280px,calc((100vh - var(--header) - 32px)*16/9));
+  max-width:max(280px,calc((100svh - var(--header) - 32px)*16/9))
+ }
+}
 .post .film-overview{margin-top:24px}
 .post .film-overview .answer{margin:0 0 12px;color:var(--ink);line-height:1.55;font-size:clamp(17px,1.4vw,20px)}
 .post .film-overview .meta{color:var(--muted);font-size:14px;line-height:1.7}
@@ -530,6 +539,27 @@ color:var(--navy);border-radius:6px;line-height:1.55;font-size:1rem}
   var t=m?parseInt(m[1],10):0;
   if(t>0&&(!d||t<d)){f.src=f.src+"&start="+t;f.setAttribute("data-start",t)}
   f.loading="eager";
+  // A direct chapter can start below the fold. A late font can also move a #watch target.
+  var watch=location.hash==="#watch";
+  if(!watch&&(!m||(d&&t>=d)||location.hash))return;
+  var nav=performance.getEntriesByType("navigation")[0];
+  if(nav&&nav.type!=="navigate")return;
+  var pending=new AbortController();
+  function cancel(){pending.abort()}
+  ["pointerdown","keydown","wheel","touchstart"].forEach(function(event){
+    window.addEventListener(event,cancel,{passive:true,signal:pending.signal});
+  });
+  document.addEventListener("DOMContentLoaded",function(){
+    document.fonts.ready.then(function(){
+      if(pending.signal.aborted)return;
+      cancel();
+      if(location.hash!==(watch?"#watch":"")||(!watch&&scrollY)||document.activeElement!==document.body)return;
+      var box=f.getBoundingClientRect(),header=document.querySelector(".site-header");
+      if(box.bottom>innerHeight||box.top<(header?header.getBoundingClientRect().bottom:0)){
+        f.scrollIntoView({block:"center",behavior:"instant"});
+      }
+    });
+  },{once:true});
 })();</script>
     </div>
     <div class="film-overview">
@@ -619,4 +649,4 @@ document.addEventListener('click',function(event){
 
 <script src="../../../js/quiet-132e6e24cb.js" defer></script></body>
 </html>
-<!-- episode-notes 6c7392b566fb6db8a6ecdf32db8d74860470bdc3f332700f251cc6fa2e6f64ef -->
+<!-- episode-notes 860e8507169de8b1d3a3b98ffd5071cdda8922b8e66cee6eb4bf7fa2670f576f -->

@@ -449,6 +449,27 @@ if(a){a={language_from:a,language_to:"de",method:"auto",content_group:c.content_
   var t=m?parseInt(m[1],10):0;
   if(t>0&&(!d||t<d)){f.src=f.src+"&start="+t;f.setAttribute("data-start",t)}
   f.loading="eager";
+  // A direct chapter can start below the fold. A late font can also move a #watch target.
+  var watch=location.hash==="#watch";
+  if(!watch&&(!m||(d&&t>=d)||location.hash))return;
+  var nav=performance.getEntriesByType("navigation")[0];
+  if(nav&&nav.type!=="navigate")return;
+  var pending=new AbortController();
+  function cancel(){pending.abort()}
+  ["pointerdown","keydown","wheel","touchstart"].forEach(function(event){
+    window.addEventListener(event,cancel,{passive:true,signal:pending.signal});
+  });
+  document.addEventListener("DOMContentLoaded",function(){
+    document.fonts.ready.then(function(){
+      if(pending.signal.aborted)return;
+      cancel();
+      if(location.hash!==(watch?"#watch":"")||(!watch&&scrollY)||document.activeElement!==document.body)return;
+      var box=f.getBoundingClientRect(),header=document.querySelector(".site-header");
+      if(box.bottom>innerHeight||box.top<(header?header.getBoundingClientRect().bottom:0)){
+        f.scrollIntoView({block:"center",behavior:"instant"});
+      }
+    });
+  },{once:true});
 })();</script></main>
 <footer class="site-footer">
   <div class="wrap foot">
