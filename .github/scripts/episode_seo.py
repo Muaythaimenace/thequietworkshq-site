@@ -313,21 +313,12 @@ def home_archive(markup, lang, featured, posts):
     return markup[:match.start()] + match[1] + hidden + match[2] + cards + match[4] + markup[match.end():]
 
 
-def topic_preview(markup, key, items):
-    """Use a real local episode in a topic preview. Retain the editor's copy as the fallback."""
-    fallback = re.search(r' data-topic-summary="([^"]+)"', markup)
-    if not fallback:
+def topic_preview(markup, key):
+    """Use the editor's localized summary, independent of the films in the gallery."""
+    summary = re.search(r' data-topic-summary="([^"]+)"', markup)
+    if not summary:
         return markup, None
-    description = unescape(fallback[1])
-    lead = re.search(r'<p class="lead">([^<]+)</p>', markup)
-    heading = re.search(r'<h2 class="sec-h">([^<]+)</h2>', markup)
-    # The gallery is in date order. A search keyword or an English-only fallback isn't a local edition.
-    episode = next((p for p in items if key in p.get('assigned', ()) and p.get('film')
-                    and p.get('translated') and p['canonical'] == ORIGIN + p['u']), None)
-    if episode and lead and heading:
-        suggestion = f'{unescape(lead[1])} {unescape(heading[1])} · {episode["t"]}'
-        if len(suggestion) <= 160:
-            description = suggestion
+    description = unescape(summary[1])
     pattern = r'(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*(">)'
     markup, count = re.subn(pattern, lambda m: m[1]+escape(description)+m[2], markup)
     if count != 3:
@@ -363,7 +354,7 @@ def galleries(updates, local, prefix, posts):
             html = re.sub(r'  <div data-previews>.*?(?=  <section data-long-list>)','',html,flags=re.S)
         summary = None
         if not videos:
-            html, summary = topic_preview(html, key, items)
+            html, summary = topic_preview(html, key)
         def collection(match):
             data = json.loads(match[1])
             if data.get('@type') != 'CollectionPage':

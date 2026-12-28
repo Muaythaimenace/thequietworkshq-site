@@ -1,6 +1,7 @@
 """Full-film companion regressions. All feeds, posters and releases are offline fixtures."""
 import json
 from datetime import timedelta
+from html import unescape
 from pathlib import Path
 import re
 import unittest
@@ -73,23 +74,18 @@ class SourceChecks(unittest.TestCase):
         self.assertNotIn('href=',terms)
         self.assertNotIn('A reading from',terms)
 
-    def test_topic_preview_requires_a_local_sourced_film_and_restores_original_copy(self):
-        page=('<meta name="description" content="Original &amp; details">'
-              '<meta property="og:description" content="Original &amp; details">'
-              '<meta name="twitter:description" content="Original &amp; details">'
-              '<div data-topic-summary="Original &amp; details">'
-              '<p class="lead">Consider A &amp; B.</p><h2 class="sec-h">Featured</h2></div>')
-        ep=dict(assigned=['technology'],translated=True,film={'@type':'VideoObject'},u='de/blog/new/',
-                canonical=seo.ORIGIN+'de/blog/new/',t='A & B <test>')
-        updated,desc=seo.topic_preview(page,'technology',[ep])
-        self.assertEqual(desc,'Consider A & B. Featured · A & B <test>')
-        self.assertEqual(updated.count('Featured · A &amp; B &lt;test&gt;'),3)
-        self.assertEqual(seo.topic_preview(updated,'technology',[ep]),(updated,desc))
-        for items in [[],[dict(ep,translated=False)],[dict(ep,film=None)],[dict(ep,t='x'*200)],
-                      [dict(ep,assigned=[])],[dict(ep,canonical=seo.ORIGIN+'blog/new/')]]:
-            with self.subTest(items=items):
-                self.assertEqual(seo.topic_preview(updated,'technology',items),(page,'Original & details'))
-        self.assertEqual(seo.topic_preview('<p>Other copy</p>','technology',[ep]),('<p>Other copy</p>',None))
+    def test_topic_preview_restores_static_copy_and_escapes_it_once(self):
+        page = ('<meta name="description" content="Old film">'
+                '<meta property="og:description" content="Old film">'
+                '<meta name="twitter:description" content="Old film">'
+                '<div data-topic-summary="Original &amp; details"></div>')
+        updated, desc = seo.topic_preview(page, 'technology')
+        self.assertEqual(desc, 'Original & details')
+        self.assertEqual(updated.count('content="Original &amp; details"'), 3)
+        self.assertEqual(seo.topic_preview(updated, 'technology'), (updated, desc))
+        self.assertEqual(seo.topic_preview('<p>Other copy</p>', 'technology'), ('<p>Other copy</p>', None))
+        with self.assertRaisesRegex(ValueError, 'preview fields'):
+            seo.topic_preview(page[page.index('<meta property='):], 'technology')
 
     def test_public_title_uses_the_film_id_and_the_latest_approved_feed(self):
         def searchable():
@@ -323,6 +319,33 @@ class FullFilmRelease(unittest.TestCase):
         self.assertFalse(changed)
         self.assertEqual(before,self.snapshot())
         self.poster.assert_not_called()
+
+    def test_film_release_keeps_editorial_home_and_topic_descriptions(self):
+        def description(path):
+            page = path.read_text('utf8')
+            values = [unescape(value) for value in re.findall(
+                r'<meta (?:name="description"|property="og:description"|name="twitter:description") content="([^"]+)">',
+                page)]
+            self.assertEqual(len(values), 3, path)
+            for doc in map(json.loads, blog.LD.findall(page)):
+                for node in doc.get('@graph', [doc]):
+                    if node.get('@type') in ('Organization', 'WebSite', 'CollectionPage'):
+                        values.append(node['description'])
+            self.assertEqual(len(values), 5 if path in self.homes.values() else 4, path)
+            self.assertEqual(len(set(values)), 1, path)
+            return values[0]
+
+        pages = list(self.homes.values())
+        topics = [p.parent/'topics/technology/index.html' for p in pages]
+        before = {p: description(p) for p in pages + topics}
+        self.put(fixture(langs=seo.LANGS))
+        self.sync(self.payload)
+        for lang, topic in zip(self.homes, topics):
+            # The new story belongs in the gallery, even though its title stays out of the metadata.
+            self.assertIn(lang+' film article', topic.read_text('utf8'))
+        self.assertEqual({p: description(p) for p in before}, before)
+        self.sync(feed(video(ID, 'Renamed film', DESC)))
+        self.assertEqual({p: description(p) for p in before}, before)
 
     def test_title_changes_keep_addresses_and_chapter_citations(self):
         self.put(fixture(langs=seo.LANGS))
