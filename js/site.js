@@ -626,7 +626,7 @@
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({ access_key: f.elements.access_key.value, subject: "Website question: " + q.slice(0, 60), from_name: "The Quiet Works website", question: q, name: n || "(not given)", language: f.elements.language ? f.elements.language.value : "", page: location.origin + location.pathname, botcheck: false })
       }, 15000).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || String(j.success) !== "true") throw new Error("rejected"); }); })
-        .then(function () { track("generate_lead", { form_name: "ask_question", link_location: where(f) }); qf.value = ""; nf.value = ""; say(T("Thanks! Your question is in. The best ones become videos."), true); st.focus(); })
+        .then(function () { track("generate_lead", { form_name: "ask_question", link_location: where(f) }); qf.value = ""; nf.value = ""; say(T("Thanks! Your idea is in. The best ones become films."), true); st.focus(); })
         .catch(function (x) {
           var kind = x && /^(timeout|network|rejected)$/.test(x.message) ? x.message : "network";
           track("form_error", { form_name: "ask_question", error_type: kind });
