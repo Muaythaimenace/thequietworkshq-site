@@ -472,7 +472,7 @@
         count.textContent=q?T(items.length===1?'{n} result for “{q}”':'{n} results for “{q}”',{n:items.length,q}):strings[2];
         results.replaceChildren(...items.map(it=>result(it,true,q,items.length)));
         if(!items.length){
-          const ask=el('a','qw-empty',T('Ask us to explain it'));ask.href=href(LPRE+'ask/');results.append(ask);
+          const ask=el('a','qw-empty',T('Suggest a story'));ask.href=href(LPRE+'ask/');results.append(ask);
         }
       }catch{if(n===request){count.textContent='';searchFailure(results)}}
     }
