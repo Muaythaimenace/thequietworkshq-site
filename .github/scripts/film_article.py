@@ -11,13 +11,13 @@ import episode_seo as seo
 FORMAT = 'film-article-v1'
 CITE = re.compile(r'\[([0-9]+)\]')
 UI = {
-    'en': ('Read the article', 'All sources', 'Back to the article', 'Source', 'Back to sources', 'In depth'),
-    'es': ('Leer el artículo', 'Todas las fuentes', 'Volver al artículo', 'Fuente', 'Volver a las fuentes', 'A fondo'),
-    'fr': ('Lire l’article', 'Toutes les sources', 'Revenir à l’article', 'Source', 'Revenir aux sources', 'En détail'),
-    'de': ('Artikel lesen', 'Alle Quellen', 'Zurück zum Artikel', 'Quelle', 'Zurück zu den Quellen', 'Hintergrund'),
-    'pt': ('Ler o artigo', 'Todas as fontes', 'Voltar ao artigo', 'Fonte', 'Voltar às fontes', 'Em detalhe'),
-    'id': ('Baca artikel', 'Semua sumber', 'Kembali ke artikel', 'Sumber', 'Kembali ke sumber', 'Ulasan mendalam'),
-    'ja': ('記事を読む', 'すべての出典', '本文に戻る', '出典', '出典に戻る', '詳しく読む'),
+    'en': ('Read the article', 'All sources', 'Back to the article', 'Source', 'Back to sources', 'True story'),
+    'es': ('Leer el artículo', 'Todas las fuentes', 'Volver al artículo', 'Fuente', 'Volver a las fuentes', 'Historia real'),
+    'fr': ('Lire l’article', 'Toutes les sources', 'Revenir à l’article', 'Source', 'Revenir aux sources', 'Histoire vraie'),
+    'de': ('Artikel lesen', 'Alle Quellen', 'Zurück zum Artikel', 'Quelle', 'Zurück zu den Quellen', 'Wahre Geschichte'),
+    'pt': ('Ler o artigo', 'Todas as fontes', 'Voltar ao artigo', 'Fonte', 'Voltar às fontes', 'História real'),
+    'id': ('Baca artikel', 'Semua sumber', 'Kembali ke artikel', 'Sumber', 'Kembali ke sumber', 'Kisah nyata'),
+    'ja': ('記事を読む', 'すべての出典', '本文に戻る', '出典', '出典に戻る', '実話'),
 }
 STYLE = """<style>
 .post .routes{display:flex;gap:.35rem 1.2rem;flex-wrap:wrap}
