@@ -441,15 +441,15 @@ if(a){a={language_from:a,language_to:"en",method:"auto",content_group:c.content_
   <div class="wrap narrow">
     <p class="eyebrow">404</p>
     <h1>We couldn’t find that page</h1>
-    <p class="lead">Try a title or topic, or head to the blog for our latest films and articles.</p>
-    <div class="btn-row center"><a class="btn btn-amber" href="/search/">Search the site</a> <a class="btn btn-line" href="/blog/">Episode notes</a> <a class="btn btn-line" href="/videos/">Videos</a></div>
+    <p class="lead">Search for a story, or head to the blog for our latest films and articles.</p>
+    <div class="btn-row center"><a class="btn btn-amber" href="/search/">Search the site</a> <a class="btn btn-line" href="/blog/">Articles and sources</a> <a class="btn btn-line" href="/videos/">Videos</a></div>
   </div>
 </div>
 <script>
 (function(){
   var m=location.pathname.match(/^\/(es|pt|fr|de|id|ja)\//);
   if(!m)return;
-  var code=m[1], labels={"es":["Página no encontrada","Esta página ya no está disponible. Busca un tema o explora los episodios más recientes.","Buscar","Notas de los episodios","Vídeos"],"pt":["Página não encontrada","Esta página não está disponível. Procure um assunto ou veja os episódios mais recentes.","Buscar","Notas dos episódios","Vídeos"],"fr":["Page introuvable","Cette page est indisponible. Recherchez un sujet ou consultez les derniers épisodes.","Rechercher","Notes des épisodes","Vidéos"],"de":["Seite nicht gefunden","Diese Seite ist nicht verfügbar. Suche nach einem Thema oder sieh dir die neuesten Folgen an.","Suchen","Folgenotizen","Videos"],"id":["Halaman tidak ditemukan","Halaman ini tidak tersedia. Cari topik atau lihat episode terbaru.","Cari","Catatan episode","Video"],"ja":["ページが見つかりません","このページは表示できません。テーマを検索するか、最新のエピソードをご覧ください。","検索","エピソードノート","動画"]}[code], main=document.getElementById('main');
+  var code=m[1], labels={"es":["Página no encontrada","Esta página ya no está disponible. Busca una historia o explora los episodios más recientes.","Buscar","Artículos y fuentes","Vídeos"],"pt":["Página não encontrada","Esta página não está disponível. Busque uma história ou veja os episódios mais recentes.","Buscar","Artigos e fontes","Vídeos"],"fr":["Page introuvable","Cette page est indisponible. Recherchez une histoire ou consultez les derniers épisodes.","Rechercher","Articles et sources","Vidéos"],"de":["Seite nicht gefunden","Diese Seite ist nicht verfügbar. Suche nach einer Geschichte oder sieh dir die neuesten Folgen an.","Suchen","Artikel und Quellen","Videos"],"id":["Halaman tidak ditemukan","Halaman ini tidak tersedia. Cari sebuah kisah atau lihat episode terbaru.","Cari","Artikel dan sumber","Video"],"ja":["ページが見つかりません","このページは表示できません。実話を検索するか、最新のエピソードをご覧ください。","検索","記事と出典","動画"]}[code], main=document.getElementById('main');
   main.lang=code;
   main.querySelector('h1').textContent=labels[0];
   main.querySelector('.lead').textContent=labels[1];
