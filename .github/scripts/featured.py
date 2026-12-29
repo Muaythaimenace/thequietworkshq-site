@@ -90,8 +90,8 @@ WAITING = '<!-- opening:awaiting-first-episode -->'
 END_WAITING = '<!-- opening:end -->'
 # The small note beside the Step inside button. A page without it is left alone.
 FRONT = re.compile(r'<!-- front:episode -->.*?<!-- front:end -->', re.S)
-LATEST = {'en': 'Latest episode', 'de': 'Neueste Folge', 'es': 'Último episodio', 'fr': 'Dernier épisode',
-          'id': 'Episode terbaru', 'ja': '最新エピソード', 'pt': 'Episódio mais recente'}
+LATEST = {'en': 'Latest story', 'de': 'Neueste Geschichte', 'es': 'Última historia', 'fr': 'Dernière histoire',
+          'id': 'Kisah terbaru', 'ja': '最新の実話', 'pt': 'História mais recente'}
 
 
 def permitted(video, published):
