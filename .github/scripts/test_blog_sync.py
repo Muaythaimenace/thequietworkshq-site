@@ -344,7 +344,11 @@ class EpisodeNotes(unittest.TestCase):
         for page in pages:
             page.parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(source/page,page)
-        # This test also works after the real History collection has its own series.
+        # Only the synthetic film should qualify History here. The temporary
+        # site also contains published stories, which can qualify on their own.
+        for home_page in self.homes.values():
+            for story in (home_page.parent/'blog').glob('*/index.html'):
+                story.rename(story.with_suffix('.fixture'))
         xml = Path('sitemap.xml').read_text('utf8')
         xml = re.sub(r'<url><loc>[^<]*/topics/history/</loc>.*?</url>\s*','',xml,flags=re.S)
         Path('sitemap.xml').write_bytes(xml.encode())

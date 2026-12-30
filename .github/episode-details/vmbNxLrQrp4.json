@@ -193,6 +193,576 @@
         "The authors distinguish the three manuscripts in the study. Figure 5 compares the earlier reading of Paris 4 with deposits visible in the finer scan.",
         "The illustrated comparison for Paris 4 appears below the announcement for PHerc. 1667. The two scrolls have different catalogue numbers."
       ]
+    },
+    "es": {
+      "title": "¿Cómo leyó la IA un rollo que nadie podía abrir?",
+      "summary": "Tres letras en un móvil revelaron una palabra que significa «púrpura». Otra marca se desvaneció. ¿Cómo distinguir la tinta de un fallo del escaneo?",
+      "credit": "El rollo, el móvil y los escaneos son ilustraciones. Inventamos la franja oscura y el ejemplo en griego de los esquemas didácticos. Entre las fuentes de abajo encontrarás imágenes de los propios investigadores.",
+      "sections": [
+        [
+          "El trazo que desapareció",
+          "Un sábado por la noche en Nebraska aparecieron tres letras griegas en el móvil del universitario Luke Farritor. Pi, ómicron, ro. Al ver un poco más de la línea, los especialistas distinguieron una palabra que significa «púrpura». [1] [2]",
+          "Hay otra marca en ese mismo rollo que merece atención. Se curva como el borde de una letra redonda. Se ve en una imagen temprana y desaparece en las posteriores. [3]",
+          "Ambas imágenes procedían de un rollo de papiro que seguía cerrado. ¿Qué les dio confianza para conservar la palabra y descartar la curva?"
+        ],
+        [
+          "Una biblioteca conservada por el calor",
+          "El rollo procedía de una villa en las afueras de Herculano, cerca de Nápoles. En el año 79 d. C., el calor de la erupción del Vesubio carbonizó el papiro. Algunos rollos sobrevivieron muy apretados. Al intentar abrirlos siglos después, la superficie escrita podía hacerse pedazos. [4] [5]",
+          "La tinta planteaba otra dificultad. Antes, su carbono oscuro destacaba sobre la hoja clara. Ahora la hoja también era rica en carbono. Incluso un escaneo de rayos X capaz de mostrar las fibras apenas distinguía un trazo de tinta del material contiguo. [5] [6]"
+        ],
+        [
+          "Seguir una hoja dentro de un objeto sólido",
+          "Mira el extremo de un rollo de papel y sigue el borde hacia dentro con el dedo. Imagina que la presión ha juntado varias vueltas de la espiral. Un pequeño atajo y el dedo salta a la vuelta siguiente. [6]",
+          "En el escaneo ese salto uniría dos pasajes distintos. Los investigadores siguen la superficie a través de una serie de cortes transversales sin perder de vista dónde va cada parte. Luego pueden aplanar el mapa resultante.",
+          "El mapa funciona en ambos sentidos. Desde un punto de la imagen plana puedes volver al pequeño volumen de material que lo rodea en el escaneo original. Resulta útil incluso antes de ver una sola letra. [6]"
+        ],
+        [
+          "Por qué importaban los pedazos rotos",
+          "En 2019 llegaron a Diamond Light Source, en Inglaterra, dos rollos intactos y cuatro fragmentos. En estos quedaba parte de la escritura al descubierto. Se podía fotografiar en infrarrojo, donde resaltaban las letras, y escanear los mismos fragmentos con rayos X. [5] [6]",
+          "Superpón las dos vistas. Elige un punto en mitad de un trazo visible en la foto. El mapa indica qué porción diminuta del escaneo mirar. Desplázate un poco hasta el espacio entre letras y tendrás papiro sin tinta. El fragmento te da algo difícil de conseguir en un rollo cerrado. Puedes comprobar la respuesta."
+        ],
+        [
+          "Enseñar a una máquina a tomar una pequeña decisión",
+          "Imagina una franja oscura en el escaneo. En la foto, ese punto cae en el hueco entre dos letras. Si el programa afirma que es tinta, comete un error útil. Inventamos la franja para el film. La comparación sí forma parte del entrenamiento. [6]",
+          "El programa puntúa la probabilidad de que haya tinta en el centro de una muestra pequeña. Se compara la puntuación con la etiqueta obtenida de la foto. Un cálculo llamado retropropagación indica cómo afectaría al error cambiar los parámetros internos. Con pequeños ajustes, las puntuaciones pueden acercarse a las etiquetas. [6] [7]",
+          "Un modelo que recuerda los ejemplos puede parecer brillante. La prueba decisiva exige un fragmento que nunca haya visto."
+        ],
+        [
+          "Cómo hacer ocho pruebas con cuatro fragmentos",
+          "En el estudio de EduceLab dividieron cada superficie en una mitad superior y otra inferior. Numera las regiones del uno al ocho. Reserva la primera y entrena con las otras siete. Solo entonces pide al modelo que marque la tinta en la primera. [6]",
+          "Para la siguiente prueba, empieza con un modelo nuevo y reserva la segunda región. Al final todas habrán servido de ejemplo desconocido. La figura 1 del estudio reúne el trabajo de ocho modelos. Cada cual aportó la región que nunca había visto.",
+          "Compara la figura con las fotos infrarrojas. En algunos puntos se sigue una línea entera y aun así cuesta reconocer cada carácter. Contar líneas y leer una frase son pruebas muy distintas. [6]"
+        ],
+        [
+          "Una zona que parecía barro seco",
+          "Había otra forma de encontrar ejemplos. Casey Handmer pasó horas mirando imágenes del interior de los rollos. Vio tiras estrechas, algo elevadas, surcadas por grietas finas. En sus ampliaciones sorprende la nitidez de algunos bordes. [8]",
+          "Farritor usó esa pista para marcar posibles trazos en el propio papiro enrollado. A medida que el modelo proponía más, podía añadir ejemplos y volver a entrenarlo. Aquí se separan las dos historias. La prueba en ocho partes era la de los fragmentos. Farritor seguía una textura en un rollo cerrado. [2] [6]"
+        ],
+        [
+          "Lo que llegó al móvil",
+          "Farritor estaba en una fiesta cuando supo que había otro tramo de papiro cartografiado. Desde el móvil puso a trabajar su ordenador de casa. Horas después vio ΠΟΡ. [1]",
+          "El premio First Letters exigía al menos diez letras en cuatro centímetros cuadrados. Las tres primeras eran el comienzo. En otra imagen los expertos pudieron anotar trece con distintos grados de confianza. Youssef Nader recuperó la misma palabra por su cuenta en una imagen más clara. [2]"
+        ],
+        [
+          "Por qué se descartó la curva",
+          "Nader, Farritor y Julian Schilliger trabajaron después juntos en un tramo mucho mayor. Los modelos que detectaban tinta tenían un campo de visión diminuto. Puntuaban pequeñas porciones. Al unirlas, los expertos en griego veían las formas resultantes. [9]",
+          "Mira la figura 4 de la página 13 del estudio filológico. En la columna −14, el trazo redondeado de una primera imagen invitaba a completar una letra. Sospecharon que se había amplificado una mota de ruido. En las imágenes posteriores la curva había desaparecido. [3]",
+          "Así puedes cuestionar una imagen. ¿Qué trazos se mantienen en varios intentos? ¿Cuáles dependen de la versión que tienes delante?"
+        ],
+        [
+          "El 4 aparece en dos historias distintas",
+          "El rollo del film figura como PHerc. Paris. 4 y en el Vesuvius Challenge es Scroll 1. Otro manuscrito, PHerc. 1667, es Scroll 4. En 2026 se anunció la lectura de toda la superficie escrita conservada del segundo. Del nuestro solo se ha leído una parte. [10] [11]",
+          "En Paris 4, un escaneo más fino realizado en Grenoble en 2024 reveló depósitos de tinta en sección transversal. Con ayuda del aprendizaje automático los cartografiaron y proyectaron sobre la hoja aplanada. En la zona comparada coincidían con el texto recuperado para el premio anterior. [10] [11]",
+          "Por primera vez en esta parte de la historia, puedes mirar la hoja de perfil y ver dónde está la tinta."
+        ],
+        [
+          "La duda junto al manto",
+          "La palabra «púrpura» sigue ahí, en la página 17 de la edición académica. Busca la línea cuatro de la columna −12. Enfrente, la traducción inglesa sugiere que el color era de un manto. Los traductores añadieron un signo de interrogación. Una palabra clara puede estar en una frase dañada. [3]",
+          "En otro pasaje el autor reflexiona sobre el placer de comer. ¿Sabe necesariamente mejor algo escaso que algo abundante? Queda bastante del argumento para reconocer nuestra costumbre de comparar una experiencia con otra. [9] [3]",
+          "Ese pequeño signo de interrogación señala con precisión hasta dónde llega la evidencia. Podían leer el color. Tenían menos claro qué era de ese color."
+        ]
+      ],
+      "chapters": [
+        "Tres letras griegas",
+        "La biblioteca enterrada",
+        "El extremo del rollo",
+        "Los fragmentos",
+        "Cómo aprende la IA",
+        "Las ocho secciones",
+        "Dentro del rollo cerrado",
+        "Sábado por la noche en Nebraska",
+        "Comprobar la palabra",
+        "Un escaneo más preciso",
+        "Lo que dice el autor"
+      ],
+      "references": [
+        "Farritor recuerda la fiesta, la conexión remota a su ordenador y las tres letras en el móvil. El medio puede exigir suscripción.",
+        "Los organizadores muestran las propuestas independientes, las etiquetas de Farritor y el grado de confianza en cada letra.",
+        "Compara la marca redonda de la figura 4 con las imágenes posteriores. La columna −12 contiene la palabra en la línea 4 y la duda en la traducción.",
+        "Sitúa la biblioteca en una villa a las afueras de la ciudad antigua.",
+        "El centro de escaneo describe el material, los intentos previos de abrir los papiros y la selección de cuatro fragmentos y dos rollos intactos.",
+        "Cómo localizar en el escaneo un punto de la foto, cómo se probaron los fragmentos y cómo interpretar la figura 1.",
+        "Explica cómo se rastrea un error del entrenamiento hasta los pesos internos del modelo.",
+        "Handmer muestra la textura agrietada que vio en las tiras del papiro enrollado.",
+        "El equipo, las verificaciones independientes del código, la escala de cada predicción y una traducción preliminar del pasaje sobre comida.",
+        "Los autores distinguen tres manuscritos. La figura 5 compara la lectura anterior de Paris 4 con los depósitos del escaneo más fino.",
+        "La comparación ilustrada de Paris 4 está debajo del anuncio sobre PHerc. 1667. Sus números de catálogo son distintos."
+      ]
+    },
+    "fr": {
+      "title": "Comment l’IA a-t-elle lu un rouleau impossible à ouvrir ?",
+      "summary": "Trois lettres sur un téléphone ont mené au mot « pourpre ». Ailleurs, une courbe a disparu. Comment distinguer l’encre d’un défaut du scan ?",
+      "credit": "Le rouleau, le téléphone et les images du scanner sont illustrés. La trace sombre et le grec des schémas pédagogiques sont inventés. Les sources ci-dessous donnent accès aux images des chercheurs.",
+      "sections": [
+        [
+          "Le trait disparu",
+          "Un samedi soir, dans le Nebraska, trois lettres grecques apparaissent sur le téléphone d’un étudiant, Luke Farritor. Pi, omicron, rhô. Avec un peu plus de la ligne, les spécialistes distinguent un mot désignant la pourpre. [1] [2]",
+          "Une autre marque du même rouleau mérite le détour. Elle s’incurve comme le bord d’une lettre ronde. Visible sur une première image, elle disparaît sur les suivantes. [3]",
+          "Ces images viennent d’un rouleau de papyrus toujours fermé. Qu’est-ce qui a donné aux spécialistes assez d’assurance pour garder le mot et écarter la courbe ?"
+        ],
+        [
+          "Une bibliothèque préservée par la chaleur",
+          "Le rouleau vient d’une villa aux portes d’Herculanum, près de Naples. En 79 de notre ère, la chaleur de l’éruption du Vésuve a carbonisé le papyrus. Certains rouleaux ont survécu, leurs feuilles encore serrées. Des siècles plus tard, les ouvrir risquait de déchirer la surface écrite. [4] [5]",
+          "L’encre posait une deuxième difficulté. Son carbone sombre se détachait jadis sur une feuille claire. La feuille était désormais riche en carbone elle aussi. Même une image aux rayons X assez fine pour montrer les fibres donnait très peu de contraste entre l’encre et son support. [5] [6]"
+        ],
+        [
+          "Suivre une feuille dans un objet solide",
+          "Regarde le bout d’un rouleau de papier. Suis du doigt un bord vers l’intérieur. Imagine que la pression a fait se toucher plusieurs tours de la spirale. Un minuscule raccourci et ton doigt passe au tour suivant. [6]",
+          "Dans le scan, ce saut juxtaposerait deux passages différents. Les chercheurs doivent suivre la surface de coupe en coupe en repérant la place de chaque partie de la feuille. Ils peuvent ensuite mettre la carte à plat.",
+          "La carte fonctionne dans les deux sens. À partir d’un point de l’image plane, on retrouve le minuscule volume de matière qui l’entoure dans le scan initial. C’est utile avant même de voir une lettre. [6]"
+        ],
+        [
+          "Ce que les fragments permettaient de vérifier",
+          "En 2019, deux rouleaux intacts et quatre fragments arrivent à Diamond Light Source en Angleterre. Sur les fragments, une partie du texte est à découvert. Les chercheurs peuvent photographier les surfaces en infrarouge pour faire ressortir les lettres, puis scanner les mêmes fragments aux rayons X. [5] [6]",
+          "Superpose les deux vues. Choisis un point au milieu d’un trait de plume visible sur la photo. La carte indique la toute petite zone du scan à examiner. Décale-toi entre deux lettres et tu as du papyrus nu. Le fragment offre ce qu’un rouleau fermé fournit difficilement. On peut vérifier la réponse."
+        ],
+        [
+          "Apprendre à la machine à prendre une petite décision",
+          "Imagine une traînée sombre dans le scan. Sur la photo, elle tombe en plein espace entre deux lettres. Si le programme y voit de l’encre avec assurance, il commet une erreur utile. Nous avons inventé la trace pour le film. La comparaison fait bien partie de l’entraînement. [6]",
+          "Le programme estime la probabilité de trouver de l’encre au centre d’un petit échantillon. On compare ce score à l’étiquette tirée de la photo. Un calcul appelé rétropropagation indique quel effet un changement des réglages internes aurait sur l’erreur. De petits ajustements successifs peuvent rapprocher les scores des étiquettes. [6] [7]",
+          "Un modèle peut exceller sur des exemples mémorisés. Pour le mettre à l’épreuve, il faut un morceau qu’il n’a jamais vu."
+        ],
+        [
+          "Huit tests avec quatre fragments",
+          "Dans l’étude EduceLab, chaque surface a été divisée en une moitié haute et une moitié basse. Numérote les zones de un à huit. Réserve la première. Entraîne le modèle sur les sept autres et demande-lui ensuite de repérer l’encre dans la première. [6]",
+          "Recommence avec un nouveau modèle en écartant la deuxième zone. Chacune sert à son tour d’exemple inédit. La figure 1 de l’article assemble le travail de huit modèles. Chacun a fourni la seule zone tenue à l’écart de son entraînement.",
+          "Compare le résultat aux photographies infrarouges. Par endroits on suit toute une ligne sans bien distinguer les caractères. Compter des lignes et lire une phrase sont deux épreuves très différentes. [6]"
+        ],
+        [
+          "Une surface qui évoquait de la boue séchée",
+          "Il existait une autre piste. Casey Handmer a passé des heures à examiner des images de l’intérieur des rouleaux fermés. Il a repéré de fines bandes en léger relief striées de fissures. Sur ses gros plans, certains bords sont étonnamment nets. [8]",
+          "Farritor s’en est servi pour marquer de probables traits de plume sur le papyrus enroulé. Chaque nouvelle piste du modèle pouvait enrichir les exemples avant un autre entraînement. Ici les deux récits divergent. Le test en huit zones portait sur les fragments. Farritor suivait une texture dans un rouleau fermé. [2] [6]"
+        ],
+        [
+          "Ce qui est apparu sur le téléphone",
+          "Farritor était à une fête quand il a appris qu’une nouvelle partie du papyrus venait d’être cartographiée. De son téléphone, il a lancé le travail sur son ordinateur de bureau. Quelques heures plus tard, il a vu ΠΟΡ. [1]",
+          "Le prix First Letters exigeait au moins dix lettres dans quatre centimètres carrés. Les trois premières étaient un début. Une image ultérieure a permis aux spécialistes d’en annoter treize avec des degrés de confiance variables. Youssef Nader a retrouvé indépendamment le même mot sur une image plus nette. [2]"
+        ],
+        [
+          "Pourquoi la courbe a été écartée",
+          "Nader, Farritor et Julian Schilliger ont ensuite travaillé ensemble sur une portion bien plus grande du texte. Les modèles détectaient l’encre dans un champ de vision minuscule. Ils attribuaient un score à chaque parcelle. Les hellénistes voyaient les formes qui se dessinaient une fois les parcelles réunies. [9]",
+          "Regarde la figure 4, page 13 de l’étude des spécialistes. Dans la colonne −14, un trait arrondi sur une première image incitait à compléter une lettre. Les lecteurs soupçonnaient un grain de bruit amplifié. Sur les images suivantes, la courbe avait disparu. [3]",
+          "Cette comparaison permet de contester une image. Quels traits restent en place d’un essai à l’autre ? Lesquels dépendent de la version sous tes yeux ?"
+        ],
+        [
+          "Le chiffre 4 dans deux histoires",
+          "Le rouleau du film porte la cote PHerc. Paris. 4. Pour le Vesuvius Challenge, c’est Scroll 1. Un autre manuscrit, PHerc. 1667, est appelé Scroll 4. En 2026, les chercheurs ont annoncé avoir lu toute la surface écrite conservée de ce second rouleau. Seule une partie de celui du film a été lue. [10] [11]",
+          "Pour Paris 4, un scan plus fin réalisé à Grenoble en 2024 a révélé des dépôts d’encre en coupe. Les chercheurs les ont cartographiés avec l’aide de l’apprentissage automatique, puis projetés sur la feuille dépliée virtuellement. Dans la zone comparée, le motif coïncidait avec le texte du prix précédent. [10] [11]",
+          "Pour la première fois dans cette partie du récit, on peut regarder la feuille de profil et voir où se trouve l’encre."
+        ],
+        [
+          "Un point d’interrogation après le manteau",
+          "Le mot pour la pourpre est toujours là, page 17 de l’édition savante, colonne −12, quatrième ligne. En face, la traduction anglaise propose prudemment un manteau de cette couleur. Les traducteurs ont ajouté un point d’interrogation. Un mot lisible peut se trouver au milieu d’une phrase endommagée. [3]",
+          "Ailleurs, l’auteur s’interroge sur les plaisirs de la table. Une denrée rare est-elle forcément meilleure qu’une autre très abondante ? Il reste assez du raisonnement pour reconnaître notre habitude de comparer une expérience à une autre. [9] [3]",
+          "Ce petit point d’interrogation dit très précisément jusqu’où vont les preuves. Les spécialistes lisaient la couleur. Ils étaient moins sûrs de ce qui était pourpre."
+        ]
+      ],
+      "chapters": [
+        "Trois lettres grecques",
+        "La bibliothèque ensevelie",
+        "Le bout du rouleau",
+        "Les morceaux brisés",
+        "Comment l’IA apprend",
+        "Les huit zones",
+        "Dans le rouleau fermé",
+        "Un samedi soir au Nebraska",
+        "Vérifier le mot",
+        "Un scan plus fin",
+        "Ce que dit l’auteur"
+      ],
+      "references": [
+        "Farritor raconte la fête, la connexion à distance et les trois lettres sur son téléphone. Un abonnement peut être nécessaire.",
+        "Les organisateurs présentent les contributions distinctes, les annotations de Farritor et le degré de confiance pour chaque lettre.",
+        "Comparer le trait arrondi de la figure 4 aux images suivantes. Colonne −12, ligne 4, on retrouve le mot grec et le point d’interrogation dans la traduction.",
+        "Situe la bibliothèque dans une villa aux portes de la ville antique.",
+        "Le centre décrit le matériel, les anciennes tentatives de déroulement et le choix de quatre fragments et deux rouleaux intacts.",
+        "Passage de la photo au scan, protocole du test sur les fragments et lecture de la figure 1.",
+        "Explique comment remonter de l’erreur d’entraînement aux poids internes du modèle.",
+        "Handmer montre les craquelures repérées sur d’étroites bandes du papyrus enroulé.",
+        "L’équipe, les vérifications indépendantes du code, l’échelle des prédictions et une première traduction du passage sur la nourriture.",
+        "Les auteurs distinguent les trois manuscrits. La figure 5 rapproche la lecture antérieure de Paris 4 des dépôts visibles sur le scan plus fin.",
+        "La comparaison illustrée de Paris 4 suit l’annonce sur PHerc. 1667. Les cotes des deux rouleaux sont différentes."
+      ]
+    },
+    "de": {
+      "title": "Wie las die KI eine Schriftrolle, die niemand öffnen konnte?",
+      "summary": "Drei Buchstaben auf einem Handy führten zu einem Wort für Purpur. Anderswo verschwand ein Bogen. Wie unterscheidet man Tinte von einem Scanfehler?",
+      "credit": "Schriftrolle, Handy und Scans sind im Film nachgezeichnet. Den dunklen Streifen und das griechische Beispiel in den Schaubildern haben wir erfunden. Unten sind auch Originalaufnahmen der Forscher verlinkt.",
+      "sections": [
+        [
+          "Der verschwundene Strich",
+          "An einem Samstagabend in Nebraska erschienen drei griechische Buchstaben auf dem Handy des Studenten Luke Farritor. Pi, Omikron, Rho. Als etwas mehr von der Zeile sichtbar wurde, erkannten Fachleute ein Wort für Purpur. [1] [2]",
+          "Auf derselben Rolle lohnt es sich, eine andere Spur zu suchen. Sie ist gebogen wie der Rand eines runden Buchstabens. Auf einer frühen Aufnahme ist sie da. Auf den späteren fehlt sie. [3]",
+          "Beide Bilder stammen von einer noch geschlossenen Papyrusrolle. Warum waren sich die Fachleute sicher genug, das Wort zu behalten und den Bogen zu verwerfen?"
+        ],
+        [
+          "Eine Bibliothek, die Hitze bewahrte",
+          "Die Rolle stammt aus einer Villa am Rand von Herculaneum bei Neapel. Beim Ausbruch des Vesuvs im Jahr 79 n. Chr. verkohlte der Papyrus. Manche Rollen blieben fest gewickelt erhalten. Versuchte man sie Jahrhunderte später zu öffnen, konnte die beschriebene Oberfläche zerreißen. [4] [5]",
+          "Auch die Tinte war ein Problem. Ihr dunkler Kohlenstoff hatte sich vom hellen Blatt abgehoben. Nun war das Blatt selbst reich an Kohlenstoff. Selbst ein Röntgenscan, der einzelne Fasern zeigte, lieferte kaum Kontrast zwischen einem Tintenstrich und seiner Umgebung. [5] [6]"
+        ],
+        [
+          "Einem Blatt durch einen festen Körper folgen",
+          "Schau auf das Ende einer Papierrolle. Folge der Kante mit dem Finger nach innen. Stell dir vor, die Rolle ist so zusammengepresst, dass sich Windungen berühren. Eine winzige Abkürzung und der Finger landet auf der nächsten Windung. [6]",
+          "Im Scan würden dadurch zwei verschiedene Textstellen nebeneinanderliegen. Die Forscher müssen die Oberfläche durch viele Querschnitte verfolgen und festhalten, welcher Teil wohin gehört. Die so entstandene Karte können sie flach ausbreiten.",
+          "Die Karte funktioniert in beiden Richtungen. Zu jedem Punkt im flachen Bild findet man im ursprünglichen Scan das winzige Stück Material ringsum. Das hilft schon, bevor ein einziger Buchstabe zu erkennen ist. [6]"
+        ],
+        [
+          "Warum die Bruchstücke so wichtig waren",
+          "2019 kamen zwei unversehrte Rollen und vier Bruchstücke zur Forschungsanlage Diamond Light Source in England. Auf den Fragmenten lag Schrift frei. Die Forscher konnten sie im Infrarotlicht fotografieren, das die Zeichen hervorhob, und dieselben Stücke mit Röntgenstrahlen scannen. [5] [6]",
+          "Leg die Ansichten übereinander. Wähl im Foto einen Punkt mitten auf einem sichtbaren Federstrich. Die Karte zeigt die zugehörige Stelle im Scan. Ein Stück daneben zwischen zwei Buchstaben liegt unbeschriebener Papyrus. Ein Fragment liefert etwas, das eine geschlossene Rolle kaum bieten kann. Man kann die Antwort überprüfen."
+        ],
+        [
+          "Eine kleine Entscheidung lernen",
+          "Stell dir im Scan einen dunklen Streifen vor. Auf dem Foto liegt die Stelle eindeutig zwischen zwei Buchstaben. Hält das Programm den Streifen sicher für Tinte, macht es einen nützlichen Fehler. Der Streifen im Film ist erfunden. Der Vergleich gehört tatsächlich zum Training. [6]",
+          "Das Programm schätzt, wie wahrscheinlich Tinte in der Mitte einer kleinen Probe ist. Im Training wird dieser Wert mit der Markierung aus dem Foto verglichen. Eine Rechnung namens Backpropagation zeigt, wie Änderungen der internen Modellparameter den Fehler beeinflussen würden. Viele kleine Anpassungen können die Schätzungen den Markierungen annähern. [6] [7]",
+          "Bei auswendig gelernten Beispielen kann ein Modell glänzen. Für den eigentlichen Test braucht es ein Stück, das es noch nie gesehen hat."
+        ],
+        [
+          "Acht Tests mit vier Bruchstücken",
+          "In der EduceLab-Studie teilte das Team jede der vier Oberflächen in eine obere und eine untere Hälfte. Nummeriere die Bereiche von eins bis acht. Leg den ersten beiseite und trainiere mit den anderen sieben. Erst dann soll das Modell im ersten Bereich Tinte markieren. [6]",
+          "Beim nächsten Test beginnt man mit einem neuen Modell und lässt den zweiten Bereich aus. Am Ende war jeder einmal das unbekannte Beispiel. Abbildung 1 der Studie vereint die Arbeit von acht Modellen. Jedes steuerte genau den Bereich bei, den es im Training nie gesehen hatte.",
+          "Vergleiche das Bild mit den Infrarotfotos. Manchmal lässt sich eine ganze Zeile verfolgen, obwohl einzelne Zeichen kaum erkennbar sind. Zeilen zu zählen und einen Satz zu lesen sind sehr verschiedene Aufgaben. [6]"
+        ],
+        [
+          "Eine Stelle wie getrockneter Schlamm",
+          "Es gab noch einen Weg, Beispiele zu finden. Casey Handmer sah sich stundenlang Aufnahmen aus dem Inneren geschlossener Rollen an. Er entdeckte schmale, leicht erhabene Streifen mit feinen Rissen. In seinen Nahaufnahmen sind manche Ränder auffallend scharf. [8]",
+          "Farritor markierte anhand dieser Spur mögliche Federstriche auf dem gerollten Papyrus selbst. Neue Treffer des Modells lieferten weitere Beispiele fürs nächste Training. Hier trennen sich die Geschichten. Der achtteilige Test gehörte zur Fragmentstudie. Farritor verfolgte eine Oberflächenstruktur in einer geschlossenen Rolle. [2] [6]"
+        ],
+        [
+          "Was auf dem Handy erschien",
+          "Farritor war auf einer Party, als er von einem neu kartierten Abschnitt erfuhr. Per Handy startete er die Arbeit auf seinem Rechner zu Hause. Ein paar Stunden später sah er ΠΟΡ. [1]",
+          "Für den First Letters Prize waren mindestens zehn Buchstaben auf vier Quadratzentimetern nötig. Die ersten drei waren der Anfang. Auf einem späteren Bild konnten Fachleute dreizehn Buchstaben mit unterschiedlicher Sicherheit markieren. Youssef Nader gewann unabhängig davon dasselbe Wort in einem klareren Bild zurück. [2]"
+        ],
+        [
+          "Warum der Bogen wegfiel",
+          "Nader, Farritor und Julian Schilliger bearbeiteten später gemeinsam einen viel größeren Textabschnitt. Die Modelle zur Tintenerkennung hatten ein winziges Sichtfeld. Sie bewerteten kleine Materialausschnitte. Erst zusammengesetzt ergaben diese die Formen, die Fachleute für Altgriechisch lesen konnten. [9]",
+          "Schau in der Fachpublikation auf Seite 13, Abbildung 4. In Spalte −14 verleitete ein runder Strich im frühen Bild dazu, einen Buchstaben zu ergänzen. Die Leser vermuteten, ein winziger Störpunkt sei verstärkt worden. In den späteren Bildern war der Bogen verschwunden. [3]",
+          "So lässt sich einem Bild widersprechen. Welche Striche bleiben von Versuch zu Versuch an ihrem Platz? Welche hängen davon ab, welche Fassung man gerade betrachtet?"
+        ],
+        [
+          "Die 4 gehört zu zwei Geschichten",
+          "Die Rolle im Film trägt die Signatur PHerc. Paris. 4. Bei der Vesuvius Challenge heißt sie Scroll 1. Eine andere Handschrift, PHerc. 1667, heißt Scroll 4. 2026 meldeten Forscher, die gesamte erhaltene Schreibfläche dieser zweiten Rolle gelesen zu haben. Von unserer Rolle ist erst ein Teil gelesen. [10] [11]",
+          "Für Paris 4 zeigte ein feinerer Scan von 2024 aus Grenoble im Querschnitt Tintenablagerungen. Die Forscher kartierten sie mithilfe maschinellen Lernens und projizierten sie auf das virtuell geglättete Blatt. Im verglichenen Bereich stimmte das Muster mit dem Text des früheren Wettbewerbs überein. [10] [11]",
+          "Zum ersten Mal in diesem Teil der Geschichte lässt sich das Blatt von der Seite betrachten und erkennen, wo die Tinte sitzt."
+        ],
+        [
+          "Das Fragezeichen beim Mantel",
+          "Auf Seite 17 der wissenschaftlichen Ausgabe steht das Wort für Purpur noch immer. Suche in Spalte −12 die vierte Zeile. Die englische Übersetzung gegenüber ordnet die Farbe vorsichtig einem Mantel zu. Dahinter steht ein Fragezeichen. Ein deutliches Wort kann mitten in einem beschädigten Satz stehen. [3]",
+          "An anderer Stelle fragt der Autor nach dem Genuss beim Essen. Schmeckt etwas Seltenes zwangsläufig besser als etwas, das es reichlich gibt? Es ist genug erhalten, um eine vertraute Gewohnheit zu erkennen. Wir vergleichen ein Erlebnis mit einem anderen. [9] [3]",
+          "Das kleine Fragezeichen zeigt erstaunlich genau, wie weit die Belege reichen. Die Fachleute konnten die Farbe lesen. Was purpurfarben war, wussten sie weniger genau."
+        ]
+      ],
+      "chapters": [
+        "Drei griechische Buchstaben",
+        "Die verschüttete Bibliothek",
+        "Das Ende der Rolle",
+        "Die Bruchstücke",
+        "Wie die KI lernt",
+        "Die acht Bereiche",
+        "In der geschlossenen Rolle",
+        "Samstagabend in Nebraska",
+        "Das Wort prüfen",
+        "Ein feinerer Scan",
+        "Was der Autor sagt"
+      ],
+      "references": [
+        "Farritor schildert die Party, den Fernzugriff auf seinen Rechner und die drei Buchstaben auf dem Handy. Eventuell ist ein Abo nötig.",
+        "Die Veranstalter zeigen die einzelnen Beiträge, Farritors Markierungen und die Sicherheit der Fachleute bei jedem Buchstaben.",
+        "Vergleiche den Bogen in Abbildung 4 mit den späteren Bildern. Spalte −12, Zeile 4 zeigt das griechische Wort und in der Übersetzung das Fragezeichen.",
+        "Verortet die Bibliothek in einer Villa vor der antiken Stadt.",
+        "Die Anlage beschreibt die Materialien, frühere Versuche des Entrollens und die Auswahl von vier Fragmenten und zwei intakten Rollen.",
+        "Zuordnung von Foto und Scan, Ablauf des Fragmenttests und Lesehilfe zu Abbildung 1.",
+        "Erklärt, wie sich ein Trainingsfehler bis zu den Gewichten des Modells zurückverfolgen lässt.",
+        "Handmer zeigt die feinen Risse in schmalen Bereichen des gerollten Blatts.",
+        "Das Team, unabhängige Prüfungen des Codes, die Größe der bewerteten Ausschnitte und eine erste Übersetzung der Passage zum Essen.",
+        "Die Autoren unterscheiden drei Handschriften. Abbildung 5 vergleicht die frühere Lesung von Paris 4 mit den Ablagerungen im feineren Scan.",
+        "Der Bildvergleich für Paris 4 folgt auf die Meldung zu PHerc. 1667. Die Rollen haben unterschiedliche Signaturen."
+      ]
+    },
+    "pt": {
+      "title": "Como a IA leu um rolo de papiro que ninguém conseguia abrir?",
+      "summary": "Três letras no celular de um estudante levaram à palavra púrpura. Em outra linha, uma curva sumiu. Como distinguir a tinta de uma falha na imagem?",
+      "credit": "O rolo, o celular e as imagens da tomografia são ilustrações. A faixa escura e o exemplo em grego dos esquemas didáticos são inventados. Os links abaixo incluem imagens dos próprios pesquisadores.",
+      "sections": [
+        [
+          "O traço que sumiu",
+          "Num sábado à noite em Nebraska, três letras gregas apareceram no celular do universitário Luke Farritor. Pi, ômicron, rô. Com mais um trecho da linha à vista, os especialistas reconheceram uma palavra que significa púrpura. [1] [2]",
+          "Vale procurar outra marca nesse mesmo rolo. Ela faz uma curva como a borda de uma letra redonda. Aparece numa imagem inicial e some nas seguintes. [3]",
+          "As duas imagens vieram de um rolo de papiro que continuava fechado. O que deu aos especialistas confiança para manter a palavra e descartar a curva?"
+        ],
+        [
+          "Uma biblioteca preservada pelo calor",
+          "O rolo veio de uma vila nos arredores de Herculano, perto de Nápoles. Na erupção do Vesúvio em 79 d.C., o calor carbonizou o papiro. Alguns rolos sobreviveram com as folhas bem apertadas. Séculos depois, tentar abri-los podia despedaçar a superfície escrita. [4] [5]",
+          "A tinta trazia outra dificuldade. Seu carbono escuro antes se destacava na folha clara. Agora a folha também era rica em carbono. Até uma tomografia de raios X capaz de mostrar as fibras revelava pouquíssimo contraste entre um traço de tinta e o material ao lado. [5] [6]"
+        ],
+        [
+          "Seguir uma folha dentro de um objeto sólido",
+          "Olhe a ponta de um rolo de papel. Siga uma borda com o dedo em direção ao centro. Imagine que a pressão fez partes da espiral se tocarem. Basta um pequeno atalho para o dedo pular à volta seguinte. [6]",
+          "Na tomografia, esse salto juntaria dois trechos diferentes de texto. Os pesquisadores precisam seguir a superfície por uma série de cortes transversais sem perder a posição de cada parte. Depois podem abrir o mapa em um plano.",
+          "O mapa funciona nos dois sentidos. Escolha um ponto na imagem plana e você pode voltar ao minúsculo volume de material ao redor dele na tomografia original. Isso ajuda antes mesmo de se enxergar uma letra. [6]"
+        ],
+        [
+          "Por que os fragmentos foram importantes",
+          "Em 2019, dois rolos intactos e quatro fragmentos chegaram ao Diamond Light Source, na Inglaterra. Nos fragmentos, parte da escrita estava exposta. Era possível fotografá-la em infravermelho, que realçava as letras, e examinar os mesmos pedaços com raios X. [5] [6]",
+          "Alinhe as duas imagens. Escolha um ponto no meio de um traço visível na foto. O mapa indica o pequeno trecho correspondente na tomografia. Desloque-se um pouco para o espaço entre letras e você tem papiro sem tinta. O fragmento permite algo difícil com um rolo fechado. Dá para conferir a resposta."
+        ],
+        [
+          "Ensinar a máquina a tomar uma pequena decisão",
+          "Imagine uma faixa escura na tomografia. Na foto, o mesmo ponto cai no espaço entre duas letras. Se o programa afirma com convicção que é tinta, comete um erro útil. Inventamos a faixa para o filme. A comparação faz parte do treinamento real. [6]",
+          "O programa estima a chance de haver tinta no centro de uma pequena amostra. Essa pontuação é comparada com a marcação da foto. Um cálculo chamado retropropagação indica como mudanças nos parâmetros internos afetariam o erro. Pequenos ajustes podem aproximar as estimativas das marcações. [6] [7]",
+          "Um modelo pode se sair muito bem em exemplos que decorou. A prova de verdade exige um pedaço que ele nunca viu."
+        ],
+        [
+          "Como fazer oito testes com quatro pedaços",
+          "No estudo do EduceLab, a equipe dividiu cada superfície em metade superior e inferior. Numere as regiões de um a oito. Separe a primeira. Treine com as outras sete. Só então peça ao modelo para marcar a tinta na primeira. [6]",
+          "No teste seguinte, comece com outro modelo e deixe a segunda região de fora. No fim, todas terão servido de exemplo inédito. A figura 1 do artigo combina o trabalho de oito modelos. Cada um contribuiu com a região que não viu no treino.",
+          "Compare com as fotos em infravermelho. Em alguns pontos dá para acompanhar uma linha inteira e ainda ter dificuldade para distinguir os caracteres. Contar linhas e ler uma frase são testes bem diferentes. [6]"
+        ],
+        [
+          "Uma textura de lama seca",
+          "Havia outra forma de encontrar exemplos. Casey Handmer passou horas olhando imagens do interior dos rolos fechados. Notou faixas estreitas, levemente elevadas, com rachaduras finas. Nas ampliações que publicou, algumas bordas são surpreendentemente nítidas. [8]",
+          "Farritor usou essa pista para marcar possíveis traços no próprio papiro enrolado. Conforme o modelo sugeria outros, ele podia incluir mais exemplos e treinar de novo. Aqui as histórias se separam. O teste em oito regiões era o dos fragmentos. Farritor seguia uma textura no interior de um rolo fechado. [2] [6]"
+        ],
+        [
+          "O que chegou ao celular",
+          "Farritor estava em uma festa quando soube que havia um novo trecho de papiro mapeado. Pelo celular, iniciou o trabalho no computador de casa. Horas depois viu ΠΟΡ. [1]",
+          "O prêmio First Letters exigia pelo menos dez letras em quatro centímetros quadrados. As três primeiras eram o começo. Em outra imagem, especialistas anotaram treze letras com diferentes graus de confiança. Youssef Nader recuperou a mesma palavra de forma independente em uma imagem mais clara. [2]"
+        ],
+        [
+          "Por que a curva foi descartada",
+          "Nader, Farritor e Julian Schilliger trabalharam juntos em um trecho bem maior. Os modelos que detectavam tinta tinham um campo de visão minúsculo. Pontuavam pequenas porções de material. Quem lia grego via as formas que surgiam ao juntar essas porções. [9]",
+          "Veja a figura 4 na página 13 do artigo dos especialistas. Na coluna −14, um traço arredondado na imagem inicial convidava o olhar a completar uma letra. Os leitores suspeitaram que um pontinho de ruído tinha sido amplificado. Nas imagens posteriores, a curva sumiu. [3]",
+          "Essa comparação permite discordar de uma imagem. Que traços permanecem no lugar em várias tentativas? Quais dependem da versão que você está vendo?"
+        ],
+        [
+          "O número 4 em duas histórias",
+          "O rolo do filme está catalogado como PHerc. Paris. 4. No Vesuvius Challenge, é o Scroll 1. Outro manuscrito, PHerc. 1667, é o Scroll 4. Em 2026, pesquisadores anunciaram ter lido toda a superfície escrita preservada desse segundo rolo. Do nosso, só parte foi lida. [10] [11]",
+          "No caso do Paris 4, uma tomografia mais detalhada feita em Grenoble em 2024 revelou depósitos de tinta em corte transversal. Com aprendizado de máquina, mapearam os depósitos e os projetaram sobre a folha aberta virtualmente. Na área comparada, o padrão coincidiu com o texto recuperado para o prêmio anterior. [10] [11]",
+          "Pela primeira vez nesta parte da história, dá para olhar a folha de lado e ver onde está a tinta."
+        ],
+        [
+          "A dúvida ao lado do manto",
+          "A palavra que significa púrpura continua lá, na página 17 da edição acadêmica. Procure a quarta linha da coluna −12. Em frente, a tradução inglesa sugere que a cor seria de um manto. Os tradutores puseram um ponto de interrogação depois da expressão. Uma palavra legível pode estar numa frase danificada. [3]",
+          "Em outro trecho, o autor discute os prazeres da comida. Será que algo raro é necessariamente mais gostoso do que algo abundante? Sobrou o bastante para reconhecermos nosso hábito de comparar uma experiência com outra. [9] [3]",
+          "O pequeno ponto de interrogação mostra com precisão até onde vão as evidências. Os estudiosos conseguiram ler a cor. Tinham menos certeza sobre o que era púrpura."
+        ]
+      ],
+      "chapters": [
+        "Três letras gregas",
+        "A biblioteca soterrada",
+        "A ponta do rolo",
+        "Os pedaços quebrados",
+        "Como a IA aprende",
+        "As oito regiões",
+        "Dentro do rolo fechado",
+        "Sábado à noite em Nebraska",
+        "Conferindo a palavra",
+        "Uma tomografia mais precisa",
+        "O que diz o autor"
+      ],
+      "references": [
+        "Farritor conta sobre a festa, a conexão remota ao computador e as três letras no celular. A publicação pode exigir assinatura.",
+        "Os organizadores mostram os trabalhos independentes, as marcações de Farritor e a confiança dos especialistas em cada letra.",
+        "Compare a curva da figura 4 com as imagens seguintes. A coluna −12 traz a palavra grega na linha 4 e o ponto de interrogação na tradução.",
+        "Localiza a biblioteca em uma vila nos arredores da cidade antiga.",
+        "O centro de pesquisa descreve os materiais, as tentativas de abrir os papiros e a escolha de quatro fragmentos e dois rolos intactos.",
+        "A correspondência entre foto e tomografia, o teste dos fragmentos e a interpretação da figura 1.",
+        "Explica como rastrear um erro de treinamento até os pesos internos do modelo.",
+        "Handmer mostra as rachaduras que identificou em faixas estreitas da folha enrolada.",
+        "A equipe, as verificações independentes do código, a escala de cada previsão e uma tradução preliminar do trecho sobre comida.",
+        "Os autores distinguem os três manuscritos. A figura 5 compara a leitura anterior do Paris 4 aos depósitos visíveis na tomografia mais fina.",
+        "A comparação ilustrada do Paris 4 aparece abaixo do anúncio sobre o PHerc. 1667. Os rolos têm números de catálogo diferentes."
+      ]
+    },
+    "id": {
+      "title": "Bagaimana AI membaca gulungan yang tak bisa dibuka?",
+      "summary": "Tiga huruf di ponsel mahasiswa mengarah ke kata yang berarti ungu. Di baris lain, satu lengkungan hilang. Bagaimana membedakan tinta dari gangguan pada gambar?",
+      "credit": "Gulungan, ponsel, dan hasil pemindaian dalam film adalah ilustrasi. Guratan gelap dan contoh tulisan Yunani dalam diagram sengaja kami reka. Tautan sumber di bawah mencakup gambar asli dari para peneliti.",
+      "sections": [
+        [
+          "Goresan yang hilang",
+          "Pada suatu Sabtu malam di Nebraska, tiga huruf Yunani muncul di ponsel mahasiswa bernama Luke Farritor. Pi, omikron, ro. Ketika sedikit lagi bagian baris itu terlihat, para ahli mengenali sebuah kata yang berarti ungu. [1] [2]",
+          "Ada tanda lain yang patut dicari di gulungan yang sama. Bentuknya melengkung seperti tepi huruf bundar. Tanda itu tampak di gambar awal, lalu hilang di gambar berikutnya. [3]",
+          "Kedua gambar berasal dari gulungan papirus yang masih tertutup. Apa yang membuat para ahli cukup yakin untuk mempertahankan kata itu dan mengabaikan lengkungannya?"
+        ],
+        [
+          "Perpustakaan yang diawetkan panas",
+          "Gulungan itu berasal dari vila di pinggir Herculaneum, dekat Napoli. Saat Vesuvius meletus pada 79 M, panas mengubah papirus menjadi arang. Beberapa gulungan bertahan dalam keadaan tergulung rapat. Berabad-abad kemudian, upaya membukanya bisa mencabik permukaan yang bertulisan. [4] [5]",
+          "Tinta menimbulkan kesulitan kedua. Dulu karbonnya yang gelap tampak jelas di lembaran pucat. Kini lembarannya pun kaya karbon. Pemindaian sinar-X yang cukup rinci untuk memperlihatkan serat sekalipun nyaris tak menunjukkan kontras antara goresan tinta dan bahan di sebelahnya. [5] [6]"
+        ],
+        [
+          "Menelusuri lembaran di dalam benda padat",
+          "Lihat ujung gulungan kertas. Ikuti salah satu tepinya dengan jari menuju pusat. Bayangkan gulungan itu tertekan sampai bagian-bagian spiralnya bersentuhan. Sedikit saja memotong jalan, jarimu berpindah ke lilitan berikutnya. [6]",
+          "Pada hasil pemindaian, lompatan itu akan menyandingkan dua penggal tulisan berbeda. Peneliti harus mengikuti permukaan di serangkaian irisan melintang sambil melacak letak setiap bagian. Peta yang dihasilkan bisa dibentangkan.",
+          "Peta itu bekerja dua arah. Pilih satu titik di gambar datar dan kamu bisa kembali ke bagian kecil bahan di sekitarnya dalam pemindaian asli. Ini berguna bahkan sebelum satu huruf pun terlihat. [6]"
+        ],
+        [
+          "Mengapa pecahan itu penting",
+          "Pada 2019, dua gulungan utuh dan empat pecahan dikirim ke Diamond Light Source di Inggris. Sebagian tulisan pada pecahan terbuka. Peneliti bisa memotretnya dengan cahaya inframerah agar huruf terlihat jelas, lalu memindai pecahan yang sama dengan sinar-X. [5] [6]",
+          "Sejajarkan kedua gambar. Pilih titik di tengah goresan pena yang tampak di foto. Peta menunjukkan bagian kecil hasil pemindaian yang perlu dilihat. Bergeser sedikit ke celah antarhuruf dan kamu punya contoh papirus tanpa tinta. Pecahan itu memberi sesuatu yang sulit didapat dari gulungan tertutup. Kamu bisa memeriksa jawabannya."
+        ],
+        [
+          "Mengajari mesin mengambil keputusan kecil",
+          "Bayangkan guratan gelap pada hasil pemindaian. Di foto, tempat itu berada tepat di celah dua huruf. Jika program yakin guratan itu tinta, ia membuat kesalahan yang berguna. Guratannya kami reka untuk film, tetapi cara membandingkannya memang dipakai dalam pelatihan. [6]",
+          "Program memberi skor peluang adanya tinta di pusat sampel kecil. Selama pelatihan, skor dibandingkan dengan label dari foto. Perhitungan bernama propagasi balik menunjukkan bagaimana perubahan pengaturan dalam model akan memengaruhi kesalahan. Penyesuaian kecil berulang kali bisa mendekatkan skor ke label. [6] [7]",
+          "Model bisa tampak hebat pada contoh yang dihafalnya. Ujian sesungguhnya membutuhkan potongan yang belum pernah dilihat."
+        ],
+        [
+          "Delapan pengujian dari empat pecahan",
+          "Dalam penelitian EduceLab, tiap permukaan pecahan dibagi menjadi bagian atas dan bawah. Beri nomor satu sampai delapan. Sisihkan bagian pertama dan latih model dengan tujuh lainnya. Baru setelah itu minta model menandai tinta di bagian pertama. [6]",
+          "Ulangi dengan model baru dan sisihkan bagian kedua. Pada akhirnya, setiap bagian bergiliran menjadi contoh yang belum pernah dilihat. Gambar 1 dalam makalah itu menggabungkan hasil delapan model. Masing-masing menyumbang bagian yang disisihkan saat pelatihannya.",
+          "Bandingkan dengan foto inframerah. Di beberapa tempat kamu bisa mengikuti satu baris tulisan tetapi tetap sulit mengenali tiap huruf. Menghitung baris dan membaca kalimat adalah dua ujian yang sangat berbeda. [6]"
+        ],
+        [
+          "Tekstur mirip lumpur kering",
+          "Ada cara lain untuk menemukan contoh. Casey Handmer menghabiskan berjam-jam meneliti gambar dari dalam gulungan tertutup. Ia melihat jalur sempit yang sedikit menonjol dengan retakan halus. Pada foto jarak dekatnya, tepi beberapa jalur tampak sangat tajam. [8]",
+          "Farritor memakai petunjuk itu untuk menandai kemungkinan goresan pena pada papirus yang masih tergulung. Saat model menemukan kandidat lain, ia bisa menambah contoh dan melatihnya lagi. Di sini kedua kisah berpisah. Uji delapan bagian memakai pecahan. Farritor mengikuti tekstur di dalam gulungan tertutup. [2] [6]"
+        ],
+        [
+          "Yang muncul di ponsel",
+          "Farritor sedang di pesta ketika mendengar bahwa bagian baru papirus sudah dipetakan. Lewat ponsel, ia menjalankan proses di komputer rumah. Beberapa jam kemudian, ia melihat ΠΟΡ. [1]",
+          "Hadiah First Letters mensyaratkan sedikitnya sepuluh huruf di area empat sentimeter persegi. Tiga huruf itu baru permulaan. Pada gambar berikutnya, ahli bisa menandai tiga belas huruf dengan tingkat keyakinan berbeda. Secara terpisah, Youssef Nader menemukan kata yang sama dalam gambar yang lebih jelas. [2]"
+        ],
+        [
+          "Mengapa lengkungan itu disisihkan",
+          "Nader, Farritor, dan Julian Schilliger kemudian bekerja sama pada bagian teks yang jauh lebih panjang. Bidang pandang model pendeteksi tinta sangat kecil. Model menilai petak-petak bahan. Setelah petak disatukan, ahli bahasa Yunani melihat bentuk yang muncul. [9]",
+          "Lihat gambar 4 di halaman 13 makalah para ahli. Di kolom −14, guratan bundar pada gambar awal menggoda mata untuk melengkapinya menjadi huruf. Para pembaca menduga bintik gangguan kecil telah diperkuat. Pada gambar berikutnya, lengkungan itu hilang. [3]",
+          "Dengan membandingkan, kita bisa mempertanyakan gambar. Goresan mana yang tetap di tempatnya dalam berbagai percobaan? Mana yang bergantung pada versi yang sedang kamu lihat?"
+        ],
+        [
+          "Angka 4 dalam dua kisah berbeda",
+          "Nomor katalog gulungan dalam film ialah PHerc. Paris. 4. Vesuvius Challenge menyebutnya Scroll 1. Naskah lain, PHerc. 1667, disebut Scroll 4. Pada 2026, peneliti melaporkan berhasil membaca seluruh permukaan bertulisan yang tersisa pada naskah kedua. Gulungan dalam film baru terbaca sebagian. [10] [11]",
+          "Untuk Paris 4, pemindaian lebih rinci di Grenoble pada 2024 memperlihatkan endapan tinta pada penampang melintang. Peneliti memakai pembelajaran mesin untuk membantu memetakannya, lalu memproyeksikannya ke lembaran yang diratakan secara digital. Di area yang dibandingkan, polanya cocok dengan teks yang diperoleh dalam lomba sebelumnya. [10] [11]",
+          "Untuk pertama kalinya dalam bagian kisah ini, kamu bisa melihat lembaran dari samping dan mengetahui letak tintanya."
+        ],
+        [
+          "Tanda tanya di samping jubah",
+          "Kata yang berarti ungu masih ada di halaman 17 edisi ilmiah. Cari baris keempat kolom −12. Di seberangnya, terjemahan bahasa Inggris menduga warna itu merujuk pada jubah. Penerjemah menyisipkan tanda tanya setelah frasa itu. Kata yang jelas bisa berada di tengah kalimat yang rusak. [3]",
+          "Di bagian lain, penulis membahas kenikmatan makan. Apakah sesuatu yang langka pasti lebih enak daripada yang melimpah? Uraian yang tersisa cukup untuk mengenali kebiasaan kita membandingkan satu pengalaman dengan pengalaman lain. [9] [3]",
+          "Tanda tanya kecil itu menunjukkan batas bukti dengan tepat. Para ahli bisa membaca warnanya. Mereka kurang yakin apa yang berwarna ungu."
+        ]
+      ],
+      "chapters": [
+        "Tiga huruf Yunani",
+        "Perpustakaan yang terkubur",
+        "Ujung gulungan",
+        "Pecahan papirus",
+        "Cara AI belajar",
+        "Delapan bagian",
+        "Di dalam gulungan tertutup",
+        "Sabtu malam di Nebraska",
+        "Memeriksa kata",
+        "Pemindaian lebih rinci",
+        "Apa kata penulisnya?"
+      ],
+      "references": [
+        "Farritor menceritakan pesta, akses jarak jauh ke komputer, dan tiga huruf di ponsel. Penerbit mungkin mewajibkan langganan.",
+        "Penyelenggara menunjukkan hasil yang diajukan secara terpisah, label Farritor, dan tingkat keyakinan ahli untuk tiap huruf.",
+        "Bandingkan lengkungan di gambar 4 dengan gambar selanjutnya. Kolom −12 memuat kata Yunani di baris 4 dan tanda tanya dalam terjemahannya.",
+        "Menempatkan perpustakaan di vila tepat di luar kota kuno itu.",
+        "Pusat pemindaian menjelaskan bahan, upaya membuka papirus sebelumnya, dan pemilihan empat pecahan serta dua gulungan utuh.",
+        "Pemetaan titik foto ke hasil pemindaian, metode uji pecahan, dan cara membaca perbandingan di gambar 1.",
+        "Penjelasan cara menelusuri kesalahan pelatihan hingga ke bobot di dalam model.",
+        "Handmer memperlihatkan retakan pada jalur sempit di lembaran tergulung.",
+        "Tim, pemeriksaan kode secara independen, skala tiap prediksi, dan terjemahan awal bagian tentang makanan.",
+        "Penulis membedakan tiga naskah. Gambar 5 membandingkan pembacaan awal Paris 4 dengan endapan pada hasil pemindaian lebih rinci.",
+        "Ilustrasi perbandingan Paris 4 ada di bawah pengumuman tentang PHerc. 1667. Nomor katalog kedua gulungan itu berbeda."
+      ]
+    },
+    "ja": {
+      "title": "誰も開けない巻物を、AIはどうやって読んだのか",
+      "summary": "学生のスマホに浮かんだ3文字が、紫を意味する言葉につながった。別の行から消えた曲線を追うと、インクとスキャン時のノイズを見分ける難しさがわかる。",
+      "credit": "映像の巻物、スマホ、スキャン画像はイメージです。解説図の黒い筋とギリシャ語の例は説明用に作りました。下の出典には研究者自身が公開した画像もあります。",
+      "sections": [
+        [
+          "消えた線",
+          "米国ネブラスカ州のある土曜の夜、大学生ルーク・ファリターのスマホにギリシャ文字が三つ浮かんだ。パイ、オミクロン、ロー。行の続きがもう少し見えると、専門家には紫を意味する単語が読めた。 [1] [2]",
+          "同じ巻物で、もう一つ探してほしい跡がある。丸い文字の縁のようにカーブしている。初期の画像にはあるのに、後の画像では消えてしまう。 [3]",
+          "どちらの画像も、閉じたままのパピルスの巻物から得たものだ。専門家は何を根拠に、単語を残し、曲線を退けたのだろう。"
+        ],
+        [
+          "熱が残した蔵書",
+          "巻物はナポリ近郊、ヘルクラネウムの町外れの別荘から出土した。西暦79年のベスビオ火山の噴火でパピルスは熱を受けて炭化した。固く巻かれたまま残ったものもある。何世紀もたってから開こうとすると、文字のある面がばらばらに裂けかねなかった。 [4] [5]",
+          "もう一つの難題はインクだった。かつては淡い色の紙面にインクの炭素が黒く映えた。いまは紙そのものにも炭素が多い。繊維まで写る精度のX線画像でも、インクの線と周りの素材との濃淡の差はごく小さかった。 [5] [6]"
+        ],
+        [
+          "固まりの中で一枚の面をたどる",
+          "紙の巻物を端から見て、縁に指を当て、内側へたどってみよう。強く押しつぶされて渦巻きの一部が触れ合っていたら、ほんの少し近道しただけで、指は隣の層に移ってしまう。 [6]",
+          "スキャン画像でそれをすると、離れた場所の文章が隣り合ってしまう。研究者は何枚もの断面を通して同じ面を追い、各部分の位置関係を記録する。こうしてできた地図を平面に広げられる。",
+          "地図は逆向きにも使える。平面上で一点を選ぶと、元のスキャンの中でその点を囲む小さな立体領域に戻れる。これは一文字も見えないうちから役に立つ。 [6]"
+        ],
+        [
+          "破片だからこそできたこと",
+          "2019年、英国のダイヤモンド・ライト・ソースには無傷の巻物2本と断片4点が送られた。断片には文字が露出した部分がある。文字がくっきり出る赤外線で撮影し、同じ断片をX線でスキャンできた。 [5] [6]",
+          "二つの画像を重ね、写真に見える筆跡の真ん中を選ぶ。地図を使えばX線画像のどの小さな部分を見ればよいかわかる。文字の隙間へ少しずらせば、インクのないパピルスの例になる。閉じた巻物では難しい答え合わせが、断片ならできる。"
+        ],
+        [
+          "小さな判断を機械に教える",
+          "スキャンに黒い筋があるとしよう。写真で同じ場所を見ると、二文字の間の空白だ。プログラムが自信満々にインクと判定したら、役に立つ間違いになる。筋は映像用に作った例だが、比較は実際の訓練で行う。 [6]",
+          "プログラムは小さな試料の中心にインクがある確からしさを点数にする。訓練では写真から付けた正解ラベルと照らし合わせる。誤差逆伝播法という計算で、モデル内部の設定を変えると誤差にどう響くかがわかる。少しずつ調整を重ねると、点数を正解に近づけられる。 [6] [7]",
+          "覚えた例なら、モデルは見事な成績を出せるかもしれない。実力を試すには、見たことのない部分が必要だ。"
+        ],
+        [
+          "断片4点で8回試す方法",
+          "EduceLabの研究では4点の断片の表面をそれぞれ上下に分けた。領域に1から8まで番号を振ってみよう。1を取り分け、残りの7領域で訓練する。その後で初めて、1のインクを示すようモデルに求める。 [6]",
+          "次は新しいモデルで、2を除いてやり直す。最後にはすべての領域が一度ずつ未知の例になる。論文の図1は八つのモデルの結果を合わせたものだ。各モデルが担当したのは訓練で見せてもらえなかった領域だけだ。",
+          "赤外線写真と並べてみよう。一行を端まで追えても、個々の文字はなかなか読めないところがある。行数を数えるのと文を読むのとでは、試される力がまるで違う。 [6]"
+        ],
+        [
+          "乾いた泥のような模様",
+          "例を探す別の方法もあった。ケイシー・ハンドマーは閉じた巻物の内部画像を何時間も調べた。細いひびが走る、わずかに盛り上がった帯状の部分が目に留まった。本人の拡大画像を見ると、驚くほど輪郭が鮮明な帯もある。 [8]",
+          "ファリターはこの特徴を頼りに、巻かれたパピルス自体に筆跡らしい場所を記した。モデルが候補を見つけるたびに例を増やして訓練し直せる。ここで二つの話は分かれる。8領域の試験は断片の研究だ。ファリターは閉じた巻物の中の質感を追っていた。 [2] [6]"
+        ],
+        [
+          "スマホに届いたもの",
+          "新しい範囲の地図ができたと聞いたとき、ファリターはパーティーにいた。スマホから自宅のパソコンで処理を始めた。数時間後、画面にΠΟΡが見えた。 [1]",
+          "First Letters賞の条件は4平方センチの範囲に少なくとも10文字。最初の3文字は始まりだった。その後の画像では、専門家は確信の度合いに差をつけながら13文字を記せた。ユセフ・ナデルも独自に、より鮮明な画像で同じ単語を取り出した。 [2]"
+        ],
+        [
+          "曲線が採用されなかった理由",
+          "後にナデル、ファリター、ユリアン・シリンガーは共同でずっと広い範囲を調べた。インクを検出するモデルの視野はとても狭い。小さな領域ごとに点数を付ける。それらをつないで浮かぶ形を、ギリシャ語が読める専門家が見た。 [9]",
+          "専門家の論文の13ページ、図4を見てほしい。第−14欄の初期画像には、文字の続きを補いたくなる丸い線がある。読み手は小さなノイズが増幅された可能性を疑った。後の画像と比べると、曲線は消えていた。 [3]",
+          "こうして画像に異議を唱えられる。何度試しても同じ場所に残る線はどれか。今見ている一回の結果にしか現れないのはどれか。"
+        ],
+        [
+          "二つの話に登場する「4」",
+          "映像の巻物の目録番号はPHerc. Paris. 4。ベスビオ・チャレンジではScroll 1と呼ぶ。別の写本PHerc. 1667がScroll 4だ。2026年に残存する筆記面すべてを読んだと報告されたのは後者だ。映像の巻物はまだ一部しか読めていない。 [10] [11]",
+          "Paris 4では、2024年にグルノーブルで行った精密スキャンで、断面に付着したインクが見えた。機械学習を使って位置を記録し、平面に広げた紙面に投影した。比べた範囲では、以前の賞で復元した文章と模様が重なった。 [10] [11]",
+          "ここに来て初めて、紙を横から見てインクがどこに載っているかを確かめられる。"
+        ],
+        [
+          "外套の横の疑問符",
+          "紫を表す単語は、研究者が刊行した校訂版の17ページに残っている。第−12欄の4行目だ。向かいの英訳では外套の色ではないかとし、その語句の後に疑問符を付けている。傷んだ文の中に、はっきり読める単語がある。 [3]",
+          "別の箇所で著者は食の楽しみを考える。珍しいものは、ふんだんにあるものより必ずおいしいのか。残った議論から、ある体験を別の体験と比べるおなじみの習慣が見えてくる。 [9] [3]",
+          "小さな疑問符は、証拠がどこまで届いたかを実に正確に示す。色は読めた。何が紫だったかについては、そこまで確かではなかった。"
+        ]
+      ],
+      "chapters": [
+        "ギリシャ文字が三つ",
+        "埋もれた図書館",
+        "巻物の端",
+        "壊れた断片",
+        "AIの学び方",
+        "八つの領域",
+        "閉じた巻物の中",
+        "ネブラスカの土曜の夜",
+        "単語の検証",
+        "より精密なスキャン",
+        "書き手が語ること"
+      ],
+      "references": [
+        "ファリターがパーティー、パソコンへの遠隔接続、スマホの3文字を語る。購読が必要な場合がある。",
+        "主催者が別々の応募作、ファリターのラベル、専門家の文字ごとの確信度を示している。",
+        "図4の丸い線を後の画像と比較できる。第−12欄の4行目にギリシャ語の単語、英訳に疑問符がある。",
+        "図書館の場所を古代の町のすぐ外にある別荘と特定している。",
+        "スキャン施設が資料、過去の開封の試み、断片4点と無傷の巻物2本を選んだ経緯を説明する。",
+        "写真の点とスキャンの対応、断片の試験方法、図1の比較の読み方。",
+        "訓練の誤差をモデル内部の重みまでさかのぼる方法の説明。",
+        "ハンドマーが巻かれた紙の細い帯に見つけたひびを画像で示す。",
+        "チーム構成、コードの独立検証、各予測の範囲、食に関する箇所の暫定訳。",
+        "著者は研究した三つの写本を区別している。図5でParis 4の従来の読みと精密スキャンで見えるインクを比較できる。",
+        "Paris 4の画像比較はPHerc. 1667の発表の下にある。両者の目録番号は異なる。"
+      ]
     }
   }
 }

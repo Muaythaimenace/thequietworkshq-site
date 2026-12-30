@@ -347,6 +347,12 @@ def refresh(raw, now, acquire=acquire_poster, *, sync_blog=False, require_articl
         # Older missing editions must not replace newer, complete work or
         # fall back to republishing a YouTube description as an article.
         rows=[r for r in rows if r[1] in docs]
+        # Only public, validated records reach here. English is a valid fallback,
+        # but translated navigation alone does not make a translated story.
+        english_only = [r[1] for r in rows if set(docs[r[1]]['editions']) == {'en'}]
+        if english_only:
+            print('::warning::Story text is still English in the other language menus. '
+                  'Add the missing article editions for: ' + ', '.join(english_only))
     item = rows[0][:4]
     video = item[1]
     same = current_id == video

@@ -294,6 +294,840 @@
         "Panuve’s figures for the borrowed and spare cable, the assembled replacement, the repeater and the end of the search.",
         "The return of traffic and the limited use of satellite services while the cable was down."
       ]
+    },
+    "es": {
+      "title": "Se rompió un cable bajo el océano. ¿Cómo lo encontraron?",
+      "summary": "Un pulso de luz situó la rotura a unos 37 kilómetros de la costa. El barco llegó y no vio el cable. La pista estaba en qué medían esos 37 kilómetros.",
+      "credit": "La película reconstruye la búsqueda con equipos y rutas simplificados y un gráfico esquemático del tráfico. Exageramos la altura del relieve submarino. Los mapas son ilustrativos y no sirven para navegar. Todas las distancias son aproximadas.",
+      "sections": [
+        [
+          "Una distancia sin destino",
+          "A principios de febrero de 2022, el buque cablero Reliance bajó un vehículo teledirigido al Pacífico. Tenían una buena pista. Una prueba en el cable de Tonga a Fiyi situaba la rotura a unos 37 kilómetros. En esa primera búsqueda el vehículo no encontró el cable. [1]",
+          "El 15 de enero, la erupción del Hunga Tonga–Hunga Haʻapai y el posterior tsunami destruyeron viviendas y causaron muertes en Tonga. Mientras las familias intentaban comunicarse, el país perdió su único cable internacional de fibra óptica. La ruta a Fiyi superaba los 800 kilómetros. En algún punto había que encontrar dos extremos que se pudieran unir. [2] [3] [4]",
+          "Empecemos por lo que aún podían hacer en tierra. Podían enviar luz por un cable roto."
+        ],
+        [
+          "El extremo que ya tenían",
+          "Tonga Cable informó de que sus estaciones seguían intactas. En Tongatapu, un extremo de la fibra de vidrio aún entraba directamente en el agua. Los ingenieros de Tonga y Fiyi podían probar la conexión desde sus respectivos extremos. La primera estimación situó los daños a unos 37 kilómetros del lado de Tonga. [5] [6]",
+          "En aguas profundas, un cable submarino puede tener el grosor de una manguera de jardín. Gran parte de ese espesor protege el interior. La protección varía a lo largo de la ruta, sobre todo cerca de tierra. La luz viaja por las fibras de vidrio del centro. [7] [8]"
+        ],
+        [
+          "Ida y vuelta en menos de un milisegundo",
+          "Envía un pulso breve por una fibra. Parte de la luz se dispersa hacia atrás por el camino. Una rotura puede devolver al instrumento un reflejo claro. Midiendo cuánto tarda en volver se estima la distancia a lo largo de la fibra. La técnica se llama reflectometría óptica en el dominio del tiempo. [9] [10]",
+          "Hagamos el cálculo al revés. Imagina un reflejo limpio a 37 kilómetros por la fibra. Redondeemos la velocidad en el vidrio a 200.000 kilómetros por segundo. Son 37 de ida y 37 de vuelta. Divide 74 entre 200.000 y obtienes 0,00037 segundos.",
+          "Es un ejemplo de la escala de la medición. No tenemos la traza original, la velocidad exacta del pulso ni constancia de qué prueba dio la estimación inicial. La operadora advirtió que al levantar el cable podían aparecer más daños. [6] [11]"
+        ],
+        [
+          "Mover el cable sin cambiar la medida",
+          "Pon un cordel junto al borde de una mesa. Sujeta un extremo con el dedo y haz una marca a mitad de camino. Tira del centro hacia un lado hasta formar una curva. Mide desde el dedo hasta la marca siguiendo el cordel. Sale lo mismo. Mira dónde queda ahora la marca.",
+          "Una carta náutica permite convertir una longitud en un lugar de búsqueda si el cable sigue la ruta registrada. El eco da la longitud. No indica cuánto se desplazó la línea hacia un lado. [9]",
+          "Hay otro límite. La luz que vuelve del primer corte completo no cuenta qué pasó en el tramo desconectado. Un final nítido en la traza puede ocultar numerosos fragmentos. [6] [11]"
+        ],
+        [
+          "Tres relojes en una misma tarde",
+          "La primera gran explosión ocurrió hacia las 17:15 en Tonga. La segunda, seis minutos después. Un estudio en Science sitúa el fallo del cable internacional más de una hora después de ambas. Para entonces ya habían salido del país algunos vídeos de las olas. [11] [1]",
+          "El minuto exacto depende de qué midas. Kentik vio caer el tráfico hacia Tonga sobre las 17:30 y desaparecer hacia las 18:40. Cloudflare observó un aumento de los anuncios de retirada de rutas de internet hacia las 18:35. Los investigadores sitúan la pérdida de transmisión del cable internacional a las 18:44. Son observaciones desde distintos puntos de la red. [11] [12] [13]",
+          "Cualquiera de las horas más tardías deja un largo intervalo tras las explosiones. La primera caída del tráfico por sí sola no dice qué se rompió ni por qué."
+        ],
+        [
+          "El cable entre las islas",
+          "Un segundo cable de Tonga unía islas del país. Pasaba mucho más cerca del volcán. Los investigadores sitúan su fallo a las 17:30 locales. Tenían así otro lugar y otra hora para trabajar. [5] [11]",
+          "A partir de las distancias posibles y del momento de los colapsos sobre el volcán, estimaron que el frente de una corriente pudo avanzar a una media de 63 a 122 kilómetros por hora hasta el cable nacional. El intervalo corresponde al primer tramo. Aplicar el máximo a todo el trayecto hasta el cable internacional daría por supuesto lo que intentaban averiguar. [11]"
+        ],
+        [
+          "Las huellas en el fondo marino",
+          "Estudios posteriores revelaron un valle entre montañas submarinas cerca de la ruta internacional. En el fondo había hileras de crestas de uno o dos metros de altura. Las muestras contenían capas de material volcánico. Encontraron un tramo de cable cinco kilómetros al norte de donde se había tendido. [11] [14]",
+          "Los investigadores reconstruyeron una secuencia en la que parte de la columna eruptiva se desplomó en el mar. Agua cargada de restos volcánicos corrió por el fondo con impulso suficiente para remontar pendientes. Pudo haber varios colapsos. Las pruebas no aclaran cuántas corrientes hubo ni si la primera alcanzó ambos cables. [11]",
+          "La película muestra la forma general del terreno, dibujada con dos modelos de relieve de la NOAA. Las pruebas de lo que pasó sobre él proceden de las mediciones y las muestras. [15] [16]"
+        ],
+        [
+          "Un pequeño cambio de rumbo",
+          "Cuando se cortó la conexión, el Reliance estaba en Puerto Moresby, Papúa Nueva Guinea. Había recorrido miles de kilómetros para llegar. Tras buscar sin éxito a la distancia estimada, retrocedió apenas un par de kilómetros hacia Tongatapu. [3] [1]",
+          "Allí engancharon la línea y subieron el extremo de Tonga. Según los informes, el corte estaba a unos 36 kilómetros de la estación de Sopu. Como longitudes desde tierra, la estimación y el extremo recuperado casi coincidían. Seguimos sin saber por qué el vehículo no vio el cable la primera vez. [1] [17]"
+        ],
+        [
+          "Cómo atrapar una línea invisible",
+          "Arrastrar un gancho por la ruta trazada deja poco margen de error. Podrías pasar horas en paralelo al cable. Un buque cablero puede arrastrar un rezón casi en ángulo recto respecto a la ruta prevista. En algún punto del cruce el gancho tiene ocasión de pasar por debajo. [1] [18]",
+          "Trabajaban a una profundidad de entre dos y dos kilómetros y medio. Según James Panuve, director ejecutivo de Tonga Cable, un tramo estaba cubierto por unos 30 centímetros de sedimento. Son dos obstáculos distintos. Primero hay que llegar al fondo. Luego pasar por debajo del cable. [14] [19]"
+        ],
+        [
+          "Un trozo puede tener dos extremos inútiles",
+          "El 9 de febrero la tripulación comunicó que había encontrado cable del lado de Fiyi. Una prueba en esa dirección apuntó a otra avería unos nueve kilómetros más allá. El tramo izado podía llevar a Fiyi o a otra rotura. [17]",
+          "Panuve describió después ocho intentos de recuperar el extremo de Fiyi. En el primero subieron 1,2 kilómetros de cable. En el séptimo, 9,3. Solo en el octavo consiguieron el extremo que necesitaban. [14]",
+          "Encontrar un extremo significaba poder enviar desde él una señal a un destino útil. El mismo tipo de prueba que orientó al barco podía descartar un tramo tendido en cubierta."
+        ],
+        [
+          "Tres longitudes que parecen una sola",
+          "Las cifras de la búsqueda parecen discrepar en decenas de kilómetros. Si ponemos una pregunta distinta junto a cada una, todo se entiende mejor. [6] [14] [20]",
+          "La primera medida parte de la estación en tierra. La siguiente cubre el hueco entre extremos útiles. La última se refiere al material sin localizar. Parte del cable dañado ya estaba a bordo en pedazos. Por eso la longitud desaparecida podía ser menor que el hueco."
+        ],
+        [
+          "De dónde salió el repuesto",
+          "Tonga Cable tenía 28 kilómetros de reserva. Otro cliente con existencias en el Reliance prestó 59. Sumaban 87 kilómetros. También pudieron aprovechar material recuperado. Panuve cifró en unos 92 kilómetros el tramo preparado. Los números redondeados no permiten inventariar con exactitud las piezas recuperadas. [20]",
+          "Necesitaban además un repetidor, un aparato que refuerza la señal a su paso por la fibra. El sistema original tenía seis. El último antes de Tonga seguía desaparecido. Con el nuevo tramo instalaron un sustituto. [14] [20]"
+        ],
+        [
+          "Vuelve la conexión",
+          "El 22 de febrero, 38 días después del fallo, el tráfico de internet se disparó al volver el enlace internacional. Durante el corte había pasado algo de tráfico. Algunas empresas pudieron conectarse por satélite. La línea plana de la película representa el tráfico por el cable roto. [21]",
+          "Al terminar la búsqueda aún faltaban unos 55 kilómetros de cable viejo, según Panuve. Esa era la situación al concluir la reparación. Los relatos que consultamos no establecen qué pasó después con ellos. [20]",
+          "Una vez en cubierta los dos extremos útiles, ya no hacía falta encontrar el cable perdido. La tripulación podía reconstruir el tramo intermedio."
+        ]
+      ],
+      "chapters": [
+        "El cable roto",
+        "El lado de Tonga",
+        "El eco",
+        "Qué midió el eco",
+        "La tarde de la erupción",
+        "El segundo cable",
+        "Volvamos a la erupción",
+        "El barco de reparación",
+        "Pescar el cable",
+        "El otro extremo",
+        "Medir el hueco",
+        "Preparar la reparación",
+        "El cable nuevo"
+      ],
+      "table": {
+        "at": 440,
+        "caption": "Qué mide cada distancia",
+        "rows": [
+          [
+            "Longitud indicada",
+            "Qué describe"
+          ],
+          [
+            "Unos 37 km",
+            "De la estación de Tonga al primer indicio de daños"
+          ],
+          [
+            "Más de 80 km",
+            "La separación entre los dos extremos útiles"
+          ],
+          [
+            "Unos 55 km",
+            "Cable viejo sin localizar al terminar la búsqueda"
+          ]
+        ]
+      },
+      "references": [
+        "Movimientos del barco, primera búsqueda fallida con el vehículo y recuperación más cerca de Tongatapu. No explica por qué el primer intento falló.",
+        "Primeros balances oficiales de muertes y daños en las islas según lo que se sabía entonces.",
+        "Longitud y función del enlace con Fiyi, prueba del pulso y ubicación del barco en Papúa Nueva Guinea.",
+        "Una presentación de la operadora da la longitud original y el único par de fibras. Informes posteriores citan longitudes algo distintas.",
+        "La empresa confirmó que sus estaciones seguían intactas y dio las primeras estimaciones de daños en ambos enlaces.",
+        "Estimación de 37 km, pruebas desde ambos países y límites de lo que se sabía antes de izar el cable.",
+        "Tamaño y estructura típicos de los cables de aguas profundas. La comparación con la manguera es aproximada.",
+        "Tipos de cable y capas protectoras propuestos para cada tramo.",
+        "Un fabricante explica la distancia medida a lo largo del cable y cómo afectan los repetidores al alcance de la prueba.",
+        "Una explicación temprana de cómo un pulso de luz ayuda a localizar averías desde tierra.",
+        "Horas de los fallos, estudios batimétricos, depósitos y límites de la reconstrucción. La tabla S1 distingue rutas posibles y velocidades medias.",
+        "Los datos agregados muestran una primera caída y una desconexión posterior. La gráfica por sí sola no identifica la causa de la caída inicial.",
+        "Primeras mediciones de retiradas de rutas y actividad de internet desde fuera de Tonga.",
+        "Relato de la operadora sobre los intentos, las longitudes recuperadas, el hueco y el repetidor.",
+        "Uno de los conjuntos mundiales de datos de elevación usados para ilustrar el fondo. No determina la posición del cable.",
+        "Segundo modelo de relieve acreditado en el film y su documentación. Exageramos la altura para mostrar mejor el fondo.",
+        "Informe de la época sobre la primera recuperación del lado de Fiyi y los indicios de otras averías.",
+        "Otra explicación de la maniobra con el gancho basada en el relato de Speidel. Describe la misma evidencia.",
+        "Otro informe sobre la profundidad y el tramo desaparecido. Panuve también fue fuente de Matangi Tonga.",
+        "Cifras de Panuve sobre cable prestado y de reserva, tramo preparado, repetidor y fin de la búsqueda.",
+        "Reanudación del tráfico y uso limitado del satélite durante el corte."
+      ]
+    },
+    "fr": {
+      "title": "Un câble a lâché sous l’océan. Comment l’a-t-on retrouvé ?",
+      "summary": "Une impulsion lumineuse situait la rupture à environ 37 km de la côte. Sur place, aucun câble en vue. Que mesuraient ces 37 kilomètres ?",
+      "credit": "Le film reconstitue les recherches avec du matériel et des tracés simplifiés et un graphique schématique du trafic. Le relief sous-marin est amplifié. Les cartes sont des illustrations impropres à la navigation. Toutes les distances sont approximatives.",
+      "sections": [
+        [
+          "Une distance sans destination",
+          "Début février 2022, le câblier Reliance fait descendre un engin télécommandé dans le Pacifique. L’équipage a une bonne piste. Un essai sur le câble reliant les Tonga aux Fidji situe la rupture à environ 37 kilomètres. Lors de cette première recherche, l’engin ne trouve pas le câble. [1]",
+          "Le 15 janvier, l’éruption du Hunga Tonga–Hunga Haʻapai et le tsunami qui a suivi ont détruit des maisons et fait des morts aux Tonga. Alors que les familles tentaient de se joindre, le pays a perdu son seul câble international à fibre optique. Sur les plus de 800 kilomètres du trajet vers les Fidji, il fallait retrouver deux extrémités à raccorder. [2] [3] [4]",
+          "Commençons par ce que les équipes à terre pouvaient encore faire. Envoyer de la lumière dans un câble rompu."
+        ],
+        [
+          "Le bout qu’on avait déjà",
+          "Tonga Cable a annoncé que ses stations étaient intactes. À Tongatapu, un bout de la fibre de verre plongeait toujours dans l’eau. Les ingénieurs des Tonga et des Fidji pouvaient tester la liaison chacun de leur côté. La première estimation situait les dégâts à environ 37 kilomètres côté tongien. [5] [6]",
+          "En eau profonde, un câble peut avoir l’épaisseur d’un tuyau d’arrosage. Une grande partie sert à protéger l’intérieur. Cette protection peut varier au fil du trajet, surtout près des côtes. La lumière circule dans les fibres de verre du centre. [7] [8]"
+        ],
+        [
+          "Un aller-retour en moins d’une milliseconde",
+          "Envoie une brève impulsion dans une fibre. Un peu de lumière est rétrodiffusée en chemin. Une rupture peut renvoyer un reflet net vers l’instrument. En chronométrant le retour, on estime la distance le long de la fibre. C’est la réflectométrie optique dans le domaine temporel. [9] [10]",
+          "Faisons le calcul à l’envers. Imagine un reflet net à 37 kilomètres le long de la fibre. Arrondissons la vitesse dans le verre à 200 000 kilomètres par seconde. La lumière parcourt 37 kilomètres à l’aller et 37 au retour. Divise 74 par 200 000 et tu obtiens 0,00037 seconde.",
+          "Ce calcul donne un ordre de grandeur. Nous n’avons ni la courbe originale ni la vitesse exacte de l’impulsion ni de document identifiant le test de la première estimation. L’opérateur prévenait que d’autres dégâts pourraient apparaître en remontant le câble. [6] [11]"
+        ],
+        [
+          "Déplacer le câble sans changer le résultat",
+          "Pose une ficelle le long d’une table, bloque une extrémité du doigt et fais une marque à mi-longueur. Tire le milieu de côté pour former une courbe. Mesure du doigt à la marque en suivant la ficelle. La longueur reste la même. Regarde où est la marque.",
+          "Une carte marine permet de transformer une longueur en zone de recherche si le câble suit encore le tracé enregistré. L’écho donne la longueur. Il ne dit rien du déplacement latéral de la ligne. [9]",
+          "Autre limite, la lumière réfléchie à la première rupture complète ne dit rien du tronçon déconnecté au-delà. Une courbe qui s’arrête net peut cacher quantité de morceaux. [6] [11]"
+        ],
+        [
+          "Trois horloges le même soir",
+          "Aux Tonga, la première des deux grandes explosions se produit vers 17 h 15. La seconde suit six minutes après. Une étude publiée dans Science situe la panne internationale plus d’une heure après les deux explosions. Entre-temps, des vidéos des vagues ont déjà quitté le pays. [11] [1]",
+          "La minute exacte dépend de ce qu’on mesure. Kentik observe une forte baisse du trafic vers les Tonga vers 17 h 30, puis sa disparition vers 18 h 40. Cloudflare voit bondir les annonces de retrait de routes internet vers 18 h 35. Les chercheurs situent la perte de transmission du câble international à 18 h 44. Les observations viennent de points différents du réseau. [11] [12] [13]",
+          "Toutes les heures tardives laissent un long intervalle après les explosions. La première baisse de trafic ne révèle à elle seule ni ce qui a cédé ni pourquoi."
+        ],
+        [
+          "La liaison entre les îles",
+          "Un deuxième câble reliait des îles de l’archipel. Il passait bien plus près du volcan. Les chercheurs situent sa panne à 17 h 30, heure locale. Ils disposent ainsi d’un deuxième lieu et d’un deuxième horaire. [5] [11]",
+          "À partir des distances possibles et de l’heure des effondrements au-dessus du volcan, ils estiment que le front d’un courant aurait pu avancer en moyenne de 63 à 122 kilomètres par heure jusqu’au câble intérieur. Cette fourchette vaut pour ce premier parcours. Appliquer le maximum jusqu’au câble international reviendrait à supposer ce qu’ils cherchaient à établir. [11]"
+        ],
+        [
+          "Les traces sur le fond",
+          "Des relevés ultérieurs ont révélé une vallée entre des montagnes sous-marines près de la liaison internationale. Des rangées de crêtes d’un à deux mètres en tapissaient le fond. Les prélèvements contenaient des couches de matériaux volcaniques. Une section du câble a été retrouvée cinq kilomètres au nord du lieu de pose. [11] [14]",
+          "Les chercheurs ont reconstitué un scénario où une partie de la colonne éruptive s’effondre dans la mer. De l’eau chargée de débris volcaniques dévale le fond avec assez d’élan pour remonter des pentes. Plusieurs effondrements ont pu déclencher ces mouvements. On ignore le nombre de courants et si le premier a atteint les deux câbles. [11]",
+          "Deux modèles de relief de la NOAA nous ont servi à dessiner les grandes lignes du terrain. Ce sont les relevés et les échantillons qui renseignent sur ce qui l’a traversé. [15] [16]"
+        ],
+        [
+          "Un petit changement de cap",
+          "À la coupure, le Reliance était à Port Moresby en Papouasie-Nouvelle-Guinée. Il a parcouru des milliers de kilomètres pour arriver sur place. Après l’échec à la distance estimée, il a rebroussé chemin d’à peine deux kilomètres vers Tongatapu. [3] [1]",
+          "L’équipage y a accroché le câble et remonté le bout côté Tonga. La rupture aurait été à environ 36 kilomètres de la station de Sopu. Mesurées depuis la côte, les deux longueurs sont remarquablement proches. On ignore toujours pourquoi l’engin a raté le câble au premier passage. [1] [17]"
+        ],
+        [
+          "Attraper une ligne invisible",
+          "Traîner un crochet le long du tracé laisserait peu de marge. On pourrait longer le câble pendant des heures sans le toucher. Un câblier peut plutôt tirer un grappin presque à angle droit par rapport au tracé prévu. En le traversant, le crochet a une chance de passer sous le câble. [1] [18]",
+          "L’équipage travaillait par deux à deux kilomètres et demi de fond. Selon James Panuve, directeur général de Tonga Cable, environ 30 centimètres de sédiments recouvraient un tronçon. Deux obstacles distincts. Atteindre le fond, puis passer sous le câble. [14] [19]"
+        ],
+        [
+          "Un morceau peut avoir deux extrémités inutilisables",
+          "Le 9 février, l’équipage annonce avoir trouvé du câble côté fidjien. Un test vers les Fidji suggère une autre panne environ neuf kilomètres plus loin. Un beau morceau remonté du fond peut mener aux Fidji comme à la rupture suivante. [17]",
+          "Panuve a ensuite décrit huit tentatives pour récupérer le bout côté Fidji. La première a ramené 1,2 kilomètre de câble. La septième, 9,3 kilomètres. Seule la huitième a fourni l’extrémité recherchée. [14]",
+          "Trouver le bon bout, c’était pouvoir y envoyer un signal vers une destination utile. Le type de test qui avait guidé le navire pouvait maintenant disqualifier un morceau posé sur son pont."
+        ],
+        [
+          "Trois longueurs qui se ressemblent",
+          "Les chiffres semblent parfois se contredire de plusieurs dizaines de kilomètres. Associe une question différente à chacun et le récit devient plus clair. [6] [14] [20]",
+          "La première mesure part de la station à terre. La deuxième couvre le vide entre les extrémités utilisables. La dernière concerne le matériel introuvable. Une partie du câble endommagé était déjà à bord en morceaux. La longueur manquante pouvait donc être inférieure à l’écart."
+        ],
+        [
+          "D’où venait le câble de remplacement ?",
+          "Tonga Cable avait 28 kilomètres en réserve. Un autre client disposant de stock à bord du Reliance en a prêté 59. Soit 87 kilomètres en tout. L’équipage pouvait aussi réutiliser du matériel récupéré. Selon Panuve, le tronçon assemblé mesurait environ 92 kilomètres. Ces chiffres arrondis ne donnent pas le détail des morceaux réemployés. [20]",
+          "Il fallait aussi un répéteur, appareil qui renforce le signal dans la fibre. Le système d’origine en comptait six. Le dernier avant les Tonga restait introuvable. Un nouveau répéteur a été posé avec le tronçon. [14] [20]"
+        ],
+        [
+          "La liaison revient",
+          "Le 22 février, 38 jours après la panne, le trafic internet bondit avec la remise en service de la liaison internationale. Un peu de trafic avait continué à passer. Certaines entreprises avaient pu utiliser des connexions par satellite. La ligne plate du film représente le trafic du câble rompu. [21]",
+          "À la fin des recherches, environ 55 kilomètres de l’ancien câble manquaient toujours selon Panuve. C’était la situation à la fin de la réparation. Nos sources ne permettent pas de dire ce qu’ils sont devenus ensuite. [20]",
+          "Une fois les deux extrémités utilisables sur le pont, plus besoin de retrouver le câble disparu. L’équipage pouvait reconstruire la section intermédiaire."
+        ]
+      ],
+      "chapters": [
+        "Le câble rompu",
+        "Côté Tonga",
+        "L’écho",
+        "Ce que mesurait l’écho",
+        "Le soir de l’éruption",
+        "Le second câble",
+        "Retour à l’éruption",
+        "Le navire de réparation",
+        "À la pêche au câble",
+        "L’autre bout",
+        "Mesurer l’écart",
+        "Préparer la réparation",
+        "Le nouveau câble"
+      ],
+      "table": {
+        "at": 440,
+        "caption": "Ce que mesure chaque distance",
+        "rows": [
+          [
+            "Longueur indiquée",
+            "Ce qu’elle décrit"
+          ],
+          [
+            "Environ 37 km",
+            "De la station des Tonga au premier signe de dommage"
+          ],
+          [
+            "Plus de 80 km",
+            "L’écart entre les deux extrémités à raccorder"
+          ],
+          [
+            "Environ 55 km",
+            "Ancien câble introuvable à la fin des recherches"
+          ]
+        ]
+      },
+      "references": [
+        "Déplacements du navire, échec initial de l’engin et récupération plus près de Tongatapu. Le récit n’explique pas le premier échec.",
+        "Premiers bilans officiels des victimes et des dégâts dans les îles, selon les informations disponibles à l’époque.",
+        "Longueur et rôle de la liaison avec les Fidji, essai par impulsion et position du navire en Papouasie-Nouvelle-Guinée.",
+        "L’opérateur présente la longueur initiale et l’unique paire de fibres. Des récits ultérieurs donnent des longueurs légèrement différentes.",
+        "La société signale que ses stations sont intactes et évalue les premiers dégâts sur les deux liaisons.",
+        "Estimation de 37 km, tests depuis les deux pays et limites des connaissances avant la remontée du câble.",
+        "Dimensions et structure habituelles des câbles de grande profondeur. Le parallèle avec le tuyau d’arrosage est approximatif.",
+        "Types de câbles et couches de protection proposés selon les tronçons.",
+        "Un fabricant explique la mesure le long du câble et l’effet des répéteurs sur la portée des tests.",
+        "Une des premières explications de la localisation d’une panne depuis la côte par impulsion lumineuse.",
+        "Heures des pannes, relevés bathymétriques, dépôts et limites de la reconstitution. Le tableau S1 distingue trajets possibles et vitesses moyennes.",
+        "Le trafic agrégé baisse avant de s’interrompre. Le graphique seul ne donne pas la cause de la première baisse.",
+        "Premières observations des retraits de routes et du trafic depuis l’extérieur des Tonga.",
+        "Récit de l’opérateur sur les tentatives de récupération, les longueurs, l’écart et le répéteur.",
+        "Un des jeux de données mondiaux utilisés pour dessiner le fond. Il ne situe pas le câble.",
+        "Second modèle de relief cité dans le film et sa documentation. La hauteur est amplifiée pour faciliter la lecture.",
+        "Récit de l’époque sur la première récupération côté Fidji et les indices d’autres pannes.",
+        "Autre explication du grappin fondée sur le récit de Speidel. Les éléments de preuve sont les mêmes.",
+        "Autre récit sur la profondeur et la section manquante. Panuve a aussi renseigné Matangi Tonga.",
+        "Chiffres de Panuve sur le prêt, les réserves, le câble assemblé, le répéteur et la fin des recherches.",
+        "Retour du trafic et recours limité aux satellites pendant la panne."
+      ]
+    },
+    "de": {
+      "title": "Ein Kabel riss unter dem Meer. Wie hat man es gefunden?",
+      "summary": "Ein Lichtimpuls deutete auf einen Bruch 37 Kilometer vor der Küste hin. Doch dort sah die Crew kein Kabel. Was genau wurde da gemessen?",
+      "credit": "Der Film stellt die Suche mit vereinfachten Geräten, Routen und einer schematischen Verkehrskurve nach. Die Höhen des Meeresbodens sind überzeichnet. Die Karten dienen der Anschauung und eignen sich nicht zur Navigation. Alle Entfernungen sind Näherungswerte.",
+      "sections": [
+        [
+          "Eine Entfernung ohne Ziel",
+          "Anfang Februar 2022 ließ das Kabelschiff Reliance ein ferngesteuertes Fahrzeug in den Pazifik hinab. Die Besatzung hatte einen guten Anhaltspunkt. Ein Test am Kabel von Tonga nach Fidschi hatte den Bruch etwa 37 Kilometer vor der Küste verortet. Beim ersten Versuch fand das Fahrzeug das Kabel nicht. [1]",
+          "Am 15. Januar hatten der Ausbruch des Hunga Tonga–Hunga Haʻapai und der folgende Tsunami Häuser zerstört und Menschen in Tonga das Leben gekostet. Während Familien einander zu erreichen versuchten, verlor das Land sein einziges internationales Glasfaserkabel. Irgendwo auf dem gut 800 Kilometer langen Weg nach Fidschi musste die Besatzung zwei Enden finden, die sich verbinden ließen. [2] [3] [4]",
+          "Was konnten die Leute an Land noch tun? Sie konnten Licht in ein gerissenes Kabel schicken."
+        ],
+        [
+          "Das Ende, das sie schon hatten",
+          "Laut Tonga Cable waren die Stationen unversehrt. Auf Tongatapu führte ein Ende der Glasfaser weiter direkt ins Wasser. Die Ingenieure in Tonga und Fidschi konnten die Verbindung jeweils von ihrem Ende aus prüfen. Nach erster Schätzung lag der Schaden rund 37 Kilometer von der tongaischen Seite entfernt. [5] [6]",
+          "In der Tiefsee kann ein Kabel etwa so dick wie ein Gartenschlauch sein. Ein großer Teil davon schützt das Innere. Der Schutz kann sich unterwegs ändern, vor allem in Küstennähe. Das Licht läuft durch Glasfasern in der Mitte. [7] [8]"
+        ],
+        [
+          "Hin und zurück in weniger als einer Millisekunde",
+          "Schick einen kurzen Lichtimpuls in die Faser. Unterwegs wird ein wenig Licht zurückgestreut. An einem Bruch kann eine deutliche Reflexion zum Messgerät zurückkehren. Aus der Laufzeit lässt sich die Strecke entlang der Faser schätzen. Das Verfahren heißt optische Zeitbereichsreflektometrie. [9] [10]",
+          "Rechnen wir rückwärts. Stell dir eine klare Reflexion nach 37 Kilometern Glasfaser vor. Für die Geschwindigkeit im Glas nehmen wir runde 200.000 Kilometer pro Sekunde an. Der Impuls läuft 37 Kilometer hin und 37 zurück. 74 geteilt durch 200.000 ergibt 0,00037 Sekunden.",
+          "Das Beispiel zeigt die Größenordnung. Uns fehlen die ursprüngliche Messkurve, die genaue Geschwindigkeit und ein Beleg dafür, welcher Test die erste Schätzung ergab. Der Betreiber warnte zudem, beim Heben könnten weitere Schäden sichtbar werden. [6] [11]"
+        ],
+        [
+          "Das Kabel bewegt sich, der Messwert bleibt",
+          "Leg eine Schnur an eine Tischkante, halte ein Ende fest und markiere die Mitte. Zieh die Mitte seitlich zu einem Bogen. Miss vom Finger bis zur Markierung an der Schnur entlang. Das Ergebnis bleibt gleich. Schau jetzt, wo die Markierung liegt.",
+          "Aus einer Länge lässt sich mit der Seekarte ein Suchgebiet ableiten, solange das Kabel noch auf der eingezeichneten Route liegt. Das Echo liefert die Länge. Es verrät nicht, wie weit sich die Leitung seitlich verschoben hat. [9]",
+          "Es gibt eine zweite Grenze. Das Licht vom ersten vollständigen Bruch sagt nichts über das abgetrennte Stück dahinter aus. Ein einziges scharfes Ende der Messkurve kann viele Bruchstücke verbergen. [6] [11]"
+        ],
+        [
+          "Drei Uhren am selben Abend",
+          "Die erste der beiden großen Explosionen ereignete sich in Tonga gegen 17:15 Uhr, die zweite sechs Minuten später. Eine Studie in Science datiert den Ausfall des internationalen Kabels auf mehr als eine Stunde nach beiden Explosionen. Einige Videos der Wellen waren da schon ins Ausland gelangt. [11] [1]",
+          "Die genaue Minute hängt von der Messung ab. Kentik sah den Datenverkehr nach Tonga gegen 17:30 Uhr einbrechen und gegen 18:40 Uhr verschwinden. Cloudflare verzeichnete gegen 18:35 Uhr besonders viele Meldungen über zurückgezogene Internetrouten. Laut Forschern fiel die Übertragung im internationalen Kabel um 18:44 Uhr aus. Die Beobachtungen stammen von verschiedenen Stellen im Netz. [11] [12] [13]",
+          "Alle späteren Zeiten lassen einen beträchtlichen Abstand zu den Explosionen. Der frühe Rückgang allein verrät weder, was kaputtging, noch warum."
+        ],
+        [
+          "Die Leitung zwischen den Inseln",
+          "Ein zweites Kabel verband Inseln innerhalb Tongas. Es verlief viel näher am Vulkan. Die Forscher setzen seinen Ausfall um 17:30 Uhr Ortszeit an. Damit hatten sie einen zweiten Ort und einen zweiten Zeitpunkt. [5] [11]",
+          "Aus möglichen Strecken und den Zeitpunkten, zu denen die Eruptionssäule über dem Vulkan zusammenbrach, schätzten sie für die Front einer Strömung bis zum Inlandskabel im Mittel 63 bis 122 Kilometer pro Stunde. Das gilt für die erste Etappe. Mit dem höheren Wert bis zum internationalen Kabel zu rechnen hieße vorauszusetzen, was sie erst herausfinden wollten. [11]"
+        ],
+        [
+          "Spuren auf dem Meeresboden",
+          "Spätere Vermessungen zeigten nahe der internationalen Route ein Tal zwischen Unterwasserbergen. Reihen von ein bis zwei Meter hohen Rücken durchzogen den Talboden. Proben enthielten Schichten vulkanischen Materials. Ein Kabelstück lag fünf Kilometer nördlich des Verlegeorts. [11] [14]",
+          "Die Forscher rekonstruierten, wie ein Teil der Eruptionssäule ins Meer gestürzt sein könnte. Mit vulkanischem Schutt beladenes Wasser schoss über den Grund. Der Schwung reichte stellenweise bergauf. Mehrere Einstürze könnten Material in Bewegung gesetzt haben. Wie viele Strömungen es gab und ob die erste beide Kabel erreichte, bleibt offen. [11]",
+          "Für die grobe Geländeform im Film nutzten wir zwei Reliefmodelle der NOAA. Die Hinweise darauf, was sich darüber bewegte, stammen aus den Vermessungen und Proben. [15] [16]"
+        ],
+        [
+          "Eine kleine Kursänderung",
+          "Beim Ausfall lag die Reliance in Port Moresby in Papua-Neuguinea. Bis ins Suchgebiet legte sie Tausende Kilometer zurück. Nach dem erfolglosen Versuch an der geschätzten Stelle fuhr sie nur etwa zwei Kilometer Richtung Tongatapu zurück. [3] [1]",
+          "Dort bekam die Besatzung das Kabel an den Haken und holte das Ende auf Tongas Seite hoch. Der Bruch lag Berichten zufolge etwa 36 Kilometer von der Station Sopu entfernt. Vom Land aus gemessen lagen Schätzung und Fund erstaunlich nah beieinander. Warum das Fahrzeug das Kabel zuerst verfehlte, wissen wir bis heute nicht. [1] [17]"
+        ],
+        [
+          "Eine unsichtbare Leitung fangen",
+          "Wer einen Haken entlang der eingezeichneten Strecke zieht, hat wenig Spielraum. Stundenlang könnte man parallel zum Kabel fahren. Ein Kabelschiff kann stattdessen einen Suchanker fast im rechten Winkel über die vermutete Trasse ziehen. Beim Kreuzen kann der Haken unter die Leitung geraten. [1] [18]",
+          "Das Wasser war etwa zwei bis zweieinhalb Kilometer tief. Laut James Panuve, dem Chef von Tonga Cable, lagen auf einem Abschnitt rund 30 Zentimeter Sediment. Das sind zwei verschiedene Hindernisse. Erst muss das Gerät bis zum Grund, dann unter das Kabel. [14] [19]"
+        ],
+        [
+          "Ein Stück kann zwei unbrauchbare Enden haben",
+          "Am 9. Februar meldete die Besatzung einen Fund auf der Fidschi-Seite. Ein Test Richtung Fidschi deutete auf einen weiteren Fehler rund neun Kilometer entfernt hin. Ein vielversprechendes Stück kann nach Fidschi führen. Oder zum nächsten Bruch. [17]",
+          "Panuve berichtete später von acht Versuchen, das Ende Richtung Fidschi zu bergen. Beim ersten kamen 1,2 Kilometer Kabel an Bord, beim siebten 9,3 Kilometer. Erst der achte brachte das gesuchte Ende. [14]",
+          "Entscheidend war, ob ein Signal von dort ein brauchbares Ziel erreichte. Dieselbe Art von Test, die das Schiff aufs Meer gelotst hatte, konnte jetzt ein Stück an Deck ausschließen."
+        ],
+        [
+          "Drei scheinbar widersprüchliche Längen",
+          "Die Zahlen der Suche scheinen um Dutzende Kilometer voneinander abzuweichen. Stellt man zu jeder Zahl die passende Frage, wird die Geschichte klarer. [6] [14] [20]",
+          "Der erste Wert beginnt an der Station an Land. Der zweite überspannt die Lücke zwischen brauchbaren Enden. Der dritte betrifft unauffindbares Material. Ein Teil des beschädigten Kabels war schon in Stücken an Bord. Deshalb konnte weniger Kabel fehlen, als die Lücke lang war."
+        ],
+        [
+          "Woher der Ersatz kam",
+          "Tonga Cable hatte 28 Kilometer Reserve. Ein anderer Kunde mit Vorräten auf der Reliance lieh 59 Kilometer. Das ergab 87 Kilometer. Dazu kam nutzbares geborgenes Material. Panuve bezifferte die zusammengestellte Strecke auf rund 92 Kilometer. Aus den gerundeten Angaben lässt sich keine genaue Liste der geborgenen Stücke ableiten. [20]",
+          "Auch ein Repeater war nötig, der das Signal unterwegs in der Glasfaser verstärkt. Das ursprüngliche System hatte sechs. Der letzte vor Tonga fehlte weiterhin. Mit dem neuen Abschnitt wurde ein Ersatz eingebaut. [14] [20]"
+        ],
+        [
+          "Die Verbindung steht wieder",
+          "Am 22. Februar, 38 Tage nach dem Ausfall, stieg der Internetverkehr mit der Wiederinbetriebnahme der internationalen Verbindung steil an. Ein wenig Verkehr war auch während der Störung durchgekommen. Einige Firmen hatten Satellitenverbindungen nutzen können. Die flache Linie im Film zeigt den Verkehr auf dem gerissenen Kabel. [21]",
+          "Am Ende der Suche fehlten laut Panuve noch etwa 55 Kilometer des alten Kabels. Das war der Stand nach der Reparatur. Was später damit geschah, geht aus unseren Quellen nicht hervor. [20]",
+          "Sobald die beiden brauchbaren Enden an Deck waren, musste niemand das fehlende Kabel mehr finden. Die Besatzung konnte den Abschnitt dazwischen neu bauen."
+        ]
+      ],
+      "chapters": [
+        "Das gerissene Kabel",
+        "Auf Tongas Seite",
+        "Das Echo",
+        "Was das Echo maß",
+        "Am Abend des Ausbruchs",
+        "Das zweite Kabel",
+        "Zurück zum Ausbruch",
+        "Das Reparaturschiff",
+        "Nach dem Kabel angeln",
+        "Das andere Ende",
+        "Die Lücke messen",
+        "Die Reparatur vorbereiten",
+        "Das neue Kabel"
+      ],
+      "table": {
+        "at": 440,
+        "caption": "Was die einzelnen Entfernungen messen",
+        "rows": [
+          [
+            "Gemeldete Länge",
+            "Bedeutung"
+          ],
+          [
+            "Etwa 37 km",
+            "Von der Station in Tonga zum ersten Hinweis auf Schäden"
+          ],
+          [
+            "Über 80 km",
+            "Abstand zwischen den beiden zu verbindenden Enden"
+          ],
+          [
+            "Etwa 55 km",
+            "Bei Suchende noch fehlendes altes Kabel"
+          ]
+        ]
+      },
+      "references": [
+        "Schiffsbewegungen, erfolglose erste Suche mit dem Tauchfahrzeug und Bergung näher an Tongatapu. Der Grund für den ersten Fehlschlag bleibt offen.",
+        "Erste offizielle Berichte über Todesfälle und Schäden auf den Inseln nach damaligem Kenntnisstand.",
+        "Länge und Funktion der Fidschi-Verbindung, Impulstest und Standort des Schiffs in Papua-Neuguinea.",
+        "Eine Betreiberpräsentation nennt die ursprüngliche Länge und das einzelne Faserpaar. Spätere Angaben weichen leicht ab.",
+        "Das Unternehmen meldete intakte Stationen und schätzte erstmals die Schäden an beiden Leitungen.",
+        "Die Schätzung von 37 km, Tests von beiden Ländern aus und Grenzen des Wissens vor der Bergung.",
+        "Typische Maße und Bauweise von Tiefseekabeln. Der Vergleich mit einem Gartenschlauch ist ungefähr.",
+        "Vorgesehene Kabeltypen und Schutzschichten je nach Abschnitt.",
+        "Ein Gerätehersteller erläutert die Messung entlang des Kabels und den Einfluss von Repeatern auf die Reichweite.",
+        "Frühe Erklärung der Fehlersuche mit einem Lichtimpuls von Land aus.",
+        "Ausfallzeiten, Tiefenmessungen, Ablagerungen und Grenzen der Rekonstruktion. Tabelle S1 trennt mögliche Routen und mittlere Geschwindigkeiten.",
+        "Netzdaten zeigen den ersten Rückgang und die spätere Unterbrechung. Die Kurve allein erklärt den ersten Rückgang nicht.",
+        "Frühe Außenansicht der zurückgezogenen Routen und der Internetaktivität Tongas.",
+        "Bericht des Betreibers über Bergungsversuche, Stücklängen, Lücke und Repeater.",
+        "Einer der globalen Höhendatensätze für die Darstellung des Meeresbodens. Er belegt keine Kabelposition.",
+        "Das zweite im Film genannte Reliefmodell und seine Dokumentation. Die Höhen sind zur besseren Sichtbarkeit überzeichnet.",
+        "Zeitgenössischer Bericht über den ersten Fund Richtung Fidschi und Hinweise auf weitere Fehler.",
+        "Eine weitere Erklärung der Arbeit mit dem Haken stützt sich auf Speidels Bericht und damit dieselben Belege.",
+        "Weiterer Bericht zur Suchtiefe und zum fehlenden Stück. Auch Matangi Tonga erhielt Angaben von Panuve.",
+        "Panuves Angaben zu geliehenem Kabel und Reserve, Ersatzstrecke, Repeater und Ende der Suche.",
+        "Rückkehr des Datenverkehrs und begrenzte Satellitennutzung während des Ausfalls."
+      ]
+    },
+    "pt": {
+      "title": "Um cabo se rompeu no fundo do mar. Como o encontraram?",
+      "summary": "Um pulso de luz apontou uma ruptura a cerca de 37 km da costa. O navio chegou lá e não viu o cabo. O que mediam aqueles 37 quilômetros?",
+      "credit": "O filme reconstitui a busca com equipamentos e rotas simplificados e um gráfico esquemático do tráfego. Exageramos a altura do relevo submarino. Os mapas são ilustrativos e não servem para navegação. Todas as distâncias são aproximadas.",
+      "sections": [
+        [
+          "Uma distância sem destino",
+          "No início de fevereiro de 2022, o navio de cabos submarinos Reliance baixou um veículo operado remotamente no Pacífico. A tripulação tinha uma boa pista. Um teste no cabo entre Tonga e Fiji indicava uma ruptura a cerca de 37 quilômetros. Na primeira busca, o veículo não encontrou o cabo. [1]",
+          "Em 15 de janeiro, a erupção do Hunga Tonga–Hunga Haʻapai e o tsunami que veio depois destruíram casas e mataram pessoas em Tonga. Enquanto famílias tentavam se comunicar, o país perdeu seu único cabo internacional de fibra óptica. A rota até Fiji tinha mais de 800 quilômetros. Em algum ponto, era preciso encontrar duas pontas que pudessem ser unidas. [2] [3] [4]",
+          "Comecemos pelo que as equipes em terra ainda conseguiam fazer. Podiam enviar luz por um cabo rompido."
+        ],
+        [
+          "A ponta que já tinham",
+          "A Tonga Cable informou que suas estações estavam intactas. Em Tongatapu, uma ponta da fibra de vidro ainda seguia direto para o mar. Engenheiros em Tonga e Fiji podiam testar a ligação de cada lado. A empresa estimou inicialmente que os danos ficavam a uns 37 quilômetros do lado de Tonga. [5] [6]",
+          "Em águas profundas, um cabo pode ter a espessura de uma mangueira de jardim. Boa parte dela protege o interior. Essa proteção pode mudar ao longo da rota, principalmente perto da costa. A luz percorre as fibras de vidro no centro. [7] [8]"
+        ],
+        [
+          "Ida e volta em menos de um milissegundo",
+          "Envie um pulso curto por uma fibra. Um pouco de luz se espalha de volta pelo caminho. Uma ruptura pode devolver um reflexo nítido ao instrumento. O tempo de ida e volta permite estimar a distância ao longo da fibra. O teste se chama reflectometria óptica no domínio do tempo. [9] [10]",
+          "Vamos inverter a conta. Imagine um reflexo claro após 37 quilômetros de fibra. Arredonde a velocidade no vidro para 200 mil quilômetros por segundo. O pulso percorre 37 quilômetros na ida e 37 na volta. Divida 74 por 200 mil e terá 0,00037 segundo.",
+          "O exemplo dá uma ideia da escala da medição. Não temos o traçado original, a velocidade exata nem um registro de qual teste gerou a primeira estimativa. A operadora alertou que outros danos poderiam aparecer quando o navio levantasse o cabo. [6] [11]"
+        ],
+        [
+          "Mover o cabo sem mudar a resposta",
+          "Estenda um barbante na beira da mesa, prenda uma ponta com o dedo e faça uma marca no meio. Puxe o centro para o lado até formar uma curva. Meça do dedo à marca seguindo o barbante. Dá o mesmo resultado. Veja onde a marca está agora.",
+          "Uma carta náutica permite transformar um comprimento em local de busca se o cabo ainda seguir a rota registrada. O eco fornece o comprimento. Ele não indica quanto a linha inteira se deslocou para o lado. [9]",
+          "Há outro limite. A luz que volta da primeira ruptura completa nada diz sobre o trecho desconectado além dela. Um fim brusco no traçado pode esconder muitos pedaços soltos. [6] [11]"
+        ],
+        [
+          "Três relógios no mesmo dia",
+          "A primeira grande explosão ocorreu por volta das 17h15 em Tonga. A segunda veio seis minutos depois. Um estudo publicado na Science situa a falha do cabo internacional mais de uma hora depois das duas. Nesse intervalo, alguns vídeos das ondas já tinham saído do país. [11] [1]",
+          "O minuto exato depende do que se mede. A Kentik viu o tráfego para Tonga despencar por volta das 17h30 e sumir perto das 18h40. A Cloudflare registrou um salto nos anúncios de retirada de rotas da internet por volta das 18h35. Os pesquisadores situam a perda de transmissão no cabo internacional às 18h44. São observações de pontos diferentes da rede. [11] [12] [13]",
+          "Qualquer dos horários mais tardios deixa um longo intervalo após as explosões. A queda inicial no tráfego, por si só, não revela o que se rompeu nem por quê."
+        ],
+        [
+          "O cabo entre as ilhas",
+          "Um segundo cabo ligava ilhas de Tonga. Passava muito mais perto do vulcão. Segundo os pesquisadores, falhou às 17h30 no horário local. Eles tinham um segundo lugar e um segundo horário para analisar. [5] [11]",
+          "Com as distâncias possíveis e os horários dos colapsos da coluna acima do vulcão, estimaram que a frente de uma corrente poderia ter avançado em média de 63 a 122 quilômetros por hora até o cabo doméstico. A faixa vale para a primeira etapa. Aplicar o máximo até o cabo internacional seria presumir o que tentavam descobrir. [11]"
+        ],
+        [
+          "O que ficou no fundo do mar",
+          "Levantamentos posteriores revelaram um vale entre montanhas submarinas perto da rota internacional. Havia fileiras de cristas de um a dois metros de altura no fundo. As amostras continham camadas de material vulcânico. Um trecho do cabo foi encontrado cinco quilômetros ao norte de onde havia sido instalado. [11] [14]",
+          "Os pesquisadores reconstituíram uma sequência em que parte da coluna eruptiva desabou no mar. Água carregada de detritos vulcânicos correu pelo fundo com impulso para subir encostas em alguns pontos. Mais de um colapso pode ter posto o material em movimento. Não se sabe quantas correntes houve nem se a primeira atingiu os dois cabos. [11]",
+          "Para desenhar o relevo geral no filme, usamos dois modelos da NOAA. As evidências do que passou por ali vêm dos levantamentos e das amostras. [15] [16]"
+        ],
+        [
+          "Uma pequena mudança de rumo",
+          "Quando a ligação caiu, o Reliance estava em Porto Moresby, na Papua-Nova Guiné. Percorreu milhares de quilômetros até a área. Depois da busca sem sucesso na distância estimada, voltou apenas uns dois quilômetros em direção a Tongatapu. [3] [1]",
+          "Ali a equipe fisgou o cabo e içou a ponta de Tonga. Segundo os relatos, a ruptura ficava a uns 36 quilômetros da estação de Sopu. Medidas a partir da costa, a estimativa e a posição da ponta recuperada ficaram bem próximas. Ainda não sabemos por que o veículo não encontrou o cabo na primeira busca. [1] [17]"
+        ],
+        [
+          "Como fisgar uma linha que não se vê",
+          "Arrastar um gancho ao longo da rota mapeada deixaria pouca margem para erro. Seria possível passar horas em paralelo ao cabo. Um navio de reparo pode arrastar uma garateia cruzando a rota prevista quase em ângulo reto. Em algum ponto da travessia, o gancho pode passar sob o cabo. [1] [18]",
+          "A equipe trabalhava em águas com cerca de dois a dois quilômetros e meio de profundidade. Segundo James Panuve, diretor executivo da Tonga Cable, uns 30 centímetros de sedimentos cobriam um trecho. São dois obstáculos distintos. Primeiro, chegar ao fundo. Depois, passar por baixo do cabo. [14] [19]"
+        ],
+        [
+          "Um pedaço pode ter duas pontas inúteis",
+          "Em 9 de fevereiro, a equipe informou ter encontrado cabo do lado de Fiji. Um teste nessa direção sugeriu outra falha cerca de nove quilômetros adiante. Um trecho promissor içado do fundo podia levar a Fiji. Ou a outra ruptura. [17]",
+          "Panuve descreveu depois oito tentativas de recuperar a ponta de Fiji. A primeira trouxe 1,2 quilômetro de cabo. A sétima, 9,3 quilômetros. Só na oitava conseguiram a ponta de que precisavam. [14]",
+          "Encontrar uma ponta significava poder enviar dali um sinal a um destino útil. O mesmo tipo de teste que orientou o navio no mar podia agora descartar um trecho no convés."
+        ],
+        [
+          "Três medidas que parecem uma só",
+          "Os números da busca parecem divergir em dezenas de quilômetros. Atribua uma pergunta diferente a cada um e a história fica mais clara. [6] [14] [20]",
+          "A primeira medida começa na estação em terra. A segunda cobre o vão entre as pontas úteis. A última diz respeito ao material que ninguém localizou. Parte do cabo danificado já estava a bordo em pedaços. Por isso podia faltar menos cabo do que o comprimento do vão."
+        ],
+        [
+          "De onde veio a reposição",
+          "A Tonga Cable tinha 28 quilômetros de reserva. Outro cliente com estoque no Reliance emprestou 59. Juntos, somavam 87 quilômetros. A equipe também pôde usar parte do material recuperado. Panuve estimou o trecho montado em cerca de 92 quilômetros. Os valores arredondados não permitem fazer um inventário exato das peças recuperadas. [20]",
+          "Também era preciso um repetidor, aparelho que reforça o sinal durante o percurso pela fibra. O sistema original tinha seis. O último antes de Tonga continuava desaparecido. Instalaram um substituto junto com o novo trecho. [14] [20]"
+        ],
+        [
+          "A conexão volta",
+          "Em 22 de fevereiro, 38 dias após a falha, o tráfego de internet disparou com a volta da ligação internacional. Um pouco de tráfego havia passado durante a interrupção. Algumas empresas conseguiram usar conexões via satélite. A linha reta no filme representa o tráfego pelo cabo rompido. [21]",
+          "No fim das buscas, segundo Panuve, ainda faltavam uns 55 quilômetros do cabo antigo. Essa era a situação ao término do reparo. Nossas fontes não esclarecem o que aconteceu depois com esse material. [20]",
+          "Com as duas pontas úteis no convés, já não era preciso localizar o cabo perdido. A equipe podia reconstruir o trecho entre elas."
+        ]
+      ],
+      "chapters": [
+        "O cabo rompido",
+        "A ponta de Tonga",
+        "O eco",
+        "O que o eco mediu",
+        "A tarde da erupção",
+        "O segundo cabo",
+        "De volta à erupção",
+        "O navio de reparo",
+        "Pescando o cabo",
+        "A outra ponta",
+        "Medindo a lacuna",
+        "Montando o reparo",
+        "O novo cabo"
+      ],
+      "table": {
+        "at": 440,
+        "caption": "O que cada distância mede",
+        "rows": [
+          [
+            "Comprimento informado",
+            "O que descreve"
+          ],
+          [
+            "Cerca de 37 km",
+            "Da estação de Tonga ao primeiro sinal de dano"
+          ],
+          [
+            "Mais de 80 km",
+            "O vão entre as pontas que precisavam ser unidas"
+          ],
+          [
+            "Cerca de 55 km",
+            "Cabo antigo ainda desaparecido ao fim da busca"
+          ]
+        ]
+      },
+      "references": [
+        "Movimentos do navio, primeira busca sem sucesso com o veículo e recuperação mais perto de Tongatapu. O relato não explica o primeiro insucesso.",
+        "Primeiros relatos oficiais de mortes e destruição nas ilhas, com o que se sabia na época.",
+        "Extensão e função da ligação com Fiji, teste de pulso e posição do navio na Papua-Nova Guiné.",
+        "Apresentação da operadora com o comprimento original do sistema e o único par de fibras. Relatos posteriores dão valores um pouco diferentes.",
+        "A empresa informou que as estações estavam intactas e estimou os danos nas duas ligações.",
+        "Estimativa de 37 km, testes nos dois países e limites do que se sabia antes de içar o cabo.",
+        "Dimensões e estrutura típicas do cabo de águas profundas. A comparação com a mangueira é aproximada.",
+        "Tipos de cabo e camadas de proteção propostos para cada parte da rota.",
+        "Um fabricante explica a distância medida ao longo do cabo e a influência dos repetidores no alcance do teste.",
+        "Explicação inicial de como um pulso de luz ajuda a localizar uma falha a partir da costa.",
+        "Horários das falhas, levantamentos batimétricos, depósitos e limites da reconstituição. A tabela S1 separa rotas possíveis e velocidades médias.",
+        "Dados agregados da rede mostram a queda inicial e a desconexão posterior. O gráfico sozinho não estabelece a causa da primeira queda.",
+        "Primeiras observações de retiradas de rotas e atividade da internet feitas de fora de Tonga.",
+        "Relato da operadora sobre as tentativas, o tamanho dos pedaços, a extensão do vão e o repetidor.",
+        "Um dos conjuntos globais de dados de elevação usados para ilustrar o fundo do mar. Não determina a posição do cabo.",
+        "Segundo modelo de relevo citado no filme e sua documentação. A altura foi exagerada para facilitar a leitura do fundo.",
+        "Relato da época sobre a primeira recuperação do lado de Fiji e indícios de outras falhas.",
+        "Outra explicação do uso do gancho baseada no relato de Speidel. Descreve as mesmas evidências.",
+        "Outra reportagem sobre a profundidade da busca e o trecho desaparecido. Panuve também forneceu o relato ao Matangi Tonga.",
+        "Números de Panuve para o cabo emprestado, a reserva, a reposição montada, o repetidor e o fim da busca.",
+        "Volta do tráfego e uso limitado dos serviços de satélite durante a interrupção."
+      ]
+    },
+    "id": {
+      "title": "Kabel putus di dasar laut. Bagaimana mereka menemukannya?",
+      "summary": "Pulsa cahaya menunjukkan kabel putus sekitar 37 km dari pantai. Kapal tiba, tetapi kabel tak terlihat. Apa yang sebenarnya diukur oleh angka 37 km itu?",
+      "credit": "Film ini merekonstruksi pencarian dengan alat dan rute yang disederhanakan serta grafik lalu lintas data berupa skema. Ketinggian relief dasar laut dilebihkan. Peta hanya ilustrasi dan tidak boleh dipakai untuk navigasi. Semua jarak merupakan perkiraan.",
+      "sections": [
+        [
+          "Ada jarak, tetapi di mana letaknya?",
+          "Awal Februari 2022, kapal kabel Reliance menurunkan kendaraan kendali jarak jauh ke Samudra Pasifik. Awak kapal punya petunjuk kuat. Pengujian kabel dari Tonga ke Fiji menunjukkan titik putus sekitar 37 kilometer dari pantai. Pada pencarian pertama, kendaraan itu tidak menemukan kabel. [1]",
+          "Pada 15 Januari, letusan Hunga Tonga–Hunga Haʻapai dan tsunami yang menyusul menghancurkan rumah serta merenggut nyawa di Tonga. Saat keluarga berusaha saling menghubungi, negara itu kehilangan satu-satunya kabel serat optik internasionalnya. Rute ke Fiji membentang lebih dari 800 kilometer. Di sepanjang jalur itu, awak harus menemukan dua ujung yang bisa disambung. [2] [3] [4]",
+          "Mulailah dari yang masih bisa dilakukan tim di darat. Mereka bisa mengirim cahaya ke kabel yang putus."
+        ],
+        [
+          "Ujung yang sudah diketahui",
+          "Tonga Cable melaporkan bahwa stasiunnya selamat. Di Tongatapu, satu ujung serat kaca masih mengarah langsung ke laut. Teknisi di Tonga dan Fiji bisa menguji sambungan dari ujung masing-masing. Perkiraan awal perusahaan menempatkan kerusakan sekitar 37 kilometer dari sisi Tonga. [5] [6]",
+          "Kabel di laut dalam bisa setebal selang kebun. Sebagian besar ketebalan itu melindungi isinya. Pelindung dapat berbeda di sepanjang rute, terutama mendekati daratan. Cahaya merambat melalui serat kaca di tengahnya. [7] [8]"
+        ],
+        [
+          "Pulang pergi kurang dari satu milidetik",
+          "Kirim pulsa cahaya singkat melalui serat. Sebagian kecil cahaya terhambur kembali sepanjang jalan. Titik putus bisa memantulkan cahaya dengan jelas ke alat ukur. Lama perjalanan pulang pergi memberi perkiraan jarak sepanjang serat. Pengujian ini disebut reflektometri optik domain waktu. [9] [10]",
+          "Mari balik perhitungannya. Bayangkan pantulan jelas dari titik putus sejauh 37 kilometer mengikuti serat. Bulatkan kecepatan cahaya dalam kaca menjadi 200.000 kilometer per detik. Pulsa menempuh 37 kilometer pergi dan 37 kembali. Bagi 74 dengan 200.000 dan hasilnya 0,00037 detik.",
+          "Itu contoh skala pengukurannya. Kami tidak memiliki grafik asli, kecepatan persis pulsa, atau catatan tentang pengujian yang menghasilkan perkiraan awal. Operator juga mengingatkan bahwa kerusakan lain mungkin terlihat saat kapal mengangkat kabel. [6] [11]"
+        ],
+        [
+          "Kabel bergeser, hasilnya tetap",
+          "Letakkan tali di tepi meja. Tahan satu ujung dengan jari dan tandai titik tengahnya. Tarik bagian tengah ke samping sampai melengkung. Ukur jarak dari jari ke tanda mengikuti tali. Hasilnya sama. Sekarang lihat letak tandanya.",
+          "Peta laut bisa mengubah panjang kabel menjadi lokasi pencarian selama kabel masih mengikuti jalur yang tercatat. Gema memberi tahu panjangnya. Gema tak menunjukkan seberapa jauh seluruh kabel bergeser ke samping. [9]",
+          "Ada batas lain. Cahaya yang kembali dari titik putus total pertama tak membawa kabar dari bagian yang terpisah di baliknya. Grafik yang berakhir tajam di satu titik bisa menyembunyikan banyak potongan. [6] [11]"
+        ],
+        [
+          "Tiga penunjuk waktu pada sore yang sama",
+          "Ledakan besar pertama terjadi sekitar pukul 17.15 di Tonga. Ledakan kedua menyusul enam menit kemudian. Studi di Science memperkirakan kabel internasional berhenti berfungsi lebih dari satu jam setelah kedua ledakan. Sejumlah video ombak sudah sempat terkirim ke luar negeri. [11] [1]",
+          "Menit tepatnya bergantung pada apa yang diukur. Kentik melihat lalu lintas data ke Tonga anjlok sekitar 17.30 dan lenyap sekitar 18.40. Cloudflare mencatat lonjakan pengumuman penarikan rute internet sekitar 18.35. Peneliti menempatkan hilangnya transmisi kabel internasional pada 18.44. Pengamatan itu berasal dari titik jaringan berbeda. [11] [12] [13]",
+          "Semua waktu yang lebih akhir menyisakan jeda panjang setelah ledakan. Penurunan awal saja tidak menjelaskan apa yang putus atau mengapa."
+        ],
+        [
+          "Kabel antarpulau",
+          "Tonga punya kabel kedua yang menghubungkan pulau-pulau di dalam negeri. Jalurnya jauh lebih dekat ke gunung api. Menurut peneliti, kabel ini berhenti berfungsi pukul 17.30 waktu setempat. Kini ada lokasi dan waktu kedua untuk dianalisis. [5] [11]",
+          "Dari berbagai kemungkinan jarak dan waktu runtuhnya kolom erupsi di atas gunung, peneliti memperkirakan bagian terdepan arus mungkin melaju rata-rata 63 hingga 122 kilometer per jam menuju kabel domestik. Rentang ini berlaku untuk tahap pertama. Memakai angka tertinggi sampai kabel internasional berarti menganggap benar hal yang justru sedang diselidiki. [11]"
+        ],
+        [
+          "Jejak di dasar laut",
+          "Survei berikutnya mengungkap lembah di antara pegunungan bawah laut dekat jalur internasional. Dasarnya dipenuhi deretan punggung setinggi satu hingga dua meter. Sampel setempat mengandung lapisan material vulkanik. Sepotong kabel ditemukan lima kilometer di utara lokasi pemasangannya. [11] [14]",
+          "Peneliti menyusun skenario ketika sebagian kolom erupsi runtuh ke laut. Air sarat puing vulkanik meluncur di dasar laut. Momentumnya cukup besar untuk mendaki lereng di beberapa tempat. Bisa jadi terjadi beberapa kali runtuhan. Bukti yang ada belum memastikan jumlah arus atau apakah arus pertama mencapai kedua kabel. [11]",
+          "Kami menggambar bentuk umum medan dalam film memakai dua model relief NOAA. Bukti tentang apa yang melintasinya berasal dari survei dan sampel. [15] [16]"
+        ],
+        [
+          "Sedikit perubahan arah",
+          "Saat sambungan terputus, Reliance berada di Port Moresby, Papua Nugini. Kapal itu menempuh ribuan kilometer untuk mencapai lokasi. Setelah pencarian di jarak perkiraan gagal, awak berbalik hanya sekitar dua kilometer ke arah Tongatapu. [3] [1]",
+          "Di sana mereka mengait kabel dan mengangkat ujung sisi Tonga. Titik putus dilaporkan sekitar 36 kilometer dari stasiun Sopu. Jika diukur dari darat, perkiraan awal sangat dekat dengan panjang kabel yang ditemukan. Kita masih belum tahu mengapa kendaraan tadi melewatkannya. [1] [17]"
+        ],
+        [
+          "Mengait kabel yang tak terlihat",
+          "Menyeret kait mengikuti jalur di peta menyisakan sedikit ruang untuk kesalahan. Kapal bisa berjam-jam melaju sejajar dengan kabel. Kapal kabel bisa menyeret jangkar pengait melintasi perkiraan jalur hampir tegak lurus. Di suatu titik saat menyeberang, kait berpeluang menyusup ke bawah kabel. [1] [18]",
+          "Kedalaman air di lokasi kerja sekitar dua hingga dua setengah kilometer. Menurut direktur utama Tonga Cable, James Panuve, salah satu bagian tertutup sekitar 30 sentimeter sedimen. Ini dua rintangan berbeda. Alat harus mencapai dasar dulu, lalu masuk ke bawah kabel. [14] [19]"
+        ],
+        [
+          "Sepotong kabel bisa punya dua ujung yang tak berguna",
+          "Pada 9 Februari, awak melaporkan menemukan kabel di sisi Fiji. Pengujian ke arah Fiji mengindikasikan gangguan lain sekitar sembilan kilometer lebih jauh. Potongan yang tampak menjanjikan mungkin mengarah ke Fiji. Bisa juga ke titik putus berikutnya. [17]",
+          "Panuve kemudian menceritakan delapan upaya mengangkat ujung sisi Fiji. Upaya pertama menghasilkan 1,2 kilometer kabel. Upaya ketujuh menghasilkan 9,3 kilometer. Baru pada upaya kedelapan mereka mendapatkan ujung yang dibutuhkan. [14]",
+          "Menemukan ujung berarti bisa mengirim sinyal dari sana ke tujuan yang berguna. Jenis uji yang semula memandu kapal kini bisa menyingkirkan potongan yang tergeletak di geladak."
+        ],
+        [
+          "Tiga ukuran yang terdengar sama",
+          "Angka-angka hasil pencarian seolah berselisih puluhan kilometer. Pasangkan setiap angka dengan pertanyaan berbeda dan ceritanya menjadi lebih jelas. [6] [14] [20]",
+          "Ukuran pertama berawal dari stasiun di darat. Yang kedua merentangi celah antara dua ujung yang bisa dipakai. Yang terakhir menghitung bahan yang tak ditemukan. Sebagian kabel rusak sudah naik ke kapal dalam potongan. Jadi panjang yang hilang bisa lebih kecil daripada celahnya."
+        ],
+        [
+          "Dari mana kabel pengganti berasal?",
+          "Tonga Cable punya cadangan 28 kilometer. Pelanggan lain yang menyimpan stok di Reliance meminjamkan 59 kilometer. Totalnya 87 kilometer. Sebagian kabel yang ditemukan juga bisa dipakai. Menurut Panuve, panjang yang dirakit sekitar 92 kilometer. Angka bulat itu tidak memberi rincian pasti potongan yang digunakan kembali. [20]",
+          "Mereka juga memerlukan penguat sinyal atau repeater untuk memperkuat sinyal sepanjang serat. Sistem awal memiliki enam unit. Unit terakhir sebelum Tonga masih hilang. Penggantinya dipasang bersama bagian baru. [14] [20]"
+        ],
+        [
+          "Sambungan kembali",
+          "Pada 22 Februari, 38 hari setelah gangguan, lalu lintas internet melonjak saat sambungan internasional kembali berfungsi. Sedikit data sempat lewat selama gangguan. Beberapa perusahaan bisa memakai satelit. Garis datar dalam film menggambarkan lalu lintas melalui kabel yang putus. [21]",
+          "Saat pencarian selesai, menurut Panuve, sekitar 55 kilometer kabel lama masih hilang. Begitulah keadaannya pada akhir perbaikan. Sumber kami tidak memastikan apa yang terjadi pada kabel itu setelahnya. [20]",
+          "Begitu kedua ujung yang bisa dipakai berada di geladak, kabel hilang itu tak perlu lagi ditemukan. Awak kapal bisa membangun kembali bagian di antaranya."
+        ]
+      ],
+      "chapters": [
+        "Kabel putus",
+        "Ujung di Tonga",
+        "Gema",
+        "Apa yang diukur gema",
+        "Sore saat letusan",
+        "Kabel kedua",
+        "Kembali ke letusan",
+        "Kapal perbaikan",
+        "Memancing kabel",
+        "Ujung satunya",
+        "Mengukur celah",
+        "Merakit sambungan",
+        "Kabel baru"
+      ],
+      "table": {
+        "at": 440,
+        "caption": "Apa yang diukur tiap jarak",
+        "rows": [
+          [
+            "Panjang yang dilaporkan",
+            "Artinya"
+          ],
+          [
+            "Sekitar 37 km",
+            "Dari stasiun Tonga hingga tanda kerusakan pertama"
+          ],
+          [
+            "Lebih dari 80 km",
+            "Jarak antara dua ujung yang harus disambung"
+          ],
+          [
+            "Sekitar 55 km",
+            "Kabel lama yang masih hilang saat pencarian selesai"
+          ]
+        ]
+      },
+      "references": [
+        "Pergerakan kapal, kegagalan pencarian pertama dengan kendaraan, dan penemuan lebih dekat ke Tongatapu. Penyebab kegagalan awal tidak dijelaskan.",
+        "Laporan resmi pertama tentang korban jiwa dan kerusakan di kepulauan itu berdasarkan informasi yang tersedia saat itu.",
+        "Panjang dan fungsi jalur Fiji, pengujian pulsa, serta posisi kapal di Papua Nugini.",
+        "Presentasi operator mencantumkan panjang awal dan satu pasang serat. Laporan berikutnya memberi panjang yang agak berbeda.",
+        "Perusahaan melaporkan stasiunnya utuh dan memberi perkiraan awal kerusakan kedua sambungan.",
+        "Perkiraan 37 km, pengujian dari kedua negara, dan batas pengetahuan perusahaan sebelum kabel diangkat.",
+        "Ukuran dan struktur umum kabel laut dalam. Perbandingan dengan selang kebun hanya perkiraan.",
+        "Jenis kabel dan lapisan pelindung yang diusulkan untuk berbagai bagian rute.",
+        "Produsen alat menjelaskan pengukuran sepanjang kabel dan pengaruh repeater terhadap jangkauan pengujian.",
+        "Penjelasan awal tentang cara pulsa cahaya membantu menemukan gangguan dari darat.",
+        "Waktu gangguan, survei batimetri, endapan, dan batas rekonstruksi arus. Tabel S1 membedakan kemungkinan rute serta kecepatan rata-rata.",
+        "Data gabungan jaringan menunjukkan penurunan awal lalu putusnya sambungan. Grafik saja tidak memastikan penyebab penurunan pertama.",
+        "Pengamatan awal penarikan rute dan aktivitas internet dari luar Tonga.",
+        "Keterangan operator tentang upaya pengangkatan, panjang potongan, lebar celah, dan repeater.",
+        "Salah satu himpunan data elevasi global untuk menggambar dasar laut. Data ini tidak menunjukkan posisi kabel.",
+        "Model relief kedua dalam kredit film beserta dokumentasinya. Ketinggian dilebihkan agar dasar laut lebih mudah terlihat.",
+        "Laporan saat itu tentang pengangkatan pertama di sisi Fiji dan indikasi gangguan lain.",
+        "Penjelasan lain tentang pengait berdasarkan laporan Speidel. Keduanya membahas bukti yang sama.",
+        "Laporan lain tentang kedalaman pencarian dan bagian yang hilang. Panuve juga memberi keterangan kepada Matangi Tonga.",
+        "Angka Panuve untuk kabel pinjaman dan cadangan, sambungan yang dirakit, repeater, dan akhir pencarian.",
+        "Pulihnya lalu lintas data serta terbatasnya pemakaian satelit selama kabel putus."
+      ]
+    },
+    "ja": {
+      "title": "海底で切れたケーブルをどうやって見つけたのか",
+      "summary": "光のパルスで調べると、切れたのは岸から約37キロ先。ところが修理船が着いてもケーブルは見えなかった。手がかりは、その37キロが何を測った距離なのかにあった。",
+      "credit": "映像では機材や経路を簡略化し、通信量を模式的なグラフで示して捜索を再現しました。海底の高低差は誇張しています。地図は説明用で、航海には使えません。距離はすべて概算です。",
+      "sections": [
+        [
+          "距離はわかっても場所がわからない",
+          "2022年2月初め、ケーブル船リライアンス号は太平洋に遠隔操作の無人潜水機を下ろした。有力な手がかりがあった。トンガとフィジーを結ぶケーブルの試験で、約37キロ先に断線があると出ていた。ところが最初の捜索で潜水機はケーブルを発見できなかった。 [1]",
+          "1月15日のフンガ・トンガ＝フンガ・ハアパイの噴火とそれに続く津波で、トンガでは家屋が壊れ、亡くなった人もいた。家族が連絡を取り合おうとするなか、国内唯一の国際光海底ケーブルが途絶えた。フィジーまでのルートは800キロを超える。そのどこかで、つなぎ直せる両端を見つけなければならなかった。 [2] [3] [4]",
+          "まず陸上でまだできたことから考えよう。切れたケーブルに光を送り込むことはできた。"
+        ],
+        [
+          "すでに手元にあった端",
+          "トンガ・ケーブル社によれば、陸揚げ局は無事だった。トンガタプ島ではガラス繊維の一端が今もそのまま海に延びていた。トンガとフィジーの技術者はそれぞれの側から回線を試験できた。初期の推定ではトンガ側から約37キロ先に損傷があった。 [5] [6]",
+          "深海用のケーブルは庭の散水ホースほどの太さのものもある。厚みの多くは内部を守るためだ。保護の仕方は区間ごとに、特に岸に近づくと変わる。光は中心を通るガラス繊維の中を進む。 [7] [8]"
+        ],
+        [
+          "往復に1ミリ秒もかからない",
+          "光ファイバーに短い光のパルスを送る。途中でわずかな光が散乱して戻る。断線箇所でははっきりした反射が測定器に戻ることがある。往復時間からファイバーに沿った距離を推定する。これが光パルス試験、光時間領域反射測定法だ。 [9] [10]",
+          "逆に計算してみよう。ファイバーを37キロ進んだ所で光がきれいに反射したとする。ガラス内の速さを概算で秒速20万キロとしよう。行きが37キロ、帰りも37キロ。74を20万で割ると0.00037秒だ。",
+          "測定の規模を示す例だ。元の波形や正確なパルス速度、どの試験から最初の推定が出たかを示す記録は手元にない。運営会社も船が引き揚げた後でさらに損傷が見つかる可能性を指摘していた。 [6] [11]"
+        ],
+        [
+          "ケーブルが動いても答えは変わらない",
+          "机の縁に沿ってひもを置こう。一端を指で押さえ、真ん中に印を付ける。中央を横に引いてカーブさせる。指から印までひもに沿って測ると長さは同じだ。では、印はいまどこにあるだろう。",
+          "ケーブルが記録どおりの経路にあれば、海図で長さを捜索場所に置き換えられる。反射でわかるのは長さだ。ケーブル全体が横にどれだけずれたかまではわからない。 [9]",
+          "もう一つ限界がある。最初に完全に切れた所から戻る光は、その向こうの切り離された部分の情報を運んでこない。波形が一か所でぷつりと終わっても、先ではいくつもの断片になっているかもしれない。 [6] [11]"
+        ],
+        [
+          "同じ夕方の三つの時計",
+          "大きな爆発の一度目はトンガ時間の午後5時15分頃、二度目はその6分後だった。科学誌サイエンスの研究によれば、国際ケーブルの障害はどちらの爆発からも1時間以上たった後だ。その間に波の映像がすでにいくつか国外に届いていた。 [11] [1]",
+          "何を測るかで時刻は変わる。Kentikではトンガ向けの通信量が午後5時30分頃に急減し、6時40分頃に消えた。Cloudflareでは6時35分頃にネットの経路取り消しの通知が急増した。研究チームは国際ケーブルの伝送停止を6時44分とした。それぞれ観測した場所が違う。 [11] [12] [13]",
+          "後半のどの時刻を取っても、爆発からは長い間がある。最初の通信量の落ち込みだけでは、何がなぜ壊れたかはわからない。"
+        ],
+        [
+          "島と島を結ぶ線",
+          "トンガには国内の島々を結ぶもう一本のケーブルがあった。こちらはずっと火山の近くを通る。研究チームによると障害は現地時間午後5時30分。検討できる場所と時刻がもう一つずつ増えた。 [5] [11]",
+          "考えられる距離と火山上空の噴煙柱が崩れた時刻から、流れの先端は国内ケーブルまで平均時速63～122キロで進んだ可能性があると推定された。この範囲は最初の区間のものだ。上限の速さを国際ケーブルまでの全行程に使えば、調べたいことを先に決めつけてしまう。 [11]"
+        ],
+        [
+          "海底に残ったもの",
+          "その後の調査で国際ルートの近くに海山に挟まれた谷が見つかった。谷底には高さ1～2メートルのうねが並び、試料には火山由来の物質の層があった。ケーブルの一部は敷設地点の5キロ北で見つかった。 [11] [14]",
+          "研究者が組み立てた筋道では、噴煙柱の一部が海へ崩れ落ちた。火山の破片を大量に含む水が海底を走り、場所によっては斜面を上る勢いがあった。崩落は複数回あったかもしれない。流れの数や最初の流れが両方のケーブルに届いたかは確定していない。 [11]",
+          "映像の大まかな地形は米海洋大気局（NOAA）の二つの地形モデルで描いた。その上を何が移動したかの証拠は、海底調査と採取した試料から来ている。 [15] [16]"
+        ],
+        [
+          "わずかな針路変更",
+          "通信が途絶えたとき、リライアンス号はパプアニューギニアのポートモレスビーにいた。現場まで数千キロを航行した。推定距離での捜索が空振りに終わると、トンガタプ島の方へわずか2キロほど戻った。 [3] [1]",
+          "そこでケーブルを引っかけ、トンガ側の端を引き揚げた。断線箇所はソプの陸揚げ局から約36キロと報じられた。岸からの長さで比べると、当初の推定と回収した端は驚くほど近かった。なぜ最初に潜水機が見つけられなかったかは今もわからない。 [1] [17]"
+        ],
+        [
+          "見えない線を引っかける方法",
+          "海図どおりの経路に沿って鉤を引くと、わずかなずれも許されない。探すケーブルと何時間も並走しかねない。そこでケーブル船は予想経路をほぼ直角に横切るように引っかけ用の錨を引く。交差するどこかで鉤が線の下に潜り込むチャンスがある。 [1] [18]",
+          "現場の水深は約2～2.5キロ。トンガ・ケーブル社のジェームズ・パヌベ最高経営責任者によれば、ある区間には約30センチの堆積物がかぶっていた。別々の二つの難関だ。まず機材を海底に届け、次にケーブルの下へ入れる。 [14] [19]"
+        ],
+        [
+          "両端とも使えない一本",
+          "2月9日、乗組員はフィジー側でケーブルを発見したと報告した。フィジー方向を試験すると、約9キロ先に別の障害があるらしい。有望な一本を引き揚げても、先にあるのはフィジーかもしれないし、次の切れ目かもしれない。 [17]",
+          "後にパヌベはフィジー側の端を回収するために8回試みたと語った。初回は1.2キロ、7回目は9.3キロのケーブルが揚がった。必要な端が手に入ったのは8回目だった。 [14]",
+          "端を見つけるとは、そこから役に立つ行き先へ信号を送れることだ。船を沖へ導いたのと同じ種類の試験で、甲板の上の一本を候補から外せる。"
+        ],
+        [
+          "一つに聞こえる三つの長さ",
+          "捜索の記録に出てくる数字は何十キロも食い違って見える。それぞれがどの問いへの答えかを考えると、話がわかりやすくなる。 [6] [14] [20]",
+          "最初の長さは陸上の局から測る。次は使える両端の間の距離だ。最後は行方のわからないケーブルの長さだ。壊れたケーブルの一部は断片になってすでに船上にあった。だから所在不明の長さは空白区間より短くなり得る。"
+        ],
+        [
+          "交換用のケーブルはどこから来たのか",
+          "トンガ・ケーブル社には28キロの予備があった。同じ船に在庫を持つ別の顧客が59キロを貸した。合わせて87キロ。回収したものも一部使えた。パヌベによると修理用に組み上げた長さは約92キロ。丸めた数字から回収分の正確な内訳はわからない。 [20]",
+          "ファイバーを進む信号を強める中継器も必要だった。元のシステムには6台あった。トンガの手前の最後の1台はまだ見つからず、新しい区間に代わりの中継器を取り付けた。 [14] [20]"
+        ],
+        [
+          "回線が戻る",
+          "障害から38日後の2月22日、国際回線が復旧し、インターネットの通信量が急増した。障害中もわずかな通信はあり、衛星回線を使えた企業もあった。映像の平らな線が表すのは、切れたケーブルを通る通信量だ。 [21]",
+          "パヌベによると、捜索終了時に元のケーブルの約55キロがまだ見つかっていなかった。これは修理が終わった時点の話で、その後どうなったかは参照した資料からはわからない。 [20]",
+          "使える両端が甲板にそろえば、もう失われたケーブルを探す必要はなかった。間の区間を作り直せばよかったのだ。"
+        ]
+      ],
+      "chapters": [
+        "切れたケーブル",
+        "トンガ側の端",
+        "光のこだま",
+        "反射が測ったもの",
+        "噴火の日の夕方",
+        "もう一本のケーブル",
+        "噴火に戻る",
+        "修理船",
+        "ケーブルを釣る",
+        "反対側の端",
+        "空白を測る",
+        "修理の準備",
+        "新しいケーブル"
+      ],
+      "table": {
+        "at": 440,
+        "caption": "それぞれの距離が表すもの",
+        "rows": [
+          [
+            "報告された長さ",
+            "測ったもの"
+          ],
+          [
+            "約37 km",
+            "トンガの陸揚げ局から最初の損傷の兆候まで"
+          ],
+          [
+            "80 km超",
+            "つなぎ直す必要があった両端の間隔"
+          ],
+          [
+            "約55 km",
+            "捜索終了時にまだ見つからなかった旧ケーブル"
+          ]
+        ]
+      },
+      "references": [
+        "船の動き、潜水機による初回捜索の失敗、トンガタプ島寄りでの回収。初回に見つからなかった理由は記されていない。",
+        "島々の死者と被害について、当時判明していた最初の公式発表を伝える。",
+        "フィジー回線の長さと役割、光パルス試験、パプアニューギニアでの船の位置。",
+        "運営会社の資料に当初の全長と光ファイバー1対の記載がある。その後の報道では長さに多少の違いがある。",
+        "会社が局の無事と両回線の初期の被害推定を報告した。",
+        "37キロという推定、両国からの試験、引き揚げ前に会社が把握できた範囲。",
+        "一般的な深海用ケーブルの太さと構造。散水ホースとの比較は目安。",
+        "区間ごとに提案されたケーブルの種類と保護層。",
+        "機器メーカーによる、ケーブルに沿った距離の測定と中継器が試験範囲に与える影響の説明。",
+        "光のパルスを使って陸から障害を探す仕組みについての初期の解説。",
+        "障害の時刻、海底地形の測量、堆積物、流れの再現の限界。表S1は経路の候補と平均速度を区別している。",
+        "集計したネットワークのデータに初めの減少と後の切断が見える。グラフだけでは最初の減少の原因はわからない。",
+        "トンガの外から観測した経路の取り消しとネット利用の初期記録。",
+        "運営会社による回収の試み、各断片の長さ、空白の広さ、中継器の説明。",
+        "海底の図に使った世界標高データの一つ。ケーブルの位置を示すものではない。",
+        "映像で紹介した二つ目の地形モデルと解説。海底を見やすくするため高低差を誇張した。",
+        "フィジー側での最初の回収と、さらに障害がある兆候を伝える当時の報道。",
+        "スペイデルの記述に基づく鉤の使い方の別の解説。根拠は同じもの。",
+        "捜索の水深と行方不明の区間についての別の報道。マタンギ・トンガにもパヌベが情報を提供した。",
+        "予備と借りたケーブル、交換区間、中継器、捜索終了時の状況についてパヌベが示した数字。",
+        "通信量の回復と断線中の限定的な衛星サービスの利用。"
+      ]
     }
   }
 }

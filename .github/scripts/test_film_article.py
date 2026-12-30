@@ -407,6 +407,30 @@ class FullFilmRelease(unittest.TestCase):
                 self.assertIn('f.scrollIntoView({block:"center"', page)
                 self.assertIn('100svh - var(--header)', html)
 
+    def test_translations_replace_the_english_fallback_on_the_same_story(self):
+        self.sync(self.payload)
+        self.messages.assert_any_call('::warning::Story text is still English in the other language menus. '
+                                      'Add the missing article editions for: ' + ID)
+        urls = {lang: json.loads((path.parent/'search-index.json').read_bytes())[0]['u']
+                for lang, path in self.homes.items()}
+        self.messages.reset_mock()
+        self.put(fixture(langs=seo.LANGS))
+        self.sync(self.payload)
+        self.assertNotIn('::warning::', str(self.messages.call_args_list))
+        for lang, path in self.homes.items():
+            with self.subTest(lang=lang):
+                row = json.loads((path.parent/'search-index.json').read_bytes())[0]
+                self.assertEqual((row['u'], row['lang']), (urls[lang], lang))
+                title = lang+' film article'
+                page = path.read_text('utf8')
+                self.assertIn(f'<strong lang="{lang}">{title}</strong>', page)
+                self.assertIn(f'>{title}</a></h2>', page)
+                story = Path(row['u']+'index.html').read_text('utf8')
+                self.assertIn(f'<h1 lang="{lang}">{title}</h1>', story)
+                self.assertIn(f'lang="{lang}" data-film-article=', story)
+                self.assertIn(f'rel="canonical" href="{blog.SITE}{urls[lang]}"', story)
+        self.assertEqual(self.sync(self.payload), [])
+
     def test_english_only_article_has_english_canonical_and_no_false_translations(self):
         self.sync(self.payload)
         for lang,path in self.homes.items():
