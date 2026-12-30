@@ -93,12 +93,15 @@ class Gallery(TestCase):
         with self.assertRaises(ValueError):
             t.render_shorts(GRID+GRID,'videos/index.html',[NEW])
 
-    def test_missing_artwork_aborts(self):
+    @patch('builtins.print')
+    def test_missing_artwork_aborts(self, output):
         with patch.object(t,'local',return_value=Path('missing-example-short-file')):
             with self.assertRaisesRegex(ValueError,'artwork'):
                 t.gallery_updates([NEW],NOW)
+        output.assert_any_call('::warning::Missing or outdated site titles for Shorts: '+NEW['id'])
 
-    def test_refresh_known_title_even_when_poster_matches(self):
+    @patch('builtins.print')
+    def test_refresh_known_title_even_when_poster_matches(self, output):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             old_cwd=Path.cwd()
@@ -130,5 +133,7 @@ class Gallery(TestCase):
                     self.assertIn('Title updated',Path('ja/videos/index.html').read_text('utf8'))
                     self.assertEqual(json.loads(Path('ja/search-index.json').read_bytes())[0]['t'],'Title updated')
                     self.assertEqual(t.sync(),([],[]))
+                    # Test the diagnostic without sending sample IDs to the live Actions log.
+                    output.assert_any_call('::warning::Missing or outdated site titles for Shorts: '+OLD['id'])
             finally:
                 os.chdir(old_cwd)
