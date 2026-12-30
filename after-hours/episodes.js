@@ -93,7 +93,7 @@
  }
  function clip(r){
    const a=attr('a','clip');a.id='short-'+r.id;a.href='https://www.youtube.com/shorts/'+r.id;a.target='_blank';a.rel='noopener noreferrer';
-   const name=attr('span',null,r.title);name.lang='en';
+   const name=attr('span',null,r.title);name.lang=r.lang;
    const poster=img(r.img,540,960);
    poster.sizes='(max-width: 600px) 45vw, 240px';
    poster.srcset=base+r.img.replace(/540\.webp$/,'270.webp')+' 270w, '+base+r.img+' 540w';
@@ -139,6 +139,11 @@
      if(Number.isFinite(day))time.textContent=dateText.format(day);
    }
    if(view==='videos'){
+     // The publisher stores the translated titles with search results. Only
+     // the verified public media list can add or remove a Short here.
+     const labels=new Map(stories.filter(s=>s && s.shortId && s.lang===language &&
+       s.id==='short-'+s.shortId && s.u===prefix+'videos/#'+s.id && typeof s.t==='string' && s.t.trim())
+       .map(s=>[s.shortId,s]));
      const shorts=thumbs.filter(r=>r&&r.kind==='short'&&id.test(r.id)&&typeof r.title==='string'&&r.title&&
        /^img\/v\/short-[\w-]{11}-[0-9a-f]{8}-540\.webp$/.test(r.img)&&r.img.startsWith('img/v/short-'+r.id+'-')&&
        Date.parse(r.published)>=start&&Date.parse(r.published)<=Date.now()).sort((a,b)=>Date.parse(b.published)-Date.parse(a.published));
@@ -149,9 +154,20 @@
      }else if(shorts.length){
        const bucket=gallery.querySelector('[data-clips]');
        const original=[...bucket.querySelectorAll('a.clip')];
+       for(const r of shorts){
+         const label=labels.get(r.id);
+         r.lang='en';
+         if(label && label.i===r.img && label.k===r.title){
+           r.title=label.t;r.lang=language;
+         }else if(!catalog.rows && language!=='en' && !media.newer){
+           // A failed index request must not wipe the translated HTML.
+           const saved=document.getElementById('short-'+r.id)?.querySelector('span');
+           if(saved?.lang===language && saved.textContent){r.title=saved.textContent;r.lang=language}
+         }
+       }
        const matches=original.length===shorts.length&&shorts.every((r,i)=>
          original[i].id==='short-'+r.id&&original[i].getAttribute('href')==='https://www.youtube.com/shorts/'+r.id&&
-         original[i].querySelector('span')?.textContent===r.title&&
+         original[i].querySelector('span')?.textContent===r.title&&original[i].querySelector('span').lang===r.lang&&
          original[i].querySelector('img')?.getAttribute('src')===base+r.img);
        // A cached gallery and the JSON catalog can arrive in either order.
        const requested=()=>{

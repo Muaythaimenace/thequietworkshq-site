@@ -102,6 +102,7 @@
 
   /* Keep real chapter URLs. After the frame loads, seek in place on an ordinary click. */
   var player = $("[data-player]");
+  var selectedTime = null;
   $$("[data-seek]").forEach(function (a) {
     a.addEventListener("click", function (e) {
       if (!player || !player.contentWindow || e.defaultPrevented || e.button !== 0 ||
@@ -109,6 +110,7 @@
       var t = parseInt(a.getAttribute("data-seek"), 10), d = +player.getAttribute("data-duration") || 0;
       if (!(t >= 0) || (d && t >= d)) return;
       e.preventDefault();
+      selectedTime = t;
       track("chapter_click", { video_id: ytId(player.src), seconds: t, chapter: (a.textContent || "").replace(/^\s*\d+:\d+\s*/, "").trim().slice(0, 90) });
       function cmd(func, args) { player.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: args || [] }), new URL(player.src).origin); }
       if (player.hasAttribute("data-player-loading")) {
@@ -306,7 +308,7 @@
     const img=picture(it),body=el('div',full?'card-body':'');
     const title=matched(full?'h3':'strong','',it.t,q);
     if(it.shortId){
-      title.lang='en';
+      title.lang=it.lang===locale?locale:'en';
       img.className='short-poster';
       img.srcset=ROOT+it.i.replace(/540\.webp$/,'270.webp')+' 270w, '+ROOT+it.i+' 540w';
       img.sizes=full?'(max-width: 600px) 34vw, 180px':'48px';
@@ -459,12 +461,53 @@
   }
   if(hs)hs.addEventListener('submit',e=>{e.preventDefault();goSearch(hs.q.value.trim())});
   const results=$('[data-page-results]');
+  // Keep only state belonging to this page. Never copy arbitrary parameters,
+  // tracking tokens or form contents into a different language edition.
+  const languageLinks=$$('a[data-set-lang]').map(a=>[a,a.getAttribute('href')]);
+  function setLanguageSuffix(suffix){
+    for(const [link,path] of languageLinks)link.setAttribute('href',path+suffix);
+  }
+  if(STORY && player){
+    const parts=$$('.film-text section[id], .sources.by-chapter li[id]');
+    let moved=false;
+    for(const event of ['wheel','touchmove'])window.addEventListener(event,()=>{moved=true},{passive:true});
+    window.addEventListener('keydown',e=>{
+      if(['ArrowDown','ArrowUp','PageUp','PageDown','Home','End',' '].includes(e.key))moved=true;
+    });
+    function readingPlace(){
+      const hash=location.hash;
+      const anchor=/^#(?:part-\d+|sources?-\d+|chapters|sources|story|watch|main)$/.test(hash)
+        && document.getElementById(hash.slice(1)) ? hash : '';
+      const cue=selectedTime===null ? Number(player.getAttribute('data-start')) : selectedTime;
+      const stamp=Number.isInteger(cue)&&cue>0&&cue<Number(player.dataset.duration)?'?t='+cue:'';
+      const edge=Math.max(0,$('header').getBoundingClientRect().bottom)+38;
+      // A reader can scroll through several chapters without changing the URL.
+      const part=parts.find(el=>{
+        const box=el.getBoundingClientRect();
+        return box.top<=edge && box.bottom>edge;
+      });
+      const watching=player.getBoundingClientRect().bottom>edge && player.getBoundingClientRect().top<innerHeight;
+      if(watching && selectedTime!==null)setLanguageSuffix(stamp+'#watch');
+      else if(!moved && (anchor || stamp))setLanguageSuffix((!anchor || anchor==='#watch'?stamp:'')+anchor);
+      else if(part)setLanguageSuffix('#'+part.id);
+      else if(watching && stamp)setLanguageSuffix(stamp+'#watch');
+      else setLanguageSuffix((!anchor || anchor==='#watch'?stamp:'')+anchor);
+    }
+    // Refresh before keyboard, touch, context-menu or pointer navigation.
+    for(const [link] of languageLinks){
+      for(const event of ['pointerdown','focus','click','contextmenu'])link.addEventListener(event,readingPlace);
+    }
+    window.addEventListener('hashchange',()=>{moved=false;selectedTime=null;readingPlace()});
+    window.addEventListener('pageshow',readingPlace);
+    readingPlace();
+  }
   if(results){
     const form=$('[data-page-search]'),count=$('[data-page-count]');
     form.q.value=new URLSearchParams(location.hash.slice(1)).get('q')||new URLSearchParams(location.search).get('q')||'';
     let request=0;
     async function run(){
       const n=++request,q=form.q.value.trim();
+      setLanguageSuffix(q?'#q='+encodeURIComponent(q):'');
       try{
         const items=matches(await loadIndex(),q);
         if(n!==request)return;

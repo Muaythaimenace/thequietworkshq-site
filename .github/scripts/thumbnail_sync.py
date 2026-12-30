@@ -306,6 +306,20 @@ def short_list(rows, now):
     return [row for _, row in sorted(chosen, key=lambda pair: pair[0], reverse=True)]
 
 
+SHORT_TITLES = json.loads(Path(__file__).with_name('short_titles.json').read_bytes())
+
+
+def short_title(row, name):
+    """An edition belongs to a public ID and the exact title it was translated from."""
+    translations = SHORT_TITLES.get(row['id'], {})
+    language = name.split('/')[0]
+    if language in home.PAGES and translations.get('en') == row['title']:
+        title = translations.get(language)
+        if isinstance(title, str) and title.strip():
+            return language, title
+    return 'en', row['title']
+
+
 def render_shorts(html, name, shorts):
     if name not in video_pages() or 'data-gallery="videos"' not in html:
         raise ValueError('Unknown video gallery')
@@ -315,13 +329,14 @@ def render_shorts(html, name, shorts):
         variants(row)
         if row['kind'] != 'short':
             raise ValueError('Unrecognized Short')
+        lang, title = short_title(row, name)
         large = root + row['img']
         small = large.removesuffix('540.webp') + '270.webp'
         items.append(f'<a class="clip" id="short-{row["id"]}" href="https://www.youtube.com/shorts/{row["id"]}" '
                      f'target="_blank" rel="noopener noreferrer"><img src="{large}" '
                      f'srcset="{small} 270w, {large} 540w" sizes="(max-width: 600px) 45vw, 240px" '
                      f'width="540" height="960" loading="lazy" decoding="async" alt="">'
-                     f'<span lang="en">{escape(row["title"])}</span></a>')
+                     f'<span lang="{lang}">{escape(title)}</span></a>')
     pattern = (r'<section(?: hidden)? data-short-list>(<h2 class="sec-h">[^<]+</h2>)'
                r'<div class="clips" data-clips>.*?</div></section>')
     hidden = '' if items else ' hidden'
@@ -358,7 +373,9 @@ def with_shorts(raw, name, shorts):
         if row['kind'] != 'short' or key in seen:
             raise ValueError('Conflicting Short search entry')
         seen.add(key)
-        kept.append({'id':key, 'shortId':row['id'], 't':row['title'], 'lang':'en',
+        lang, title = short_title(row, name)
+        kept.append({'id':key, 'shortId':row['id'], 't':title, 'lang':lang,
+                     **({'k': row['title']} if lang != 'en' else {}),
                      'u':place+key, 'c':'YouTube Shorts', 'i':row['img']})
     if kept == original:
         return raw
@@ -367,6 +384,10 @@ def with_shorts(raw, name, shorts):
 
 def gallery_updates(rows, now):
     shorts = short_list(rows, now)
+    missing = [r['id'] for r in shorts
+               if any(short_title(r, lang + '/')[0] != lang for lang in home.PAGES)]
+    if missing:
+        print('::warning::Missing or outdated site titles for Shorts: ' + ', '.join(missing))
     updates = {}
     for row in shorts:
         if not all(local(file).is_file() for file in variants(row)):

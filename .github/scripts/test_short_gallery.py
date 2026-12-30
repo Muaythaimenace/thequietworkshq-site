@@ -61,6 +61,24 @@ class Gallery(TestCase):
             with self.assertRaises(ValueError):
                 t.with_shorts(source,location,clips)
 
+    def test_short_editions_match_the_published_version(self):
+        for editions in t.SHORT_TITLES.values():
+            self.assertEqual(set(editions), set(t.home.PAGES))
+            self.assertTrue(all(isinstance(x,str) and x.strip() for x in editions.values()))
+        with patch.object(t,'SHORT_TITLES',{NEW['id']:{'en':NEW['title'],'fr':'Ça & ça ?'}}):
+            html = t.render_shorts(GRID,'fr/videos/index.html',[NEW])
+            self.assertIn('<span lang="fr">Ça &amp; ça ?</span>',html)
+            path = 'fr/search-index.json'
+            raw = t.with_shorts(b'[]',path,[NEW])
+            row, = json.loads(raw)
+            self.assertEqual((row['lang'],row['t'],row['k']),('fr','Ça & ça ?',NEW['title']))
+            self.assertEqual(raw,t.with_shorts(raw,path,[NEW]))
+            revised = {**NEW,'title':'A different public title'}
+            row, = json.loads(t.with_shorts(raw,path,[revised]))
+            self.assertEqual((row['lang'],row['t']),('en',revised['title']))
+            self.assertNotIn('k',row)
+            self.assertNotIn('Ça &amp; ça ?',t.render_shorts(html,'fr/videos/index.html',[revised]))
+
     def test_eligibility(self):
         self.assertFalse(t.short_list([{**OLD,'published':'2025-01-01T00:00:00Z'},
                                       {**NEW,'published':'2028-01-01T00:00:00Z'},

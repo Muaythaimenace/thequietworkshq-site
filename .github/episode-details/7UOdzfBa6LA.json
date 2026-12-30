@@ -110,8 +110,12 @@
       "publisher": "Christopher Amante and Barry W. Eakins, NOAA",
       "title": "ETOPO1 1 Arc-Minute Global Relief Model: Procedures, Data Sources and Analysis",
       "locator": "2009 · NOAA Technical Memorandum NESDIS NGDC-24",
-      "url": "https://doi.org/10.7289/V5C8276M",
+      "url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO1/docs/ETOPO1.pdf",
       "links": [
+        {
+          "label": "NOAA ETOPO1 · DOI 10.7289/V5C8276M",
+          "url": "https://doi.org/10.7289/V5C8276M"
+        },
         {
           "label": "NOAA relief model archive and documentation",
           "url": "https://www.ncei.noaa.gov/products/etopo-global-relief-model"

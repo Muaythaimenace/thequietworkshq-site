@@ -1,0 +1,532 @@
+{
+  "format": "film-article-v1",
+  "id": "4dzMUKMG31Y",
+  "descriptionSHA256": "f3f513cb8ef6cdc12f759efc6fba4a8a0322184513779bfd74846727e648598e",
+  "duration": 420,
+  "topics": [
+    "travel-and-transport",
+    "true-stories"
+  ],
+  "bibliography": [
+    {
+      "publisher": "Emily McGinn, The San Bernardino Sun",
+      "title": "2 men in thwarted $200 million Nvidia heist tried to foil tailing security detail, authorities say",
+      "locator": "21 December 2026",
+      "url": "https://www.sbsun.com/2026/12/21/2-men-in-thwarted-200-million-nvidia-heist-tried-to-foil-tailing-security-detail-authorities-say/"
+    },
+    {
+      "publisher": "Mónica De Anda, ABC7 Los Angeles",
+      "title": "New details in IE Nvidia chip theft operation as judge raises suspects' bail to $500K",
+      "locator": "22 December 2026",
+      "url": "https://abc7.com/post/new-details-nvidia-chip-theft-operation-judge-raises-suspects-bail-500k/20186518/"
+    },
+    {
+      "publisher": "Associated Press via PBS News",
+      "title": "Police pursuing a fleeing tractor-trailer discover an estimated $200 million in stolen Nvidia chips",
+      "locator": "16 December 2026",
+      "url": "https://www.pbs.org/newshour/nation/police-pursuing-a-fleeing-tractor-trailer-discover-an-estimated-200-million-in-stolen-nvidia-chips"
+    },
+    {
+      "publisher": "KTLA",
+      "title": "Details emerge in $200M Nvidia chip heist in Southern California",
+      "locator": "17 December 2026",
+      "url": "https://ktla.com/news/california/new-details-emerge-in-200m-nvidia-chip-heist-in-southern-california/amp/"
+    },
+    {
+      "publisher": "Phil Brink, FreightWaves",
+      "title": "California police recover more than $200M in stolen NVIDIA chips, arrest two",
+      "locator": "15 December 2026, updated 17 December 2026",
+      "url": "https://www.freightwaves.com/news/california-police-recover-more-than-200m-in-stolen-nvidia-chips-arrest-two"
+    },
+    {
+      "publisher": "FBI Internet Crime Complaint Center",
+      "title": "Cyber-Enabled Strategic Cargo Theft Surging",
+      "locator": "30 April 2026",
+      "url": "https://www.ic3.gov/PSA/2026/PSA260430"
+    },
+    {
+      "publisher": "Verisk CargoNet",
+      "title": "Fewer Cargo Thefts, Bigger Losses: Average Theft Value Jumps 72 Percent Year to Date",
+      "locator": "4 November 2026",
+      "url": "https://www.verisk.com/company/newsroom/fewer-cargo-thefts-bigger-losses-average-theft-value-jumps-72-percent-year-to-date/"
+    }
+  ],
+  "editions": {
+    "en": {
+      "title": "Who Was Driving the Truck Carrying Nvidia Chips?",
+      "summary": "A security team followed the same trailer out of a California truck stop. Prosecutors say a different man was at the wheel. What could the escort see?",
+      "credit": "This account reflects reporting available on December 26, 2026. Both men pleaded not guilty. The film uses models and an illustrative map. It does not trace the exact route. Map services and data available from U.S. Geological Survey, National Geospatial Program. Highway lines: Natural Earth. Night lights: NASA Black Marble 2016. We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).",
+      "chapters": [
+        "From the Escort's Seat",
+        "A Truckload for Reno",
+        "Off the Route",
+        "The Truck Stop",
+        "Back on the Freeway",
+        "Where Was the First Driver?",
+        "The Question of ID",
+        "Spot the Difference",
+        "Where the Case Stands",
+        "One Last Look"
+      ],
+      "sections": [
+        [
+          "What can you see from behind?",
+          "From the escort vehicle you can see the back doors of the trailer. Try to picture the driver from that angle. That gap in the view matters in the account prosecutors gave of a December 9 stop in Ontario, California. [1] [2]"
+        ],
+        [
+          "Where was the truck going?",
+          "The court heard that the driver was hired to take Nvidia chips from Carson, California, to Reno, Nevada. The San Bernardino Sun reports that the escort asked him to stay on the agreed route and drive at least 250 miles before stopping. [1]"
+        ],
+        [
+          "What drew the escort’s attention?",
+          "According to reports of the hearing, the truck headed east on Interstate 10, away from the agreed route. The escort also noticed two black SUVs. The team tried to reach the driver by phone and got no answer. [1] [2]"
+        ],
+        [
+          "Who got back in?",
+          "Prosecutors said the driver left the truck with the guards while he went to get food. They alleged that a second man climbed into the cab and drove away. From behind, the trailer still looked exactly the same. [1] [2]"
+        ],
+        [
+          "Where did the pursuit end?",
+          "Police said officers spotted the truck near Foothill Boulevard. A Fontana police sergeant told KTLA that the case might have gone unsolved if patrol officers had missed it. The first load was recovered. [3] [4]"
+        ],
+        [
+          "What happened to the first driver?",
+          "The Sun reports that authorities later found him riding in an SUV linked to the incident. Police also reported recovering another trailer in Palmdale. Keep those two trailers separate when you read the dollar figures. [1] [3]"
+        ],
+        [
+          "What did the depot check?",
+          "ABC7 reported an allegation that a false ID was used at pickup. The Sun described a commercial licence that was apparently expired and in another name. Neither account establishes which checks the depot actually made. [1] [2]"
+        ],
+        [
+          "How common are false pickups?",
+          "In the US and Canada, CargoNet recorded 138 fictitious pickups among 547 reported incidents in the third quarter of 2026. That’s about one in four incidents in its records. The FBI advises confirming pickups through a second channel. How this particular pickup was arranged remains unclear. [6] [7]"
+        ],
+        [
+          "Why are there two values?",
+          "The complaint put the first load at $41.9 million. Police estimated the retail value of both recovered loads together at more than $200 million. The grand theft charge concerned the first load. Both men pleaded not guilty. As of December 26, there had been no verdict. [1] [3] [5]"
+        ],
+        [
+          "Look at the doors again",
+          "The escort could describe where the trailer went. Identifying the person at the wheel takes different evidence. That’s why the moment when the truck was standing still matters so much to this story. [1] [2]"
+        ]
+      ],
+      "references": [
+        "The instructions for the trip, the account of the first driver and the value stated in the complaint.",
+        "What prosecutors told the court about the route, the stop and identification.",
+        "The police account of the recoveries and the combined retail estimate.",
+        "A Fontana police sergeant explains why spotting the truck mattered.",
+        "The charge and the pleas entered by the two defendants.",
+        "The FBI’s advice on independently confirming a pickup.",
+        "The US and Canadian incident counts for July through September 2026."
+      ]
+    },
+    "es": {
+      "title": "¿Quién conducía el camión con los chips de Nvidia?",
+      "summary": "La escolta siguió al mismo remolque al salir de una parada en California. Según la fiscalía, al volante iba otro hombre. ¿Qué se veía desde atrás?",
+      "credit": "El relato se basa en la información publicada hasta el 26 de diciembre de 2026. Los dos acusados se declararon no culpables. La película usa maquetas y un mapa ilustrativo. El recorrido es aproximado. Map services and data available from U.S. Geological Survey, National Geospatial Program. Highway lines: Natural Earth. Night lights: NASA Black Marble 2016. We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).",
+      "chapters": [
+        "Desde el asiento de la escolta",
+        "Una carga para Reno",
+        "Fuera de la ruta",
+        "La parada de camiones",
+        "De vuelta en la autopista",
+        "¿Dónde estaba el primer conductor?",
+        "La cuestión de la identidad",
+        "Encuentra la diferencia",
+        "Cómo está el caso",
+        "Una última mirada"
+      ],
+      "sections": [
+        [
+          "¿Qué se ve desde atrás?",
+          "Desde el vehículo de escolta se ven las puertas traseras del remolque. Intenta ver al conductor desde ahí. Ese ángulo muerto es clave para entender lo que la fiscalía contó sobre la parada del 9 de diciembre en Ontario, California. [1] [2]"
+        ],
+        [
+          "¿Adónde iba el camión?",
+          "Según lo expuesto ante el juez, el conductor debía llevar chips de Nvidia desde Carson, California, hasta Reno, Nevada. El San Bernardino Sun cuenta que la escolta le pidió que siguiera la ruta acordada y recorriera al menos 250 millas antes de parar. [1]"
+        ],
+        [
+          "¿Qué llamó la atención de la escolta?",
+          "Según las crónicas de la audiencia, el camión se desvió de la ruta y tomó la interestatal 10 hacia el este. La escolta también vio dos todoterrenos negros. Llamó al conductor y nadie contestó. [1] [2]"
+        ],
+        [
+          "¿Quién subió a la cabina?",
+          "La fiscalía sostuvo que el conductor dejó el camión con los guardias mientras iba a buscar comida. Según esa versión, un segundo hombre subió a la cabina y se lo llevó. Desde atrás, el remolque se veía exactamente igual. [1] [2]"
+        ],
+        [
+          "¿Dónde terminó la persecución?",
+          "La policía dijo que unos agentes vieron el camión cerca de Foothill Boulevard. Un sargento de la policía de Fontana explicó a KTLA que, de haber pasado inadvertido, el caso quizá habría quedado sin resolver. Se recuperó la primera carga. [3] [4]"
+        ],
+        [
+          "¿Qué pasó con el primer conductor?",
+          "Según el Sun, las autoridades lo encontraron después como pasajero en un todoterreno relacionado con el caso. La policía informó también de la recuperación de otro remolque en Palmdale. Al leer las cifras, conviene distinguir las dos cargas. [1] [3]"
+        ],
+        [
+          "¿Qué comprobó el depósito?",
+          "ABC7 informó de que, según la fiscalía, se usó una identificación falsa al recoger la carga. El Sun habló de un permiso de conducir profesional aparentemente caducado y a otro nombre. Los dos relatos dejan abierta la cuestión de qué documentos comprobó el depósito. [1] [2]"
+        ],
+        [
+          "¿Son frecuentes las recogidas fraudulentas?",
+          "De los 547 incidentes registrados por CargoNet en Estados Unidos y Canadá en el tercer trimestre de 2026, 138 fueron recogidas fraudulentas. Es casi uno de cada cuatro. El FBI aconseja confirmar la recogida por una segunda vía. Sigue sin saberse cómo se organizó esta en concreto. [6] [7]"
+        ],
+        [
+          "¿Por qué aparecen dos cifras?",
+          "La acusación valoró la primera carga en 41,9 millones de dólares. La policía estimó en más de 200 millones el valor de venta al público de ambas cargas juntas. El cargo por hurto mayor se refería a la primera. Ambos acusados se declararon no culpables. Al 26 de diciembre aún no había veredicto. [1] [3] [5]"
+        ],
+        [
+          "Vuelve a mirar las puertas",
+          "La escolta podía describir por dónde había pasado el remolque. Para saber quién conducía hacían falta otras pruebas. Por eso importa tanto el momento en que el camión estaba parado. [1] [2]"
+        ]
+      ],
+      "references": [
+        "Las instrucciones del viaje, el relato sobre el primer conductor y el valor que figura en la acusación.",
+        "Lo que la fiscalía expuso sobre el trayecto, la parada y la identificación.",
+        "La versión policial sobre las recuperaciones y la estimación del valor total de venta al público.",
+        "Un sargento de Fontana explica por qué fue decisivo ver el camión.",
+        "La acusación y las declaraciones de ambos procesados ante el juez.",
+        "La recomendación del FBI de confirmar la recogida por otra vía.",
+        "Los incidentes registrados en Estados Unidos y Canadá de julio a septiembre de 2026."
+      ]
+    },
+    "de": {
+      "title": "Wer fuhr den Lkw mit den Nvidia-Chips?",
+      "summary": "Als der Lkw den Rastplatz in Kalifornien verließ, folgte die Eskorte demselben Auflieger. Laut Anklage saß ein anderer Mann am Steuer.",
+      "credit": "Stand der Berichterstattung ist der 26. Dezember 2026. Beide Angeklagten plädierten auf nicht schuldig. Der Film zeigt Modelle. Die Karte veranschaulicht die Orte, der genaue Fahrtweg ist unbekannt. Map services and data available from U.S. Geological Survey, National Geospatial Program. Highway lines: Natural Earth. Night lights: NASA Black Marble 2016. We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).",
+      "chapters": [
+        "Vom Sitz der Eskorte aus",
+        "Eine Ladung für Reno",
+        "Runter von der Route",
+        "Der Autohof",
+        "Zurück auf dem Freeway",
+        "Wo war der erste Fahrer?",
+        "Die Frage nach dem Ausweis",
+        "Finden Sie den Unterschied",
+        "Der Stand des Falls",
+        "Ein letzter Blick"
+      ],
+      "sections": [
+        [
+          "Was sieht man von hinten?",
+          "Vom Begleitfahrzeug aus sieht man die Hecktüren des Aufliegers. Versuch einmal, aus diesem Winkel den Fahrer zu erkennen. Genau darauf kommt es an, wenn man dem Bericht der Staatsanwaltschaft über den Halt am 9. Dezember in Ontario, Kalifornien, folgt. [1] [2]"
+        ],
+        [
+          "Wohin sollte die Ladung?",
+          "Vor Gericht hieß es, der Fahrer habe Nvidia-Chips von Carson in Kalifornien nach Reno in Nevada bringen sollen. Laut San Bernardino Sun wies die Eskorte ihn an, auf der vereinbarten Strecke zu bleiben und frühestens nach 250 Meilen anzuhalten. [1]"
+        ],
+        [
+          "Was fiel der Eskorte auf?",
+          "Laut den Gerichtsberichten wich der Lkw von der Route ab und fuhr auf der Interstate 10 nach Osten. Der Eskorte fielen außerdem zwei schwarze Geländewagen auf. Als sie den Fahrer anrief, nahm er nicht ab. [1] [2]"
+        ],
+        [
+          "Wer stieg ins Fahrerhaus?",
+          "Der Staatsanwaltschaft zufolge ließ der Fahrer den Lkw bei den Wachleuten, um Essen zu holen. Ein zweiter Mann soll eingestiegen und losgefahren sein. Von hinten sah der Auflieger noch genauso aus. [1] [2]"
+        ],
+        [
+          "Wo endete die Verfolgung?",
+          "Laut Polizei entdeckten Beamte den Lkw nahe dem Foothill Boulevard. Ein Polizist aus Fontana sagte dem Sender KTLA, ohne diese Beobachtung hätte der Fall womöglich nie aufgeklärt werden können. Die erste Ladung wurde sichergestellt. [3] [4]"
+        ],
+        [
+          "Was wurde aus dem ersten Fahrer?",
+          "Dem Sun zufolge fanden die Behörden ihn später als Mitfahrer in einem Geländewagen, der mit dem Vorfall in Verbindung stand. Die Polizei meldete einen zweiten sichergestellten Auflieger in Palmdale. Dieser Unterschied wird wichtig, sobald es um den Wert der Ladungen geht. [1] [3]"
+        ],
+        [
+          "Was prüfte das Lager?",
+          "ABC7 berichtete vom Vorwurf, bei der Abholung sei ein falscher Ausweis benutzt worden. Laut Sun war der Lkw-Führerschein offenbar abgelaufen und auf einen anderen Namen ausgestellt. Was das Lager tatsächlich überprüfte, bleibt in beiden Berichten offen. [1] [2]"
+        ],
+        [
+          "Wie oft kommen falsche Abholer vor?",
+          "Im dritten Quartal 2026 erfasste CargoNet in den USA und Kanada 547 Vorfälle. In 138 Fällen, also bei etwa jedem vierten, gaben sich Personen als berechtigte Abholer aus. Das FBI empfiehlt, die Abholung auf einem zweiten Weg zu bestätigen. Wie sie in diesem Fall vereinbart wurde, ist unklar. [6] [7]"
+        ],
+        [
+          "Warum zwei Beträge?",
+          "In der Anklage wird der Wert der ersten Ladung mit 41,9 Millionen US-Dollar angegeben. Die Polizei schätzte den Einzelhandelswert beider Ladungen zusammen auf über 200 Millionen Dollar. Der Diebstahlsvorwurf betraf die erste Ladung. Beide Männer plädierten auf nicht schuldig. Am 26. Dezember lag noch kein Urteil vor. [1] [3] [5]"
+        ],
+        [
+          "Noch einmal die Hecktüren",
+          "Die Eskorte konnte beschreiben, wohin der Auflieger fuhr. Wer am Steuer saß, muss man anhand anderer Belege klären. Deshalb spielt der Moment, in dem der Lkw stillstand, eine so große Rolle. [1] [2]"
+        ]
+      ],
+      "references": [
+        "Die Anweisungen für die Fahrt, der Bericht über den ersten Fahrer und der Betrag in der Anklage.",
+        "Die Angaben der Staatsanwaltschaft zur Strecke, zum Halt und zum Ausweis.",
+        "Die Angaben der Polizei zu den sichergestellten Ladungen und ihrem geschätzten Gesamtwert im Handel.",
+        "Ein Polizist aus Fontana erklärt, warum es entscheidend war, den Lkw zu entdecken.",
+        "Der Anklagepunkt und die Erklärungen der beiden Männer vor Gericht.",
+        "Die Empfehlung des FBI, eine Abholung unabhängig zu bestätigen.",
+        "Die Fallzahlen aus den USA und Kanada von Juli bis September 2026."
+      ]
+    },
+    "pt": {
+      "title": "Quem dirigia o caminhão com os chips da Nvidia?",
+      "summary": "Na saída de uma parada de caminhões na Califórnia, a escolta acompanhou a mesma carreta. Segundo a promotoria, outro homem estava ao volante.",
+      "credit": "Relato baseado nas informações publicadas até 26 de dezembro de 2026. Os dois acusados se declararam inocentes. O filme usa maquetes e um mapa ilustrativo. O trajeto é aproximado. Map services and data available from U.S. Geological Survey, National Geospatial Program. Highway lines: Natural Earth. Night lights: NASA Black Marble 2016. We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).",
+      "chapters": [
+        "Do banco da escolta",
+        "Uma carga para Reno",
+        "Fora da rota",
+        "A parada de caminhões",
+        "De volta à rodovia",
+        "Onde estava o primeiro motorista?",
+        "A questão do documento",
+        "Encontre a diferença",
+        "Em que pé está o caso",
+        "Um último olhar"
+      ],
+      "sections": [
+        [
+          "O que dá para ver de trás?",
+          "Do carro da escolta, dá para ver as portas traseiras da carreta. Tente enxergar o motorista desse ângulo. Esse ponto cego ajuda a entender o relato da promotoria sobre a parada de 9 de dezembro em Ontario, na Califórnia. [1] [2]"
+        ],
+        [
+          "Para onde ia o caminhão?",
+          "Segundo o relato apresentado ao juiz, o motorista foi contratado para levar chips da Nvidia de Carson, na Califórnia, a Reno, em Nevada. O San Bernardino Sun informa que a escolta pediu que ele seguisse a rota combinada e percorresse pelo menos 250 milhas antes de parar. [1]"
+        ],
+        [
+          "O que chamou a atenção da escolta?",
+          "Segundo as reportagens sobre a audiência, o caminhão saiu da rota e seguiu pela rodovia interestadual 10 rumo ao leste. A escolta também percebeu dois SUVs pretos. A equipe ligou para o motorista, mas ele não atendeu. [1] [2]"
+        ],
+        [
+          "Quem entrou na cabine?",
+          "A promotoria disse que o motorista deixou o caminhão com os seguranças enquanto ia buscar comida. Segundo essa versão, um segundo homem entrou na cabine e saiu dirigindo. Vista de trás, a carreta continuava igual. [1] [2]"
+        ],
+        [
+          "Onde terminou a perseguição?",
+          "Segundo a polícia, os agentes avistaram o caminhão perto da Foothill Boulevard. Um sargento da polícia de Fontana contou à KTLA que, se a patrulha não o tivesse visto, talvez o caso ficasse sem solução. A primeira carga foi recuperada. [3] [4]"
+        ],
+        [
+          "E o primeiro motorista?",
+          "O Sun relata que as autoridades o encontraram depois como passageiro de um SUV ligado ao caso. A polícia também informou ter recuperado uma segunda carreta em Palmdale. Vale lembrar que eram duas quando chegarmos aos valores. [1] [3]"
+        ],
+        [
+          "O que o depósito conferiu?",
+          "A ABC7 noticiou a alegação de que um documento falso teria sido usado na retirada. O Sun descreveu uma habilitação profissional aparentemente vencida e em outro nome. As reportagens deixam em aberto o que o depósito de fato conferiu. [1] [2]"
+        ],
+        [
+          "Com que frequência ocorrem retiradas fraudulentas?",
+          "Dos 547 incidentes que a CargoNet registrou nos Estados Unidos e no Canadá no terceiro trimestre de 2026, 138 envolveram retiradas fraudulentas. É cerca de um em cada quatro. O FBI recomenda confirmar a retirada por outro canal. Ainda não se sabe como essa foi combinada. [6] [7]"
+        ],
+        [
+          "Por que há dois valores?",
+          "A denúncia atribuiu à primeira carga o valor de US$ 41,9 milhões. A polícia estimou que as duas cargas juntas valiam mais de US$ 200 milhões no varejo. A acusação de furto se referia à primeira. Os dois homens se declararam inocentes. Até 26 de dezembro não havia veredicto. [1] [3] [5]"
+        ],
+        [
+          "Olhe de novo para as portas",
+          "A escolta podia descrever por onde a carreta passou. Descobrir quem estava ao volante exige outras provas. É por isso que o momento em que o caminhão ficou parado pesa tanto nessa história. [1] [2]"
+        ]
+      ],
+      "references": [
+        "As instruções da viagem, o relato sobre o primeiro motorista e o valor indicado na denúncia.",
+        "O que a promotoria disse na audiência sobre a rota, a parada e a identificação.",
+        "O relato da polícia sobre a recuperação das cargas e a estimativa do valor total no varejo.",
+        "Um sargento de Fontana explica por que foi decisivo avistar o caminhão.",
+        "A acusação e as declarações dos dois réus em juízo.",
+        "A orientação do FBI para confirmar a retirada de forma independente.",
+        "Os incidentes registrados nos Estados Unidos e no Canadá de julho a setembro de 2026."
+      ]
+    },
+    "fr": {
+      "title": "Qui conduisait le camion de puces Nvidia ?",
+      "summary": "En quittant une aire routière de Californie, l’escorte a suivi la même remorque. D’après le parquet, un autre homme était au volant.",
+      "credit": "Ce récit s’appuie sur les informations publiées au 26 décembre 2026. Les deux hommes ont plaidé non coupable. Le film utilise des maquettes. La carte situe les lieux et le tracé est indicatif. Map services and data available from U.S. Geological Survey, National Geospatial Program. Highway lines: Natural Earth. Night lights: NASA Black Marble 2016. We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).",
+      "chapters": [
+        "Depuis le siège de l’escorte",
+        "Un chargement pour Reno",
+        "Hors de l’itinéraire",
+        "L’aire pour routiers",
+        "De retour sur l’autoroute",
+        "Où était le premier chauffeur ?",
+        "La question de l’identité",
+        "Cherchez la différence",
+        "Où en est l’affaire",
+        "Un dernier regard"
+      ],
+      "sections": [
+        [
+          "Que voit-on de derrière ?",
+          "Depuis le véhicule d’escorte, on voit les portes arrière de la remorque. Essayez de distinguer le conducteur sous cet angle. Cet angle mort aide à comprendre le récit du parquet sur l’arrêt du 9 décembre à Ontario, en Californie. [1] [2]"
+        ],
+        [
+          "Où allait le camion ?",
+          "D’après les débats à l’audience, le chauffeur devait transporter des puces Nvidia de Carson, en Californie, à Reno, dans le Nevada. Selon le San Bernardino Sun, l’escorte lui avait demandé de suivre l’itinéraire prévu et de parcourir au moins 250 miles avant de s’arrêter. [1]"
+        ],
+        [
+          "Qu’est-ce qui a intrigué l’escorte ?",
+          "Les journalistes présents à l’audience rapportent que le camion a quitté l’itinéraire prévu pour prendre l’Interstate 10 vers l’est. L’escorte a aussi remarqué deux SUV noirs. L’équipe a appelé le chauffeur sans obtenir de réponse. [1] [2]"
+        ],
+        [
+          "Qui est monté dans la cabine ?",
+          "D’après le parquet, le chauffeur a confié le camion aux agents de sécurité le temps d’aller chercher à manger. Un deuxième homme serait alors monté dans la cabine et serait reparti au volant. Vue de derrière, la remorque avait exactement le même aspect. [1] [2]"
+        ],
+        [
+          "Où la poursuite a-t-elle pris fin ?",
+          "Selon la police, des agents ont repéré le camion près de Foothill Boulevard. Un sergent de la police de Fontana a expliqué à KTLA que sans cette patrouille, l’affaire aurait pu rester sans réponse. La première cargaison a été retrouvée. [3] [4]"
+        ],
+        [
+          "Et le premier chauffeur ?",
+          "D’après le Sun, les autorités l’ont retrouvé par la suite, passager d’un SUV lié à l’affaire. La police a aussi annoncé avoir retrouvé une autre remorque à Palmdale. Gardez les deux cargaisons en tête en lisant les montants. [1] [3]"
+        ],
+        [
+          "Que vérifiait l’entrepôt ?",
+          "Selon ABC7, le parquet a évoqué l’usage d’une fausse pièce d’identité au moment du retrait. Le Sun a décrit un permis poids lourd apparemment périmé et établi sous un autre nom. Les vérifications effectuées à l’entrepôt restent inconnues. [1] [2]"
+        ],
+        [
+          "Les enlèvements frauduleux sont-ils fréquents ?",
+          "Au troisième trimestre 2026, CargoNet a recensé 547 incidents aux États-Unis et au Canada. Dans 138 cas, soit environ un sur quatre, un imposteur venait retirer la marchandise. Le FBI recommande de confirmer le retrait par un autre moyen. On ignore comment celui-ci a été organisé. [6] [7]"
+        ],
+        [
+          "Pourquoi deux montants ?",
+          "L’acte d’accusation évalue la première cargaison à 41,9 millions de dollars. La police estime à plus de 200 millions de dollars la valeur au détail des deux cargaisons réunies. L’accusation de vol portait sur la première. Les deux hommes ont plaidé non coupable. Au 26 décembre, aucun verdict n’avait été rendu. [1] [3] [5]"
+        ],
+        [
+          "Regardez encore les portes",
+          "L’escorte pouvait décrire le trajet de la remorque. Pour identifier la personne au volant, il faut d’autres éléments de preuve. Voilà pourquoi l’arrêt du camion occupe une telle place dans ce récit. [1] [2]"
+        ]
+      ],
+      "references": [
+        "Les consignes de trajet, le récit concernant le premier chauffeur et le montant retenu dans l’acte d’accusation.",
+        "Les déclarations du parquet à propos du trajet, de l’arrêt et de la pièce d’identité.",
+        "Le récit de la police sur les cargaisons retrouvées et l’estimation de leur valeur totale au détail.",
+        "Un sergent de Fontana explique pourquoi le passage de la patrouille a été décisif.",
+        "Le chef d’accusation et la réponse des deux prévenus devant le tribunal.",
+        "Le conseil du FBI de vérifier la prise en charge par une voie indépendante.",
+        "Les incidents recensés aux États-Unis et au Canada de juillet à septembre 2026."
+      ]
+    },
+    "id": {
+      "title": "Siapa yang Mengemudikan Truk Berisi Cip Nvidia?",
+      "summary": "Saat keluar dari tempat perhentian di California, pengawal mengikuti trailer yang sama. Menurut jaksa, orang di balik kemudi sudah berganti.",
+      "credit": "Kisah ini berdasarkan pemberitaan hingga 26 Desember 2026. Kedua terdakwa menyatakan diri tidak bersalah. Film menggunakan model dan peta ilustrasi. Jalur di peta hanya perkiraan. Map services and data available from U.S. Geological Survey, National Geospatial Program. Highway lines: Natural Earth. Night lights: NASA Black Marble 2016. We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).",
+      "chapters": [
+        "Dari Kursi Pengawal",
+        "Muatan untuk Reno",
+        "Keluar dari Rute",
+        "Tempat Perhentian Truk",
+        "Kembali ke Jalan Bebas Hambatan",
+        "Di Mana Sopir Pertama?",
+        "Soal Identitas",
+        "Cari Perbedaannya",
+        "Perkembangan Kasusnya",
+        "Satu Pandangan Terakhir"
+      ],
+      "sections": [
+        [
+          "Apa yang terlihat dari belakang?",
+          "Dari mobil pengawal, pintu belakang trailer terlihat jelas. Coba bayangkan apakah Anda bisa melihat pengemudinya dari sana. Sudut pandang ini penting untuk memahami penuturan jaksa tentang persinggahan di Ontario, California, pada 9 Desember. [1] [2]"
+        ],
+        [
+          "Ke mana tujuan truk itu?",
+          "Dalam sidang disebutkan bahwa pengemudi mendapat tugas membawa cip Nvidia dari Carson, California, ke Reno, Nevada. Menurut San Bernardino Sun, pengawal memintanya mengikuti rute yang disepakati dan menempuh setidaknya 250 mil sebelum berhenti. [1]"
+        ],
+        [
+          "Apa yang menarik perhatian pengawal?",
+          "Menurut liputan sidang, truk menyimpang dari rute lalu melaju ke timur di jalan bebas hambatan Interstate 10. Pengawal juga melihat dua SUV hitam. Mereka menelepon pengemudi, tetapi panggilan itu tak terjawab. [1] [2]"
+        ],
+        [
+          "Siapa yang masuk ke kabin?",
+          "Menurut jaksa, pengemudi menitipkan truk kepada tim pengawal saat ia pergi membeli makanan. Seorang pria lain diduga masuk ke kabin dan membawa truk itu pergi. Dari belakang, tampilan trailer tetap sama. [1] [2]"
+        ],
+        [
+          "Di mana pengejaran berakhir?",
+          "Polisi mengatakan petugas melihat truk di dekat Foothill Boulevard. Seorang sersan polisi Fontana menjelaskan kepada KTLA bahwa kasus ini mungkin tak akan terungkap seandainya petugas patroli melewatkan truk tersebut. Muatan pertama berhasil ditemukan. [3] [4]"
+        ],
+        [
+          "Bagaimana dengan pengemudi pertama?",
+          "Menurut Sun, pihak berwenang kemudian menemukannya sebagai penumpang sebuah SUV yang terkait dengan kasus ini. Polisi juga melaporkan penemuan trailer lain di Palmdale. Ingat bahwa ada dua muatan saat kita membandingkan nilainya. [1] [3]"
+        ],
+        [
+          "Apa yang diperiksa di gudang?",
+          "ABC7 memberitakan dugaan penggunaan identitas palsu saat pengambilan barang. Sun menyebut SIM komersial yang tampaknya sudah kedaluwarsa dan memakai nama lain. Apa saja yang sebenarnya diperiksa petugas gudang masih belum jelas. [1] [2]"
+        ],
+        [
+          "Seberapa sering terjadi pengambilan barang oleh penyamar?",
+          "Dari 547 insiden yang dicatat CargoNet di Amerika Serikat dan Kanada pada triwulan ketiga 2026, 138 melibatkan orang yang menyamar sebagai penerima barang yang sah. Itu sekitar satu dari empat insiden. FBI menyarankan konfirmasi lewat saluran kedua. Belum jelas bagaimana pengambilan kali ini diatur. [6] [7]"
+        ],
+        [
+          "Mengapa ada dua angka?",
+          "Surat dakwaan menyebut nilai muatan pertama sebesar 41,9 juta dolar AS. Polisi memperkirakan nilai eceran kedua muatan mencapai lebih dari 200 juta dolar AS. Dakwaan pencurian menyangkut muatan pertama. Kedua terdakwa menyatakan diri tidak bersalah. Hingga 26 Desember belum ada putusan. [1] [3] [5]"
+        ],
+        [
+          "Lihat kembali pintu trailer",
+          "Pengawal bisa menjelaskan ke mana trailer itu melaju. Perlu bukti lain untuk mengetahui siapa yang mengemudikannya. Itulah mengapa momen ketika truk berhenti begitu penting dalam kisah ini. [1] [2]"
+        ]
+      ],
+      "references": [
+        "Petunjuk perjalanan, keterangan tentang pengemudi pertama, dan nilai muatan dalam dakwaan.",
+        "Penuturan jaksa di persidangan tentang rute, tempat berhenti, dan identitas.",
+        "Keterangan polisi tentang penemuan muatan dan perkiraan nilai eceran gabungannya.",
+        "Seorang sersan polisi Fontana menjelaskan pentingnya pengamatan petugas patroli.",
+        "Dakwaan dan tanggapan kedua terdakwa di pengadilan.",
+        "Anjuran FBI untuk mengonfirmasi pengambilan barang secara terpisah.",
+        "Jumlah insiden di Amerika Serikat dan Kanada dari Juli hingga September 2026."
+      ]
+    },
+    "ja": {
+      "title": "Nvidiaのチップを載せたトラック、運転していたのは誰？",
+      "summary": "カリフォルニアの休憩所を出たトレーラーを、護衛車が引き続き追っていた。検察によると、ハンドルを握っていたのは別の人物だった。",
+      "credit": "2026年12月26日までの報道に基づく。被告の2人はいずれも無罪を主張している。映像は模型を使った再現で、地図上の経路はおおよその位置関係を示している。 Map services and data available from U.S. Geological Survey, National Geospatial Program. Highway lines: Natural Earth. Night lights: NASA Black Marble 2016. We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).",
+      "chapters": [
+        "護衛の席から",
+        "リノ行きの積み荷",
+        "ルートを外れる",
+        "トラックストップ",
+        "ふたたびフリーウェイへ",
+        "最初の運転手はどこに?",
+        "身分証の問題",
+        "違いを探せ",
+        "事件の現状",
+        "最後にもう一度"
+      ],
+      "sections": [
+        [
+          "後ろから何が見えるか",
+          "護衛車の座席からは、トレーラーの後部ドアがよく見える。そこから運転席の人の顔は見えるだろうか。12月9日にカリフォルニア州オンタリオで起きたとされる出来事を、検察の説明に沿ってたどると、この死角が意味を持ってくる。 [1] [2]"
+        ],
+        [
+          "荷物の行き先はどこだったのか",
+          "法廷での説明によると、運転手はカリフォルニア州カーソンからネバダ州リノまでNvidiaのチップを運ぶ仕事を請け負った。地元紙サン・バーナーディーノ・サンによると、護衛チームは決めた経路を守り、少なくとも250マイルは停車せずに走るよう伝えたという。 [1]"
+        ],
+        [
+          "護衛が気づいた異変",
+          "法廷でのやりとりを伝えた報道によると、トラックは予定の経路を外れ、州間高速道路10号線を東に向かった。護衛チームは黒いSUVが2台いることにも気づいた。運転手に電話したが応答はなかったという。 [1] [2]"
+        ],
+        [
+          "運転席に乗ったのは誰か",
+          "検察によれば、運転手は食べ物を買いに行くと言い、護衛にトラックを任せた。その間に別の男が運転席に乗り込み、発進させたとされる。後ろから見ると、トレーラーの姿はさっきと変わらない。 [1] [2]"
+        ],
+        [
+          "追跡はどこで終わったのか",
+          "警察によると、警官がフットヒル・ブールバード付近でトラックを発見した。フォンタナ市警の巡査部長は、巡回中の警官が見逃していれば事件は未解決に終わったかもしれないとKTLAに語った。最初の積み荷は回収された。 [3] [4]"
+        ],
+        [
+          "最初の運転手はどこへ行ったのか",
+          "サン紙によれば、当局は後に事件に関係するSUVに同乗していた最初の運転手を発見した。警察はパームデールでもう1台のトレーラーを回収したと発表した。金額を比べるときは、この2台を区別する必要がある。 [1] [3]"
+        ],
+        [
+          "倉庫では何を確認したのか",
+          "ABC7は荷物の引き取りに偽の身分証が使われた疑いを報じた。サン紙は、商用運転免許証が別の名前で発行され、期限も切れていたとみられると伝えた。倉庫側が実際に何を確認したのかは、どちらの報道からも分からない。 [1] [2]"
+        ],
+        [
+          "なりすましによる引き取りはどのくらいあるのか",
+          "2026年7月から9月にかけて米国とカナダでCargoNetが記録した547件のうち、138件が正規の引き取り手を装う手口だった。およそ4件に1件だ。FBIは、別の連絡手段でも引き取りを確認するよう勧めている。今回どのように手配されたかは分かっていない。 [6] [7]"
+        ],
+        [
+          "なぜ金額が二つあるのか",
+          "起訴状では最初の積み荷の価値は4,190万米ドルとされた。警察は回収した2台分の小売価格を合計2億米ドル超と推定した。窃盗罪で起訴されたのは最初の積み荷についてだ。2人はともに無罪を主張し、12月26日時点で評決は出ていなかった。 [1] [3] [5]"
+        ],
+        [
+          "もう一度、後部ドアを見る",
+          "護衛チームはトレーラーがどこを走ったかを説明できる。誰が運転していたかを確かめるには、別の証拠が必要だ。だからこそ、トラックが止まっていた時間がこの話の鍵を握る。 [1] [2]"
+        ]
+      ],
+      "references": [
+        "走行時の指示、最初の運転手に関する説明、起訴状に記載された金額。",
+        "経路、停車、身分証について検察が法廷で述べた内容。",
+        "積み荷の回収と小売価格の合計見積額に関する警察発表。",
+        "巡回中の発見がなぜ重要だったのかを語るフォンタナ市警の巡査部長の証言。",
+        "起訴内容と被告2人の罪状認否。",
+        "別の連絡手段で引き取りを確認するよう勧めるFBIの資料。",
+        "2026年7月から9月にかけて米国とカナダで記録された件数。"
+      ]
+    }
+  }
+}
